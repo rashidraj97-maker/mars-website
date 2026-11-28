@@ -1255,7 +1255,7 @@ function trainersSection() {
 
 /* Placement stories on the home page: students placed by MARS after their course */
 (function () {
-  const PLACED_LIVE = false;
+  const PLACED_LIVE = true;
   const sec = document.getElementById('placed'); if (!sec) return;
   if (!PLACED_LIVE && !/[?&]preview=placed\b/.test(location.search)) return;
   sec.hidden = false;

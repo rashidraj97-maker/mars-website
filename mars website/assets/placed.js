@@ -2,7 +2,7 @@
  * Shown on the Jobs page (and a short strip on the home page) inside <div id="placed"></div>.
  * To add a student: add one line to PLACED below (video 9:16 MP4 + poster JPG in assets/placements/). */
 (function () {
-  const PREVIEW = /[?&]preview=placed\b/.test(location.search), LIVE = false;
+  const PREVIEW = /[?&]preview=placed\b/.test(location.search), LIVE = true;
   if (!LIVE && !PREVIEW) return;
   const host = document.getElementById('placed'); if (!host) return;
 
