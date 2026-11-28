@@ -1252,3 +1252,16 @@ function trainersSection() {
   let t = 0; addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(() => { t = 0; spy(); }); }, { passive: true });
   spy();
 })();
+
+/* Placement stories on the home page: students placed by MARS after their course */
+(function () {
+  const PLACED_LIVE = false;
+  const sec = document.getElementById('placed'); if (!sec) return;
+  if (!PLACED_LIVE && !/[?&]preview=placed\b/.test(location.search)) return;
+  sec.hidden = false;
+  const box = sec.querySelector('.pl-phone'), v = sec.querySelector('video'), b = sec.querySelector('.pl-play');
+  if (!v || !b) return;
+  b.addEventListener('click', () => { v.play(); });
+  v.addEventListener('play', () => box.classList.add('on'));
+  v.addEventListener('pause', () => { if (v.currentTime < 0.2) box.classList.remove('on'); });
+})();

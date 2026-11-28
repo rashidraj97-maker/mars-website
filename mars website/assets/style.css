@@ -1524,3 +1524,45 @@ html{scroll-padding-top:96px}
   .cv .mxa-line{top:44px;height:30px}.cv .mxa-bars{height:16px;bottom:6px}
   .cv .mxa-kpi b{font-size:.82rem}
 }
+
+/* Placement stories (home page) */
+.sec.placed{position:relative;overflow:hidden;background:radial-gradient(80% 70% at 12% 30%,rgba(255,194,60,.16),transparent 60%),radial-gradient(70% 70% at 95% 80%,rgba(90,169,255,.16),transparent 60%),var(--paper)}
+.pl-grid{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:64px;align-items:center;max-width:1040px;margin:0 auto}
+.pl-media{display:grid;place-items:center}
+.pl-phone{position:relative;width:100%;max-width:330px;aspect-ratio:9/16;border-radius:34px;padding:10px;background:linear-gradient(160deg,#16294D,#06122A);box-shadow:0 40px 80px -30px rgba(11,30,63,.55),0 0 0 1px rgba(255,255,255,.06) inset}
+.pl-phone:before{content:"";position:absolute;inset:-22px -26px;z-index:-1;border-radius:46px;background:conic-gradient(from 200deg,rgba(255,194,60,.0),rgba(255,194,60,.35),rgba(123,97,255,.25),rgba(90,169,255,.0));filter:blur(28px)}
+.pl-phone video{display:block;width:100%;height:100%;object-fit:cover;border-radius:26px;background:#0B1630}
+.pl-play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#0B1630;background:var(--gold);box-shadow:0 0 0 12px rgba(255,194,60,.25),0 16px 30px -8px rgba(0,0,0,.45);transition:transform .2s}
+.pl-play:hover{transform:scale(1.06)}
+.pl-play svg{width:30px;height:30px;margin-left:4px}
+.pl-phone.on .pl-play{display:none}
+.pl-tag{position:absolute;top:24px;left:-14px;display:inline-flex;align-items:center;gap:6px;padding:8px 16px 8px 12px;border-radius:0 999px 999px 0;background:linear-gradient(135deg,#16A34A,#22C55E);color:#fff;font:800 .82rem "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 10px 22px -8px rgba(22,163,74,.7)}
+.pl-tag:before{content:"";position:absolute;left:0;bottom:-10px;border:5px solid transparent;border-top-color:#0E6B32;border-right-color:#0E6B32}
+.pl-tag svg{width:16px;height:16px}
+.pl-copy h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:14px}
+.pl-lead{font-size:1.08rem;color:var(--muted);max-width:560px}
+.pl-card{margin:26px 0;padding:22px 24px;border-radius:var(--r);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.pl-who{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pl-av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,var(--navy2),var(--brand));color:#fff;font:800 1.05rem "Plus Jakarta Sans",sans-serif;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--gold)}
+.pl-who h3{font-size:1.35rem}
+.pl-course{display:inline-block;margin-top:5px;padding:3px 12px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:700;font-size:.85rem}
+.pl-badge{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:#ECFDF3;color:#15803D;border:1px solid #BBF7D0;font-weight:800;font-size:.82rem}
+.pl-badge:before{content:"";width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+.pl-steps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;counter-reset:pl}
+.pl-steps li{position:relative;padding:14px 14px 12px;border-radius:14px;background:var(--paper);counter-increment:pl}
+.pl-steps li:before{content:counter(pl);display:grid;place-items:center;width:26px;height:26px;margin-bottom:8px;border-radius:50%;background:var(--navy2);color:#fff;font:800 .8rem Inter,sans-serif}
+.pl-steps li:last-child{background:#ECFDF3}.pl-steps li:last-child:before{content:"✓";background:#16A34A}
+.pl-steps b{display:block;color:var(--ink);font-size:.95rem}
+.pl-steps span{display:block;color:var(--muted);font-size:.83rem;line-height:1.4;margin-top:2px}
+.pl-note{margin-top:14px;color:var(--muted);font-size:.92rem}
+.pl-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn.pl-wa{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.pl-wa:hover{border-color:#25D366}
+@media(max-width:860px){
+  .pl-grid{grid-template-columns:1fr;gap:40px}
+  .pl-copy{order:-1;text-align:left}
+  .pl-phone{max-width:290px}
+  .pl-steps{grid-template-columns:1fr}
+  .pl-badge{margin-left:0}
+  .pl-cta .btn{flex:1 1 100%}
+}
