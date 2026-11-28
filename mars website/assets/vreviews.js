@@ -2,7 +2,7 @@
  * Rendered into <div id="vrev"></div> (home page, before "What our clients say"; Reviews page, above the tabs).
  * To add a review: add one line to VREV (16:9 MP4 + poster JPG in assets/reviews/). */
 (function () {
-  const PREVIEW = /[?&]preview=vreview\b/.test(location.search), LIVE = false;
+  const PREVIEW = /[?&]preview=vreview\b/.test(location.search), LIVE = true;
   if (!LIVE && !PREVIEW) return;
   const host = document.getElementById('vrev'); if (!host) return;
 
