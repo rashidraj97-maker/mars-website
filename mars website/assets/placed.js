@@ -49,8 +49,8 @@
 .plc-ring.r2{width:560px;height:560px;border-style:solid;border-color:rgba(255,255,255,.07);animation-direction:reverse;animation-duration:60s}
 @keyframes plc-pulse{50%{transform:scale(1.08);opacity:.8}}
 @keyframes plc-spin{to{transform:rotate(360deg)}}
-.plc-phone{position:relative;width:300px;aspect-ratio:9/16;border-radius:34px;padding:3px;background:conic-gradient(from var(--a,0deg),#FFC23C,#FFF1C7,#7B61FF,#2C5BFF,#FFC23C);animation:plc-rot 6s linear infinite;box-shadow:0 40px 80px -20px rgba(0,0,0,.7),0 0 60px -10px rgba(255,194,60,.55);transform:rotate(-2deg);transition:transform .5s cubic-bezier(.2,1,.3,1)}
-.plc-phone:hover{transform:rotate(0) scale(1.02)}
+.plc-phone{position:relative;width:300px;aspect-ratio:9/16;border-radius:34px;padding:3px;background:conic-gradient(from var(--a,0deg),#FFC23C,#FFF1C7,#7B61FF,#2C5BFF,#FFC23C);animation:plc-rot 6s linear infinite;box-shadow:0 40px 80px -20px rgba(0,0,0,.7),0 0 60px -10px rgba(255,194,60,.55);transition:transform .5s cubic-bezier(.2,1,.3,1)}
+.plc-phone:hover{transform:scale(1.02)}
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes plc-rot{to{--a:360deg}}
 .plc-scr{position:relative;width:100%;height:100%;border-radius:31px;overflow:hidden;background:#000}
