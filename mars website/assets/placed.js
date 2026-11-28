@@ -1,0 +1,161 @@
+/* Placement Gallery: students MARS trained and placed, with their own video.
+ * Shown on the Jobs page (and a short strip on the home page) inside <div id="placed"></div>.
+ * To add a student: add one line to PLACED below (video 9:16 MP4 + poster JPG in assets/placements/). */
+(function () {
+  const PREVIEW = /[?&]preview=placed\b/.test(location.search), LIVE = false;
+  if (!LIVE && !PREVIEW) return;
+  const host = document.getElementById('placed'); if (!host) return;
+
+  const PLACED = [
+    { name: 'Sayens Mallick', course: 'MIS – Advanced Excel', video: 'assets/placements/sayens-mallick.mp4', poster: 'assets/placements/sayens-mallick.jpg',
+      note: 'Placed by MARS after completing the Advanced Excel – MIS training.' },
+  ];
+
+  const css = `
+.plc{position:relative;overflow:hidden;color:#fff;padding:88px 0 96px;background:#050E22;isolation:isolate}
+.plc .wrap{position:relative;z-index:2}
+.plc-sky{position:absolute;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(60% 55% at 78% 30%,rgba(255,194,60,.22),transparent 60%),
+  radial-gradient(50% 60% at 15% 80%,rgba(59,91,255,.30),transparent 60%),
+  radial-gradient(40% 40% at 50% 0%,rgba(123,97,255,.25),transparent 70%),
+  linear-gradient(180deg,#050E22 0%,#0A1B44 55%,#071431 100%)}
+.plc-sky i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:plc-drift 18s ease-in-out infinite alternate}
+.plc-sky i:nth-child(1){width:420px;height:420px;left:-120px;top:10%;background:#2C5BFF}
+.plc-sky i:nth-child(2){width:360px;height:360px;right:-80px;top:-60px;background:#FFB224;animation-duration:22s;opacity:.35}
+.plc-sky i:nth-child(3){width:300px;height:300px;left:45%;bottom:-140px;background:#8B5CF6;animation-duration:26s;opacity:.4}
+.plc-dust{position:absolute;inset:0;z-index:1;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.4px),radial-gradient(rgba(255,214,120,.5) 1px,transparent 1.4px);background-size:120px 120px,190px 190px;background-position:0 0,60px 90px;opacity:.35;animation:plc-tw 6s ease-in-out infinite alternate}
+@keyframes plc-drift{to{transform:translate(60px,40px) scale(1.15)}}
+@keyframes plc-tw{to{opacity:.12}}
+.plc-grid{display:grid;grid-template-columns:1.05fr .95fr;grid-template-areas:'top stage' 'bot stage';column-gap:56px;align-items:center}.plc-top{grid-area:top;align-self:end}.plc-bot{grid-area:bot;align-self:start}.plc-stage{grid-area:stage}
+.plc-k{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:99px;background:rgba(255,194,60,.12);border:1px solid rgba(255,194,60,.45);font:800 .74rem/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#FFC23C}
+.plc-k b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#FFC23C;color:#0B1630;font-size:.8rem;letter-spacing:0}
+.plc h2{font:800 clamp(2.1rem,4.6vw,3.6rem)/1.05 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.03em;margin:20px 0 18px;color:#fff}
+.plc h2 em{font-style:normal;background:linear-gradient(90deg,#FFE29A,#FFC23C 45%,#FF9F1C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plc-lead{font-size:1.08rem;line-height:1.6;color:rgba(255,255,255,.78);max-width:520px;margin:0 0 28px}
+.plc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:540px;margin-bottom:30px}
+.plc-stats div{padding:16px 14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+.plc-stats b{display:block;font:800 1.55rem/1 "Plus Jakarta Sans",Inter,sans-serif;color:#FFC23C}
+.plc-stats span{display:block;margin-top:6px;font-size:.8rem;color:rgba(255,255,255,.7);line-height:1.3}
+.plc-acts{display:flex;flex-wrap:wrap;gap:12px}
+.plc-acts a{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:14px;font-weight:800;text-decoration:none}
+.plc-acts .go{background:linear-gradient(135deg,#FFD66B,#FFB224);color:#0B1630;box-shadow:0 14px 30px -10px rgba(255,178,36,.6)}
+.plc-acts .go:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.plc-acts .wa2{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff}
+.plc-acts .wa2:hover{background:rgba(255,255,255,.14)}
+/* the featured phone */
+.plc-stage{position:relative;display:grid;place-items:center;min-height:620px}
+.plc-halo{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,194,60,.35),rgba(255,194,60,0) 62%);filter:blur(10px);animation:plc-pulse 4.5s ease-in-out infinite}
+.plc-ring{position:absolute;width:470px;height:470px;border-radius:50%;border:1px dashed rgba(255,214,120,.35);animation:plc-spin 40s linear infinite}
+.plc-ring.r2{width:560px;height:560px;border-style:solid;border-color:rgba(255,255,255,.07);animation-direction:reverse;animation-duration:60s}
+@keyframes plc-pulse{50%{transform:scale(1.08);opacity:.8}}
+@keyframes plc-spin{to{transform:rotate(360deg)}}
+.plc-phone{position:relative;width:300px;aspect-ratio:9/16;border-radius:34px;padding:3px;background:conic-gradient(from var(--a,0deg),#FFC23C,#FFF1C7,#7B61FF,#2C5BFF,#FFC23C);animation:plc-rot 6s linear infinite;box-shadow:0 40px 80px -20px rgba(0,0,0,.7),0 0 60px -10px rgba(255,194,60,.55);transform:rotate(-2deg);transition:transform .5s cubic-bezier(.2,1,.3,1)}
+.plc-phone:hover{transform:rotate(0) scale(1.02)}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes plc-rot{to{--a:360deg}}
+.plc-scr{position:relative;width:100%;height:100%;border-radius:31px;overflow:hidden;background:#000}
+.plc-scr video,.plc-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.plc-scr:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,transparent 22%,transparent 60%,rgba(0,0,0,.55) 100%);pointer-events:none}
+.plc-snd{position:absolute;z-index:3;left:50%;bottom:10px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;border:0;cursor:pointer;background:rgba(255,255,255,.92);color:#0B1630;font:800 .78rem Inter,sans-serif;box-shadow:0 10px 24px rgba(0,0,0,.35);white-space:nowrap}
+.plc-snd svg{width:18px;height:18px}
+.plc-snd.on{background:rgba(11,22,48,.75);color:#fff}
+.plc-live{position:absolute;z-index:3;left:14px;top:14px;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.45);font:700 .7rem Inter,sans-serif;letter-spacing:.06em;color:#fff}
+.plc-live i{width:7px;height:7px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:plc-dot 1.6s infinite}
+@keyframes plc-dot{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.plc-stamp{position:absolute;z-index:4;right:-34px;top:54px;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 35% 30%,#FFE9A8,#FFC23C 55%,#E39A00);color:#0B1630;box-shadow:0 16px 30px -8px rgba(0,0,0,.55),inset 0 0 0 4px rgba(255,255,255,.55),inset 0 0 0 7px rgba(11,22,48,.18);transform:rotate(12deg) scale(0);animation:plc-stamp .7s 1s cubic-bezier(.2,1.6,.4,1) forwards}
+.plc-stamp b{display:block;font:900 1.25rem/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.06em}
+.plc-stamp small{display:block;font:800 .58rem/1.25 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
+.plc-stamp svg{width:22px;height:22px;margin:0 auto 4px;display:block}
+@keyframes plc-stamp{to{transform:rotate(12deg) scale(1)}}
+.plc-chip{position:absolute;z-index:4;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);font:700 .86rem Inter,sans-serif;color:#fff;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);animation:plc-float 5s ease-in-out infinite}
+.plc-chip i{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;font-style:normal;font-weight:900;font-size:.8rem}
+.plc-chip.c1{left:-6px;top:120px}.plc-chip.c1 i{background:#107C41}
+.plc-chip.c2{right:-18px;bottom:330px;animation-delay:-2s}.plc-chip.c2 i{background:#22C55E;color:#06210F}
+.plc-chip.c3{left:-14px;bottom:250px;animation-delay:-3.5s}.plc-chip.c3 i{background:#FFC23C;color:#0B1630}
+@keyframes plc-float{50%{transform:translateY(-12px)}}
+.plc-who{position:absolute;z-index:4;left:50%;bottom:-6px;transform:translate(-50%,0);width:max-content;max-width:92%;text-align:center}
+.plc-who b{display:block;font:800 1.3rem "Plus Jakarta Sans",Inter,sans-serif}
+.plc-who span{display:inline-block;margin-top:6px;padding:6px 14px;border-radius:99px;background:#FFC23C;color:#0B1630;font:800 .82rem Inter,sans-serif}
+/* ticker */
+.plc-tick{position:relative;z-index:2;margin-top:70px;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);overflow:hidden;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.plc-tick div{display:inline-flex;gap:46px;padding:16px 0;animation:plc-mq 32s linear infinite}
+.plc-tick span{font:700 .95rem Inter,sans-serif;color:rgba(255,255,255,.8)}
+.plc-tick span b{color:#FFC23C}
+@keyframes plc-mq{to{transform:translateX(-50%)}}
+.plc-fx{position:absolute;inset:0;z-index:5;pointer-events:none}
+@media (max-width:900px){
+  .plc{padding:64px 0 70px}.plc-grid{grid-template-columns:1fr;grid-template-areas:'top' 'stage' 'bot';row-gap:18px}
+  .plc-top,.plc-bot{text-align:center}.plc-lead,.plc-stats{margin-left:auto;margin-right:auto}.plc-acts{justify-content:center}
+  .plc-stage{min-height:540px}.plc-phone{width:260px}
+  .plc-halo{width:400px;height:400px}.plc-ring{width:360px;height:360px}.plc-ring.r2{width:430px;height:430px}
+  .plc-stamp{right:-18px;width:92px;height:92px}.plc-stamp b{font-size:1.05rem}
+  .plc-chip{font-size:.76rem;padding:8px 10px}.plc-chip.c1{left:calc(50% - 190px)}.plc-chip.c2{right:calc(50% - 196px);bottom:300px}.plc-chip.c3{left:calc(50% - 196px);bottom:220px}
+}
+@media (max-width:420px){.plc-stats b{font-size:1.25rem}.plc-chip.c1,.plc-chip.c3{left:4px}.plc-chip.c2{right:2px}}
+@media (prefers-reduced-motion:reduce){.plc *{animation:none!important}.plc-stamp{transform:rotate(12deg)}}`;
+
+  const p = PLACED[0];
+  const WA = 'https://wa.me/919870259245?text=' + encodeURIComponent('Hi MARS, I saw your placement gallery. I want to get job-ready too. Which course should I take?');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const ticker = [...PLACED.map(x => `<span>✦ <b>${esc(x.name)}</b> · placed after ${esc(x.course)}</span>`), '<span>✦ Trained at MARS, <b>hired by industry</b></span>', '<span>✦ Your name could be <b>next</b></span>', '<span>✦ Placement assistance with every career course</span>'];
+  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  host.innerHTML = `<section class="plc" aria-labelledby="plc-t"><div class="plc-sky"><i></i><i></i><i></i></div><div class="plc-dust"></div><canvas class="plc-fx"></canvas>
+  <div class="wrap"><div class="plc-grid">
+    <div class="plc-top">
+      <span class="plc-k"><b>✓</b>Placement Gallery</span>
+      <h2 id="plc-t">Trained at MARS.<br><em>Hired by industry.</em></h2>
+      <p class="plc-lead">Real students. Real jobs. Every face on this wall learned with MARS and stepped into a new role. Hear it from them.</p>
+    </div>
+    <div class="plc-bot">
+      <div class="plc-stats"><div><b>31+</b><span>Years of corporate exposure</span></div><div><b>500+</b><span>Organisations trained</span></div><div><b>1.1K+</b><span>Google reviews</span></div></div>
+      <div class="plc-acts"><a class="go" href="courses.html">Start your journey →</a><a class="wa2" href="${WA}" target="_blank" rel="noopener">Talk to a counsellor</a></div>
+    </div>
+    <div class="plc-stage">
+      <span class="plc-halo"></span><span class="plc-ring"></span><span class="plc-ring r2"></span>
+      <div class="plc-phone"><div class="plc-scr">
+        <img src="${esc(p.poster)}" alt="">
+        <video src="${esc(p.video)}" poster="${esc(p.poster)}" muted loop playsinline preload="metadata" aria-label="${esc(p.name)}: placement story"></video>
+        <span class="plc-live"><i></i>PLACED STUDENT</span>
+        <button class="plc-snd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Tap to hear his story</button>
+      </div>
+        <div class="plc-stamp" aria-hidden="true"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>PLACED</b><small>by MARS</small></div></div>
+      </div>
+      <span class="plc-chip c1"><i>X</i>Advanced Excel</span>
+      <span class="plc-chip c2"><i>✓</i>Job offer in hand</span>
+      <span class="plc-chip c3"><i>▲</i>MIS reporting</span>
+    </div>
+  </div></div>
+  <div class="plc-tick" aria-hidden="true"><div>${ticker.join('')}${ticker.join('')}</div></div>
+  <div class="wrap" style="position:relative;z-index:2;text-align:center;margin-top:26px"><p style="margin:0;color:rgba(255,255,255,.75)"><b style="color:#fff">${esc(p.name)}</b> · ${esc(p.note)}</p></div>
+</section>`;
+
+  // video: plays silently when on screen; tap for sound
+  const v = host.querySelector('video'), snd = host.querySelector('.plc-snd'), img = host.querySelector('.plc-scr img');
+  v.addEventListener('playing', () => { img.style.opacity = 0; });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) v.play().catch(() => {}); else if (v.muted) v.pause(); }), { threshold: .35 });
+  io.observe(v);
+  snd.addEventListener('click', () => {
+    if (v.muted) { v.muted = false; v.loop = false; v.currentTime = 0; v.play().catch(() => {}); snd.classList.add('on'); snd.lastChild.textContent = 'Playing with sound · tap to mute'; }
+    else { v.muted = true; v.loop = true; snd.classList.remove('on'); snd.lastChild.textContent = 'Tap to hear his story'; }
+  });
+  v.addEventListener('ended', () => { v.muted = true; v.loop = true; v.play().catch(() => {}); snd.classList.remove('on'); snd.lastChild.textContent = 'Tap to hear his story'; });
+
+  // gold confetti burst the first time the gallery comes into view
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const cv = host.querySelector('.plc-fx'), cx = cv.getContext('2d'); let parts = [], done = false;
+    const fire = () => {
+      const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); cv.width = r.width * dpr; cv.height = r.height * dpr; cx.scale(dpr, dpr);
+      const st = host.querySelector('.plc-stage').getBoundingClientRect(), ox = st.left - r.left + st.width / 2, oy = st.top - r.top + st.height * .35;
+      const cols = ['#FFC23C', '#FFE29A', '#FFFFFF', '#7B61FF', '#5AA9FF'];
+      parts = Array.from({ length: 140 }, () => { const a = Math.random() * Math.PI * 2, s = 3 + Math.random() * 7; return { x: ox, y: oy, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 4, r: 2 + Math.random() * 4, c: cols[Math.random() * cols.length | 0], rot: Math.random() * 6, life: 1 }; });
+      const tick = () => {
+        cx.clearRect(0, 0, r.width, r.height); let alive = 0;
+        for (const q of parts) { if (q.life <= 0) continue; alive++; q.vy += .16; q.vx *= .985; q.x += q.vx; q.y += q.vy; q.rot += .2; q.life -= .009;
+          cx.save(); cx.globalAlpha = Math.max(q.life, 0); cx.translate(q.x, q.y); cx.rotate(q.rot); cx.fillStyle = q.c; cx.fillRect(-q.r, -q.r / 2, q.r * 2, q.r); cx.restore(); }
+        if (alive) requestAnimationFrame(tick); else cx.clearRect(0, 0, r.width, r.height);
+      };
+      requestAnimationFrame(tick);
+    };
+    new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting && !done) { done = true; setTimeout(fire, 900); o.disconnect(); } }), { threshold: .4 }).observe(host.querySelector('.plc-stage'));
+  }
+})();
