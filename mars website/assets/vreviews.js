@@ -1,0 +1,106 @@
+/* Learner video reviews: a featured video with the learner's details, plus a row to switch between reviews when there are more.
+ * Rendered into <div id="vrev"></div> (home page, before "What our clients say"; Reviews page, above the tabs).
+ * To add a review: add one line to VREV (16:9 MP4 + poster JPG in assets/reviews/). */
+(function () {
+  const PREVIEW = /[?&]preview=vreview\b/.test(location.search), LIVE = false;
+  if (!LIVE && !PREVIEW) return;
+  const host = document.getElementById('vrev'); if (!host) return;
+
+  const VREV = [
+    { name: 'Debjit Paul', course: 'Data Analytics Course', mode: 'Classroom · Kolkata', video: 'assets/reviews/debjit-paul.mp4', poster: 'assets/reviews/debjit-paul.jpg', len: '0:18',
+      text: 'Debjit shares his experience of learning Data Analytics at MARS: the training, the trainers and the hands-on practice.' },
+  ];
+
+  const css = `
+.vr{position:relative;padding:96px 0;background:linear-gradient(180deg,#FFFFFF 0%,#F4F7FC 100%);overflow:hidden}
+.vr:before{content:"";position:absolute;width:640px;height:640px;right:-220px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(90,169,255,.16),transparent 65%);pointer-events:none}
+.vr:after{content:"";position:absolute;width:520px;height:520px;left:-200px;bottom:-260px;border-radius:50%;background:radial-gradient(circle,rgba(255,194,60,.16),transparent 65%);pointer-events:none}
+.vr .wrap{position:relative;z-index:1}
+.vr-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.vr-head h2{font-size:clamp(2rem,4vw,2.9rem);margin:10px 0 10px}
+.vr-head h2 em{font-style:normal;font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:-.01em;color:var(--brand)}
+.vr-head p{margin:0;color:var(--muted);max-width:560px;font-size:1.05rem}
+.vr-g{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 26px -16px rgba(11,30,63,.35);text-decoration:none;color:var(--ink);font-weight:700;font-size:.92rem}
+.vr-g b{font-size:1.15rem}.vr-g .st{color:#F5A623;letter-spacing:1px}.vr-g svg{width:22px;height:22px}
+.vr-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:center}
+.vr-player{position:relative;width:100%;border-radius:26px;overflow:hidden;background:#0B1630;aspect-ratio:16/9;box-shadow:0 40px 80px -36px rgba(11,30,63,.55),0 0 0 1px rgba(11,30,63,.06)}
+.vr-player video,.vr-player img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vr-player .vr-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,42,0) 45%,rgba(6,18,42,.78) 100%);transition:opacity .4s}
+.vr-play{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;background:var(--gold);color:var(--ink);box-shadow:0 18px 40px -10px rgba(0,0,0,.5);transition:transform .25s}
+.vr-play:before,.vr-play:after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(255,194,60,.7);animation:vr-ring 2.2s ease-out infinite}
+.vr-play:after{animation-delay:1.1s}
+.vr-play svg{width:34px;height:34px;margin-left:5px}
+.vr-play:hover{transform:scale(1.07)}
+@keyframes vr-ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.45);opacity:0}}
+.vr-cap{position:absolute;left:22px;right:22px;bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff;transition:opacity .4s}
+.vr-cap b{display:block;font:800 1.25rem "Plus Jakarta Sans",Inter,sans-serif}
+.vr-cap span{font-size:.9rem;color:rgba(255,255,255,.82)}
+.vr-len{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);font:700 .82rem Inter,sans-serif}
+.vr-player.on .vr-shade,.vr-player.on .vr-cap,.vr-player.on .vr-play,.vr-player.on img{opacity:0;pointer-events:none}
+.vr-card{position:relative;display:flex;flex-direction:column;border-radius:26px;padding:34px 32px 28px;background:linear-gradient(160deg,#0B1E3F 0%,#06122A 100%);color:#fff;overflow:hidden;box-shadow:0 40px 80px -40px rgba(11,30,63,.6)}
+.vr-card:before{content:"\\201C";position:absolute;right:20px;top:-34px;font:400 11rem/1 "DM Serif Display",Georgia,serif;color:rgba(255,194,60,.16);pointer-events:none}
+.vr-card:after{content:"";position:absolute;width:260px;height:260px;right:-90px;bottom:-110px;border-radius:50%;background:radial-gradient(circle,rgba(255,194,60,.22),transparent 65%)}
+.vr-ver{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.4);color:#86EFAC;font:700 .76rem Inter,sans-serif;letter-spacing:.04em}
+.vr-ver svg{width:14px;height:14px}
+.vr-stars{margin:22px 0 10px;color:var(--gold);font-size:1.25rem;letter-spacing:3px}
+.vr-txt{position:relative;z-index:1;margin:0 0 26px;font:400 1.35rem/1.45 "DM Serif Display",Georgia,serif;color:#fff}
+.vr-who{position:relative;z-index:1;margin-top:auto;display:flex;align-items:center;gap:14px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
+.vr-who .vr-av{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;font:800 1.05rem "Plus Jakarta Sans",Inter,sans-serif;color:#0B1630;background:linear-gradient(135deg,#FFE29A,#FFC23C);box-shadow:0 0 0 4px rgba(255,194,60,.18)}
+.vr-who b{display:block;font:800 1.08rem "Plus Jakarta Sans",Inter,sans-serif}
+.vr-who .vr-mode{font-size:.86rem;color:rgba(255,255,255,.7)}
+.vr-who .vr-pill{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:99px;background:var(--gold);color:var(--ink);font:800 .74rem Inter,sans-serif}
+.vr-go{position:relative;z-index:1;margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.vr-go a{flex:1;white-space:nowrap;display:inline-flex;justify-content:center;align-items:center;gap:6px;padding:12px 16px;border-radius:12px;font-weight:800;font-size:.92rem;text-decoration:none}
+.vr-go .a1{background:var(--gold);color:var(--ink)}.vr-go .a2{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff}
+.vr-go a:hover{filter:brightness(1.06)}
+.vr-row{display:flex;gap:16px;margin-top:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.vr-row button{flex:0 0 220px;scroll-snap-align:start;border:2px solid transparent;border-radius:16px;padding:0;overflow:hidden;cursor:pointer;background:#fff;text-align:left;box-shadow:0 12px 26px -18px rgba(11,30,63,.45)}
+.vr-row button.on{border-color:var(--gold)}
+.vr-row img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.vr-row span{display:block;padding:10px 12px;font:700 .85rem Inter,sans-serif;color:var(--ink)}
+body[data-page=reviews] #vrev+section{padding-top:56px}
+@media (max-width:900px){.vr{padding:68px 0}.vr-main{grid-template-columns:1fr}.vr-card{padding:28px 24px 24px}.vr-txt{font-size:1.2rem}.vr-play{width:74px;height:74px;margin:-37px 0 0 -37px}.vr-cap b{font-size:1.05rem}}
+@media (prefers-reduced-motion:reduce){.vr-play:before,.vr-play:after{animation:none}}`;
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const ini = n => n.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  const G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+  const WA = 'https://wa.me/919870259245?text=' + encodeURIComponent('Hi MARS, I watched a learner video review on your website. I would like to know more about your courses.');
+  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  host.innerHTML = `<section class="vr" aria-labelledby="vr-t"><div class="wrap">
+    <div class="vr-head">
+      <div><span class="eyebrow">Video reviews</span><h2 id="vr-t">Hear it from <em>our learners.</em></h2><p>Unscripted reviews from people who trained with MARS, in their own words.</p></div>
+      <a class="vr-g" href="https://search.google.com/local/reviews?placeid=ChIJA2Tq7_ax5zsRdXed0byIdqg" target="_blank" rel="noopener">${G}<b>5.0</b><span class="st">★★★★★</span><span>1.1K+ Google reviews</span></a>
+    </div>
+    <div class="vr-main">
+      <div class="vr-player"><img alt=""><video playsinline preload="none" controlslist="nodownload"></video><span class="vr-shade"></span>
+        <button class="vr-play" type="button" aria-label="Play video review"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+        <div class="vr-cap"><div><b></b><span></span></div><span class="vr-len"></span></div>
+      </div>
+      <aside class="vr-card">
+        <span class="vr-ver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>VERIFIED MARS LEARNER</span>
+        <div class="vr-stars" aria-label="5 out of 5">★★★★★</div>
+        <p class="vr-txt"></p>
+        <div class="vr-who"><span class="vr-av"></span><div><b></b><span class="vr-pill"></span><br><span class="vr-mode"></span></div></div>
+        <div class="vr-go"><a class="a1" href="courses.html">Explore courses →</a><a class="a2" href="${WA}" target="_blank" rel="noopener">Talk to us</a></div>
+      </aside>
+    </div>
+    ${VREV.length > 1 ? `<div class="vr-row" role="tablist">${VREV.map((r, i) => `<button type="button" role="tab" data-i="${i}"><img src="${esc(r.poster)}" alt="" loading="lazy"><span>${esc(r.name)} · ${esc(r.course)}</span></button>`).join('')}</div>` : ''}
+  </div></section>`;
+
+  const pl = host.querySelector('.vr-player'), v = pl.querySelector('video'), img = pl.querySelector('img');
+  const show = i => {
+    const r = VREV[i]; v.pause(); v.controls = false; pl.classList.remove('on');
+    img.src = r.poster; v.poster = r.poster; v.src = r.video; v.setAttribute('aria-label', `${r.name}: video review`);
+    pl.querySelector('.vr-cap b').textContent = r.name; pl.querySelector('.vr-cap div span').textContent = r.course; pl.querySelector('.vr-len').textContent = '▶ ' + r.len;
+    host.querySelector('.vr-txt').textContent = r.text; host.querySelector('.vr-av').textContent = ini(r.name);
+    host.querySelector('.vr-who b').textContent = r.name; host.querySelector('.vr-pill').textContent = r.course; host.querySelector('.vr-mode').textContent = r.mode || '';
+    host.querySelectorAll('.vr-row button').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+  };
+  show(0);
+  pl.querySelector('.vr-play').addEventListener('click', () => { pl.classList.add('on'); v.controls = true; v.play().catch(() => {}); });
+  v.addEventListener('play', () => pl.classList.add('on'));
+  v.addEventListener('ended', () => { pl.classList.remove('on'); v.controls = false; v.currentTime = 0; });
+  host.querySelectorAll('.vr-row button').forEach(b => b.addEventListener('click', () => show(+b.dataset.i)));
+})();
