@@ -7,7 +7,7 @@
   const host = document.getElementById('vrev'); if (!host) return;
 
   const VREV = [
-    { name: 'Debjit Paul', course: 'Data Analytics Course', mode: 'Classroom · Kolkata', video: 'assets/reviews/debjit-paul.mp4', poster: 'assets/reviews/debjit-paul.jpg', len: '0:18',
+    { name: 'Debjit Paul', course: 'Data Analytics Course', mode: 'Classroom · Kolkata', video: 'assets/reviews/debjit-paul-clean.mp4', poster: 'assets/reviews/debjit-paul-clean.jpg', len: '0:18',
       text: 'Debjit shares his experience of learning Data Analytics at MARS: the training, the trainers and the hands-on practice.' },
   ];
 
