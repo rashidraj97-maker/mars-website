@@ -176,13 +176,22 @@
     window.MARS_OFFER_OPEN = () => open(D);
   }
 
+  // never on top of another window: while the welcome banner, the batches window, the flyer, the exit window, the chat,
+  // a course's details or a video is open, wait; show 3 s after it is closed
+  const busy = () => { const v = e => e && !e.hidden && e.getClientRects().length > 0, intro = document.getElementById('mintro');
+    return !!(intro && !intro.classList.contains('out')) || !!document.getElementById('exw') || v(document.querySelector('#mai .mai-chat'))
+      || [...document.querySelectorAll('dialog[open],[aria-modal="true"]')].some(v); };
+  const whenFree = fn => { if (!busy()) return fn();
+    const t = setInterval(() => { if (busy()) return; clearInterval(t); setTimeout(() => (busy() ? whenFree(fn) : fn()), 3000); }, 700); };
+
   const API = (window.MARS_AI_API || '').replace(/\/$/, '');
   function start() {
     fetch(API + '/api/catalog').then(r => r.ok ? r.json() : null).then(D => {
       if (!D || !D.courses) return;
       window.MARS_OFFER_OPEN = () => open(D);
       if (FORCE) return setTimeout(() => open(D), 900);
-      let done = false; const go = () => { if (done) return; done = true; removeEventListener('scroll', onScroll); if (!document.hidden) open(D); };
+      let done = false; const go = () => { if (done) return; done = true; removeEventListener('scroll', onScroll); window.__marsOfferWaiting = true;
+        whenFree(() => { window.__marsOfferWaiting = false; if (!document.hidden) open(D); }); };
       const onScroll = () => { if (scrollY > innerHeight * .6) go(); };
       addEventListener('scroll', onScroll, { passive: true }); setTimeout(go, 6000);
     }).catch(() => {});

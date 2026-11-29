@@ -70,6 +70,14 @@
     setTimeout(() => { const w = root.querySelector('.pp-win'); if (w) w.focus({ preventScroll: true }); }, 50);
   }
 
+  // never on top of another window: while the welcome banner, the batches window, the flyer, the exit window, the chat,
+  // a course's details or a video is open, wait; show 3 s after it is closed
+  const busy = () => { const v = e => e && !e.hidden && e.getClientRects().length > 0, intro = document.getElementById('mintro');
+    return !!(intro && !intro.classList.contains('out')) || !!document.getElementById('exw') || v(document.querySelector('#mai .mai-chat'))
+      || [...document.querySelectorAll('dialog[open],[aria-modal="true"]')].some(v); };
+  const whenFree = fn => { if (!busy()) return fn();
+    const t = setInterval(() => { if (busy()) return; clearInterval(t); setTimeout(() => (busy() ? whenFree(fn) : fn()), 3000); }, 700); };
+
   const API = (window.MARS_AI_API || '').replace(/\/$/, '');
   function start() {
     if (PREVIEW) {   // preview: the batches window first; the poster 1 s after it is closed
@@ -86,7 +94,7 @@
       if (P.until && today() > P.until) return;          // switches itself off after the last day
       if (store(KEY) === today()) return;                 // already shown today
       P.wa = D.whatsapp; const ph = (D.phones || [])[0];
-      const show = () => { if (!document.hidden) open(P, ph); else addEventListener('visibilitychange', function v() { if (!document.hidden) { removeEventListener('visibilitychange', v); open(P, ph); } }); };
+      const show = () => whenFree(() => { if (!document.hidden) open(P, ph); else addEventListener('visibilitychange', function v() { if (!document.hidden) { removeEventListener('visibilitychange', v); whenFree(() => open(P, ph)); } }); });
       const offerHere = !!window.__marsOffer && !offerSeenAtStart;
       if (!offerHere) {                                   // like the offer window: 6 s after the page opens, or once they scroll
         let done = false; const go = () => { if (done) return; done = true; removeEventListener('scroll', sc); show(); };
@@ -99,7 +107,8 @@
         const o = document.getElementById('ofp'), isOpen = o && !o.hidden;
         if (isOpen) opened = true;
         else if (opened) { clearInterval(watch); setTimeout(show, 45000); }
-        else if (Date.now() - t0 > 20000) { clearInterval(watch); if (!(store('mars_ofp2') || '').endsWith('|' + today())) show(); }   // offer window had nothing to show
+        else if (Date.now() - t0 > 20000 && !window.__marsOfferWaiting) { clearInterval(watch);   // (the batches window may still be waiting for another window to close)
+          if (!(store('mars_ofp2') || '').endsWith('|' + today())) show(); }   // offer window had nothing to show
       }, 500);
     }).catch(() => {});
   }
