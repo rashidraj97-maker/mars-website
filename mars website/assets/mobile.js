@@ -29,7 +29,7 @@
     bar.innerHTML = '<a class="mb-wa" data-wa href="#contact" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">' + WA + '</a>' +
       '<a class="mb-app" data-getapp href="' + APP + '" target="_blank" rel="noopener">' + DL + '<span>Get the App</span></a>' +
       '<a class="mb-enr" data-enquire data-enroll href="#contact">' + PH + '<span>Enroll Now</span></a>';
-    document.body.appendChild(bar);
+    /* bottom bar not used: Enroll Now and Get the App are at the top of the menu */
 
     if (head && burger) {
       var hc = document.createElement('div');
