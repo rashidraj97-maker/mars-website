@@ -1,0 +1,75 @@
+/* MARS website on phones and tablets (see mobile.js). Everything here is under html.mb3, which mobile.js adds. */
+.mbar,.hcta{display:none}
+html.mb3{--mbh:64px}
+
+/* ---------- phones: quick-action bar at the bottom ---------- */
+@media (max-width:760px){
+  html.mb3 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:44;display:flex;align-items:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-top:1px solid #E3EAF4;box-shadow:0 -12px 30px -18px rgba(14,26,43,.35);transition:transform .25s ease}
+  html.mb3 .mbar a{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:14px;font:700 .95rem/1 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:transform .15s,filter .15s}
+  html.mb3 .mbar a:active{transform:scale(.97)}
+  html.mb3 .mbar a:focus-visible{outline:3px solid #FFC23C;outline-offset:2px}
+  html.mb3 .mbar svg{width:18px;height:18px;flex:none}
+  html.mb3 .mbar .mb-wa{flex:none;width:48px;background:#25D366;color:#fff}
+  html.mb3 .mbar .mb-wa svg{width:25px;height:25px}
+  html.mb3 .mbar .mb-app{flex:1 1 0;min-width:0;background:#0E1A2B;color:#fff}
+  html.mb3 .mbar .mb-enr{flex:1.15 1 0;min-width:0;background:linear-gradient(100deg,#2A6EB5,#7B61FF);color:#fff;box-shadow:0 8px 20px -10px rgba(123,97,255,.85)}
+  /* out of the way while the menu is open or a form field is being typed in */
+  html.mb3.nav-open .mbar,html.mb3.kbd .mbar{transform:translateY(115%)}
+  /* the end of every page stays above the bar */
+  html.mb3 body{padding-bottom:calc(var(--mbh) + env(safe-area-inset-bottom,0px))}
+  /* WhatsApp now lives in the bar; the MARS AI button sits just above it, a little smaller */
+  html.mb3 .wa{display:none}
+  html.mb3 #mai .mai-launch{right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(var(--mbh) + 14px + env(safe-area-inset-bottom,0px));width:52px;height:52px}
+  html.mb3 #mai .mai-launch .mai-av{width:44px;height:44px}
+  html.mb3 #mai .mai-launch .mai-av img{width:38px;height:38px}
+  html.mb3 #mai .mai-teaser{right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(var(--mbh) + 78px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:600px){
+  html.mb3 #mai .mai-chat{bottom:calc(var(--mbh) + 76px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:350px){
+  html.mb3 .mbar{gap:6px;padding-left:8px;padding-right:8px}
+  html.mb3 .mbar a{font-size:.86rem;gap:6px}
+  html.mb3 .mbar .mb-wa{width:44px}
+  html.mb3 .mbar .mb-app svg{display:none}
+}
+
+/* ---------- tablets: Get the App and Enroll Now beside the menu button ---------- */
+@media (min-width:761px) and (max-width:980px){
+  html.mb3 .hcta{display:flex;align-items:center;gap:8px;margin-left:auto}
+  html.mb3 .hcta .btn{min-height:44px;padding:0 16px;gap:8px;font-size:.92rem;color:#fff;margin:0;box-shadow:none}
+  html.mb3 .hcta .btn svg{width:17px;height:17px}
+  html.mb3 .hcta .getapp{background:#0E1A2B}
+  html.mb3 .hcta .app{background:linear-gradient(100deg,#2A6EB5,#7B61FF);box-shadow:0 10px 26px -12px rgba(123,97,255,.8)}
+  html.mb3 .head .wrap{gap:12px}
+}
+
+/* ---------- the menu: scrolls inside, Enroll Now and Get the App first ---------- */
+html.mb3.nav-open #mai .mai-launch,html.mb3.nav-open #mai .mai-teaser{opacity:0;pointer-events:none}
+@media (max-width:980px){
+  html.mb3 .nav{flex-flow:row wrap;align-content:flex-start;column-gap:10px;padding-top:14px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  html.mb3 .nav>*{flex:0 0 100%}
+  html.mb3 .nav .btn.app{order:-3;flex:1 1 0;min-width:0;margin:0 0 8px}
+  html.mb3 .nav .btn.getapp{order:-2;flex:1 1 0;min-width:0;margin:0 0 8px}
+  html.mb3 .nav .btn.enq{margin:16px 0 0}
+}
+@media (max-width:380px){
+  html.mb3 .nav .btn.app,html.mb3 .nav .btn.getapp{padding:0 10px;gap:6px;font-size:.9rem}
+}
+
+/* ---------- sections that were too tight on phones ---------- */
+@media (max-width:560px){
+  /* footer: the MARS logo and description get the full width instead of a narrow column */
+  html.mb3 .foot .cols>div:first-child{grid-column:1/-1}
+  /* founder card figures (31+, 70K+, 12,590, 2 Lakh+) share the card width instead of running past it */
+  html.mb3 .tr-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+  html.mb3 .tr-stats span{display:block;overflow-wrap:anywhere}
+}
+@media (max-width:380px){
+  /* home page figures (4,00,000+ ran off small screens) */
+  html.mb3 .stats>div,html.mb3 .stats>.gstat{padding:20px 16px}
+  html.mb3 .stats b{font-size:1.7rem}
+  /* "Ready to upskill" style boxes: buttons may wrap instead of running past the edge */
+  html.mb3 .cta-band{padding:32px 18px}
+  html.mb3 .cta-band .btn{white-space:normal;text-align:center;line-height:1.25;padding-top:10px;padding-bottom:10px}
+}
