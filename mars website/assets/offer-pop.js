@@ -3,7 +3,9 @@
  * Shown once a day per visitor, a few seconds after the page opens (or once they scroll), never over an open chat. */
 (function () {
   if (window.__marsOffer) return; window.__marsOffer = true;
-  const FORCE = !!window.MARS_OFFER_FORCE, SOON_DAYS = 21;
+  // compact phone layout (M2): live when LIVE2 is true; ?preview=popup shows it (and opens the window) for checking first
+  const PREVIEW = /[?&]preview=popup\b/.test(location.search), LIVE2 = false, M2 = LIVE2 || PREVIEW;
+  const FORCE = !!window.MARS_OFFER_FORCE || PREVIEW, SOON_DAYS = 21;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -77,6 +79,32 @@
   #ofp .of-foot{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 }
 @keyframes ofp-sheet{from{transform:translateY(100%)}}
+/* compact phone sheet: about three quarters of the screen, three batches in view, the page still visible above */
+@media(max-width:560px){
+  #ofp.m2 .of-win{max-height:min(76vh,600px);max-height:min(76dvh,600px);border-radius:22px 22px 0 0;transition:transform .25s ease}
+  #ofp.m2 .of-win::before{content:"";position:absolute;top:7px;left:50%;z-index:3;width:40px;height:4px;margin-left:-20px;border-radius:9px;background:rgba(255,255,255,.5)}
+  #ofp.m2 .of-head{flex:none;padding:18px 16px 14px;touch-action:none}
+  #ofp.m2 .of-x{top:10px;right:10px;width:32px;height:32px;font-size:18px}
+  #ofp.m2 .of-tag{font-size:10px;padding:5px 9px}
+  #ofp.m2 h2{font-size:20px;margin:8px 0 2px;padding-right:34px}
+  #ofp.m2 .of-sub{font-size:12.5px}
+  #ofp.m2 .of-cd{margin-top:10px;gap:6px}#ofp.m2 .of-cd div{padding:6px 2px 4px;border-radius:10px}#ofp.m2 .of-cd b{font-size:16px}#ofp.m2 .of-cd small{font-size:9px;margin-top:2px}
+  #ofp.m2 .of-body{flex:1 1 auto;min-height:0;padding:12px 14px 2px;overflow-y:auto;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(#000 calc(100% - 30px),transparent);mask-image:linear-gradient(#000 calc(100% - 30px),transparent)}
+  #ofp.m2 .of-body.end{-webkit-mask-image:none;mask-image:none}
+  #ofp.m2 .of-lab{margin:0 2px 8px;font-size:11px}
+  #ofp.m2 .of-bt{grid-template-columns:auto 1fr auto;gap:10px;padding:9px 10px;margin-bottom:8px;border-radius:14px}
+  #ofp.m2 .of-date{width:44px;border-radius:10px}#ofp.m2 .of-date small{font-size:9px;padding:4px 0}#ofp.m2 .of-date b{font-size:17px;padding:4px 0 1px}#ofp.m2 .of-date span{font-size:9.5px;padding-bottom:4px}
+  #ofp.m2 .of-info b{font-size:14px}
+  #ofp.m2 .of-info .of-time{font-size:11.5px;line-height:1.3}
+  #ofp.m2 .of-seats{margin-top:4px;font-size:10.5px;padding:2px 7px}
+  #ofp.m2 .of-price{grid-column:auto;flex-direction:column;align-items:flex-end;justify-content:center;gap:6px;border:0;padding:0;text-align:right}
+  #ofp.m2 .of-price>div{display:block}#ofp.m2 .of-price b{font-size:14px}#ofp.m2 .of-price s{font-size:10.5px;margin-top:2px}
+  #ofp.m2 .of-price a{padding:7px 11px;font-size:12px;border-radius:9px}
+  #ofp.m2 .of-more{padding:0 0 6px;font-size:11.5px}
+  #ofp.m2 .of-foot{flex:none;padding:6px 14px calc(10px + env(safe-area-inset-bottom,0px));gap:4px;border-top:1px solid #EEF2F7}
+  #ofp.m2 .of-cta{gap:8px}#ofp.m2 .of-cta a{padding:12px;font-size:14px;border-radius:12px}
+  #ofp.m2 .of-later{font-size:12px;padding:4px}
+}
 @media(prefers-reduced-motion:reduce){#ofp *{animation:none!important}}`;
 
   function build(D) {
@@ -115,7 +143,7 @@
     if (!FORCE) store(key, stamp);
     let root = document.getElementById('ofp');
     if (!root) { root = document.createElement('div'); root.id = 'ofp'; document.body.appendChild(root); const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st); }
-    root.hidden = false; root.innerHTML = html;
+    root.hidden = false; root.innerHTML = html; root.classList.toggle('m2', M2);
     const last = document.activeElement, prevOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden';
     const end = D.offer && D.offer.end ? new Date(D.offer.end + 'T23:59:59+05:30').getTime() : 0, U = {};
     root.querySelectorAll('[data-u]').forEach(b => U[b.dataset.u] = b);
@@ -124,7 +152,11 @@
     tick(); const timer = end ? setInterval(tick, 1000) : 0;
     // more than 2 batches: the list shows 2 (and a peek of the 3rd) and scrolls
     const list = root.querySelector('.of-list'), cards = list ? list.querySelectorAll('.of-bt') : [], more = root.querySelector('.of-more');
-    if (cards.length > 2) {
+    const PHONE = M2 && innerWidth <= 560;   // compact phone sheet: the batch list scrolls inside the sheet, which takes ~3/4 of the screen
+    if (PHONE) {
+      const body = root.querySelector('.of-body'); if (more) more.remove();
+      if (body) { const atEnd = () => body.classList.toggle('end', body.scrollTop + body.clientHeight >= body.scrollHeight - 4); body.addEventListener('scroll', atEnd, { passive: true }); atEnd(); }
+    } else if (cards.length > 2) {
       list.classList.add('scroll'); list.style.maxHeight = (cards[2].offsetTop - cards[0].offsetTop + 30) + 'px';
       const atEnd = () => { const e = list.scrollTop + list.clientHeight >= list.scrollHeight - 4; list.classList.toggle('end', e); if (more) more.classList.toggle('gone', e); };
       list.addEventListener('scroll', atEnd, { passive: true }); atEnd();
@@ -137,6 +169,13 @@
     };
     root.onclick = e => { if (e.target.closest('[data-x]')) close(); };
     document.addEventListener('keydown', key2);
+    // compact phone sheet: drag the coloured top down to close it
+    if (M2 && innerWidth <= 560) {
+      const win = root.querySelector('.of-win'), grip = root.querySelector('.of-head'); let y0 = null, dy = 0;
+      grip.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; dy = 0; win.style.transition = 'none'; }, { passive: true });
+      grip.addEventListener('touchmove', e => { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); win.style.transform = `translateY(${dy}px)`; }, { passive: true });
+      grip.addEventListener('touchend', () => { if (y0 === null) return; y0 = null; win.style.transition = ''; if (dy > 90) close(); else win.style.transform = ''; });
+    }
     setTimeout(() => { const x = root.querySelector('.of-win'); if (x) x.focus({ preventScroll: true }); }, 50);
     window.MARS_OFFER_OPEN = () => open(D);
   }

@@ -6,7 +6,8 @@
  * At most once a day per visitor, never over an open chat. Data: /api/catalog (sheet changes reach the site within about a minute). */
 (function () {
   if (window.__marsPromo) return; window.__marsPromo = true;
-  const FORCE = !!window.MARS_PROMO_FORCE, KEY = 'mars_promo1';
+  const PREVIEW = /[?&]preview=popup\b/.test(location.search), LIVE2 = false, M2 = LIVE2 || PREVIEW;   // compact phone layout
+  const FORCE = !!window.MARS_PROMO_FORCE || PREVIEW, KEY = 'mars_promo1';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
   const today = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
@@ -31,6 +32,17 @@
 #ppw svg{width:18px;height:18px;flex:none}
 @keyframes pp-fade{from{opacity:0}}@keyframes pp-pop{from{opacity:0;transform:translateY(24px) scale(.96)}}
 @media(max-width:420px){#ppw{padding:12px}#ppw .pp-acts a{font-size:13.5px}#ppw .pp-call span{display:none}}
+/* compact phone card: the poster about half the screen, the page still visible around it */
+@media(max-width:560px){
+  #ppw.m2{padding:16px}
+  #ppw.m2 .pp-win{width:min(320px,78vw,calc((100vh - 240px) * .8));width:min(320px,78vw,calc((100dvh - 240px) * .8));border-radius:20px}
+  #ppw.m2 .pp-img{flex:none;width:100%;height:auto;max-height:calc(100vh - 240px);max-height:calc(100dvh - 240px)}
+  #ppw.m2 .pp-x{top:8px;right:8px;width:32px;height:32px;font-size:18px;line-height:32px}
+  #ppw.m2 .pp-acts{padding:10px;gap:6px}
+  #ppw.m2 .pp-acts a{min-height:42px;font-size:13px;border-radius:12px;padding:0 10px}
+  #ppw.m2 .pp-acts svg{width:16px;height:16px}
+  #ppw.m2 .pp-call{width:42px;padding:0!important}#ppw.m2 .pp-call span{display:none}
+}
 @media(prefers-reduced-motion:reduce){#ppw .pp-bg,#ppw .pp-win{animation:none}}`;
   const WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-2.6-.9-4.7-3.3-5.1-3.9-.4-.6-1-1.7-1-2.9s.7-1.9 1-2.1c.2-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.8.9c.3.1.5.2.5.3.1.2.1.8-.2 1.4z"/></svg>';
   const PH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>';
@@ -44,7 +56,7 @@
     const tel = '+91' + String(phone || '9870259245').replace(/\D/g, '').slice(-10);
     let root = document.getElementById('ppw');
     if (!root) { root = document.createElement('div'); root.id = 'ppw'; document.body.appendChild(root); const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st); }
-    root.hidden = false;
+    root.hidden = false; root.classList.toggle('m2', M2);
     root.innerHTML = `<div class="pp-bg" data-x></div><div class="pp-win" role="dialog" aria-modal="true" aria-label="${esc(P.alt || DEF.alt)}" tabindex="-1">
       <a href="${esc(link)}" target="_blank" rel="noopener" style="display:contents"><img class="pp-img" src="${esc(imgOf(P.img))}" alt="${esc(P.alt || DEF.alt)}" onerror="this.onerror=null;this.src='${DEF.img}'"></a>
       <button type="button" class="pp-x" data-x aria-label="Close">×</button>
@@ -60,6 +72,14 @@
 
   const API = (window.MARS_AI_API || '').replace(/\/$/, '');
   function start() {
+    if (PREVIEW) {   // preview: the batches window first; the poster 1 s after it is closed
+      return fetch(API + '/api/catalog').then(r => r.ok ? r.json() : null).catch(() => null).then(D => {
+        const P = (D && D.popup) || {}; if (D) P.wa = D.whatsapp; const ph = D && (D.phones || [])[0];
+        let seen = false, t0 = Date.now();
+        const w = setInterval(() => { const o = document.getElementById('ofp'), on = o && !o.hidden; if (on) seen = true;
+          else if (seen || Date.now() - t0 > 5000) { clearInterval(w); setTimeout(() => open(P, ph), seen ? 1000 : 0); } }, 300);
+      });
+    }
     if (FORCE) return setTimeout(() => open(window.MARS_PROMO_FORCE === true ? {} : window.MARS_PROMO_FORCE, ''), 1500);
     fetch(API + '/api/catalog').then(r => r.ok ? r.json() : null).then(D => {
       const P = D && D.popup; if (!P || !P.on) return;
