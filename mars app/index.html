@@ -1362,7 +1362,7 @@ function step(n) {
 function resetEnquiry() { $('#done').hidden = true; $('#f').hidden = false; }
 $('#same').addEventListener('change', e => $('#waWrap').hidden = e.target.checked);
 /* Enroll: 'same WhatsApp number' tick. Preview first: ?preview=wa until PWA_LIVE is true */
-const PWA_LIVE = false;
+const PWA_LIVE = true;
 if (PWA_LIVE || /[?&]preview=wa\b/.test(location.search)) {
   $('#psameL').hidden = false;
   $('#psame').addEventListener('change', e => { const on = !e.target.checked; $('#pwaWrap').hidden = !on; $('#pwa').disabled = !on; $('#ph2').classList.toggle('two', on); if (on) $('#pwa').focus(); });
