@@ -316,7 +316,7 @@ textarea{min-height:90px;resize:vertical}
 .err{color:var(--bad);font-weight:600;min-height:1.4em;margin:0 0 8px}
 .two{display:grid;grid-template-columns:1fr 2fr;gap:10px}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500}
-.ph2{display:grid;grid-template-columns:1fr;gap:12px}.ph2.two{grid-template-columns:1fr 1fr;align-items:end}.ph2.two>label{white-space:nowrap;min-width:0}.pchk{margin-top:-4px}
+.ph2{display:grid;grid-template-columns:1fr;gap:12px}.pchk{margin-top:-4px}
 .chk input{width:22px;min-height:22px;height:22px;margin:1px 0 0;flex:none;-webkit-appearance:auto;appearance:auto;accent-color:var(--brand)}
 .lbl{font-weight:600;font-size:.95rem;margin:0 0 6px}
 .pick{width:100%;min-height:50px;padding:12px 14px;border:1.5px solid #C9D3E0;border-radius:12px;background:#fff;font-size:16px;color:var(--muted);text-align:left;display:flex;justify-content:space-between;align-items:center}
@@ -696,7 +696,7 @@ try { var sp = JSON.parse(localStorage.getItem('mars_splash') || 'null'), td = n
             <div class="sched" id="sched" hidden></div>
           </div>
           <label>Full name *<input name="name" autocomplete="name"></label>
-          <div class="ph2" id="ph2"><label>Phone number *<input name="calling" type="tel" inputmode="tel" autocomplete="tel"></label><label class="pwa" id="pwaWrap" hidden>WhatsApp *<input name="whatsapp" id="pwa" type="tel" inputmode="tel" disabled></label></div>
+          <div class="ph2" id="ph2"><label>Phone number *<input name="calling" type="tel" inputmode="tel" autocomplete="tel"></label><label class="pwa" id="pwaWrap" hidden>WhatsApp number *<input name="whatsapp" id="pwa" type="tel" inputmode="tel" disabled></label></div>
           <label class="chk pchk" id="psameL" hidden><input type="checkbox" id="psame" checked><span>Same number for WhatsApp</span></label>
           <label>Email (for your receipt) *<input name="email" type="email" autocomplete="email" inputmode="email"></label>
           <label>Sex *<select name="gender" id="pgender"></select></label>
