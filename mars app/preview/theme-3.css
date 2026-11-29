@@ -1,0 +1,22 @@
+/* Option 3 · Career Path: navy-to-violet header with goal chips, a white path card, violet accents */
+html[data-theme="3"]{--brand:#4A35A8 !important;--deep:#1F3F8F !important;--accent:#FFC23C !important;--ink:#0B1630;--bg:#F4F7FC;--soft:#EEE9FF;--line:#E1E8F2}
+html[data-theme="3"] .bar{background:#0B1E3F}
+html[data-theme="3"] .bar>a:first-child{display:block;background:#fff;border-radius:14px;padding:4px 10px}
+html[data-theme="3"] .logo{height:34px}
+html[data-theme="3"] .ibtn{background:rgba(255,255,255,.14);border-color:transparent;color:#fff}
+html[data-theme="3"] .ibtn.wa{color:#fff}
+html[data-theme="3"] .hero{margin:0 -16px;border-radius:0;padding:10px 20px 54px;background:linear-gradient(160deg,#0B1E3F 0%,#1F3F8F 60%,#4A35A8 100%)}
+html[data-theme="3"] .hero:before{display:none}
+html[data-theme="3"] .hero:after{content:"";position:absolute;z-index:-1;width:260px;height:260px;right:-90px;top:-80px;border-radius:50%;background:radial-gradient(circle,rgba(255,194,60,.35),transparent 65%)}
+html[data-theme="3"] #heroT,html[data-theme="3"] #heroS,html[data-theme="3"] .hero .cta,html[data-theme="3"] .skills,html[data-theme="3"] .chart{display:none}
+html[data-theme="3"] .stats{margin-top:16px}
+html[data-theme="3"] .stat b{color:#4A35A8}
+html[data-theme="3"] .chips button[aria-pressed=true]{background:#4A35A8;border-color:#4A35A8}
+html[data-theme="3"] .cat[aria-pressed=true]{border-color:#4A35A8;box-shadow:inset 0 0 0 1px #4A35A8}
+html[data-theme="3"] .cc4{border-color:#E7EDF5;box-shadow:0 14px 30px -18px rgba(11,30,63,.28)}
+html[data-theme="3"] .how li:before{background:#4A35A8}
+html[data-theme="3"] .btn.pri{background:#4A35A8}
+html[data-theme="3"] .tabs button[aria-current=true]{color:#4A35A8;font-weight:800}
+html[data-theme="3"] .tabs button[aria-current=true] .ti{background:#EEE9FF}
+html[data-theme="3"] .tabs .go{color:#0B1630;font-weight:800}
+html[data-theme="3"] .tabs .go[aria-current=true] .ti{background:#FFC23C}

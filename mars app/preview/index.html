@@ -21,6 +21,7 @@ a.c:hover{transform:translateY(-3px);border-color:#FFC23C}
 a.c b{font-size:1.1rem}a.c span{color:#C9D4EA;font-size:.92rem;line-height:1.45}
 a.c em{font-style:normal;color:#FFC23C;font-weight:800;font-size:.9rem}
 .now{display:inline-block;margin-top:24px;color:#FFC23C;font-weight:700}
+.full{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:14px;background:#FFC23C;color:#0B1630;font-weight:800;text-decoration:none}
 </style>
 </head>
 <body>
@@ -33,7 +34,10 @@ a.c em{font-style:normal;color:#FFC23C;font-weight:800;font-size:.9rem}
     <a class="c" href="2.html"><div class="sw" style="background:linear-gradient(180deg,#1F5FA0 55%,#F4F7FC 55%);color:#0B1630">Clean &amp; Bright</div><b>Option 2</b><span>Blue header, big search, 8 one-tap shortcuts (Batches, Pay fees, My EMIs, Certificate…), popular course list.</span><em>Open live preview →</em></a>
     <a class="c" href="3.html"><div class="sw" style="background:linear-gradient(160deg,#0B1E3F,#1F3F8F 60%,#4A35A8)">Career Path</div><b>Option 3</b><span>"What do you want to become?" Pick a goal and see the step-by-step path, the course and its fee.</span><em>Open live preview →</em></a>
   </div>
-  <a class="now" href="/">See today's app →</a>
+  <h2 style="font:800 1.3rem 'Plus Jakarta Sans',Inter,sans-serif;margin:34px 0 8px">See every section of the app in each style</h2>
+  <p style="margin-bottom:14px">Opens the real app (Courses, course details, About, FAQs, Enquire, Enroll and My courses) in the new design. A bar at the top lets you switch between 1, 2 and 3, or exit back to today's design.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="full" href="/?theme=1">Full app · Option 1</a><a class="full" href="/?theme=2">Full app · Option 2</a><a class="full" href="/?theme=3">Full app · Option 3</a></div>
+  <a class="now" href="/?theme=0">See today's app →</a>
 </main>
 </body>
 </html>

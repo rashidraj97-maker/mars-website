@@ -1,0 +1,93 @@
+/* App design preview: runs only when the app was opened with ?theme=1, 2 or 3 (kept for this browser tab).
+ * Adds the preview bar and each design's extra home-screen blocks. Everything else is the real app, restyled by theme-N.css. */
+(function () {
+  const T = document.documentElement.dataset.theme; if (!T) return;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const NAMES = { 1: 'Midnight Premium', 2: 'Clean & Bright', 3: 'Career Path' };
+
+  // preview bar: which option, switch, exit
+  const bar = document.createElement('div'); bar.className = 'pvbar';
+  bar.innerHTML = `<span>Preview · <b>Option ${T}</b> · ${NAMES[T]}</span><nav>${[1, 2, 3].map(i => `<a href="?theme=${i}${location.hash}"${String(i) === T ? ' aria-current="page"' : ''}>${i}</a>`).join('')}<a href="?theme=0${location.hash}" class="x" title="Back to today's design">Exit</a></nav>`;
+  document.body.prepend(bar);
+
+  const get = () => (typeof D !== 'undefined' && D && D.courses) ? D : null;
+  const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const find = t => { const d = get(); return d && d.courses.find(c => norm(c.Title) === norm(t)); };
+  const amt = f => { const s = String(f ?? '').trim(); return /^(₹|rs\.?)?\s*[\d,]+(\.\d+)?$/i.test(s) ? Number(s.replace(/[^\d.]/g, '')) : 0; };
+  const fee = c => { const n = Number(c.Price) || amt(c.Fee); return n ? '₹' + n.toLocaleString('en-IN') : 'Ask for fee'; };
+  const dur = c => String(c.Duration || '').replace(/\)\)+/g, ')');
+  const home = () => $('#courses .hero');
+
+  function when(cb) { const t = setInterval(() => { if (get() && home()) { clearInterval(t); cb(); } }, 120); }
+
+  // Option 1: a featured-course card right under the hero
+  function feat() {
+    const c = find('Advanced MIS Specialist with Gen AI') || get().courses.find(x => /new|popular/i.test(x.Badge || ''));
+    if (!c || $('#pvFeat')) return;
+    const el = document.createElement('button'); el.type = 'button'; el.id = 'pvFeat'; el.className = 'pv-feat'; el.dataset.open = c.Title;
+    el.innerHTML = `<span class="pv-new">${esc((c.Badge || 'Featured').toUpperCase())}</span><b>${esc(c.Title)}</b><small>${esc(dur(c))}</small><span class="pv-row"><span><small>Batch fee</small><em>${esc(fee(c))}</em></span><span class="pv-go">View course →</span></span>`;
+    home().after(el);
+  }
+
+  // Option 2: eight one-tap shortcuts under the hero
+  function quick() {
+    if ($('#pvQuick')) return;
+    const I = {
+      book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/>',
+      cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+      head: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v5H5a1 1 0 0 1-1-1zM20 14h-3v5h2a1 1 0 0 0 1-1z"/>',
+      card: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/>',
+      emi: '<path d="M12 3v18M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+      play: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',
+      cert: '<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 21l5-3 5 3-1.5-7"/>',
+      faq: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>'
+    };
+    const items = [
+      ['All courses', 'book', '#E3EEFB', '#1F5FA0', 'href="#" data-scroll="listWrap"'],
+      ['Batches', 'cal', '#FFF4D6', '#8A5A00', 'href="#" data-scroll="batchWrap"'],
+      ['Counselling', 'head', '#E3F7EA', '#157A3C', 'href="#enquire"'],
+      ['Pay fees', 'card', '#EEE9FF', '#5B3FD6', 'href="#enroll"'],
+      ['My EMIs', 'emi', '#FDE8EC', '#B4233F', 'href="#learn"'],
+      ['Demo videos', 'play', '#E1F5F8', '#0E6E7E', 'href="https://marstraining.in/#demos"'],
+      ['Certificate', 'cert', '#FFF0E3', '#A8500C', 'href="https://marstraining.in/certificate.html"'],
+      ['FAQs', 'faq', '#E6F0E3', '#3C6E1F', 'href="#faqs"']
+    ];
+    const el = document.createElement('div'); el.id = 'pvQuick'; el.className = 'pv-quick';
+    el.innerHTML = items.map(([l, i, bg, fg, at]) => `<a ${at}><i style="background:${bg};color:${fg}"><svg viewBox="0 0 24 24">${I[i]}</svg></i>${l}</a>`).join('');
+    el.addEventListener('click', e => { const a = e.target.closest('[data-scroll]'); if (!a) return; e.preventDefault(); const t = document.getElementById(a.dataset.scroll); if (t && !t.hidden) t.scrollIntoView({ behavior: 'smooth' }); else $('#listWrap').scrollIntoView({ behavior: 'smooth' }); });
+    home().after(el);
+  }
+
+  // Option 3: "What do you want to become?" goal chips and a step-by-step path card
+  const PATHS = [
+    { role: 'MIS Executive', course: 'Advanced MIS Specialist with Gen AI', steps: ['Advanced Excel', 'Power BI', 'Excel VBA & Macros', 'SQL with AI', 'Gen AI with MS Office'] },
+    { role: 'Data Analyst', course: 'Data Analytics', steps: ['Advanced Excel', 'Excel VBA', 'Power BI', 'SQL', 'Python & statistics'] },
+    { role: 'Accountant', course: 'Tally', steps: ['Company, ledgers & groups', 'Accounting vouchers', 'Inventory', 'GST invoices & reports', 'Balance sheet & P&L'] },
+    { role: 'AI-ready Professional', course: 'Gen AI (ChatGPT, Gemini & Copilot)', steps: ['AI with Excel formulas', 'AI data analysis & VBA', 'PowerPoint with AI', 'AI images & voice-overs', 'Word with AI & resumes'] }
+  ];
+  let pick = 0;
+  function path() {
+    const h = home(); if (!h || $('#pvPath')) return;
+    // the app keeps filling #heroT / #heroS / #skills from the sheet, so leave them in place (hidden by theme-3.css) and add our own
+    const top = document.createElement('div'); top.className = 'pv-h3';
+    top.innerHTML = '<h1>What do you want to become?</h1><p>Pick a goal. We will show you the path, the course and the fee.</p>';
+    h.prepend(top);
+    const roles = document.createElement('div'); roles.className = 'pv-roles'; roles.id = 'pvRoles';
+    h.appendChild(roles);
+    const card = document.createElement('section'); card.id = 'pvPath'; card.className = 'pv-path'; card.setAttribute('aria-live', 'polite');
+    h.after(card);
+    roles.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { pick = +b.dataset.i; drawPath(); } });
+    drawPath();
+  }
+  function drawPath() {
+    const p = PATHS[pick], c = find(p.course);
+    $('#pvRoles').innerHTML = PATHS.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === pick}">${esc(x.role)}</button>`).join('');
+    $('#pvPath').innerHTML = `<span class="pv-k">YOUR PATH</span><h2>${esc(p.role)}</h2>
+      <ol>${p.steps.map((s, i) => `<li style="animation-delay:${i * 60}ms"><i>${i + 1}</i>${esc(s)}</li>`).join('')}</ol>
+      ${c ? `<button type="button" class="pv-sum" data-open="${esc(c.Title)}"><span><b>${esc(c.Title)}</b><small>${esc(dur(c))}</small></span><em>${esc(fee(c))}</em></button>
+      <div class="pv-acts"><button type="button" class="btn" data-buy="${esc(c.Title)}">Start this path</button><button type="button" class="btn line" data-ask="${esc(c.Title)}">Free counselling</button></div>` : ''}`;
+  }
+
+  when(() => { if (T === '1') feat(); if (T === '2') quick(); if (T === '3') path(); });
+})();

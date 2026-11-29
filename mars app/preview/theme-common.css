@@ -1,0 +1,41 @@
+/* Shared parts of the app design previews (only loaded with ?theme=1|2|3) */
+.pvbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;background:#0B1630;color:#fff;font:600 12px/1.3 Figtree,Inter,sans-serif}
+.pvbar b{color:#FFC23C}
+.pvbar nav{display:flex;gap:6px;flex:none}
+.pvbar nav a{display:grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:8px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-weight:800}
+.pvbar nav a[aria-current]{background:#FFC23C;color:#0B1630}
+.pvbar nav a.x{background:none;border:1px solid rgba(255,255,255,.3)}
+html[data-theme] .bar{top:42px}
+/* Option 1 featured card */
+.pv-feat{all:unset;box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;width:100%;margin-top:14px;padding:20px;border-radius:24px;background:linear-gradient(140deg,#13306B,#0B1E3F);border:1px solid rgba(255,194,60,.4);color:#fff;box-shadow:0 24px 50px -20px rgba(0,0,0,.6)}
+.pv-feat:after{content:"";position:absolute;right:-40px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,194,60,.3),transparent 65%);pointer-events:none}
+.pv-feat>b{font:800 1.3rem/1.2 Sora,sans-serif;max-width:280px}
+.pv-feat>small{color:#C9D4EA;font-size:.88rem}
+.pv-new{align-self:flex-start;padding:4px 10px;border-radius:99px;background:#FFC23C;color:#0B1630;font-size:.7rem;font-weight:800;letter-spacing:.08em}
+.pv-row{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.pv-row small{display:block;font-size:.72rem;color:#A9B8D6}.pv-row em{font:800 1.4rem Sora,sans-serif;font-style:normal;color:#FFC23C}
+.pv-go{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:14px;background:#FFC23C;color:#0B1630;font-weight:800;font-size:.92rem}
+/* Option 2 quick actions */
+.pv-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 6px;margin-top:22px}
+.pv-quick a{display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none;color:var(--ink);font-size:.78rem;font-weight:600;text-align:center;line-height:1.2}
+.pv-quick i{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;transition:transform .15s}
+.pv-quick a:active i{transform:scale(.92)}
+.pv-quick svg{width:24px;height:24px}
+/* Option 3 goal chips + path card */
+.pv-h3 h1{font:800 clamp(1.6rem,6.6vw,2.3rem)/1.15 Sora,sans-serif;margin:0;letter-spacing:-.02em;color:#fff}
+.pv-h3 p{color:#D9D3FF;margin:8px 0 16px}
+.pv-roles{display:flex;flex-wrap:wrap;gap:8px}
+.pv-roles button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-weight:600;font-size:.92rem}
+.pv-roles button[aria-pressed=true]{background:#FFC23C;border-color:#FFC23C;color:#0B1630;font-weight:800}
+.pv-path{position:relative;z-index:2;margin:-26px 6px 0;padding:20px;border-radius:26px;background:#fff;box-shadow:0 30px 60px -30px rgba(11,30,63,.45);display:flex;flex-direction:column;gap:12px}
+.pv-k{font-size:.74rem;font-weight:800;letter-spacing:.1em;color:#5B3FD6}
+.pv-path h2{font-size:1.25rem;margin:-8px 0 0}
+.pv-path ol{list-style:none;margin:0;padding:0}
+.pv-path li{position:relative;display:flex;align-items:center;gap:12px;min-height:40px;font-weight:600;animation:pvin .35s both}
+.pv-path li:not(:last-child):after{content:"";position:absolute;left:14px;top:32px;width:2px;height:16px;background:#C9D6EC}
+.pv-path li i{flex:none;width:30px;height:30px;border-radius:50%;background:#EEF3FB;border:2px solid #1F5FA0;color:#1F5FA0;display:grid;place-items:center;font-style:normal;font-size:.75rem;font-weight:800}
+@keyframes pvin{from{opacity:0;transform:translateX(-8px)}}
+.pv-sum{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:16px;background:#F4F7FC}
+.pv-sum b{display:block;font-size:.88rem}.pv-sum small{font-size:.78rem;color:var(--muted)}
+.pv-sum em{flex:none;font:800 1.15rem Sora,sans-serif;font-style:normal;color:#1F5FA0}
+.pv-acts{display:flex;gap:10px}.pv-acts .btn{flex:1;padding:0 12px}

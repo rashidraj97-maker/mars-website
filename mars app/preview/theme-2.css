@@ -1,0 +1,29 @@
+/* Option 2 · Clean & Bright: blue header that flows into the hero, one-tap shortcuts, white cards */
+html[data-theme="2"]{--brand:#1F5FA0 !important;--deep:#1F5FA0 !important;--accent:#FFC23C !important;--ink:#0B1630;--bg:#F4F7FC;--soft:#E3EEFB;--line:#E1E8F2}
+html[data-theme="2"] .bar{background:#1F5FA0}
+html[data-theme="2"] .bar>a:first-child{display:block;background:#fff;border-radius:14px;padding:4px 10px}
+html[data-theme="2"] .logo{height:34px}
+html[data-theme="2"] .ibtn{background:rgba(255,255,255,.16);border-color:transparent;color:#fff}
+html[data-theme="2"] .ibtn.wa{color:#fff}
+/* the hero becomes the lower half of a full-width blue header */
+html[data-theme="2"] .hero{margin:0 -16px;border-radius:0 0 32px 32px;background:#1F5FA0;padding:8px 20px 28px}
+html[data-theme="2"] .hero:before{background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px);background-size:18px 18px;-webkit-mask-image:none;mask-image:none}
+html[data-theme="2"] .chart{display:none}
+html[data-theme="2"] .hero h1{padding-right:0;font-size:clamp(1.45rem,6vw,2.1rem)}
+html[data-theme="2"] .hero p{color:#DCEAFB}
+html[data-theme="2"] .hero .btn.ghost{background:#fff;color:#1F5FA0;border-color:#fff}
+html[data-theme="2"] .skills span{background:rgba(255,255,255,.18)}
+/* softer, cleaner cards */
+html[data-theme="2"] .cc4{border-color:#E7EDF5;box-shadow:0 14px 30px -18px rgba(11,30,63,.28)}
+html[data-theme="2"] .stat{border-color:#E7EDF5;box-shadow:0 8px 20px -16px rgba(11,30,63,.3)}
+html[data-theme="2"] .cat{border-color:#E7EDF5;box-shadow:0 8px 20px -16px rgba(11,30,63,.3)}
+html[data-theme="2"] .sec-h h2{font-size:1.2rem}
+html[data-theme="2"] .chips button[aria-pressed=true]{background:#1F5FA0;border-color:#1F5FA0}
+html[data-theme="2"] .search input{border-radius:16px;border-color:#D5DCE7;box-shadow:0 8px 20px -16px rgba(11,30,63,.35)}
+html[data-theme="2"] .card{border-color:#E7EDF5;box-shadow:0 14px 30px -20px rgba(11,30,63,.3)}
+/* bottom bar: white, gold Enroll pill */
+html[data-theme="2"] .tabs{border-top-color:#E7EDF5;box-shadow:0 -8px 24px -18px rgba(11,30,63,.35)}
+html[data-theme="2"] .tabs button[aria-current=true]{color:#1F5FA0;font-weight:800}
+html[data-theme="2"] .tabs button[aria-current=true] .ti{background:#E3EEFB}
+html[data-theme="2"] .tabs .go{color:#0B1630;font-weight:800}
+html[data-theme="2"] .tabs .go[aria-current=true] .ti{background:#FFC23C}
