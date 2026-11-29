@@ -9,6 +9,9 @@
   const VREV = [
     { name: 'Debjit Paul', course: 'Data Analytics Course', mode: 'Classroom · Kolkata', video: 'assets/reviews/debjit-paul-clean.mp4', poster: 'assets/reviews/debjit-paul-clean.jpg', len: '0:18',
       text: 'Debjit shares his experience of learning Data Analytics at MARS: the training, the trainers and the hands-on practice.' },
+    // preview first: shown only with ?preview=vreview2 until it goes live
+    ...(/[?&]preview=vreview2\b/.test(location.search) ? [{ name: 'Prasenjit Sengupta', course: 'MIS', mode: 'MARS Learner', video: 'assets/reviews/prasenjit-sengupta.mp4', poster: 'assets/reviews/prasenjit-sengupta.jpg', len: '1:20',
+      text: 'Prasenjit talks about his MIS training at MARS: what he learned, how the trainers taught and how it helps him at work.' }] : []),
   ];
 
   const css = `
