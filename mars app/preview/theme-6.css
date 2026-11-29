@@ -1,0 +1,51 @@
+/* Option 6 · Bright & Playful: rounded friendly type, chunky colourful buttons that "press", big rounded cards */
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap");
+html[data-theme="6"]{--brand:#2B7FFF !important;--deep:#2B7FFF !important;--accent:#FFC23C !important;--ink:#1F2937;--bg:#FFFFFF;--muted:#6B7280;--line:#E5E7EB;--soft:#EEF5FF;--r:22px}
+html[data-theme="6"] body,html[data-theme="6"] h1,html[data-theme="6"] h2,html[data-theme="6"] h3,html[data-theme="6"] .btn,html[data-theme="6"] .cc4 .eb,html[data-theme="6"] .cc4 .eq{font-family:Nunito,Figtree,sans-serif}
+html[data-theme="6"] h1,html[data-theme="6"] h2,html[data-theme="6"] h3{font-weight:900}
+html[data-theme="6"] body{background:#fff}
+html[data-theme="6"] .bar{background:rgba(255,255,255,.96);border-bottom:2px solid #E5E7EB}
+html[data-theme="6"] .ibtn{border:2px solid #E5E7EB;box-shadow:0 3px 0 #E5E7EB;color:#2B7FFF}
+/* chunky buttons with a solid "3D" edge */
+html[data-theme="6"] .btn{border-radius:16px;font-weight:900;box-shadow:0 4px 0 #D39B12;transition:transform .08s,box-shadow .08s}
+html[data-theme="6"] .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #D39B12}
+html[data-theme="6"] .btn.pri{background:#2B7FFF;box-shadow:0 4px 0 #1A5BC4}
+html[data-theme="6"] .btn.line{border:2px solid #E5E7EB;box-shadow:0 4px 0 #E5E7EB}
+html[data-theme="6"] .btn.ghost{background:#fff;color:#2B7FFF;border:0;box-shadow:0 4px 0 #1A5BC4}
+/* hero: bright blue with colourful bars */
+html[data-theme="6"] .hero{background:#2B7FFF;border-radius:28px;box-shadow:0 6px 0 #1A5BC4}
+html[data-theme="6"] .hero:before{opacity:.45}
+html[data-theme="6"] .chart i:nth-child(1){background:#FF6B6B}html[data-theme="6"] .chart i:nth-child(2){background:#58CC02}html[data-theme="6"] .chart i:nth-child(3){background:#CE82FF}html[data-theme="6"] .chart i:nth-child(4){background:#1CB0F6}html[data-theme="6"] .chart i:last-child{background:#FFC23C}
+html[data-theme="6"] .skills span{background:#fff;color:#2B7FFF;font-weight:800}
+/* big rounded cards with a thick bottom edge */
+html[data-theme="6"] .cc4,html[data-theme="6"] .stat,html[data-theme="6"] .cat,html[data-theme="6"] .card,html[data-theme="6"] .faq,html[data-theme="6"] .contact,html[data-theme="6"] .how li,html[data-theme="6"] .quote,html[data-theme="6"] .batch,html[data-theme="6"] .own{border:2px solid #E5E7EB;border-bottom-width:5px;box-shadow:none}
+html[data-theme="6"] .cc4{border-radius:24px}
+html[data-theme="6"] .stat b{color:#2B7FFF;font-family:Nunito,sans-serif;font-weight:900}
+html[data-theme="6"] .cat:nth-child(4n+1) .ic{background:#FFE4E4;color:#E03131}html[data-theme="6"] .cat:nth-child(4n+2) .ic{background:#E5F8D9;color:#3B8C00}html[data-theme="6"] .cat:nth-child(4n+3) .ic{background:#F3E8FF;color:#8B3FD9}html[data-theme="6"] .cat:nth-child(4n+4) .ic{background:#FFF3D6;color:#B7791F}
+html[data-theme="6"] .chips button{border-width:2px;font-weight:800}
+html[data-theme="6"] .chips button[aria-pressed=true]{background:#2B7FFF;border-color:#2B7FFF;box-shadow:0 3px 0 #1A5BC4}
+html[data-theme="6"] .cat[aria-pressed=true]{border-color:#2B7FFF;box-shadow:none}
+html[data-theme="6"] .how li:before{background:#58CC02}
+html[data-theme="6"] .cc4 .eb{border-radius:14px;box-shadow:0 4px 0 rgba(0,0,0,.25);font-weight:900}
+html[data-theme="6"] .cc4 .eq{border-radius:14px;font-weight:900}
+html[data-theme="6"] input,html[data-theme="6"] select,html[data-theme="6"] textarea,html[data-theme="6"] .pick{border:2px solid #E5E7EB;border-radius:14px;background-color:#F7F9FC}
+html[data-theme="6"] .bbox{background:#EEF5FF;border:2px solid #CFE2FF}
+html[data-theme="6"] .feebox{background:#2B7FFF;box-shadow:0 5px 0 #1A5BC4}
+html[data-theme="6"] .faq summary:after{color:#2B7FFF;font-weight:900}
+/* goal chips + path card in the same friendly style */
+html[data-theme="6"] .pv-path{border:2px solid #E5E7EB;border-bottom-width:6px;box-shadow:none}
+html[data-theme="6"] .pv-path li i{background:#E5F8D9;border-color:#58CC02;color:#3B8C00}
+html[data-theme="6"] .pv-path li:not(:last-child):after{background:#B7E59A}
+html[data-theme="6"] .pv-roles button{background:#fff;color:#2B7FFF;border:0;font-weight:800;box-shadow:0 3px 0 #1A5BC4}
+html[data-theme="6"] .pv-roles button[aria-pressed=true]{background:#FFC23C;color:#1F2937;box-shadow:0 3px 0 #D39B12}
+html[data-theme="6"] .pv-h3 p{color:#DCEBFF}
+html[data-theme="6"] .pv-k{color:#58A700}
+/* bottom bar */
+html[data-theme="6"] .tabs{border-top:2px solid #E5E7EB}
+html[data-theme="6"] .tabs button{font-weight:800;color:#9CA3AF}
+html[data-theme="6"] .tabs button[aria-current=true]{color:#2B7FFF}
+html[data-theme="6"] .tabs button[aria-current=true] .ti{background:#DDEBFF;border:2px solid #84B6FF}
+html[data-theme="6"] .tabs .go{color:#1F2937}
+html[data-theme="6"] .tabs .go .ti,html[data-theme="6"] .tabs .go[aria-current=true] .ti{background:#FFC23C;border:0;box-shadow:0 3px 0 #D39B12}
+html[data-theme="6"] #heroT,html[data-theme="6"] #heroS,html[data-theme="6"] .hero .cta,html[data-theme="6"] .skills,html[data-theme="6"] .chart{display:none}
+html[data-theme="6"] .hero{padding-bottom:54px}

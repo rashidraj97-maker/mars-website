@@ -4,11 +4,12 @@
   const T = document.documentElement.dataset.theme; if (!T) return;
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const NAMES = { 1: 'Midnight Premium', 2: 'Clean & Bright', 3: 'Career Path' };
+  const NAMES = { 1: 'Midnight Premium', 2: 'Clean & Bright', 3: 'Career Path', 4: 'Ivory Editorial', 5: 'Ocean Glass', 6: 'Bright & Playful' };
+  const EXTRA = { 1: 'feat', 2: 'quick', 3: 'path', 4: 'feat', 5: 'quick', 6: 'path' }[T];
 
   // preview bar: which option, switch, exit
   const bar = document.createElement('div'); bar.className = 'pvbar';
-  bar.innerHTML = `<span>Preview · <b>Option ${T}</b> · ${NAMES[T]}</span><nav>${[1, 2, 3].map(i => `<a href="?theme=${i}${location.hash}"${String(i) === T ? ' aria-current="page"' : ''}>${i}</a>`).join('')}<a href="?theme=0${location.hash}" class="x" title="Back to today's design">Exit</a></nav>`;
+  bar.innerHTML = `<span>Preview · <b>Option ${T}</b><i> · ${NAMES[T]}</i></span><nav>${[1, 2, 3, 4, 5, 6].map(i => `<a href="?theme=${i}${location.hash}"${String(i) === T ? ' aria-current="page"' : ''}>${i}</a>`).join('')}<a href="?theme=0${location.hash}" class="x" title="Back to today's design">Exit</a></nav>`;
   document.body.prepend(bar);
 
   const get = () => (typeof D !== 'undefined' && D && D.courses) ? D : null;
@@ -89,5 +90,5 @@
       <div class="pv-acts"><button type="button" class="btn" data-buy="${esc(c.Title)}">Start this path</button><button type="button" class="btn line" data-ask="${esc(c.Title)}">Free counselling</button></div>` : ''}`;
   }
 
-  when(() => { if (T === '1') feat(); if (T === '2') quick(); if (T === '3') path(); });
+  when(() => { if (EXTRA === 'feat') feat(); if (EXTRA === 'quick') quick(); if (EXTRA === 'path') path(); });
 })();
