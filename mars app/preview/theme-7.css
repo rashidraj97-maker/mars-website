@@ -1,0 +1,93 @@
+/* Option 7 · Aurora Neon: near-black with a slowly moving aurora, glowing neon edges and gradient type */
+html[data-theme="7"]{--brand:#67E8F9 !important;--deep:#0B0F1F !important;--accent:#FFC23C !important;--ink:#EAF0FA;--bg:#05060A;--muted:#A9B8D6;--line:rgba(255,255,255,.13);--soft:rgba(255,255,255,.08);--good:#4ADE80;--bad:#FF8A80;--surf:rgba(255,255,255,.045);--surf2:rgba(255,255,255,.07);color-scheme:dark}
+html[data-theme="7"] body{background:#05060A;color:var(--ink)}
+html[data-theme="7"] .bar{background:rgba(5,6,10,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06)}
+html[data-theme="7"] .bar>a:first-child{display:block;background:#fff;border-radius:14px;padding:3px 10px}
+html[data-theme="7"] .logo{height:36px}
+html[data-theme="7"] .ibtn{background:rgba(255,255,255,.06);border-color:var(--line);color:#fff}
+html[data-theme="7"] .ibtn.wa{color:#4ADE80}
+/* surfaces */
+html[data-theme="7"] .stat,html[data-theme="7"] .batch,html[data-theme="7"] .cat,html[data-theme="7"] .course,html[data-theme="7"] .empty,html[data-theme="7"] .cc4,html[data-theme="7"] .how li,html[data-theme="7"] .quote,html[data-theme="7"] .contact,html[data-theme="7"] .faq,html[data-theme="7"] .card,html[data-theme="7"] .own,html[data-theme="7"] .moremenu,html[data-theme="7"] .clist,html[data-theme="7"] .isowin .box,html[data-theme="7"] .isowin .top,html[data-theme="7"] .box,html[data-theme="7"] .plan,html[data-theme="7"] .mode,html[data-theme="7"] .pick,html[data-theme="7"] .isowin .popt,html[data-theme="7"] .chips button,html[data-theme="7"] .bbox .bbs div{background:var(--surf);border-color:var(--line);color:var(--ink)}
+html[data-theme="7"] .cc4{box-shadow:0 18px 40px -22px rgba(0,0,0,.7)}
+html[data-theme="7"] .pills span,html[data-theme="7"] .sched,html[data-theme="7"] .splitbox,html[data-theme="7"] .otpbox,html[data-theme="7"] .help,html[data-theme="7"] .cat .ic{background:var(--soft);color:var(--ink)}
+html[data-theme="7"] .bbox{background:rgba(103,232,249,.06);border-color:rgba(103,232,249,.3)}
+html[data-theme="7"] .bbox .bbi{background:#FFC23C;color:#0B1630}
+html[data-theme="7"] .bbox .bbs b,html[data-theme="7"] .stat b{color:#FFC23C}
+html[data-theme="7"] .hrs{background:var(--soft);border-color:var(--line)}
+html[data-theme="7"] .hrs .hn,html[data-theme="7"] .pills span,html[data-theme="7"] .cc4 .ft{color:#C9D4EA}
+html[data-theme="7"] .cc4 .crt b,html[data-theme="7"] .cc4 .loc{color:#FFC23C}
+html[data-theme="7"] .cc4 .eq{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+html[data-theme="7"] .cc4 .offp{background:#fff}
+html[data-theme="7"] .panel,html[data-theme="7"] .p-foot{background:#0B0D18;color:var(--ink)}
+html[data-theme="7"] .x,html[data-theme="7"] .isowin .top button{background:rgba(255,255,255,.1);color:#fff}
+html[data-theme="7"] .panel .pills span{background:rgba(255,255,255,.08)}
+/* forms */
+html[data-theme="7"] input,html[data-theme="7"] select,html[data-theme="7"] textarea{background-color:rgba(255,255,255,.05);border-color:rgba(255,255,255,.22);color:#fff}
+html[data-theme="7"] input::placeholder,html[data-theme="7"] textarea::placeholder{color:#7F8FB0}
+html[data-theme="7"] .chk input{background:none}
+html[data-theme="7"] .mode[aria-checked=true],html[data-theme="7"] .plan[aria-checked=true]{background:rgba(103,232,249,.1);border-color:#67E8F9;box-shadow:0 0 0 1px #67E8F9,0 0 24px -6px #67E8F9;color:#fff}
+html[data-theme="7"] .plan[aria-checked=true] .dot{border-color:#FFC23C}html[data-theme="7"] .plan[aria-checked=true] .dot:after{background:#FFC23C}
+html[data-theme="7"] .clist li.on,html[data-theme="7"] .clist li:hover,html[data-theme="7"] .moremenu button:hover{background:rgba(255,255,255,.08)}
+html[data-theme="7"] .clist mark{background:rgba(255,194,60,.3)}
+html[data-theme="7"] .locnote,html[data-theme="7"] #sched .lfnote{background:rgba(255,194,60,.12);color:#FFD979}
+html[data-theme="7"] .feebox{background:linear-gradient(135deg,rgba(103,232,249,.12),rgba(192,132,252,.12));border:1px solid rgba(192,132,252,.45)}
+html[data-theme="7"] .feebox b{color:#FFC23C}
+html[data-theme="7"] .rcpt{border-color:rgba(255,255,255,.2)}
+/* text that sits on gold or light chips stays dark */
+html[data-theme="7"] .btn,html[data-theme="7"] .badge,html[data-theme="7"] .cc4 .bdg,html[data-theme="7"] .tick.wait,html[data-theme="7"] .tabs .go .ti,html[data-theme="7"] .pv-go{color:#0B1630}
+html[data-theme="7"] .btn.pri{background:linear-gradient(90deg,#22D3EE,#A855F7);color:#fff;box-shadow:0 0 24px -6px rgba(168,85,247,.8)}
+html[data-theme="7"] .btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+html[data-theme="7"] .btn.dark{background:#FFC23C;color:#0B1630}
+html[data-theme="7"] .chips button[aria-pressed=true]{background:#FFC23C;border-color:#FFC23C;color:#0B1630}
+html[data-theme="7"] .cat[aria-pressed=true]{border-color:#FFC23C;box-shadow:inset 0 0 0 1px #FFC23C}
+html[data-theme="7"] .how li:before,html[data-theme="7"] .srow .n{background:#FFC23C;color:#0B1630}
+html[data-theme="7"] .tk-label{background:#0B1630;color:#fff}
+html[data-theme="7"] .toast{background:#FFC23C;color:#0B1630}
+html[data-theme="7"] .cc4 .chl{filter:saturate(1.1)}
+html[data-theme="7"] .sk{background:linear-gradient(90deg,#11131F 25%,#1B1F33 50%,#11131F 75%) 0 0/200% 100%}
+/* hero */
+html[data-theme="7"] .hero{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+html[data-theme="7"] .hero:after{content:"";position:absolute;z-index:-1;width:280px;height:280px;right:-90px;top:-110px;border-radius:50%;background:radial-gradient(circle,rgba(255,194,60,.35),transparent 65%)}
+html[data-theme="7"] .hero:before{opacity:.5}
+html[data-theme="7"] .chart i{background:linear-gradient(#67E8F9,#A855F7);opacity:.55}html[data-theme="7"] .chart i:last-child{background:#FFC23C}
+html[data-theme="7"] .skills span{background:rgba(103,232,249,.08);border:1px solid rgba(103,232,249,.4);color:#A5F3FC}
+/* floating bottom bar with a round gold Enroll button in the middle */
+html[data-theme="7"] .tabs{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:0;border-radius:24px;background:rgba(12,14,26,.78);border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 40px -12px rgba(0,0,0,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+html[data-theme="7"] .tabs button{color:#A9B8D6;min-height:64px}
+html[data-theme="7"] .tabs button[aria-current=true]{color:#FFC23C}
+html[data-theme="7"] .tabs button[aria-current=true] .ti{background:rgba(255,194,60,.14)}
+html[data-theme="7"] .tabs button:nth-child(5){order:3}html[data-theme="7"] .tabs button:nth-child(3){order:4}html[data-theme="7"] .tabs button:nth-child(4){order:5}
+html[data-theme="7"] .tabs .go{color:#FFC23C;font-weight:800}
+html[data-theme="7"] .tabs .go .ti{width:58px;height:58px;margin-top:-30px;border-radius:50%;background:#FFC23C;box-shadow:0 12px 26px -6px rgba(255,194,60,.7),0 0 0 6px #05060A}
+html[data-theme="7"] .tabs .go .ti svg{width:24px;height:24px}
+html[data-theme="7"] .app{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+html[data-theme="7"] .foot a{color:#C9D4EA}
+html[data-theme="7"] .tabs .go[aria-current=true] .ti{background:#FFC23C}
+html[data-theme="7"] .btn.ghost{color:#fff}
+/* the aurora: soft colour clouds drifting slowly behind everything */
+html[data-theme="7"] body:before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(35% 30% at 20% 20%,rgba(34,211,238,.35),transparent 70%),radial-gradient(30% 30% at 80% 30%,rgba(168,85,247,.35),transparent 70%),radial-gradient(35% 30% at 50% 85%,rgba(236,72,153,.25),transparent 70%);filter:blur(30px);animation:pv7a 22s ease-in-out infinite alternate}
+@keyframes pv7a{50%{transform:translate(6%,-4%) rotate(8deg) scale(1.08)}100%{transform:translate(-5%,5%) rotate(-6deg) scale(1.02)}}
+html[data-theme="7"] .app{position:relative;z-index:0}
+/* gradient headlines */
+html[data-theme="7"] .hero h1,html[data-theme="7"] .t,html[data-theme="7"] .pv-feat>b{background:linear-gradient(90deg,#67E8F9,#C084FC 55%,#F472B6);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* glowing neon edges */
+html[data-theme="7"] .cc4,html[data-theme="7"] .card,html[data-theme="7"] .stat,html[data-theme="7"] .cat,html[data-theme="7"] .faq,html[data-theme="7"] .contact{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:box-shadow .3s,border-color .3s}
+html[data-theme="7"] .cc4:hover,html[data-theme="7"] .cat:hover,html[data-theme="7"] .faq[open]{border-color:rgba(103,232,249,.55);box-shadow:0 0 0 1px rgba(103,232,249,.3),0 0 34px -8px rgba(103,232,249,.55)}
+html[data-theme="7"] .stat b,html[data-theme="7"] .bbox .bbs b{color:#67E8F9}
+html[data-theme="7"] .cc4 .crt b,html[data-theme="7"] .cc4 .loc{color:#A5F3FC}
+html[data-theme="7"] .chips button[aria-pressed=true]{background:linear-gradient(90deg,#22D3EE,#A855F7);border-color:transparent;color:#fff}
+html[data-theme="7"] .cat[aria-pressed=true]{border-color:#67E8F9;box-shadow:0 0 0 1px #67E8F9,0 0 24px -6px #67E8F9}
+html[data-theme="7"] .bbox .bbi,html[data-theme="7"] .how li:before,html[data-theme="7"] .srow .n{background:linear-gradient(135deg,#22D3EE,#A855F7);color:#fff}
+html[data-theme="7"] input:focus,html[data-theme="7"] select:focus,html[data-theme="7"] textarea:focus{border-color:#67E8F9;box-shadow:0 0 0 3px rgba(103,232,249,.2),0 0 20px -4px rgba(103,232,249,.6)}
+html[data-theme="7"] .tabs button[aria-current=true]{color:#67E8F9}
+html[data-theme="7"] .tabs button[aria-current=true] .ti{background:rgba(103,232,249,.12)}
+/* the Enroll button: a gold core inside a spinning neon ring */
+html[data-theme="7"] .tabs .go .ti{position:relative;background:#FFC23C;box-shadow:0 0 30px -4px rgba(168,85,247,.9),0 0 0 6px #05060A}
+html[data-theme="7"] .tabs .go .ti:before{content:"";position:absolute;inset:-5px;z-index:-1;border-radius:50%;background:conic-gradient(#22D3EE,#A855F7,#F472B6,#FFC23C,#22D3EE);animation:pv7s 3s linear infinite}
+@keyframes pv7s{to{transform:rotate(360deg)}}
+html[data-theme="7"] .pv-feat{background:rgba(255,255,255,.04);border:1px solid rgba(192,132,252,.45);box-shadow:0 0 40px -12px rgba(168,85,247,.7)}
+html[data-theme="7"] .pv-feat:after{background:radial-gradient(circle,rgba(34,211,238,.35),transparent 65%)}
+html[data-theme="7"] .pv-go,html[data-theme="7"] .pv-new{background:linear-gradient(90deg,#22D3EE,#A855F7);color:#fff}
+html[data-theme="7"] .pv-row em{color:#67E8F9}
+@media(prefers-reduced-motion:reduce){html[data-theme="7"] body:before,html[data-theme="7"] .tabs .go .ti:before{animation:none}}
+html[data-theme="7"] .hero h1,html[data-theme="7"] .t{width:fit-content}

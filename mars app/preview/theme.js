@@ -1,15 +1,15 @@
-/* App design preview: runs only when the app was opened with ?theme=1, 2 or 3 (kept for this browser tab).
+/* App design preview: runs only when the app was opened with ?theme=1 to 9 (kept for this browser tab).
  * Adds the preview bar and each design's extra home-screen blocks. Everything else is the real app, restyled by theme-N.css. */
 (function () {
   const T = document.documentElement.dataset.theme; if (!T) return;
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const NAMES = { 1: 'Midnight Premium', 2: 'Clean & Bright', 3: 'Career Path', 4: 'Ivory Editorial', 5: 'Ocean Glass', 6: 'Bright & Playful' };
-  const EXTRA = { 1: 'feat', 2: 'quick', 3: 'path', 4: 'feat', 5: 'quick', 6: 'path' }[T];
+  const NAMES = { 1: 'Midnight Premium', 2: 'Clean & Bright', 3: 'Career Path', 4: 'Ivory Editorial', 5: 'Ocean Glass', 6: 'Bright & Playful', 7: 'Aurora Neon', 8: 'Royal Black & Gold', 9: 'Story Mode' };
+  const EXTRA = { 1: 'feat', 2: 'quick', 3: 'path', 4: 'feat', 5: 'quick', 6: 'path', 7: 'feat', 8: 'feat', 9: 'stories' }[T];
 
   // preview bar: which option, switch, exit
   const bar = document.createElement('div'); bar.className = 'pvbar';
-  bar.innerHTML = `<span>Preview · <b>Option ${T}</b><i> · ${NAMES[T]}</i></span><nav>${[1, 2, 3, 4, 5, 6].map(i => `<a href="?theme=${i}${location.hash}"${String(i) === T ? ' aria-current="page"' : ''}>${i}</a>`).join('')}<a href="?theme=0${location.hash}" class="x" title="Back to today's design">Exit</a></nav>`;
+  bar.innerHTML = `<span><i>Preview · </i><b>Option ${T}</b><i> · ${NAMES[T]}</i></span><nav>${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<a href="?theme=${i}${location.hash}"${String(i) === T ? ' aria-current="page"' : ''}>${i}</a>`).join('')}<a href="?theme=0${location.hash}" class="x" title="Back to today's design">Exit</a></nav>`;
   document.body.prepend(bar);
 
   const get = () => (typeof D !== 'undefined' && D && D.courses) ? D : null;
@@ -90,5 +90,30 @@
       <div class="pv-acts"><button type="button" class="btn" data-buy="${esc(c.Title)}">Start this path</button><button type="button" class="btn line" data-ask="${esc(c.Title)}">Free counselling</button></div>` : ''}`;
   }
 
-  when(() => { if (EXTRA === 'feat') feat(); if (EXTRA === 'quick') quick(); if (EXTRA === 'path') path(); });
+  // Option 9: Instagram-style category "stories" above the banner
+  const SC = ['#F43F5E', '#7C3AED', '#0EA5E9', '#10B981', '#F59E0B', '#6366F1', '#EC4899', '#14B8A6'];
+  function stories() {
+    const h = home(); if (!h || $('#pvStories')) return;
+    const cats = [...new Set(get().courses.map(c => c.Category).filter(Boolean))];
+    const nw = get().courses.find(c => /new/i.test(c.Badge || ''));
+    const ini = t => t.replace(/&/g, ' ').split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+    const el = document.createElement('div'); el.id = 'pvStories'; el.className = 'pv-stories';
+    el.innerHTML = (nw ? `<button type="button" data-open="${esc(nw.Title)}"><span class="ring"><span style="background:linear-gradient(135deg,#FFC23C,#F43F5E)">NEW</span></span><small>${esc(nw.Title)}</small></button>` : '') +
+      cats.map((c, i) => `<button type="button" data-cat="${esc(c)}"><span class="ring"><span style="background:${SC[i % SC.length]}">${esc(ini(c))}</span></span><small>${esc(c)}</small></button>`).join('') +
+      `<button type="button" data-go="enquire"><span class="ring"><span style="background:#111827">?</span></span><small>Ask us</small></button>`;
+    el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; b.querySelector('.ring').classList.add('seen'); if (b.dataset.cat) requestAnimationFrame(() => $('#listWrap').scrollIntoView({ behavior: 'smooth' })); });
+    h.before(el);
+  }
+
+  // Options 7 to 9: cards glide in as they scroll into view
+  if (+T >= 7 && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const st = document.createElement('style');
+    st.textContent = '.pv-rv{opacity:0;transform:translateY(22px) scale(.98)}.pv-rv.in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}';
+    document.head.appendChild(st);
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
+    const scan = () => document.querySelectorAll('.cc4:not(.pv-rv),.stat:not(.pv-rv),.cat:not(.pv-rv),.faq:not(.pv-rv),.how li:not(.pv-rv),.quote:not(.pv-rv)').forEach(el => { el.classList.add('pv-rv'); io.observe(el); });
+    new MutationObserver(scan).observe(document.body, { childList: true, subtree: true }); scan();
+  }
+
+  when(() => { if (EXTRA === 'feat') feat(); if (EXTRA === 'quick') quick(); if (EXTRA === 'path') path(); if (EXTRA === 'stories') stories(); });
 })();
