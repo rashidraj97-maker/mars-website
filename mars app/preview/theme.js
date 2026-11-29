@@ -4,13 +4,24 @@
   const T = document.documentElement.dataset.theme; if (!T) return;
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const NAMES = { 1: 'Midnight Premium', 2: 'Clean & Bright', 3: 'Career Path', 4: 'Ivory Editorial', 5: 'Ocean Glass', 6: 'Bright & Playful', 7: 'Aurora Neon', 8: 'Royal Black & Gold', 9: 'Story Mode' };
-  const EXTRA = { 1: 'feat', 2: 'quick', 3: 'path', 4: 'feat', 5: 'quick', 6: 'path', 7: 'feat', 8: 'feat', 9: 'stories' }[T];
+  const NAMES = { 1: 'Midnight Premium', 2: 'Clean & Bright', 3: 'Career Path', 4: 'Ivory Editorial', 5: 'Ocean Glass', 6: 'Bright & Playful', 7: 'Aurora Neon', 8: 'Royal Black & Gold', 9: 'Story Mode', 10: 'Day & Night' };
+  const EXTRA = { 1: 'feat', 2: 'quick', 3: 'path', 4: 'feat', 5: 'quick', 6: 'path', 7: 'feat', 8: 'feat', 9: 'stories', 10: 'feat' }[T];
 
   // preview bar: which option, switch, exit
   const bar = document.createElement('div'); bar.className = 'pvbar';
-  bar.innerHTML = `<span><i>Preview · </i><b>Option ${T}</b><i> · ${NAMES[T]}</i></span><nav>${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<a href="?theme=${i}${location.hash}"${String(i) === T ? ' aria-current="page"' : ''}>${i}</a>`).join('')}<a href="?theme=0${location.hash}" class="x" title="Back to today's design">Exit</a></nav>`;
+  bar.innerHTML = `<span><i>Preview · </i><b>Option ${T}</b><i> · ${NAMES[T]}</i></span><nav>${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(i => `<a href="?theme=${i}${location.hash}"${String(i) === T ? ' aria-current="page"' : ''}>${i}</a>`).join('')}<a href="?theme=0${location.hash}" class="x" title="Back to today's design">Exit</a></nav>`;
   document.body.prepend(bar);
+
+  // Option 10: night / day switch in the top bar (remembered on this phone)
+  if (T === '10') {
+    const H = document.documentElement, MOON = '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>', SUN = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+    const sw = document.createElement('button'); sw.type = 'button'; sw.className = 'pv-mode'; sw.setAttribute('role', 'switch'); sw.setAttribute('aria-label', 'Night mode');
+    const draw = () => { const n = H.dataset.mode !== 'day'; sw.setAttribute('aria-checked', n); sw.innerHTML = `<span class="trk"><span class="kb">${n ? MOON : SUN}</span></span><span class="lb">${n ? 'Night' : 'Day'}</span>`;
+      const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = n ? '#06122A' : '#FAF7F2'; };
+    sw.addEventListener('click', () => { H.dataset.mode = H.dataset.mode === 'day' ? 'night' : 'day'; try { localStorage.setItem('mars_mode', H.dataset.mode); } catch (e) {} draw(); });
+    draw();
+    const put = () => { const a = document.querySelector('.bar .bar-acts'); if (a) a.prepend(sw); else setTimeout(put, 100); }; put();
+  }
 
   const get = () => (typeof D !== 'undefined' && D && D.courses) ? D : null;
   const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();

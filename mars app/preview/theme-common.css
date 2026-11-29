@@ -1,8 +1,8 @@
 /* Shared parts of the app design previews (only loaded with ?theme=1|2|3) */
 .pvbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;background:#0B1630;color:#fff;font:600 12px/1.3 Figtree,Inter,sans-serif}
 .pvbar b{color:#FFC23C}.pvbar i{font-style:normal}
-.pvbar nav{display:flex;gap:4px;flex:none}
-@media(max-width:430px){.pvbar i{display:none}.pvbar{padding:6px 8px}.pvbar nav{gap:3px}.pvbar nav a{min-width:25px;height:28px;padding:0 3px}}
+.pvbar nav{display:flex;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}.pvbar nav::-webkit-scrollbar{display:none}.pvbar>span{flex:none}
+@media(max-width:430px){.pvbar i{display:none}.pvbar{padding:6px 8px}.pvbar nav{gap:3px}.pvbar nav a{min-width:22px;height:28px;padding:0 2px;font-size:11px}.pvbar nav a.x{padding:0 5px}}
 .pvbar nav a{display:grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:8px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-weight:800}
 .pvbar nav a[aria-current]{background:#FFC23C;color:#0B1630}
 .pvbar nav a.x{background:none;border:1px solid rgba(255,255,255,.3)}
@@ -42,3 +42,4 @@ html[data-theme] .bar{top:42px}
 .pv-acts{display:flex;gap:10px}.pv-acts .btn{flex:1;padding:0 12px}
 html[data-theme] #learnTop.on{background:#FFC23C;color:#0B1630;border-color:#FFC23C}
 .pvbar>span{white-space:nowrap}
+@media(max-width:430px){.pvbar nav a{min-width:22px;height:28px;padding:0 2px;font-size:11px}.pvbar nav a.x{padding:0 5px}}
