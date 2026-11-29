@@ -79,11 +79,11 @@
   #ofp .of-foot{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 }
 @keyframes ofp-sheet{from{transform:translateY(100%)}}
-/* compact phone sheet: about three quarters of the screen, three batches in view, the page still visible above */
+/* compact phone card: centred, narrower than the screen, about three quarters of its height, three batches in view */
 @media(max-width:560px){
-  #ofp.m2 .of-win{max-height:min(76vh,600px);max-height:min(76dvh,600px);border-radius:22px 22px 0 0;transition:transform .25s ease}
-  #ofp.m2 .of-win::before{content:"";position:absolute;top:7px;left:50%;z-index:3;width:40px;height:4px;margin-left:-20px;border-radius:9px;background:rgba(255,255,255,.5)}
-  #ofp.m2 .of-head{flex:none;padding:18px 16px 14px;touch-action:none}
+  #ofp.m2{place-items:center;padding:16px}
+  #ofp.m2 .of-win{width:min(340px,88vw);max-height:min(76vh,600px);max-height:min(76dvh,600px);border-radius:22px;animation-name:ofp-pop}
+  #ofp.m2 .of-head{flex:none;padding:16px 16px 14px}
   #ofp.m2 .of-x{top:10px;right:10px;width:32px;height:32px;font-size:18px}
   #ofp.m2 .of-tag{font-size:10px;padding:5px 9px}
   #ofp.m2 h2{font-size:20px;margin:8px 0 2px;padding-right:34px}
@@ -93,7 +93,8 @@
   #ofp.m2 .of-body.end{-webkit-mask-image:none;mask-image:none}
   #ofp.m2 .of-lab{margin:0 2px 8px;font-size:11px}
   #ofp.m2 .of-bt{grid-template-columns:auto 1fr auto;gap:10px;padding:9px 10px;margin-bottom:8px;border-radius:14px}
-  #ofp.m2 .of-date{width:44px;border-radius:10px}#ofp.m2 .of-date small{font-size:9px;padding:4px 0}#ofp.m2 .of-date b{font-size:17px;padding:4px 0 1px}#ofp.m2 .of-date span{font-size:9.5px;padding-bottom:4px}
+  #ofp.m2 .of-bt{gap:9px;padding:9px}
+  #ofp.m2 .of-date{width:42px;border-radius:10px}#ofp.m2 .of-date small{font-size:9px;padding:4px 0}#ofp.m2 .of-date b{font-size:17px;padding:4px 0 1px}#ofp.m2 .of-date span{font-size:9.5px;padding-bottom:4px}
   #ofp.m2 .of-info b{font-size:14px}
   #ofp.m2 .of-info .of-time{font-size:11.5px;line-height:1.3}
   #ofp.m2 .of-seats{margin-top:4px;font-size:10.5px;padding:2px 7px}
@@ -101,7 +102,7 @@
   #ofp.m2 .of-price>div{display:block}#ofp.m2 .of-price b{font-size:14px}#ofp.m2 .of-price s{font-size:10.5px;margin-top:2px}
   #ofp.m2 .of-price a{padding:7px 11px;font-size:12px;border-radius:9px}
   #ofp.m2 .of-more{padding:0 0 6px;font-size:11.5px}
-  #ofp.m2 .of-foot{flex:none;padding:6px 14px calc(10px + env(safe-area-inset-bottom,0px));gap:4px;border-top:1px solid #EEF2F7}
+  #ofp.m2 .of-foot{flex:none;padding:8px 14px 10px;gap:4px;border-top:1px solid #EEF2F7}
   #ofp.m2 .of-cta{gap:8px}#ofp.m2 .of-cta a{padding:12px;font-size:14px;border-radius:12px}
   #ofp.m2 .of-later{font-size:12px;padding:4px}
 }
@@ -117,11 +118,13 @@
     const head = o
       ? `<span class="of-tag"><i></i>${esc(titleCase(o.name || 'Special'))} offer · limited period</span><h2>Hurry! <em>${esc(o.discount || '')} off</em> every course</h2><p class="of-sub">${end ? `Offer ends ${end.getDate()} ${MON[end.getMonth()]}. Enroll before it's gone.` : esc(o.text || '')}</p>${end ? '<div class="of-cd" aria-live="off"><div><b data-u="d">0</b><small>Days</small></div><div><b data-u="h">00</b><small>Hours</small></div><div><b data-u="m">00</b><small>Mins</small></div><div><b data-u="s">00</b><small>Secs</small></div></div>' : ''}`
       : `<span class="of-tag"><i></i>Enrollment open</span><h2>New batches <em>starting soon</em></h2><p class="of-sub">Seats are limited in every batch. Book yours today.</p>`;
+    const PH = M2 && innerWidth <= 560;
+    const tm = t => { const x = nice(t); return PH ? x.replace(/(\d{1,2}(?::\d\d)?)\s*(AM|PM)\s*(?:to|–|-)\s*(\d{1,2}(?::\d\d)?)\s*\2/, '$1–$3 $2') : x; };
     const rows = batches.map((b, i) => {
       const d = day(b.start), c = course(b.course), left = Number(b.left), hot = left > 0 && left <= 5;
       const price = c ? (c.price < c.fee ? `<div><b>${inr(c.price)}</b><s>${inr(c.fee)}</s></div>` : `<div><b>${inr(c.fee)}</b></div>`) : '<div></div>';
       return `<div class="of-bt" style="--i:${i}"><div class="of-date"><small>${MON[d.getUTCMonth()].toUpperCase()}</small><b>${String(d.getUTCDate()).padStart(2, '0')}</b><span>${DAY[d.getUTCDay()]}</span></div>
-        <div class="of-info"><b>${esc(c ? c.t : b.course)}</b><span class="of-time">${esc(nice(b.timing))}${b.mode ? ' · ' + esc(titleCase(b.mode)) : ''}</span>${left > 0 ? `<span class="of-seats${hot ? ' of-hot' : ''}">${hot ? '🔥 Only ' : ''}${left} seat${left === 1 ? '' : 's'} left</span>` : ''}</div>
+        <div class="of-info"><b>${esc(c ? c.t : b.course)}</b><span class="of-time">${esc(tm(b.timing))}${b.mode ? ' · ' + esc(titleCase(b.mode)) : ''}</span>${left > 0 ? `<span class="of-seats${hot ? ' of-hot' : ''}">${hot ? '🔥 Only ' : ''}${left} seat${left === 1 ? '' : 's'} left</span>` : ''}</div>
         <div class="of-price">${price}<a href="${esc(enroll(c ? c.t : b.course))}" target="_blank" rel="noopener">Enroll</a></div></div>`;
     }).join('');
     const wa = 'https://wa.me/' + (D.whatsapp || '919870259245') + '?text=' + encodeURIComponent(o ? `Hi MARS, I'd like to know more about the ${titleCase(o.name)} offer` : 'Hi MARS, I want to join an upcoming batch');
@@ -152,7 +155,7 @@
     tick(); const timer = end ? setInterval(tick, 1000) : 0;
     // more than 2 batches: the list shows 2 (and a peek of the 3rd) and scrolls
     const list = root.querySelector('.of-list'), cards = list ? list.querySelectorAll('.of-bt') : [], more = root.querySelector('.of-more');
-    const PHONE = M2 && innerWidth <= 560;   // compact phone sheet: the batch list scrolls inside the sheet, which takes ~3/4 of the screen
+    const PHONE = M2 && innerWidth <= 560;   // compact phone card: the batch list scrolls inside the card
     if (PHONE) {
       const body = root.querySelector('.of-body'); if (more) more.remove();
       if (body) { const atEnd = () => body.classList.toggle('end', body.scrollTop + body.clientHeight >= body.scrollHeight - 4); body.addEventListener('scroll', atEnd, { passive: true }); atEnd(); }
@@ -169,13 +172,6 @@
     };
     root.onclick = e => { if (e.target.closest('[data-x]')) close(); };
     document.addEventListener('keydown', key2);
-    // compact phone sheet: drag the coloured top down to close it
-    if (M2 && innerWidth <= 560) {
-      const win = root.querySelector('.of-win'), grip = root.querySelector('.of-head'); let y0 = null, dy = 0;
-      grip.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; dy = 0; win.style.transition = 'none'; }, { passive: true });
-      grip.addEventListener('touchmove', e => { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); win.style.transform = `translateY(${dy}px)`; }, { passive: true });
-      grip.addEventListener('touchend', () => { if (y0 === null) return; y0 = null; win.style.transition = ''; if (dy > 90) close(); else win.style.transform = ''; });
-    }
     setTimeout(() => { const x = root.querySelector('.of-win'); if (x) x.focus({ preventScroll: true }); }, 50);
     window.MARS_OFFER_OPEN = () => open(D);
   }
