@@ -537,8 +537,8 @@ textarea{min-height:90px;resize:vertical}
 .vp .x{position:absolute;top:14px;right:14px;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:1.8rem;cursor:pointer}
 .cc4 .lk a{color:var(--brand);text-decoration:none;min-height:28px;display:inline-flex;align-items:center}
 </style>
-<script>/* Day & Night: night unless this phone chose day */ (function () { var m = 'night'; try { if (localStorage.getItem('mars_mode') === 'day') m = 'day'; } catch (e) {} var h = document.documentElement; h.dataset.ui = '1'; h.dataset.mode = m; var t = document.querySelector('meta[name=theme-color]'); if (t) t.content = m === 'day' ? '#FAF7F2' : '#06122A'; })();</script>
-<link rel="stylesheet" href="ui.css?v=1">
+<script>/* Day & Night: night unless this phone chose day */ (function () { var m = 'night'; try { if (localStorage.getItem('mars_mode') === 'day') m = 'day'; } catch (e) {} var h = document.documentElement; h.dataset.ui = '1'; h.dataset.scheme = m;   /* not data-mode: the payment buttons use data-mode */ var t = document.querySelector('meta[name=theme-color]'); if (t) t.content = m === 'day' ? '#FAF7F2' : '#06122A'; })();</script>
+<link rel="stylesheet" href="ui.css?v=2">
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true">
@@ -1986,6 +1986,6 @@ function playDemo(v) {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-play]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const v = demoFor(b.dataset.play); if (v) playDemo(v); }, true);
 </script>
-<script src="ui.js?v=1" defer></script>
+<script src="ui.js?v=2" defer></script>
 </body>
 </html>

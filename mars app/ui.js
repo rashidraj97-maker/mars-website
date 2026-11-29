@@ -10,16 +10,16 @@
   const sw = document.createElement('button');
   sw.type = 'button'; sw.className = 'msw'; sw.setAttribute('role', 'switch'); sw.setAttribute('aria-label', 'Night mode');
   // phone status-bar colour follows the mode (a festival theme keeps its own colour)
-  const tint = () => { const m = $('meta[name=theme-color]'), b = $('.bar'); if (m && !(b && b.classList.contains('fest'))) m.content = H.dataset.mode === 'day' ? '#FAF7F2' : '#06122A'; };
+  const tint = () => { const m = $('meta[name=theme-color]'), b = $('.bar'); if (m && !(b && b.classList.contains('fest'))) m.content = H.dataset.scheme === 'day' ? '#FAF7F2' : '#06122A'; };
   const draw = () => {
-    const night = H.dataset.mode !== 'day';
+    const night = H.dataset.scheme !== 'day';
     sw.setAttribute('aria-checked', night);
     sw.innerHTML = `<span class="trk"><span class="kb">${night ? MOON : SUN}</span></span><span class="lb">${night ? 'Night' : 'Day'}</span>`;
     tint();
   };
   sw.addEventListener('click', () => {
-    H.dataset.mode = H.dataset.mode === 'day' ? 'night' : 'day';
-    try { localStorage.setItem('mars_mode', H.dataset.mode); } catch (e) {}
+    H.dataset.scheme = H.dataset.scheme === 'day' ? 'night' : 'day';
+    try { localStorage.setItem('mars_mode', H.dataset.scheme); } catch (e) {}
     draw();
   });
   draw();
