@@ -5,7 +5,7 @@
  * Preview first: ?preview=mobile turns this on for the open tab (kept while moving between pages, ?preview=off turns it off);
  * LIVE = true turns it on for everyone. */
 (function () {
-  var LIVE = false;
+  var LIVE = true;
   var H = document.documentElement, on = LIVE, q = location.search;
   try {
     if (/[?&]preview=mobile\b/.test(q)) sessionStorage.setItem('mars_pv_mobile', '1');
