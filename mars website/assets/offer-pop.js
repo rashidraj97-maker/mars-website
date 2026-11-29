@@ -4,7 +4,7 @@
 (function () {
   if (window.__marsOffer) return; window.__marsOffer = true;
   // compact phone layout (M2): live when LIVE2 is true; ?preview=popup shows it (and opens the window) for checking first
-  const PREVIEW = /[?&]preview=popup\b/.test(location.search), LIVE2 = false, M2 = LIVE2 || PREVIEW;
+  const PREVIEW = /[?&]preview=popup\b/.test(location.search), LIVE2 = true, M2 = LIVE2 || PREVIEW;
   const FORCE = !!window.MARS_OFFER_FORCE || PREVIEW, SOON_DAYS = 21;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');

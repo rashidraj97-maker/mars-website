@@ -6,7 +6,7 @@
  * At most once a day per visitor, never over an open chat. Data: /api/catalog (sheet changes reach the site within about a minute). */
 (function () {
   if (window.__marsPromo) return; window.__marsPromo = true;
-  const PREVIEW = /[?&]preview=popup\b/.test(location.search), LIVE2 = false, M2 = LIVE2 || PREVIEW;   // compact phone layout
+  const PREVIEW = /[?&]preview=popup\b/.test(location.search), LIVE2 = true, M2 = LIVE2 || PREVIEW;   // compact phone layout
   const FORCE = !!window.MARS_PROMO_FORCE || PREVIEW, KEY = 'mars_promo1';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
