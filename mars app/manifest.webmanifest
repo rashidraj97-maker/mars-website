@@ -4,8 +4,8 @@
  "start_url": "./#courses",
  "scope": "./",
  "display": "standalone",
- "background_color": "#FFFFFF",
- "theme_color": "#1B4F86",
+ "background_color": "#06122A",
+ "theme_color": "#06122A",
  "icons": [
   {
    "src": "icon-192.png",

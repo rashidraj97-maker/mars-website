@@ -1,0 +1,171 @@
+/* MARS app design: Day & Night.
+ * Night (default) = navy and gold; Day = warm ivory and navy. The switch in the top bar flips html[data-mode] and is remembered on the phone.
+ * Headings in DM Serif Display. Bottom bar: Courses · Enquire · big round Enroll · About us · FAQs. */
+/* ---------- NIGHT: Option 1 (Midnight Premium) ---------- */
+html[data-ui][data-mode="night"]{--brand:#7CB8FF !important;--deep:#0B1E3F !important;--accent:#FFC23C !important;--ink:#EAF0FA;--bg:#06122A;--muted:#A9B8D6;--line:rgba(255,255,255,.13);--soft:rgba(255,255,255,.08);--good:#4ADE80;--bad:#FF8A80;--surf:#0E1F45;--surf2:#0B1A3A;color-scheme:dark}
+html[data-ui][data-mode="night"] body{background:#06122A radial-gradient(60% 40% at 100% 0%,rgba(255,194,60,.16),transparent 70%) fixed;color:var(--ink)}
+html[data-ui][data-mode="night"] .bar:not(.fest){background:rgba(6,18,42,.9)}
+html[data-ui][data-mode="night"] .bar:not(.fest)>a:first-child{display:block;background:#fff;border-radius:14px;padding:3px 10px}
+html[data-ui][data-mode="night"] .logo{height:36px}
+html[data-ui][data-mode="night"] .ibtn{background:rgba(255,255,255,.06);border-color:var(--line);color:#fff}
+html[data-ui][data-mode="night"] .ibtn.wa{color:#4ADE80}
+/* surfaces */
+html[data-ui][data-mode="night"] .stat,html[data-ui][data-mode="night"] .batch,html[data-ui][data-mode="night"] .cat,html[data-ui][data-mode="night"] .course,html[data-ui][data-mode="night"] .empty,html[data-ui][data-mode="night"] .cc4,html[data-ui][data-mode="night"] .how li,html[data-ui][data-mode="night"] .quote,html[data-ui][data-mode="night"] .contact,html[data-ui][data-mode="night"] .faq,html[data-ui][data-mode="night"] .card,html[data-ui][data-mode="night"] .own,html[data-ui][data-mode="night"] .moremenu,html[data-ui][data-mode="night"] .clist,html[data-ui][data-mode="night"] .isowin .box,html[data-ui][data-mode="night"] .isowin .top,html[data-ui][data-mode="night"] .box,html[data-ui][data-mode="night"] .plan,html[data-ui][data-mode="night"] .mode,html[data-ui][data-mode="night"] .pick,html[data-ui][data-mode="night"] .isowin .popt,html[data-ui][data-mode="night"] .chips button,html[data-ui][data-mode="night"] .bbox .bbs div{background:var(--surf);border-color:var(--line);color:var(--ink)}
+html[data-ui][data-mode="night"] .cc4{box-shadow:0 18px 40px -22px rgba(0,0,0,.7)}
+html[data-ui][data-mode="night"] .pills span,html[data-ui][data-mode="night"] .sched,html[data-ui][data-mode="night"] .splitbox,html[data-ui][data-mode="night"] .otpbox,html[data-ui][data-mode="night"] .help,html[data-ui][data-mode="night"] .cat .ic{background:var(--soft);color:var(--ink)}
+html[data-ui][data-mode="night"] .bbox{background:linear-gradient(160deg,#10285A,#0B1E3F);border-color:rgba(124,184,255,.3)}
+html[data-ui][data-mode="night"] .bbox .bbi{background:#FFC23C;color:#0B1630}
+html[data-ui][data-mode="night"] .bbox .bbs b,html[data-ui][data-mode="night"] .stat b{color:#FFC23C}
+html[data-ui][data-mode="night"] .hrs{background:var(--soft);border-color:var(--line)}
+html[data-ui][data-mode="night"] .hrs .hn,html[data-ui][data-mode="night"] .pills span,html[data-ui][data-mode="night"] .cc4 .ft{color:#C9D4EA}
+html[data-ui][data-mode="night"] .cc4 .crt b,html[data-ui][data-mode="night"] .cc4 .loc{color:#FFC23C}
+html[data-ui][data-mode="night"] .cc4 .eq{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+html[data-ui][data-mode="night"] .cc4 .offp{background:#fff}
+html[data-ui][data-mode="night"] .panel,html[data-ui][data-mode="night"] .p-foot{background:#0B1A3A;color:var(--ink)}
+html[data-ui][data-mode="night"] .x,html[data-ui][data-mode="night"] .isowin .top button{background:rgba(255,255,255,.1);color:#fff}
+html[data-ui][data-mode="night"] .panel .pills span{background:rgba(255,255,255,.08)}
+/* forms */
+html[data-ui][data-mode="night"] input,html[data-ui][data-mode="night"] select,html[data-ui][data-mode="night"] textarea{background-color:#0A1735;border-color:rgba(255,255,255,.22);color:#fff}
+html[data-ui][data-mode="night"] input::placeholder,html[data-ui][data-mode="night"] textarea::placeholder{color:#7F8FB0}
+html[data-ui][data-mode="night"] .chk input{background:none}
+html[data-ui][data-mode="night"] .mode[aria-checked=true],html[data-ui][data-mode="night"] .plan[aria-checked=true]{background:#13306B;border-color:#FFC23C;box-shadow:inset 0 0 0 1px #FFC23C;color:#fff}
+html[data-ui][data-mode="night"] .plan[aria-checked=true] .dot{border-color:#FFC23C}html[data-ui][data-mode="night"] .plan[aria-checked=true] .dot:after{background:#FFC23C}
+html[data-ui][data-mode="night"] .clist li.on,html[data-ui][data-mode="night"] .clist li:hover,html[data-ui][data-mode="night"] .moremenu button:hover{background:rgba(255,255,255,.08)}
+html[data-ui][data-mode="night"] .clist mark{background:rgba(255,194,60,.3)}
+html[data-ui][data-mode="night"] .locnote,html[data-ui][data-mode="night"] #sched .lfnote{background:rgba(255,194,60,.12);color:#FFD979}
+html[data-ui][data-mode="night"] .feebox{background:linear-gradient(135deg,#13306B,#0B1E3F);border:1px solid rgba(255,194,60,.35)}
+html[data-ui][data-mode="night"] .feebox b{color:#FFC23C}
+html[data-ui][data-mode="night"] .rcpt{border-color:rgba(255,255,255,.2)}
+/* text that sits on gold or light chips stays dark */
+html[data-ui][data-mode="night"] .btn,html[data-ui][data-mode="night"] .badge,html[data-ui][data-mode="night"] .cc4 .bdg,html[data-ui][data-mode="night"] .tick.wait,html[data-ui][data-mode="night"] .tabs .go .ti,html[data-ui][data-mode="night"] .fgo{color:#0B1630}
+html[data-ui][data-mode="night"] .btn.pri{background:#2A6EB5;color:#fff}
+html[data-ui][data-mode="night"] .btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+html[data-ui][data-mode="night"] .btn.dark{background:#FFC23C;color:#0B1630}
+html[data-ui][data-mode="night"] .chips button[aria-pressed=true]{background:#FFC23C;border-color:#FFC23C;color:#0B1630}
+html[data-ui][data-mode="night"] .cat[aria-pressed=true]{border-color:#FFC23C;box-shadow:inset 0 0 0 1px #FFC23C}
+html[data-ui][data-mode="night"] .how li:before,html[data-ui][data-mode="night"] .srow .n{background:#FFC23C;color:#0B1630}
+html[data-ui][data-mode="night"] .tk-label{background:#0B1630;color:#fff}
+html[data-ui][data-mode="night"] .toast{background:#FFC23C;color:#0B1630}
+html[data-ui][data-mode="night"] .cc4 .chl{filter:saturate(1.1)}
+html[data-ui][data-mode="night"] .sk{background:linear-gradient(90deg,#10234A 25%,#163064 50%,#10234A 75%) 0 0/200% 100%}
+/* hero */
+html[data-ui][data-mode="night"] .hero:not(.fest){background:linear-gradient(150deg,#0E2552,#071634);border:1px solid rgba(255,255,255,.1)}
+html[data-ui][data-mode="night"] .hero:not(.fest):after{content:"";position:absolute;z-index:-1;width:280px;height:280px;right:-90px;top:-110px;border-radius:50%;background:radial-gradient(circle,rgba(255,194,60,.35),transparent 65%)}
+html[data-ui][data-mode="night"] .hero:not(.fest):before{opacity:.5}
+html[data-ui][data-mode="night"] .chart i{background:rgba(255,194,60,.35)}html[data-ui][data-mode="night"] .chart i:last-child{background:#FFC23C}
+html[data-ui][data-mode="night"] .skills span{background:rgba(255,194,60,.14);border:1px solid rgba(255,194,60,.35);color:#FFE2A0}
+/* floating bottom bar with a round gold Enroll button in the middle */
+html[data-ui][data-mode="night"] .tabs{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:0;border-radius:24px;background:rgba(14,31,69,.94);border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 40px -12px rgba(0,0,0,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+html[data-ui][data-mode="night"] .tabs button{color:#A9B8D6;min-height:64px}
+html[data-ui][data-mode="night"] .tabs button[aria-current=true]{color:#FFC23C}
+html[data-ui][data-mode="night"] .tabs button[aria-current=true] .ti{background:rgba(255,194,60,.14)}
+html[data-ui][data-mode="night"] .tabs .go{color:#FFC23C;font-weight:800}
+html[data-ui][data-mode="night"] .tabs .go .ti{width:58px;height:58px;margin-top:-30px;border-radius:50%;background:#FFC23C;box-shadow:0 12px 26px -6px rgba(255,194,60,.7),0 0 0 6px #06122A}
+html[data-ui][data-mode="night"] .tabs .go .ti svg{width:24px;height:24px}
+html[data-ui][data-mode="night"] .app{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+html[data-ui][data-mode="night"] .foot a{color:#C9D4EA}
+html[data-ui][data-mode="night"] .tabs .go[aria-current=true] .ti{background:#FFC23C}
+html[data-ui][data-mode="night"] .btn.ghost{color:#fff}
+
+/* ---------- DAY: Option 4 (Ivory Editorial) ---------- */
+html[data-ui][data-mode="day"]{--brand:#1E3A6E !important;--deep:#0F1B33 !important;--accent:#E9B949 !important;--ink:#0F1B33;--bg:#FAF7F2;--muted:#6B6259;--line:#E7DFD3;--soft:#F2ECE2}
+html[data-ui][data-mode="day"] body{background:#FAF7F2}
+html[data-ui][data-mode="day"] h1,html[data-ui][data-mode="day"] h2,html[data-ui][data-mode="day"] .t,html[data-ui][data-mode="day"] .sec-h h2,html[data-ui][data-mode="day"] .p-head h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:0}
+html[data-ui][data-mode="day"] .t{font-size:1.9rem}
+html[data-ui][data-mode="day"] .sec-h h2{font-size:1.45rem}
+html[data-ui][data-mode="day"] .bar:not(.fest){background:rgba(250,247,242,.94);border-bottom:1px solid #EDE6DA}
+html[data-ui][data-mode="day"] .ibtn{background:#fff;border-color:#E7DFD3;color:#0F1B33}
+/* hero: a white editorial card with a big serif headline */
+html[data-ui][data-mode="day"] .hero:not(.fest){background:#fff;color:#0F1B33;border:1px solid #E7DFD3;box-shadow:0 20px 40px -30px rgba(15,27,51,.35)}
+html[data-ui][data-mode="day"] .hero:not(.fest):before{opacity:.35;background-image:linear-gradient(rgba(15,27,51,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(15,27,51,.06) 1px,transparent 1px)}
+html[data-ui][data-mode="day"] .hero:not(.fest) h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(1.9rem,7.4vw,2.7rem);line-height:1.08}
+html[data-ui][data-mode="day"] .hero:not(.fest) p{color:#6B6259}
+html[data-ui][data-mode="day"] .chart i{background:#E7DFD3}html[data-ui][data-mode="day"] .chart i:last-child{background:#E9B949}
+html[data-ui][data-mode="day"] .hero:not(.fest) .btn{background:#0F1B33;color:#fff}
+html[data-ui][data-mode="day"] .hero:not(.fest) .btn.ghost{background:transparent;color:#0F1B33;border:1.5px solid #0F1B33}
+html[data-ui][data-mode="day"] .skills span{background:transparent;border:1px solid #D9CFC0;color:#0F1B33}
+/* calm cards */
+html[data-ui][data-mode="day"] .cc4,html[data-ui][data-mode="day"] .stat,html[data-ui][data-mode="day"] .cat,html[data-ui][data-mode="day"] .card,html[data-ui][data-mode="day"] .faq,html[data-ui][data-mode="day"] .contact,html[data-ui][data-mode="day"] .how li,html[data-ui][data-mode="day"] .quote,html[data-ui][data-mode="day"] .batch{border-color:#E7DFD3;box-shadow:none}
+html[data-ui][data-mode="day"] .cc4 h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:1.3rem}
+html[data-ui][data-mode="day"] .stat b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:1.6rem;color:#0F1B33}
+html[data-ui][data-mode="day"] .cat .ic{background:#F2ECE2;color:#0F1B33}
+html[data-ui][data-mode="day"] .chips button{border-color:#E7DFD3}
+html[data-ui][data-mode="day"] .chips button[aria-pressed=true]{background:#0F1B33;border-color:#0F1B33}
+html[data-ui][data-mode="day"] .btn.pri{background:#0F1B33}
+html[data-ui][data-mode="day"] .btn.line{border-color:#D9CFC0;color:#0F1B33}
+html[data-ui][data-mode="day"] .how li:before,html[data-ui][data-mode="day"] .srow .n{background:#E9B949;color:#0F1B33}
+html[data-ui][data-mode="day"] .bbox{background:#F7F2EA;border-color:#E7DFD3}
+html[data-ui][data-mode="day"] .bbox .bbi{background:#0F1B33}
+html[data-ui][data-mode="day"] .bbox .bbs b{color:#0F1B33;font-family:"DM Serif Display",Georgia,serif;font-weight:400}
+html[data-ui][data-mode="day"] .feebox{background:#0F1B33}
+html[data-ui][data-mode="day"] .panel,html[data-ui][data-mode="day"] .p-foot{background:#FFFDF9}
+html[data-ui][data-mode="day"] input,html[data-ui][data-mode="day"] select,html[data-ui][data-mode="day"] textarea,html[data-ui][data-mode="day"] .pick{border-color:#D9CFC0;background-color:#fff}
+/* featured card: navy with a serif title */
+html[data-ui][data-mode="day"] .fcard{background:#0F1B33;border-color:#0F1B33}
+html[data-ui][data-mode="day"] .fcard>b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:1.55rem}
+html[data-ui][data-mode="day"] .fnew,html[data-ui][data-mode="day"] .fgo{background:#E9B949}
+html[data-ui][data-mode="day"] .frow em{color:#E9B949;font-family:"DM Serif Display",Georgia,serif;font-weight:400}
+/* bottom bar: ivory, a gold dot under the active tab */
+html[data-ui][data-mode="day"] .tabs{background:rgba(250,247,242,.97);border-top-color:#E7DFD3}
+html[data-ui][data-mode="day"] .tabs button{color:#8A8076}
+html[data-ui][data-mode="day"] .tabs button[aria-current=true]{color:#0F1B33;font-weight:800}
+html[data-ui][data-mode="day"] .tabs button[aria-current=true] .ti{background:transparent;box-shadow:inset 0 -3px 0 #E9B949;border-radius:0}
+html[data-ui][data-mode="day"] .tabs .go .ti,html[data-ui][data-mode="day"] .tabs .go[aria-current=true] .ti{background:#0F1B33;color:#E9B949;border-radius:99px;box-shadow:none}
+html[data-ui][data-mode="day"] .tabs .go{color:#0F1B33}
+
+/* ---------- BOTH MODES ---------- */
+/* Option 4's elegant serif headings, day and night */
+html[data-ui] h1,html[data-ui] h2,html[data-ui] .t,html[data-ui] .sec-h h2,html[data-ui] .p-head h2,html[data-ui] .cc4 h3,html[data-ui] .fcard>b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:0}
+html[data-ui] .hero:not(.fest) h1{font-size:clamp(1.95rem,7.6vw,2.8rem);line-height:1.08}
+html[data-ui] .t{font-size:1.9rem}html[data-ui] .sec-h h2{font-size:1.45rem}html[data-ui] .cc4 h3{font-size:1.3rem}
+html[data-ui] .stat b,html[data-ui] .bbox .bbs b,html[data-ui] .frow em,html[data-ui] .feebox b{font-family:"DM Serif Display",Georgia,serif;font-weight:400}
+/* bottom bar order: Courses · Enquire · ENROLL · About us · FAQs (Enroll big in the middle) */
+html[data-ui] .tabs button:nth-child(1){order:1}html[data-ui] .tabs button:nth-child(4){order:2}html[data-ui] .tabs button:nth-child(5){order:3}html[data-ui] .tabs button:nth-child(2){order:4}html[data-ui] .tabs button:nth-child(3){order:5}
+/* floating bar with the big round Enroll button (Option 1's structure) in both modes */
+html[data-ui] .tabs{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:0;border-radius:24px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+html[data-ui] .tabs button{min-height:64px}
+html[data-ui] .tabs .go{font-weight:800}
+html[data-ui] .tabs .go .ti,html[data-ui] .tabs .go[aria-current=true] .ti{width:58px;height:58px;margin-top:-30px;border-radius:50%}
+html[data-ui] .tabs .go .ti svg{width:24px;height:24px}
+html[data-ui] .app{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+/* day colours for the floating bar */
+html[data-ui][data-mode="day"] .tabs{background:rgba(255,255,255,.95);border:1px solid #E7DFD3;box-shadow:0 20px 40px -14px rgba(15,27,51,.35)}
+html[data-ui][data-mode="day"] .tabs .go{color:#0F1B33}
+html[data-ui][data-mode="day"] .tabs .go .ti,html[data-ui][data-mode="day"] .tabs .go[aria-current=true] .ti{background:#0F1B33;color:#E9B949;box-shadow:0 12px 26px -8px rgba(15,27,51,.6),0 0 0 6px #FAF7F2}
+/* night / day switch in the top bar */
+.msw{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:42px;padding:4px 10px 4px 4px;border-radius:99px;font:700 .78rem Figtree,sans-serif}
+.msw .trk{position:relative;width:52px;height:30px;border-radius:99px;transition:background .3s}
+.msw .kb{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;transition:transform .3s cubic-bezier(.2,.9,.3,1.2),background .3s}
+.msw .kb svg{width:15px;height:15px}
+.msw[aria-checked=true] .kb{transform:translateX(22px)}
+html[data-ui][data-mode="night"] .msw{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff}
+html[data-ui][data-mode="night"] .msw .trk{background:#13306B}html[data-ui][data-mode="night"] .msw .kb{background:#FFC23C;color:#0B1630}
+html[data-ui][data-mode="day"] .msw{background:#fff;border:1px solid #E7DFD3;color:#0F1B33}
+html[data-ui][data-mode="day"] .msw .trk{background:#F2ECE2}html[data-ui][data-mode="day"] .msw .kb{background:#E9B949;color:#0F1B33}
+@media(max-width:400px){.msw .lb{display:none}.msw{padding-right:4px}}
+html[data-ui] body,html[data-ui] .bar,html[data-ui] .cc4,html[data-ui] .card,html[data-ui] .tabs,html[data-ui] .hero:not(.fest){transition:background-color .35s,color .35s,border-color .35s}
+/* keep the header tidy on phones: smaller switch and icons */
+html[data-ui] .bar:not(.fest){gap:8px;padding-left:12px;padding-right:12px}
+html[data-ui] .bar-acts{gap:6px;align-items:center}
+html[data-ui] .ibtn{width:38px;height:38px}
+html[data-ui] .ibtn svg{width:18px;height:18px}
+@media(max-width:430px){html[data-ui] .logo{height:30px}html[data-ui] .msw{height:38px;padding:3px}html[data-ui] .msw .trk{width:46px;height:28px}html[data-ui] .msw .kb{width:22px;height:22px}html[data-ui] .msw[aria-checked=true] .kb{transform:translateX(18px)}}
+/* the switch is just the track: no outer pill */
+html[data-ui] .msw{background:none!important;border:0!important;padding:0!important;height:auto}
+html[data-ui][data-mode="night"] .msw .trk{background:#13306B;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+html[data-ui][data-mode="day"] .msw .trk{background:#EFE7DA;box-shadow:inset 0 0 0 1px #E0D5C3}
+
+/* featured course card under the home banner */
+.fcard{all:unset;box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;width:100%;margin-top:14px;padding:20px;border-radius:24px;background:linear-gradient(140deg,#13306B,#0B1E3F);border:1px solid rgba(255,194,60,.4);color:#fff;box-shadow:0 24px 50px -20px rgba(0,0,0,.6)}
+.fcard:after{content:"";position:absolute;right:-40px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,194,60,.3),transparent 65%);pointer-events:none}
+.fcard>b{font:800 1.3rem/1.2 Sora,sans-serif;max-width:280px}
+.fcard>small{color:#C9D4EA;font-size:.88rem}
+.fnew{align-self:flex-start;padding:4px 10px;border-radius:99px;background:#FFC23C;color:#0B1630;font-size:.7rem;font-weight:800;letter-spacing:.08em}
+.frow{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.frow small{display:block;font-size:.72rem;color:#A9B8D6}.frow em{font:800 1.4rem Sora,sans-serif;font-style:normal;color:#FFC23C}
+.fgo{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:14px;background:#FFC23C;color:#0B1630;font-weight:800;font-size:.92rem}
+html[data-ui] #learnTop.on{background:#FFC23C;color:#0B1630;border-color:#FFC23C}
+/* receipts and printouts always print dark text on white */
+@media print{html[data-ui] body{background:#fff!important}html[data-ui] body *{color:#0F1B33!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important;border-color:#C9D3E0!important}}
+/* on a computer the floating bar stays the width of the app */
+@media(min-width:820px){html[data-ui] .tabs{max-width:780px;margin:0 auto}}

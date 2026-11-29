@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1B4F86">
+<meta name="theme-color" content="#06122A">
 <meta name="description" content="Practical data analytics, Excel, SQL, Power BI and office courses in Kolkata. Enquire or enroll online.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -11,7 +11,7 @@
 <title>MARS Training & Solution</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Sora:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--brand:#2A6EB5;--deep:#1B4F86;--accent:#FFC23C;--ink:#0F1B2D;--bg:#F3F6FA;--muted:#5B6B7C;--line:#E1E7EF;--soft:#E8F0FA;--bad:#B3261E;--good:#1E8E3E;--r:18px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -537,12 +537,8 @@ textarea{min-height:90px;resize:vertical}
 .vp .x{position:absolute;top:14px;right:14px;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:1.8rem;cursor:pointer}
 .cc4 .lk a{color:var(--brand);text-decoration:none;min-height:28px;display:inline-flex;align-items:center}
 </style>
-<script>/* Design preview only: app.marstraining.in/?theme=1…10 shows the app in a proposed new design (kept for this tab); ?theme=0 goes back. No effect without it. */
-try { (function () { var q = new URLSearchParams(location.search).get('theme');
-  if (q === '0') sessionStorage.removeItem('mars_theme'); else if (/^([1-9]|10)$/.test(q || '')) sessionStorage.setItem('mars_theme', q);
-  var t = sessionStorage.getItem('mars_theme');
-  if (t) { document.documentElement.dataset.theme = t; var m = null; try { m = localStorage.getItem('mars_mode'); } catch (e) {} document.documentElement.dataset.mode = m === 'day' ? 'day' : 'night'; document.write('<link rel="stylesheet" href="preview/theme-common.css?v=4"><link rel="stylesheet" href="preview/theme-' + t + '.css?v=1"><script src="preview/theme.js?v=4" defer><\/script>'); }
-})(); } catch (e) {}</script>
+<script>/* Day & Night: night unless this phone chose day */ (function () { var m = 'night'; try { if (localStorage.getItem('mars_mode') === 'day') m = 'day'; } catch (e) {} var h = document.documentElement; h.dataset.ui = '1'; h.dataset.mode = m; var t = document.querySelector('meta[name=theme-color]'); if (t) t.content = m === 'day' ? '#FAF7F2' : '#06122A'; })();</script>
+<link rel="stylesheet" href="ui.css?v=1">
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true">
@@ -1990,5 +1986,6 @@ function playDemo(v) {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-play]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const v = demoFor(b.dataset.play); if (v) playDemo(v); }, true);
 </script>
+<script src="ui.js?v=1" defer></script>
 </body>
 </html>
