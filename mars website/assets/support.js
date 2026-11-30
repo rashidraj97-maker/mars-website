@@ -8,7 +8,7 @@
     if (!svc || document.getElementById('promise')) return;
     var css = document.createElement('style');
     css.textContent =
-      '#promise{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 85% -10%,rgba(123,97,255,.35),transparent 60%),radial-gradient(700px 380px at -5% 110%,rgba(90,169,255,.28),transparent 60%),#06122A;color:#fff;padding:96px 0}' +
+      '#promise{position:relative;overflow:hidden;margin:44px 0 0;border-radius:32px;box-shadow:0 40px 80px -40px rgba(6,18,42,.55);background:radial-gradient(900px 420px at 85% -10%,rgba(123,97,255,.35),transparent 60%),radial-gradient(700px 380px at -5% 110%,rgba(90,169,255,.28),transparent 60%),#06122A;color:#fff;padding:64px 56px}' +
       '#promise .pr-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}' +
       '#promise .pr-eye{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;background:rgba(255,194,60,.14);color:#FFC23C;font:800 .78rem/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase}' +
       '#promise h2{color:#fff!important;margin:18px 0 0;font:800 clamp(2rem,4.2vw,3.2rem)/1.08 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em}' +
@@ -40,13 +40,13 @@
       '#promise .pr-tag{display:inline-block;margin-top:8px;padding:5px 10px;border-radius:99px;background:#22C55E;color:#04210F;font:800 .72rem/1 Inter,sans-serif;letter-spacing:.06em}' +
       '#promise .pr-seal{position:absolute;right:-14px;top:-18px;display:grid;place-items:center;width:104px;height:104px;border-radius:50%;background:conic-gradient(#FFC23C,#FF9F1C,#FFC23C);color:#0B1630;text-align:center;font:900 .78rem/1.1 "Plus Jakarta Sans",Inter,sans-serif;box-shadow:0 18px 36px -14px rgba(255,159,28,.7);transform:rotate(10deg)}' +
       '#promise .pr-seal span{display:block;font-size:1.5rem}' +
-      '@media(max-width:980px){#promise .pr-grid{grid-template-columns:1fr;gap:40px}}' +
-      '@media(max-width:620px){#promise{padding:64px 0}#promise .pr-pills{grid-template-columns:1fr}#promise .pr-card{padding:22px}#promise .pr-seal{width:84px;height:84px;right:-6px;top:-22px;font-size:.66rem}#promise .pr-seal span{font-size:1.2rem}#promise .pr-cta a{flex:1 1 100%;justify-content:center}#promise .pr-card h3,#promise .pr-card .sub{padding-right:72px}}';
+      '@media(max-width:980px){#promise{padding:52px 32px}#promise .pr-grid{grid-template-columns:1fr;gap:40px}}' +
+      '@media(max-width:620px){#promise{padding:40px 20px;border-radius:24px}#promise .pr-pills{grid-template-columns:1fr}#promise .pr-card{padding:22px}#promise .pr-seal{width:84px;height:84px;right:-6px;top:-22px;font-size:.66rem}#promise .pr-seal span{font-size:1.2rem}#promise .pr-cta a{flex:1 1 100%;justify-content:center}#promise .pr-card h3,#promise .pr-card .sub{padding-right:72px}}';
     document.head.appendChild(css);
     var ic = function (d) { return '<i><svg viewBox="0 0 24 24">' + d + '</svg></i>'; };
-    var s = document.createElement('section');
+    var s = document.createElement('div');
     s.id = 'promise';
-    s.innerHTML = '<div class="wrap"><div class="pr-grid">' +
+    s.innerHTML = '<div class="pr-grid">' +
       '<div>' +
         '<span class="pr-eye">★ The MARS Promise</span>' +
         '<h2>Your course ends.<br><em>Our support doesn’t.</em></h2>' +
@@ -66,8 +66,8 @@
         '<div class="pr-step done"><span class="pr-dot">3</span><div><b>Complete &amp; get certified</b><small>Exam and MARS certificate.</small></div></div>' +
         '<div class="pr-step go"><span class="pr-dot">4</span><div><b>Apply it at work, with MARS beside you</b><small>Guidance on your real assignments after the course, for as long as reasonably possible.</small><span class="pr-tag">NO EXTRA COST</span></div></div>' +
       '</div>' +
-    '</div></div>';
-    svc.after(s);
+    '</div>';
+    (svc.querySelector('.svc') || svc.querySelector('.wrap')).after(s);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();
