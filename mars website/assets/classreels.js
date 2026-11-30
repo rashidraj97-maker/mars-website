@@ -2,7 +2,7 @@
  * The reels play silently on their own when on screen; a tap opens them full size with sound.
  * Preview first: ?preview=class shows it; LIVE = true shows it to everyone. */
 (function () {
-  var LIVE = false;
+  var LIVE = true;
   if (!LIVE && !/[?&]preview=class\b/.test(location.search)) return;
   var REELS = [
     { v: 'assets/reels/class-xl.mp4', p: 'assets/reels/class-xl.jpg', tag: 'Advanced Excel', sub: 'Classroom + live online', len: '0:31', course: 'Advanced Excel' },
