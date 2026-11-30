@@ -10,8 +10,8 @@
     css.textContent =
       '#promise{position:relative;overflow:hidden;margin:44px 0 0;border-radius:32px;box-shadow:0 40px 80px -40px rgba(6,18,42,.55);background:radial-gradient(900px 420px at 85% -10%,rgba(123,97,255,.35),transparent 60%),radial-gradient(700px 380px at -5% 110%,rgba(90,169,255,.28),transparent 60%),#06122A;color:#fff;padding:64px 56px}' +
       '#promise .pr-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}' +
-      '#promise .pr-eye{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;background:rgba(255,194,60,.14);color:#FFC23C;font:800 .78rem/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase}' +
-      '#promise h2{color:#fff!important;margin:18px 0 0;font:800 clamp(2rem,4.2vw,3.2rem)/1.08 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em}' +
+      '#promise .pr-eye{display:inline-flex;align-items:center;gap:12px;padding:12px 24px;border-radius:99px;background:rgba(255,194,60,.16);border:1px solid rgba(255,194,60,.45);color:#FFC23C;font:800 clamp(1.15rem,2.2vw,1.6rem)/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 12px 30px -16px rgba(255,194,60,.7)}' +
+      '#promise h2{color:#fff!important;margin:22px 0 0;font:800 clamp(2rem,4.2vw,3.2rem)/1.08 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em}' +
       '#promise h2 em{font-style:normal;background:linear-gradient(100deg,#5AA9FF,#7B61FF 55%,#FFC23C);-webkit-background-clip:text;background-clip:text;color:transparent}' +
       '#promise .pr-lead{margin:18px 0 0;font-size:1.08rem;line-height:1.7;color:#C9D6EA;max-width:560px}' +
       '#promise .pr-quote{margin:26px 0 0;padding:16px 20px;border-left:4px solid #FFC23C;border-radius:0 14px 14px 0;background:rgba(255,255,255,.06);font:600 1.02rem/1.55 Inter,sans-serif;color:#fff}' +
