@@ -1,7 +1,7 @@
 /* "The MARS Promise": post-training support section, placed right after Services on the home page.
  * Preview first: ?preview=support shows it; LIVE = true shows it to everyone. */
 (function () {
-  var LIVE = false;
+  var LIVE = true;
   if (!LIVE && !/[?&]preview=support\b/.test(location.search)) return;
   function build() {
     var svc = document.getElementById('services');
