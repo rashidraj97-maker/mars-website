@@ -54,7 +54,7 @@
         '<h2>Step inside a <em>MARS class.</em></h2>' +
         '<p class="ic-lead">See how we actually teach before you enroll: real trainers, real students and hands-on practice on every system, in our Kolkata classroom and live online at the same time.</p>' +
         '<ul><li>Every student works on a laptop, not just watching slides</li><li>Trainer guides each step, live doubt-solving in class</li><li>Join in the classroom or online, in the same batch</li></ul>' +
-        '<div class="ic-cta"><a class="b1" href="courses.html">Explore courses →</a><a class="b2" data-enquire href="#contact">Book a free demo class</a></div>' +
+        '<div class="ic-cta"><a class="b1" href="courses.html">Explore courses →</a></div>' +
       '</div>' +
       '<div class="ic-reels">' + REELS.map(function (r, i) {
         return '<button type="button" class="ic-r" data-i="' + i + '" aria-label="Play ' + r.tag + ' class video with sound">' +
