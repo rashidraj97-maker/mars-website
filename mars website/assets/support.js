@@ -10,7 +10,7 @@
     css.textContent =
       '#promise{position:relative;overflow:hidden;margin:44px 0 0;border-radius:32px;box-shadow:0 40px 80px -40px rgba(6,18,42,.55);background:radial-gradient(900px 420px at 85% -10%,rgba(123,97,255,.35),transparent 60%),radial-gradient(700px 380px at -5% 110%,rgba(90,169,255,.28),transparent 60%),#06122A;color:#fff;padding:64px 56px}' +
       '#promise .pr-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}' +
-      '#promise .pr-eye{display:inline-flex;align-items:center;gap:12px;padding:12px 24px;border-radius:99px;background:rgba(255,194,60,.16);border:1px solid rgba(255,194,60,.45);color:#FFC23C;font:800 clamp(1.15rem,2.2vw,1.6rem)/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 12px 30px -16px rgba(255,194,60,.7)}' +
+      '#promise .pr-eye{display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:99px;background:rgba(255,194,60,.16);border:1px solid rgba(255,194,60,.45);color:#FFC23C;font:800 clamp(.95rem,1.5vw,1.1rem)/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 12px 30px -16px rgba(255,194,60,.7)}' +
       '#promise h2{color:#fff!important;margin:22px 0 0;font:800 clamp(2rem,4.2vw,3.2rem)/1.08 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em}' +
       '#promise h2 em{font-style:normal;background:linear-gradient(100deg,#5AA9FF,#7B61FF 55%,#FFC23C);-webkit-background-clip:text;background-clip:text;color:transparent}' +
       '#promise .pr-lead{margin:18px 0 0;font-size:1.08rem;line-height:1.7;color:#C9D6EA;max-width:560px}' +
@@ -21,6 +21,9 @@
       '#promise .pr-p span{display:block;margin-top:6px;font-size:.88rem;line-height:1.5;color:#AFC0DA}' +
       '#promise .pr-p i{display:grid;place-items:center;width:38px;height:38px;margin-bottom:12px;border-radius:12px;background:linear-gradient(135deg,#5AA9FF,#7B61FF);font-style:normal}' +
       '#promise .pr-p i svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
+      '#promise .pr-help{display:flex;align-items:center;gap:12px;margin:26px 0 0;padding:14px 18px;border-radius:16px;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.35);font-size:.98rem;line-height:1.5;color:#E6EEF9}' +
+      '#promise .pr-help svg{flex:none;width:26px;height:26px;fill:#25D366}' +
+      '#promise .pr-help a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}' +
       '#promise .pr-cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 0}' +
       '#promise .pr-cta a{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 22px;border-radius:14px;font:700 .98rem/1 Inter,sans-serif;text-decoration:none}' +
       '#promise .pr-cta .a1{background:#FFC23C;color:#0B1630;box-shadow:0 14px 30px -14px rgba(255,194,60,.8)}' +
@@ -57,6 +60,7 @@
           '<div class="pr-p">' + ic('<path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.3-4A8 8 0 1 1 21 12z"/>') + '<b>Doubts cleared, anytime</b><span>Reach your trainers after the course by call, WhatsApp or a quick session.</span></div>' +
           '<div class="pr-p">' + ic('<path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>') + '<b>₹0 additional charges</b><span>Included with every MARS course and corporate program.</span></div>' +
         '</div>' +
+        '<p class="pr-help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.6-.8-2.8-2-3.6-3.6-.1-.2 0-.4.1-.5l.7-.9v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2.1 2.5 2.7 5.6 5.4 6.6 1.3.5 2.4.3 3.1-.3.3-.3.6-.7.6-1.1.1-.4 0-.7-.2-.8z"/></svg><span>For any post-training support, <a data-wa href="#contact" target="_blank" rel="noopener">WhatsApp us</a> or write to <a href="mailto:info@marstraining.in">info@marstraining.in</a>.</span></p>' +
         '<div class="pr-cta"><a class="a1" data-enquire href="#contact">Learn with lasting support →</a><a class="a2" data-wa href="#contact" target="_blank" rel="noopener">Ask us on WhatsApp</a></div>' +
       '</div>' +
       '<div class="pr-card"><div class="pr-seal"><div><span>∞</span>SUPPORT<br>AFTER<br>TRAINING</div></div>' +
