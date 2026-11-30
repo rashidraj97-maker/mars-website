@@ -30,7 +30,7 @@
       '#inclass .ic-cta .b2{border:1px solid #CFDAE8;color:#0E1A2B;background:#fff}' +
       '#inclass .ic-reels{display:grid;grid-template-columns:1fr 1fr;gap:22px}' +
       '#inclass .ic-r{position:relative;display:block;width:100%;padding:0;border:0;border-radius:26px;overflow:hidden;background:#06122A;aspect-ratio:9/16;cursor:pointer;box-shadow:0 34px 60px -30px rgba(14,26,43,.55);transition:transform .3s}' +
-      '#inclass .ic-r:nth-child(2){margin-top:44px}' +
+      '#inclass .ic-reels{align-items:start}' +
       '#inclass .ic-r:hover{transform:translateY(-6px)}' +
       '#inclass .ic-r video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}' +
       '#inclass .ic-r .lab{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:16px;background:rgba(6,18,42,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;text-align:left}' +
@@ -43,7 +43,7 @@
       '#icbox video{max-height:88vh;max-width:min(92vw,520px);border-radius:18px;background:#000}' +
       '#icbox button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0E1A2B;font:700 1.4rem/1 Inter,sans-serif;cursor:pointer}' +
       '@media(max-width:980px){#inclass .ic-grid{grid-template-columns:1fr;gap:0}#inclass .ic-txt{display:contents}#inclass .ic-eye{justify-self:start}#inclass .ic-reels{order:4;max-width:620px;margin-top:26px}#inclass ul{order:5}#inclass .ic-cta{order:6}}' +
-      '@media(max-width:620px){#inclass{padding:60px 0}#inclass .ic-reels{gap:12px}#inclass .ic-r{border-radius:20px}#inclass .ic-r:nth-child(2){margin-top:28px}#inclass .lab{left:8px!important;right:8px!important;bottom:8px!important;padding:8px 9px!important}#inclass .lab b{font-size:.82rem}#inclass .lab small{display:none}#inclass .lab span.pl{width:32px;height:32px}#inclass .ic-r .len{display:none}#inclass .ic-r .snd{font-size:.66rem;padding:4px 7px}#inclass .ic-cta a{flex:1 1 100%;justify-content:center}}';
+      '@media(max-width:620px){#inclass{padding:60px 0}#inclass .ic-reels{gap:12px}#inclass .ic-r{border-radius:20px}#inclass .lab{left:8px!important;right:8px!important;bottom:8px!important;padding:8px 9px!important}#inclass .lab b{font-size:.82rem}#inclass .lab small{display:none}#inclass .lab span.pl{width:32px;height:32px}#inclass .ic-r .len{display:none}#inclass .ic-r .snd{font-size:.66rem;padding:4px 7px}#inclass .ic-cta a{flex:1 1 100%;justify-content:center}}';
     document.head.appendChild(css);
     var PLAY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg>';
     var s = document.createElement('section');
