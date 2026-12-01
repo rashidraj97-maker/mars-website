@@ -183,7 +183,7 @@
 
   /* ---------- built-in answers (used when the AI is busy or its free daily limit is used up) ---------- */
   const ALIAS = [['business analytics with gen ai', 'Business Analytics with Gen AI'], ['business analytics', 'Business Analytics'], ['data analytics with ai', 'Data Analytics with AI'], ['data analytics', 'Data Analytics'],
-    ['data analyst', 'Data Analytics'], ['mis with gen ai', 'MIS with Gen AI'], ['mis', 'MIS Specialist'], ['advanced excel with ai', 'Advanced Excel with AI'], ['excel with ai', 'Advanced Excel with AI'], ['advanced excel', 'Advanced Excel'],
+    ['data analyst', 'Data Analytics'], ['advanced mis specialist with gen ai', 'Advanced MIS Specialist with Gen AI'], ['advanced mis specialist', 'Advanced MIS Specialist'], ['mis specialist with gen ai', 'MIS Specialist with Gen AI'], ['mis with gen ai', 'MIS Specialist with Gen AI'], ['mis', 'MIS Specialist'], ['advanced excel with ai', 'Advanced Excel with AI'], ['excel with ai', 'Advanced Excel with AI'], ['advanced excel', 'Advanced Excel'],
     ['advance excel', 'Advanced Excel'], ['basic excel', 'Basic Excel'], ['excel', 'Advanced Excel'], ['power bi', 'Power BI'], ['powerbi', 'Power BI'], ['sql', 'SQL'], ['python', 'Python with AI'], ['gen ai', 'Gen AI'],
     ['genai', 'Gen AI'], ['chatgpt', 'Gen AI'], ['claude', 'Claude AI'], ['machine learning', 'Machine Learning (ML)'], ['ms office', 'MS Office'], ['word', 'MS Word'], ['powerpoint', 'MS PowerPoint'], ['ppt', 'MS PowerPoint'],
     ['outlook', 'MS Outlook'], ['vba', 'VBA/Macros'], ['macro', 'VBA/Macros'], ['tableau', 'Tableau'], ['looker', 'Google sheets With Looker Studio'], ['app script', 'Google Sheets with App script (AUTOMATION)'],

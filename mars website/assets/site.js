@@ -32,7 +32,7 @@ const COURSES = [
   ["Data & Analytics", "MIS Specialist", "A 6-month MIS program: Advanced Excel, VBA automation and Power BI to build automated MIS reports and dashboards.", "", "6 months (60–70 hours)"],
   ["Data & Analytics", "Advanced MIS Specialist", "A complete MIS career program in four modules: Advanced Excel, Power BI, Excel VBA and SQL. Build automated MIS reports and interactive dashboards, and pull data straight from databases.", "", "8 months (96 hours)"],
   ["Data & Analytics", "Advanced MIS Specialist with Gen AI", "A complete MIS career program in five parts: Advanced Excel, Power BI, Excel VBA, SQL with AI and Gen AI with MS Office. Build automated MIS reports and dashboards, pull data from databases, and use AI to work faster in Excel, PowerPoint and Word.", "New", "9 months (106 hours)"],
-  ["Data & Analytics", "MIS with Gen AI", "The MIS Specialist program with Generative AI: Excel, VBA and Power BI reports built faster with AI tools (7 months).", "", "7 months (60–80 hours)"],
+  ["Data & Analytics", "MIS Specialist with Gen AI", "The MIS Specialist program with Generative AI: Excel, VBA and Power BI reports built faster with AI tools (7 months).", "", "7 months (60–80 hours)"],
   ["Data & Analytics", "MIS Reporting & Dashboards", "Build professional MIS reports and interactive dashboards with Advanced Excel and Power BI, the two tools every MIS role uses.", "", "4.5 months (52 hours)"],
   ["Automation & Google", "VBA/Macros", "Automate Excel with VBA: macros, procedures, loops, user forms, ribbon tabs and your own add-ins.", "", "2.5 months (24 hours)"],
   ["Automation & Google", "Google Sheet", "Google Sheets from basics to advanced: formulas, lookups, QUERY, pivot tables, charts and collaboration.", "", "2.5 months (20–25 hours)"],
@@ -102,7 +102,7 @@ const DA = ['Advanced Excel', 'Excel VBA', 'Power BI', 'SQL', 'Python'], MIS = [
 const MODULES = {
   'data analytics': DA, 'data analytics with ai': DA.concat('Generative AI'),
   'business analytics': DA.concat('Machine Learning'), 'business analytics with gen ai': DA.concat('Machine Learning', 'Generative AI'),
-  'mis specialist': MIS, 'mis with gen ai': MIS.concat('Generative AI'),
+  'mis specialist': MIS, 'mis specialist with gen ai': MIS.concat('Generative AI'), 'mis with gen ai': MIS.concat('Generative AI'),
   'ms office': ['MS Word', 'MS PowerPoint', 'MS Excel'],
   'ms office with gen ai': ['MS Excel', 'MS PowerPoint', 'MS Word', 'Generative AI'],
   'complete ms office': ['MS Excel', 'MS PowerPoint', 'MS Word', 'MS Outlook'],
@@ -349,11 +349,15 @@ function home() {
 }
 
 /* Course outline PDFs come from the Courses tab (Outline PDF column) through the Apps Script API */
-const OUTLINE_ALIAS = { 'advanced excel for data analysis': 'advanced excel', 'sql for data analytics': 'sql', 'google sheets with automation': 'google sheets with app script automation',
+const OUTLINE_ALIAS = { 'mis specialist with gen ai': 'mis with gen ai', 'advanced excel for data analysis': 'advanced excel', 'sql for data analytics': 'sql', 'google sheets with automation': 'google sheets with app script automation',
   'mis excel dashboard': 'mis specialist', 'ms office 365': 'ms office', 'ms excel': 'advanced excel', 'mis': 'mis specialist',
   'google app script': 'google sheets with app script automation', 'sap sd sales and distribution': 'sap sd user level',
   'basic intermediate computer': 'basics of computer', 'libre office': 'libre office calc excel', 'open office': 'open office calc excel' };
 const normT = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+/* Renamed courses: old name -> new name. Old Share links (/course/<old-slug>) still open the course. */
+const RENAMED = { 'mis with gen ai': 'MIS Specialist with Gen AI' };
+const renameT = t => RENAMED[normT(t)] || t;
+const SLUG_ALIAS = { 'mis-with-gen-ai': 'mis-specialist-with-gen-ai' };
 /* Course duration as typed in the Courses sheet, tidied for display: "1 Month(10 hours)" -> "1 month (10 hours)", "18 -20" -> "18–20", "60hours" -> "60 hours" */
 const tidyDur = s => String(s || '').trim().replace(/\bMonths?\b/g, m => m.toLowerCase()).replace(/(\d)\s*[-–]\s*(\d)/g, '$1–$2').replace(/(\d)\s*(?:hours?|hrs?)\b\.?/gi, (m, d) => d + ' hours').replace(/\s*\(\s*/g, ' (').replace(/\s*\)/g, ')').replace(/\s{2,}/g, ' ');
 let OUTLINES = {};
@@ -387,7 +391,7 @@ function coursesPage() {
   }
   draw();
   const want = (location.pathname.match(/\/course\/([a-z0-9-]+)/i) || [])[1] || params.get('course');
-  if (want) { const w = String(want).toLowerCase(), c = COURSES.find(x => slugOf(x.title) === w) || COURSES.find(x => slugOf(x.title).startsWith(w + '-')); if (c) showCourse(c); }
+  if (want) { const w0 = String(want).toLowerCase(), w = SLUG_ALIAS[w0] || w0, c = COURSES.find(x => slugOf(x.title) === w) || COURSES.find(x => slugOf(x.title).startsWith(w + '-')); if (c) showCourse(c); }
   loadOutlines().then(draw);
   loadDemos().then(l => { if (l.length) draw(); });
   loadCatalog().then(ok => { if (ok) draw(); });
@@ -400,6 +404,8 @@ const SHEET_ORDER = true;   // course cards follow the Order column of the Cours
 function loadCatalog() {
   if (!/^https:\/\/script\.google\.com\//.test(SITE.api)) return Promise.resolve(false);
   const use = d => {
+    (d.courses || []).forEach(c => { c.Title = renameT(c.Title); }); (d.batches || []).forEach(b => { b.course = renameT(b.course); });
+    if (d.emi) d.emi = Object.fromEntries(Object.entries(d.emi).map(([k, v]) => [renameT(k), v]));
     CAT = {}; const inr = n => Number(n) || 0; let added = 0;
     (d.courses || []).forEach(c => {
       const t = String(c.Title || '').trim(); if (!t) return;
@@ -434,7 +440,7 @@ const niceDate = s => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(String(s || '')
 function coverOf(title) {
   const t = title.toLowerCase(), has = (...w) => w.some(x => t.includes(x));
   const grid = (bg, ic, fx) => ({ bg, kind: 'grid', ic, fx });
-  if (has('mis specialist with gen ai')) return { bg: '#071A3D', kind: 'misai' };
+  if (has('advanced mis specialist with gen ai')) return { bg: '#071A3D', kind: 'misai' };
   if (has('ms office')) return { bg: '#1E3A8A', kind: 'trio', l: [['W', '#2B579A'], ['P', '#C43E1C'], ['X', '#107C41']] };
   if (has('libre office', 'open office')) { const k = has('calc') ? grid('#1F7A4D', 'C', '=SUMIFS(…)') : has('writer') ? { bg: '#1E4E9A', kind: 'doc', ic: 'W' } : { bg: '#B4471F', kind: 'slide', ic: 'P' }; return k; }
   if (has('vba', 'macro')) return { bg: '#0F5132', kind: 'code', ic: 'VBA', code: ['Sub MonthlyReport()', '  For Each ws In Sheets', '    ws.Calculate', 'End Sub'] };
@@ -475,7 +481,7 @@ const PHOTOS = [
   [['sql'], '1580106815433-a5b1d1d53d85'], [['ms access'], '1544383835-bda2bc66a55d'], [['power bi'], '1551288049-bebda4e38f71'], [['tableau'], '1666875753105-c63a6f3bdc86'],
   [['data analytics with ai'], '1757466762489-52fea38071ad'], [['data analytics'], '1758873268745-dd2cf0d677b5'],
   [['business analytics with gen ai'], '1765816589173-d87bf0c38e71'], [['business analytics'], '1758873269181-270f5b7fc6aa'],
-  [['mis with gen ai'], '1770347658796-e871e53836d6'], [['mis specialist'], '1628348068343-c6a848d2b6dd'],
+  [['mis specialist with gen ai', 'mis with gen ai'], '1770347658796-e871e53836d6'], [['mis specialist'], '1628348068343-c6a848d2b6dd'],
   [['power query'], '1526628953301-3e589a6a8b74'], [['power pivot'], '1669399213378-2853e748f217'], [['vba', 'macro'], '1605379399642-870262d3d051'],
   [['power apps'], '1551650975-87deedd944c3'], [['powerautomate', 'power automate'], '1646617747563-4f080bddf282'],
   [['python'], '1587620962725-abab7fe55159'], [['machine learning'], '1677442135703-1787eea5ce01'], [['web app'], '1547658719-da2b51169166'],
@@ -574,7 +580,7 @@ const LINES_LIST = [   // [course title, marketing line shown on mouse-over]
   ['MIS Specialist', 'Be the person every manager depends on for reports'],
   ['Advanced MIS Specialist', 'Reports, dashboards, automation: become indispensable'],
   ['Advanced MIS Specialist with Gen AI', 'The complete MIS toolkit, now with AI on your side'],
-  ['MIS with Gen AI', 'MIS reports in minutes, not days, with AI'],
+  ['MIS Specialist with Gen AI', 'MIS reports in minutes, not days, with AI'],
   ['MIS Reporting & Dashboards', 'Dashboards that get you noticed in every meeting'],
   ['VBA/Macros', 'Hours of Excel work, done with one click'],
   ['Google Sheet', 'Work together, anywhere, in real time'],
@@ -630,7 +636,7 @@ const JOBS_LIST = [   // [course title, approx. open jobs, skill searched]
   ['Basics of Computer', '30,000+', 'computer'], ['Basic Excel', '28,000+', 'MS Excel'], ['Advanced Excel', '10,000+', 'Advanced Excel'],
   ['Advanced Excel with AI', '10,000+', 'Advanced Excel'], ['Advanced Excel & Gen Ai', '10,000+', 'Advanced Excel'], ['Advanced Excel for HR Professionals', '200+', 'HR MIS'],
   ['Gen AI (ChatGPT, Gemini & Copilot)', '2,000+', 'Gen AI'], ['Claude AI', '2,000+', 'Gen AI'],
-  ['MIS Specialist', '6,000+', 'MIS'], ['Advanced MIS Specialist', '6,000+', 'MIS'], ['Advanced MIS Specialist with Gen AI', '6,000+', 'MIS'], ['MIS with Gen AI', '6,000+', 'MIS'], ['MIS Reporting & Dashboards', '6,000+', 'MIS'],
+  ['MIS Specialist', '6,000+', 'MIS'], ['Advanced MIS Specialist', '6,000+', 'MIS'], ['Advanced MIS Specialist with Gen AI', '6,000+', 'MIS'], ['MIS Specialist with Gen AI', '6,000+', 'MIS'], ['MIS Reporting & Dashboards', '6,000+', 'MIS'],
   ['VBA/Macros', '700+', 'Excel VBA'], ['Google Sheet', '4,000+', 'Google Sheets'], ['Google sheet with Google Form', '4,000+', 'Google Sheets'],
   ['Google Sheets with App script (AUTOMATION)', '4,000+', 'Google Sheets & Apps Script'], ['Google sheets With Looker Studio', '800+', 'Looker Studio'],
   ['Power Query', '1,000+', 'Power Query'], ['Power Pivot', '1,000+', 'Power Query & Power Pivot'], ['Power BI', '6,000+', 'Power BI'], ['Tableau', '3,000+', 'Tableau'],

@@ -15,7 +15,7 @@ const CACHE_SECS = 600, MAX_MSGS = 8, MAX_LEN = 600, RATE_PER_10MIN = 40;
 // Programmes made of modules (same list as the website's "Modules" window)
 const DA = ['Advanced Excel', 'Excel VBA', 'Power BI', 'SQL', 'Python'], MIS = ['Advanced Excel', 'Excel VBA', 'Power BI'];
 const MODULES = { 'data analytics': DA, 'data analytics with ai': DA.concat('Generative AI'), 'business analytics': DA.concat('Machine Learning'),
-  'business analytics with gen ai': DA.concat('Machine Learning', 'Generative AI'), 'mis specialist': MIS, 'mis with gen ai': MIS.concat('Generative AI'),
+  'business analytics with gen ai': DA.concat('Machine Learning', 'Generative AI'), 'mis specialist': MIS, 'mis specialist with gen ai': MIS.concat('Generative AI'), 'mis with gen ai': MIS.concat('Generative AI'),
   'ms office': ['MS Word', 'MS PowerPoint', 'MS Excel'], 'ms office with gen ai': ['MS Excel', 'MS PowerPoint', 'MS Word', 'Generative AI'], 'complete ms office': ['MS Excel', 'MS PowerPoint', 'MS Word', 'MS Outlook'], 'advanced excel with ai': ['Advanced Excel', 'Generative AI'] };
 const normT = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 /* Course duration as typed in the Courses sheet, tidied for display: "1 Month(10 hours)" -> "1 month (10 hours)", "18 -20" -> "18–20", "60hours" -> "60 hours" */
@@ -183,6 +183,8 @@ async function chat(req, env, ctx) {
  * Sent by the website's Share button. Serves the Courses page (which then opens that course's details window)
  * with the link preview (title, fee, duration) WhatsApp and email apps show for that course. */
 const slugOf = t => normT(t).replace(/ /g, '-');
+/* Renamed courses: old and new links both open the course */
+const SLUG_ALIAS = { 'mis-with-gen-ai': 'mis-specialist-with-gen-ai', 'mis-specialist-with-gen-ai': 'mis-with-gen-ai' };
 const attr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 async function coursePage(req, env, ctx, slug) {
   const origin = new URL(req.url).origin;
@@ -190,7 +192,7 @@ async function coursePage(req, env, ctx, slug) {
   if (page.status >= 300 && page.status < 400 && page.headers.get('Location')) page = await env.ASSETS.fetch(new Request(new URL(page.headers.get('Location'), origin)));
   let html = await page.text();
   let c = null, b = null;
-  try { const d = await catalog(ctx); c = d.courses.find(x => slugOf(x.t) === slug) || d.courses.find(x => slugOf(x.t).startsWith(slug + '-')) || null; if (c) b = d.batches.find(x => normT(x.course) === normT(c.t)) || null; } catch (e) { /* preview falls back to the general one */ }
+  try { const d = await catalog(ctx); c = d.courses.find(x => slugOf(x.t) === slug) || d.courses.find(x => slugOf(x.t) === SLUG_ALIAS[slug]) || d.courses.find(x => slugOf(x.t).startsWith(slug + '-')) || null; if (c) b = d.batches.find(x => normT(x.course) === normT(c.t)) || null; } catch (e) { /* preview falls back to the general one */ }
   const name = c ? c.t : slug.split('-').map(w => w ? w[0].toUpperCase() + w.slice(1) : '').join(' ');
   const fee = c && c.fee ? (c.price < c.fee ? `${inr(c.price)} (offer, regular ${inr(c.fee)})` : inr(c.fee)) : '';
   const desc = [fee && 'Fee ' + fee, c && c.dur, b && 'Next batch ' + niceDay(b.start), 'Live online or classroom in Kolkata', 'Certificate'].filter(Boolean).join(' · ')
