@@ -19,6 +19,21 @@
 <script src="assets/classreels.js?v=4"></script>
 <link rel="stylesheet" href="assets/hero-reports.css">
 <script>document.documentElement.classList.add('js')</script>
+<style>
+/* Corporate Training: Mumbai & Pune offline-training highlight */
+.cityhl{position:relative;z-index:1;display:flex;gap:16px;align-items:center;margin-top:22px;padding:16px 18px;border-radius:18px;background:linear-gradient(120deg,rgba(255,194,60,.18),rgba(255,194,60,.04) 70%);border:1px solid rgba(255,194,60,.4)}
+.cityhl-ic{flex:none;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#FFC23C,#F59E0B);color:#0B1B33;box-shadow:0 8px 20px rgba(245,158,11,.35)}
+.cityhl-ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cityhl-tag{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;color:#FFC23C}
+.cityhl-tag i{width:8px;height:8px;border-radius:50%;background:#34D399;animation:cityPulse 2s infinite}
+.cityhl strong{display:block;font:800 1.3rem/1.2 "Plus Jakarta Sans",sans-serif;color:#fff;margin-top:3px;letter-spacing:-.01em}
+.cityhl strong em{font-style:normal;color:#FFC23C}
+.bx .cityhl p{margin:4px 0 0;font-size:.93rem;color:#C9D6EA}
+@keyframes cityPulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.65)}70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+@media(prefers-reduced-motion:reduce){.cityhl-tag i{animation:none}}
+@media(max-width:600px){.cityhl{gap:12px;padding:14px}.cityhl-ic{width:44px;height:44px;border-radius:13px}.cityhl-ic svg{width:22px;height:22px}.cityhl strong{font-size:1.12rem}}
+.cityhl .nw{white-space:nowrap}
+</style>
 </head>
 <body data-page="home" id="top">
 
@@ -120,6 +135,10 @@
         <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg></span>
         <h3>Corporate Training</h3>
         <p>On-site or online programmes for departments and leadership, shaped by a skills check before we start.</p>
+        <div class="cityhl">
+          <span class="cityhl-ic"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <div><span class="cityhl-tag"><i></i>Offline corporate training</span><strong>Now in <span class="nw"><em>Mumbai</em> &amp; <em>Pune</em>!</span></strong><p>Our trainers come to your office for in-person batches.</p></div>
+        </div>
         <ul><li>Analysis before Training</li><li>Case studies from your own work</li><li>Flexible hours for corporate batches</li><li>Train-the-trainer programmes</li><li>On-site, online or at partner venues across India</li><li>Overseas Training for international teams</li></ul>
         <div class="bacts"><a class="btn acc" href="corporate-enquiry.html" target="_blank" rel="noopener">Enquire for corporate Training</a><a class="btn glass" data-wa href="#contact" target="_blank" rel="noopener">WhatsApp us</a></div>
       </article>
