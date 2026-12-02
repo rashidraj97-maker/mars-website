@@ -212,7 +212,7 @@ async function coursePage(req, env, ctx, slug) {
  * at most 8 times a day per search. Keys are Cloudflare secrets (Settings > Variables and Secrets of the mars-website worker):
  *   ADZUNA_APP_ID + ADZUNA_APP_KEY   (developer.adzuna.com)
  *   JOOBLE_KEY                       (jooble.org/api/about)
- *   CAREERJET_AFFID                  (careerjet.co.in/partners)
+ *   CAREERJET_KEY                    (Careerjet Publisher account > API key)
  * A source without a key is skipped; with no keys at all the answer says so (the page then shows sample cards). */
 const JOB_CATS = {
   mis: ['MIS executive', 'MIS analyst', 'MIS'],
@@ -262,18 +262,22 @@ async function jooble(env, q, loc) {
   throw new Error('jooble: ' + tried.join(', '));
 }
 async function careerjet(env, q, loc, ip, ua) {
-  if (!env.CAREERJET_AFFID) return null;
-  const u = new URL('http://public.api.careerjet.net/search');
-  Object.entries({ locale_code: 'en_IN', keywords: q, location: loc === 'kolkata' ? 'Kolkata' : 'India', affid: env.CAREERJET_AFFID, user_ip: ip || '1.1.1.1', user_agent: ua || 'Mozilla/5.0', sort: 'date', pagesize: 20 }).forEach(([k, v]) => u.searchParams.set(k, v));
-  const r = await fetch(u); if (!r.ok) throw new Error('careerjet ' + r.status);
-  return ((await r.json()).jobs || []).map(j => ({ title: jtext(j.title), company: jtext(j.company), location: jtext(j.locations), posted: jday(j.date), link: j.url,
+  // Careerjet v4: API key from the Publisher account, sent as Basic auth (key + ":")
+  const key = env.CAREERJET_KEY || env.CAREERJET_AFFID;
+  if (!key) return null;
+  const u = new URL('https://search.api.careerjet.net/v4/query');
+  Object.entries({ locale_code: 'en_IN', keywords: q, location: loc === 'kolkata' ? 'Kolkata' : 'India', user_ip: ip || '1.1.1.1', user_agent: ua || 'Mozilla/5.0', sort: 'date', pagesize: 20, page_size: 20 }).forEach(([k, v]) => u.searchParams.set(k, v));
+  const r = await fetch(u, { headers: { Authorization: 'Basic ' + btoa(key + ':'), Accept: 'application/json' } });
+  if (!r.ok) throw new Error('careerjet ' + r.status);
+  const d = await r.json().catch(() => ({}));
+  return (d.jobs || d.results || []).map(j => ({ title: jtext(j.title), company: jtext(j.company), location: jtext(j.locations || j.location), posted: jday(j.date || j.posted_at), link: j.url || j.link,
     exp: jexp(j.title + ' ' + j.description), salary: jtext(j.salary), src: 'Careerjet' }));
 }
 async function jobs(req, env, ctx, url) {
   const cat = JOB_CATS[url.searchParams.get('cat')] ? url.searchParams.get('cat') : 'mis', loc = url.searchParams.get('loc') === 'india' ? 'india' : 'kolkata';
   const key = new Request(`https://marstraining.in/__jobs/v6/${cat}/${loc}`);
   const hit = await caches.default.match(key); if (hit) return json(await hit.json(), 200, { 'Cache-Control': 'public, max-age=300' });
-  if (!env.ADZUNA_APP_ID && !env.JOOBLE_KEY && !env.CAREERJET_AFFID) return json({ ok: true, sample: true, cat, loc, jobs: [] });
+  if (!env.ADZUNA_APP_ID && !env.JOOBLE_KEY && !env.CAREERJET_KEY && !env.CAREERJET_AFFID) return json({ ok: true, sample: true, cat, loc, jobs: [] });
   const ip = req.headers.get('CF-Connecting-IP'), ua = req.headers.get('User-Agent');
   const calls = []; JOB_CATS[cat].forEach(q => calls.push(adzuna(env, q, loc), jooble(env, q, loc), careerjet(env, q, loc, ip, ua)));
   const got = await Promise.allSettled(calls), seen = new Set(), list = [], cut = new Date(Date.now() - JOB_DAYS * 864e5).toISOString().slice(0, 10);
