@@ -1,7 +1,11 @@
 /* MARS app design: Day & Night switch and the featured-course card on the home page.
  * The mode (night by default) is set in <head> before the page paints; this adds the switch and keeps it remembered. */
 (function () {
-  const H = document.documentElement, $ = s => document.querySelector(s);
+  const H = document.documentElement;
+  /* banner glow: GLOW = '' (none) or '1'..'4'; ?glow=N previews an option */
+  const GLOW = '', gq = (location.search.match(/[?&]glow=(\d)/) || [])[1];
+  if (gq || GLOW) H.dataset.glow = gq || GLOW;
+  const _H = H, $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   /* ---------- Night / Day switch in the top bar ---------- */
