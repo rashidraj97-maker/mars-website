@@ -245,6 +245,9 @@ const jexp = t => { const s = String(t || ''); let m = s.match(/(\d{1,2})\s*(?:-
   m = s.match(/(\d{1,2})\s*\+\s*(?:yrs?|years?)/i) || s.match(/(?:minimum|min\.?|at least)\s*(\d{1,2})\s*(?:yrs?|years?)/i); if (m) return `${m[1]}+ yrs`;
   return /\bfreshers?\b/i.test(s) ? 'Fresher' : ''; };
 const jday = v => { const d = new Date(v); return isNaN(d) ? '' : d.toISOString().slice(0, 10); };
+// job sites spell Kolkata many ways (Kolkatta, Kolkota, Calcutta...): always show "Kolkata", and drop repeated parts ("Kolkata, Kolkata")
+const kolfix = s => String(s || '').replace(/\b(?:kolk?att?a|kolkota)\b/gi, 'Kolkata');
+const jplace = s => { const seen = new Set(); return kolfix(s).replace(/\bcalcutta\b/gi, 'Kolkata').split(/\s*,\s*/).filter(p => p && !seen.has(p.toLowerCase()) && seen.add(p.toLowerCase())).join(', '); };
 async function adzuna(env, q, loc) {
   if (!env.ADZUNA_APP_ID || !env.ADZUNA_APP_KEY) return null;
   const u = new URL('https://api.adzuna.com/v1/api/jobs/in/search/1');
@@ -287,7 +290,7 @@ async function careerjet(env, q, loc, ip, ua) {
 }
 async function jobs(req, env, ctx, url) {
   const cat = JOB_CATS[url.searchParams.get('cat')] ? url.searchParams.get('cat') : 'mis', loc = url.searchParams.get('loc') === 'india' ? 'india' : 'kolkata';
-  const key = new Request(`https://marstraining.in/__jobs/v9/${cat}/${loc}`);
+  const key = new Request(`https://marstraining.in/__jobs/v10/${cat}/${loc}`);
   const hit = await caches.default.match(key); if (hit) return json(await hit.json(), 200, { 'Cache-Control': 'public, max-age=300' });
   if (!env.ADZUNA_APP_ID && !env.JOOBLE_KEY && !env.CAREERJET_KEY && !env.CAREERJET_AFFID) return json({ ok: true, sample: true, cat, loc, jobs: [] });
   const ip = req.headers.get('CF-Connecting-IP'), ua = req.headers.get('User-Agent');
@@ -301,6 +304,7 @@ async function jobs(req, env, ctx, url) {
     if (JOB_FIT[cat] && !JOB_FIT[cat].test(j.title)) return;
     if (/page not found|^n\/?a$|^null$|^undefined$/i.test(j.company || '')) j.company = '';
     if (loc === 'kolkata' && !(KOL.test(j.location || '') || /remote/i.test(j.location || ''))) return;
+    j.location = jplace(j.location); j.title = kolfix(j.title);
     const k = normT(j.title) + '|' + normT(j.company) + '|' + normT(j.location).split(' ')[0]; if (seen.has(k)) return; seen.add(k); list.push(j); }); });
   list.sort((a, b) => (b.posted || '').localeCompare(a.posted || ''));
   const why = got.filter(g => g.status === 'rejected').map(g => String(g.reason && g.reason.message || g.reason).slice(0, 80));
