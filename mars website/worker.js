@@ -330,7 +330,10 @@ async function jobs(req, env, ctx, url) {
   list.sort((a, b) => (b.posted || '').localeCompare(a.posted || ''));
   const why = got.filter(g => g.status === 'rejected').map(g => String(g.reason && g.reason.message || g.reason).slice(0, 80));
   if (why.some(w => /^jooble: .* 429/.test(w))) save(rest('jooble'), { at: Date.now() }, 1800);   // rest 30 minutes
-  if (why.some(w => /^careerjet (40[13]|52\d)/.test(w))) save(rest('careerjet-relay2'), { at: Date.now() }, 6 * 3600);   // wrong key or blocked: rest 6 hours
+  // Careerjet only accepts requests from server IPs listed in the Publisher account ("Unauthorized access from IP"); Cloudflare and
+  // Google have no fixed IP, so after that answer it rests a day; a wrong key or a block rests 6 hours
+  if (why.some(w => /^careerjet 403 .*Unauthorized access from IP/i.test(w))) save(rest('careerjet-relay2'), { at: Date.now() }, 24 * 3600);
+  else if (why.some(w => /^careerjet (40[13]|52\d)/.test(w))) save(rest('careerjet-relay2'), { at: Date.now() }, 6 * 3600);
   if (jRest) why.push('jooble: resting after 429'); if (cRest) why.push('careerjet: resting after an error (wrong key or blocked)');
   const answered = src => !src || !why.some(w => w.toLowerCase().startsWith(String(src).toLowerCase()));   // true when that source answered this time
   const out = { ok: true, cat, loc, at: new Date().toISOString(), jobs: list.slice(0, 40) };
