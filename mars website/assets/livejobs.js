@@ -1,8 +1,8 @@
 /* Jobs page: "Live job alerts", the latest openings from Adzuna, Jooble and Careerjet (through /api/jobs, refreshed every 3 hours).
  * Placed right after MARS's own openings. Preview first: ?preview=jobs shows it; LIVE = true shows it to everyone. */
 (function () {
-  var LIVE = false;
-  if (!LIVE && !/[?&]preview=jobs\b/.test(location.search)) return;
+  var LIVE = true, PV = /[?&]preview=jobs\b/.test(location.search);
+  if (!LIVE && !PV) return;
   var CATS = [
     ['mis', 'MIS Executive / Analyst', 'MIS Specialist'], ['data', 'Data Analytics', 'Data Analytics'], ['excel', 'Advanced Excel / Power BI', 'Power BI'],
     ['sql', 'SQL / Database', 'SQL'], ['sap', 'SAP (FICO, MM, SD)', 'SAP'], ['ai', 'AI / Generative AI', 'Gen AI'],
@@ -90,6 +90,8 @@
       grid.innerHTML = '<div class="lj-empty">Fetching the latest openings…</div>'; msg.innerHTML = ''; cnt.textContent = '';
       var done = function (d) {
         memo[k] = d;
+        if (d.sample && !PV) { s.hidden = true; return; }   // no job-site keys yet: visitors never see sample cards
+        s.hidden = false;
         if (d.sample) { all = sample(cat).filter(function (j) { return loc === 'india' || /kolkata|howrah/i.test(j.location); }); if (!all.length) all = sample(cat);
           msg.innerHTML = '<p class="lj-note"><b>Preview with sample cards.</b> Real openings appear here automatically once the Adzuna, Jooble and Careerjet keys are added.</p>'; }
         else all = d.jobs || [];
