@@ -126,7 +126,7 @@
     </div>
   </div></div>
   <div class="plc-tick" aria-hidden="true"><div>${ticker.join('')}${ticker.join('')}</div></div>
-  <div class="wrap" style="position:relative;z-index:2;text-align:center;margin-top:26px"><p style="margin:0;color:rgba(255,255,255,.75)"><b style="color:#fff">${esc(p.name)}</b> · ${esc(p.note)}</p></div>
+  <div class="wrap" style="position:relative;z-index:2;text-align:center;margin-top:26px"><p style="margin:0;color:rgba(255,255,255,.75)"><b style="color:#fff">${esc(p.name)}</b> and many more · placed by MARS after completing their training.</p></div>
 </section>`;
 
   // video: plays silently when on screen; tap for sound
