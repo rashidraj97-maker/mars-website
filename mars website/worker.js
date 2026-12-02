@@ -295,14 +295,14 @@ async function careerjet(env, q, loc, ip, ua) {
     .catch(e => ({ ok: false, status: 'relay unreachable' }));
   if (!r.ok) throw new Error('careerjet relay ' + r.status);
   const w = await r.json().catch(() => ({}));
-  if (!w.ok) throw new Error('careerjet ' + (w.status || w.error || 'no answer'));
+  if (!w.ok) throw new Error('careerjet ' + (w.status || w.error || 'no answer') + ' ' + String(w.body || '').replace(/\s+/g, ' ').slice(0, 140));   // Careerjet's own reason (never contains the key)
   let d = {}; try { d = JSON.parse(w.body || '{}'); } catch (e) {}
   return (d.jobs || d.results || []).map(j => ({ title: jtext(j.title), company: jtext(j.company), location: jtext(j.locations || j.location), posted: jday(j.date || j.posted_at), link: j.url || j.link,
     exp: jexp(j.title + ' ' + j.description), salary: jtext(j.salary), src: 'Careerjet' }));
 }
 async function jobs(req, env, ctx, url) {
   const cat = JOB_CATS[url.searchParams.get('cat')] ? url.searchParams.get('cat') : 'mis', loc = url.searchParams.get('loc') === 'india' ? 'india' : 'kolkata';
-  const key = new Request(`https://marstraining.in/__jobs/v11/${cat}/${loc}`);
+  const key = new Request(`https://marstraining.in/__jobs/v12/${cat}/${loc}`);
   // the last list that had jobs is also kept for 3 days, so a skill never shows empty when a job site refuses for a while
   const keep = new Request(`https://marstraining.in/__jobs/keep/${cat}/${loc}`), old9 = new Request(`https://marstraining.in/__jobs/v9/${cat}/${loc}`);
   const fix = d => { (d.jobs || []).forEach(j => { j.location = jplace(j.location); j.title = kolfix(j.title); }); return d; };
@@ -312,7 +312,7 @@ async function jobs(req, env, ctx, url) {
   const ip = req.headers.get('CF-Connecting-IP'), ua = req.headers.get('User-Agent');
   // a source that just refused (Jooble 429) or cannot be reached (Careerjet 525) is left alone for a while, so every tab answers fast
   const rest = n => new Request(`https://marstraining.in/__jobs/rest/${n}`);
-  const [jRest, cRest] = await Promise.all([caches.default.match(rest('jooble')), caches.default.match(rest('careerjet-relay'))]);
+  const [jRest, cRest] = await Promise.all([caches.default.match(rest('jooble')), caches.default.match(rest('careerjet-relay2'))]);
   const calls = [jRest ? Promise.reject(new Error('jooble: resting after 429')) : joobleAll(env, JOB_CATS[cat], loc)];
   JOB_CATS[cat].forEach(q => calls.push(adzuna(env, q, loc), cRest ? null : careerjet(env, q, loc, ip, ua)));
   calls.forEach(p => p && p.catch && p.catch(() => {}));
@@ -330,7 +330,7 @@ async function jobs(req, env, ctx, url) {
   list.sort((a, b) => (b.posted || '').localeCompare(a.posted || ''));
   const why = got.filter(g => g.status === 'rejected').map(g => String(g.reason && g.reason.message || g.reason).slice(0, 80));
   if (why.some(w => /^jooble: .* 429/.test(w))) save(rest('jooble'), { at: Date.now() }, 1800);   // rest 30 minutes
-  if (why.some(w => /^careerjet (40[13]|52\d)/.test(w))) save(rest('careerjet-relay'), { at: Date.now() }, 6 * 3600);   // wrong key or blocked: rest 6 hours
+  if (why.some(w => /^careerjet (40[13]|52\d)/.test(w))) save(rest('careerjet-relay2'), { at: Date.now() }, 6 * 3600);   // wrong key or blocked: rest 6 hours
   if (jRest) why.push('jooble: resting after 429'); if (cRest) why.push('careerjet: resting after an error (wrong key or blocked)');
   const answered = src => !src || !why.some(w => w.toLowerCase().startsWith(String(src).toLowerCase()));   // true when that source answered this time
   const out = { ok: true, cat, loc, at: new Date().toISOString(), jobs: list.slice(0, 40) };
@@ -346,7 +346,7 @@ async function jobs(req, env, ctx, url) {
   const prev = (await caches.default.match(keep)) || (await caches.default.match(old9));
   if (prev) { const p = fix(await prev.json()); if ((p.jobs || []).length) { p.stale = true; p.why = out.why; save(key, p, 1800); return json(p, 200, { 'Cache-Control': 'public, max-age=300' }); } }
   // still nothing: borrow the jobs that fit this skill (and place) from every other saved list
-  const keys = []; Object.keys(JOB_CATS).forEach(c => ['kolkata', 'india'].forEach(l => ['keep', 'v11', 'v10', 'v9'].forEach(v => keys.push(`https://marstraining.in/__jobs/${v}/${c}/${l}`))));
+  const keys = []; Object.keys(JOB_CATS).forEach(c => ['kolkata', 'india'].forEach(l => ['keep', 'v12', 'v11', 'v10', 'v9'].forEach(v => keys.push(`https://marstraining.in/__jobs/${v}/${c}/${l}`))));
   const pool = await Promise.all(keys.map(k => caches.default.match(new Request(k)).then(m => m ? m.json() : null).catch(() => null)));
   const links = new Set(), lent = [];
   pool.forEach(d => ((d && d.jobs) || []).forEach(j => {
