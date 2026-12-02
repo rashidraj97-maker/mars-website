@@ -1121,12 +1121,50 @@ function pinScroll(pin) {
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', layout);
   layout(); setTimeout(layout, 800);
 }
+/* Faculty stack (Futurense-style): each trainer is a wide card that sticks near the top while the next card slides up over it;
+   the covered card shrinks a little, darkens and peeks out above, like a stack of cards.
+   Preview first: ?preview=stack turns it on for the open tab (kept while browsing, ?preview=off turns it off); STACK_LIVE = true shows it to everyone. */
+const STACK_LIVE = false;
+const stackOn = (() => { let on = STACK_LIVE; const q = location.search;
+  try { if (/[?&]preview=stack\b/.test(q)) sessionStorage.setItem('mars_pv_stack', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_stack'); if (sessionStorage.getItem('mars_pv_stack') === '1') on = true; }
+  catch (e) { if (/[?&]preview=stack\b/.test(q)) on = true; }
+  return on; })();
+function stackScroll(list) {
+  if (!list) return;
+  const DEPTH = 3, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cards = [], tops = [], ds = [], peek = 12, raf = 0;
+  const upd = () => { raf = 0;
+    const R = cards.map((c, i) => c.getBoundingClientRect().top + (ds[i] || 0) * peek), H = cards.map(c => c.offsetHeight || 1);
+    cards.forEach((c, i) => {
+      let d = 0;
+      for (let j = i + 1; j < cards.length && d < DEPTH; j++) d += Math.min(Math.max((tops[i] + H[i] - R[j]) / H[i], 0), 1);
+      d = calm ? 0 : Math.min(d, DEPTH); ds[i] = d;
+      c.style.transform = `translate3d(0,${(-d * peek).toFixed(1)}px,0) scale(${(1 - d * .045).toFixed(4)})`;
+      c.style.setProperty('--sh', Math.min(d * .3, .65).toFixed(3));
+    });
+  };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(upd); };
+  const layout = () => {
+    cards = $$('.sk-card', list).filter(c => !c.hidden); ds = cards.map(() => 0);
+    cards.forEach((c, i) => { const no = $('.sk-no', c); if (no) no.textContent = String(i + 1).padStart(2, '0'); });
+    const h = $('header.head'), hh = h ? Math.round(h.getBoundingClientRect().height) : 70, phone = innerWidth <= 900;
+    peek = phone ? 8 : 12;
+    const base = hh + (phone ? 10 : 18) + peek * DEPTH;
+    list.style.setProperty('--skh', phone ? 'auto' : Math.round(Math.min(580, Math.max(460, innerHeight - base - 24))) + 'px');
+    tops = cards.map(c => { c.style.transform = 'none'; const t = Math.round(Math.min(base, innerHeight - c.offsetHeight - 12)); c.style.top = t + 'px'; return t; });
+    upd();
+  };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', layout); list.addEventListener('sk:refresh', layout);
+  $$('img', list).forEach(im => im.complete || im.addEventListener('load', layout, { once: true }));
+  layout(); setTimeout(layout, 800);
+}
 function trainersSection() {
   const list = $('#trlist'), bar = $('.tr-filters'); if (!list) return;
   const applyFilter = f => { $$('.tr-lead,.trc', list).forEach(e => { e.hidden = !(f === 'all' || (e.dataset.cat || '').split(' ').includes(f)); });
     const g = $('.tr-grid.hs', list); if (g) { g.scrollLeft = 0; g.dispatchEvent(new Event('scroll')); }
     if ($('.ts-pin', list)) dispatchEvent(new Event('resize'));
-    const dp = $('.dk-pin', list); if (dp) dp.dispatchEvent(new Event('dk:refresh')); };
+    const dp = $('.dk-pin', list); if (dp) dp.dispatchEvent(new Event('dk:refresh'));
+    const sl = $('.sk-list', list); if (sl) sl.dispatchEvent(new Event('sk:refresh')); };
   if (bar) bar.addEventListener('click', e => {
     const b = e.target.closest('button[data-f]'); if (!b) return;
     $$('button', bar).forEach(x => x.setAttribute('aria-pressed', x === b)); applyFilter(b.dataset.f);
@@ -1221,6 +1259,29 @@ function trainersSection() {
           ${sk.length ? `<div class="dk-chips">${sk.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
           ${t.footer ? `<p class="dk-ft">${labelled(t.footer)}</p>` : ''}</article>`;
       };
+      if (stackOn) {   // Futurense-style stacking cards for the faculty below the founder
+        const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+        const sc = (t, k) => {
+          const src = photo(t.photo), skl = String(t.skills || '').split(',').map(x => x.trim()).filter(Boolean);
+          const li = (ic, txt) => `<li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[ic]}</svg></i><span>${txt}</span></li>`;
+          const pts = [];
+          if (skl.length) pts.push(li(0, 'Expert in ' + esc(skl.slice(0, 3).join(', ').replace(/, ([^,]*)$/, ' & $1'))));
+          if (t.footer) pts.push(li(3, labelled(t.footer)));
+          pts.push(li(2, 'Live online, or in our Kolkata classroom'));
+          const fl = skl.slice(3, 6).length >= 2 ? skl.slice(3, 6) : skl.slice(0, 3);
+          return `<article class="trc sk-card" data-cat="${esc(cats(t.filters))}" data-name="${esc(t.name)}">
+            <div class="sk-txt"><div class="sk-meta"><span class="sk-no">${n2(k)}</span>${t.exp ? `<span class="sk-exp">${esc(t.exp)}</span>` : ''}</div>
+              <h4>${esc(t.name)}</h4>${t.role ? `<p class="sk-role">${esc(t.role)}</p>` : ''}${t.field ? `<p class="sk-d">${esc(t.field)}</p>` : ''}
+              <ul class="sk-hl">${pts.join('')}</ul>
+              <a class="sk-btn" href="courses.html">Explore courses ${ARROW}</a></div>
+            <div class="sk-art" aria-hidden="true"><span class="sk-badge"><img src="assets/logo.png" alt=""></span>
+              <div class="sk-ring">${src ? `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span>${esc(initials(t.name))}</span>'">` : `<span>${esc(initials(t.name))}</span>`}</div>
+              ${fl.map((c, i) => `<span class="sk-chip sk-c${i}">${esc(c)}</span>`).join('')}</div></article>`;
+        };
+        list.innerHTML = feat.map(fx).join('') + (full.length ? `<div class="sk-head"><span class="dk-eb">The MARS faculty</span><h4>Learn from people who <em>do the work</em></h4><p>Keep scrolling to meet the team</p></div>
+          <div class="sk-list">${full.map(sc).join('')}</div>` : '');
+        stackScroll($('.sk-list', list));
+      } else
       list.innerHTML = feat.map(fx).join('') + (full.length ? `<div class="dk-pin"><div class="dk-sticky">
           <div class="dk-side"><span class="dk-eb">The MARS faculty</span><h4>Learn from people who <em>do the work</em></h4>
             <div class="dk-ctr"><b class="dk-cur">01</b><span>/ <i class="dk-tot">${String(full.length).padStart(2, '0')}</i></span></div>
