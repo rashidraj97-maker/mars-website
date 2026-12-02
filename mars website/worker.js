@@ -215,12 +215,12 @@ async function coursePage(req, env, ctx, slug) {
  *   CAREERJET_AFFID                  (careerjet.co.in/partners)
  * A source without a key is skipped; with no keys at all the answer says so (the page then shows sample cards). */
 const JOB_CATS = {
-  mis: ['MIS executive', 'MIS analyst'],
+  mis: ['MIS executive', 'MIS analyst', 'MIS'],
   data: ['data analyst', 'data analytics'],
   sap: ['SAP FICO', 'SAP MM', 'SAP SD'],
   sql: ['SQL developer', 'database administrator'],
   ai: ['generative AI', 'AI engineer'],
-  excel: ['Power BI', 'advanced excel'],
+  excel: ['Power BI', 'advanced excel', 'excel'],
   gsheets: ['google apps script', 'google sheets'],
   it: ['business analyst', 'data engineer'],
 };
@@ -247,9 +247,13 @@ async function jooble(env, q, loc) {
   // India keys are issued on in.jooble.org; try it first, then the global address
   const tried = [];
   for (const host of ['https://in.jooble.org', 'https://jooble.org']) {
-    const r = await fetch(host + '/api/' + env.JOOBLE_KEY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ keywords: q, location: loc === 'kolkata' ? 'Kolkata, India' : 'India', page: '1' }) });
+    const r = await fetch(host + '/api/' + env.JOOBLE_KEY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ keywords: q, location: loc === 'kolkata' ? 'Kolkata' : 'India', radius: loc === 'kolkata' ? '40' : undefined, page: '1' }) });
     if (!r.ok) { tried.push(host.replace('https://', '') + ' ' + r.status); continue; }
     const d = await r.json().catch(() => ({}));
+    if (loc === 'kolkata') {   // also the general India results, keeping the Kolkata ones
+      try { const r2 = await fetch(host + '/api/' + env.JOOBLE_KEY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ keywords: q + ' Kolkata', location: '', page: '1' }) });
+        if (r2.ok) { const d2 = await r2.json().catch(() => ({})); d.jobs = (d.jobs || []).concat(d2.jobs || []); } } catch (e) {}
+    }
     const list = (d.jobs || []).map(j => ({ title: jtext(j.title), company: jtext(j.company), location: jtext(j.location), posted: jday(j.updated), link: j.link,
       exp: jexp(j.title + ' ' + j.snippet), salary: jtext(j.salary), src: 'Jooble' }));
     if (list.length) return list;
@@ -267,7 +271,7 @@ async function careerjet(env, q, loc, ip, ua) {
 }
 async function jobs(req, env, ctx, url) {
   const cat = JOB_CATS[url.searchParams.get('cat')] ? url.searchParams.get('cat') : 'mis', loc = url.searchParams.get('loc') === 'india' ? 'india' : 'kolkata';
-  const key = new Request(`https://marstraining.in/__jobs/v5/${cat}/${loc}`);
+  const key = new Request(`https://marstraining.in/__jobs/v6/${cat}/${loc}`);
   const hit = await caches.default.match(key); if (hit) return json(await hit.json(), 200, { 'Cache-Control': 'public, max-age=300' });
   if (!env.ADZUNA_APP_ID && !env.JOOBLE_KEY && !env.CAREERJET_AFFID) return json({ ok: true, sample: true, cat, loc, jobs: [] });
   const ip = req.headers.get('CF-Connecting-IP'), ua = req.headers.get('User-Agent');
