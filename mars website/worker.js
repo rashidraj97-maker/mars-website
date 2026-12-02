@@ -226,7 +226,8 @@ const JOB_CATS = {
 };
 const JOB_SECS = 3 * 3600, JOB_DAYS = 30;
 // keep only openings in India (some sources fill gaps with US or other jobs)
-const IN_PLACE = /\b(india|kolkata|calcutta|howrah|salt lake|new town|durgapur|siliguri|asansol|kharagpur|bhubaneswar|ranchi|patna|guwahati|delhi|new delhi|ncr|noida|gurgaon|gurugram|ghaziabad|faridabad|mumbai|navi mumbai|thane|pune|bengaluru|bangalore|hyderabad|secunderabad|chennai|ahmedabad|vadodara|surat|jaipur|lucknow|kanpur|indore|bhopal|nagpur|chandigarh|mohali|kochi|cochin|trivandrum|thiruvananthapuram|coimbatore|mysore|mysuru|mangalore|visakhapatnam|vijayawada|nashik|raipur|dehradun|ludhiana|amritsar|west bengal|maharashtra|karnataka|tamil nadu|telangana|gujarat|rajasthan|uttar pradesh|odisha|orissa|jharkhand|bihar|assam|kerala|haryana|punjab|madhya pradesh|andhra pradesh|remote)\b/i;
+const KOL = /kolk?att?a|kolkota|calcutta|howrah|salt ?lake|new ?town|rajarhat|bidhannagar|sector ?v\b|dum ?dum|barasat|garia|behala|jadavpur|park street|sealdah|esplanade|ballygunge|tollygunge|hooghly|durgapur|west bengal|\bwb\b/i;
+const IN_PLACE = /\b(india|kolkatta|kolkota|kolkata|calcutta|howrah|salt lake|new town|durgapur|siliguri|asansol|kharagpur|bhubaneswar|ranchi|patna|guwahati|delhi|new delhi|ncr|noida|gurgaon|gurugram|ghaziabad|faridabad|mumbai|navi mumbai|thane|pune|bengaluru|bangalore|hyderabad|secunderabad|chennai|ahmedabad|vadodara|surat|jaipur|lucknow|kanpur|indore|bhopal|nagpur|chandigarh|mohali|kochi|cochin|trivandrum|thiruvananthapuram|coimbatore|mysore|mysuru|mangalore|visakhapatnam|vijayawada|nashik|raipur|dehradun|ludhiana|amritsar|west bengal|maharashtra|karnataka|tamil nadu|telangana|gujarat|rajasthan|uttar pradesh|odisha|orissa|jharkhand|bihar|assam|kerala|haryana|punjab|madhya pradesh|andhra pradesh|remote)\b/i;
 const NOT_IN = /\b(united states|usa|u\.s\.|united kingdom|uk|canada|australia|singapore|dubai|uae|germany|philippines)\b|,\s*[A-Z]{2}$/;
 const jtext = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
 const jexp = t => { const s = String(t || ''); let m = s.match(/(\d{1,2})\s*(?:-|–|to)\s*(\d{1,2})\s*\+?\s*(?:yrs?|years?)/i); if (m) return `${m[1]}–${m[2]} yrs`;
@@ -275,7 +276,7 @@ async function careerjet(env, q, loc, ip, ua) {
 }
 async function jobs(req, env, ctx, url) {
   const cat = JOB_CATS[url.searchParams.get('cat')] ? url.searchParams.get('cat') : 'mis', loc = url.searchParams.get('loc') === 'india' ? 'india' : 'kolkata';
-  const key = new Request(`https://marstraining.in/__jobs/v7/${cat}/${loc}`);
+  const key = new Request(`https://marstraining.in/__jobs/v8/${cat}/${loc}`);
   const hit = await caches.default.match(key); if (hit) return json(await hit.json(), 200, { 'Cache-Control': 'public, max-age=300' });
   if (!env.ADZUNA_APP_ID && !env.JOOBLE_KEY && !env.CAREERJET_KEY && !env.CAREERJET_AFFID) return json({ ok: true, sample: true, cat, loc, jobs: [] });
   const ip = req.headers.get('CF-Connecting-IP'), ua = req.headers.get('User-Agent');
@@ -285,9 +286,9 @@ async function jobs(req, env, ctx, url) {
   got.forEach(g => { if (g.status !== 'fulfilled' || !g.value) return; g.value.forEach(j => {
     raw[j.src] = (raw[j.src] || 0) + 1; if (Object.keys(places).length < 12) places[j.location || '?'] = 1;
     if (!j.title || !/^https?:\/\//.test(j.link || '')) return; if (j.posted && j.posted < cut) return;
-    if (NOT_IN.test(j.location || '') || !IN_PLACE.test(j.location || '')) return;
+    if (NOT_IN.test(j.location || '') || !(IN_PLACE.test(j.location || '') || KOL.test(j.location || ''))) return;
     if (/page not found|^n\/?a$|^null$|^undefined$/i.test(j.company || '')) j.company = '';
-    if (loc === 'kolkata' && !/kolkata|calcutta|howrah|salt lake|new town|west bengal|remote/i.test(j.location || '')) return;
+    if (loc === 'kolkata' && !(KOL.test(j.location || '') || /remote/i.test(j.location || ''))) return;
     const k = normT(j.title) + '|' + normT(j.company) + '|' + normT(j.location).split(' ')[0]; if (seen.has(k)) return; seen.add(k); list.push(j); }); });
   list.sort((a, b) => (b.posted || '').localeCompare(a.posted || ''));
   const why = got.filter(g => g.status === 'rejected').map(g => String(g.reason && g.reason.message || g.reason).slice(0, 80));
