@@ -169,3 +169,22 @@ html[data-ui] #learnTop.on{background:#FFC23C;color:#0B1630;border-color:#FFC23C
 @media print{html[data-ui] body{background:#fff!important}html[data-ui] body *{color:#0F1B33!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important;border-color:#C9D3E0!important}}
 /* on a computer the floating bar stays the width of the app */
 @media(min-width:820px){html[data-ui] .tabs{max-width:780px;margin:0 auto}}
+
+/* ---------- fit every phone, no sideways scroll or zoom ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+body{touch-action:manipulation}                       /* no double-tap zoom */
+.stat,.stat *,.cat,.cat *{min-width:0;overflow-wrap:anywhere}
+@media(max-width:360px){
+  html[data-ui] .bar:not(.fest){gap:6px;padding-left:10px;padding-right:10px}
+  html[data-ui] .logo{height:26px}
+  html[data-ui] .bar-acts{gap:4px}
+  html[data-ui] .ibtn{width:34px;height:34px}
+  html[data-ui] .ibtn svg{width:16px;height:16px}
+  html[data-ui] .msw .trk{width:40px;height:24px}
+  html[data-ui] .msw .kb{width:18px;height:18px}
+  html[data-ui] .msw[aria-checked=true] .kb{transform:translateX(16px)}
+  html[data-ui] .tabs{left:8px;right:8px;overflow:hidden}
+  html[data-ui] .tabs a,html[data-ui] .tabs button{min-width:0;font-size:.72rem}
+  .cat{padding:10px;gap:8px}
+}
+@media(max-width:340px){html[data-ui] .logo{height:23px}html[data-ui] .ibtn{width:32px;height:32px}html[data-ui] .bar-acts{gap:3px}html[data-ui] .bar:not(.fest){padding-left:8px;padding-right:8px}}
