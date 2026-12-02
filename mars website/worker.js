@@ -241,10 +241,18 @@ async function adzuna(env, q, loc) {
 }
 async function jooble(env, q, loc) {
   if (!env.JOOBLE_KEY) return null;
-  const r = await fetch('https://jooble.org/api/' + env.JOOBLE_KEY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ keywords: q, location: loc === 'kolkata' ? 'Kolkata' : 'India', page: 1 }) });
-  if (!r.ok) throw new Error('jooble ' + r.status);
-  return ((await r.json()).jobs || []).map(j => ({ title: jtext(j.title), company: jtext(j.company), location: jtext(j.location), posted: jday(j.updated), link: j.link,
-    exp: jexp(j.title + ' ' + j.snippet), salary: jtext(j.salary), src: 'Jooble' }));
+  // India keys are issued on in.jooble.org; try it first, then the global address
+  let last = '';
+  for (const host of ['https://in.jooble.org', 'https://jooble.org']) {
+    const r = await fetch(host + '/api/' + env.JOOBLE_KEY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ keywords: q, location: loc === 'kolkata' ? 'Kolkata' : '', page: '1' }) });
+    if (!r.ok) { last = 'jooble ' + host.replace('https://', '') + ' ' + r.status; continue; }
+    const d = await r.json().catch(() => ({}));
+    const list = (d.jobs || []).map(j => ({ title: jtext(j.title), company: jtext(j.company), location: jtext(j.location), posted: jday(j.updated), link: j.link,
+      exp: jexp(j.title + ' ' + j.snippet), salary: jtext(j.salary), src: 'Jooble' }));
+    if (list.length) return list;
+    last = 'jooble ' + host.replace('https://', '') + ' 0 results (total ' + (d.totalCount || 0) + ')';
+  }
+  throw new Error(last);
 }
 async function careerjet(env, q, loc, ip, ua) {
   if (!env.CAREERJET_AFFID) return null;
@@ -256,7 +264,7 @@ async function careerjet(env, q, loc, ip, ua) {
 }
 async function jobs(req, env, ctx, url) {
   const cat = JOB_CATS[url.searchParams.get('cat')] ? url.searchParams.get('cat') : 'mis', loc = url.searchParams.get('loc') === 'india' ? 'india' : 'kolkata';
-  const key = new Request(`https://marstraining.in/__jobs/v1/${cat}/${loc}`);
+  const key = new Request(`https://marstraining.in/__jobs/v2/${cat}/${loc}`);
   const hit = await caches.default.match(key); if (hit) return json(await hit.json(), 200, { 'Cache-Control': 'public, max-age=300' });
   if (!env.ADZUNA_APP_ID && !env.JOOBLE_KEY && !env.CAREERJET_AFFID) return json({ ok: true, sample: true, cat, loc, jobs: [] });
   const ip = req.headers.get('CF-Connecting-IP'), ua = req.headers.get('User-Agent');
@@ -266,7 +274,9 @@ async function jobs(req, env, ctx, url) {
     if (!j.title || !/^https?:\/\//.test(j.link || '')) return; if (j.posted && j.posted < cut) return;
     const k = normT(j.title) + '|' + normT(j.company) + '|' + normT(j.location).split(' ')[0]; if (seen.has(k)) return; seen.add(k); list.push(j); }); });
   list.sort((a, b) => (b.posted || '').localeCompare(a.posted || ''));
+  const why = got.filter(g => g.status === 'rejected').map(g => String(g.reason && g.reason.message || g.reason).slice(0, 80));
   const out = { ok: true, cat, loc, at: new Date().toISOString(), jobs: list.slice(0, 40) };
+  if (!list.length && why.length) out.why = [...new Set(why)];
   if (list.length) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=' + JOB_SECS } })));
   return json(out, 200, { 'Cache-Control': 'public, max-age=300' });
 }
