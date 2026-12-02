@@ -1159,6 +1159,30 @@ function stackScroll(list) {
   $$('img', list).forEach(im => im.complete || im.addEventListener('load', layout, { once: true }));
   layout(); setTimeout(layout, 800);
 }
+/* Founder card themes, so his card looks different from the other faculty and fits inside the window.
+   0 = current look; 1 Ivory & Gold; 2 Black & Gold; 3 Editorial white & blue.
+   Preview first: ?preview=founder1 / founder2 / founder3 (kept while browsing, ?preview=off turns it off); FOUNDER_THEME sets it for everyone. */
+const FOUNDER_THEME = 0;
+const FX_NAMES = ['', 'Ivory & Gold', 'Black & Gold', 'Editorial White & Blue'];
+let founderPv = false;
+const founderTheme = (() => { let n = FOUNDER_THEME; const q = location.search, m = /[?&]preview=founder([1-3])\b/.exec(q);
+  try { if (m) sessionStorage.setItem('mars_pv_founder', m[1]); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_founder'); const s = +sessionStorage.getItem('mars_pv_founder'); if (s) { n = s; founderPv = true; } }
+  catch (e) { if (m) { n = +m[1]; founderPv = true; } }
+  return n; })();
+function fitFounder(card) {
+  if (!card) return;
+  // shorten only if needed: first the extra highlights, then the client list, so the whole card is on screen at once
+  const fit = () => { card.classList.remove('fx-tight', 'fx-tight2'); if (card.hidden) return;
+    const h = $('header.head'), avail = innerHeight - (h ? h.getBoundingClientRect().height : 70) - 28;
+    if (card.offsetHeight > avail) card.classList.add('fx-tight');
+    if (card.offsetHeight > avail) card.classList.add('fx-tight2'); };
+  fit(); addEventListener('resize', fit); setTimeout(fit, 800); if (document.fonts) document.fonts.ready.then(fit);
+  if (founderPv) {
+    const sw = document.createElement('div'); sw.className = 'fx-pvsw';
+    sw.innerHTML = '<b>Founder theme</b>' + [1, 2, 3].map(n => `<a href="?preview=founder${n}#trainers"${n === founderTheme ? ' aria-current="true"' : ''}>${n}. <span class="fl">${FX_NAMES[n]}</span><span class="fs">${['', 'Ivory', 'Black', 'White'][n]}</span></a>`).join('');
+    document.body.appendChild(sw);
+  }
+}
 /* Smooth "glide" scrolling with the mouse wheel, like futurense.com (it uses the Lenis library; this is the same idea in a few lines).
    Desktop mouse and trackpad only: phones keep their own touch scrolling. Boxes that scroll on their own (chat, menus) still scroll normally. */
 (function smoothWheel() {
@@ -1268,9 +1292,10 @@ function trainersSection() {
       const fx = t => {
         const src = photo(t.photo), stats = lines(t.stats).map(l => { const [v, ...r] = l.split('|'); return `<div><b>${esc(v.trim())}</b><span>${esc(r.join('|').trim())}</span></div>`; }).join('');
         const tr = String(t.trusted || ''), ti = tr.indexOf(':');
-        return `<article class="fx-card" data-cat="${esc(cats(t.filters))}">
-          <div class="fx-pic"><div class="fx-arch">${src ? `<img src="${esc(src)}" alt="${esc(t.name)}" loading="lazy" referrerpolicy="no-referrer">` : `<span>${esc(initials(t.name))}</span>`}</div>${t.exp ? `<span class="fx-badge">${esc(t.exp)}</span>` : ''}</div>
-          <div class="fx-body"><span class="fx-k">Meet the founder</span><h4>${esc(t.name)}</h4>${t.role ? `<p class="fx-role">${esc(t.role)}</p>` : ''}
+        const FT = founderTheme, yrs = (lines(t.stats)[0] || '').split('|')[0].trim();
+        return `<article class="fx-card${FT ? ` fx-th fx-t${FT}` : ''}" data-cat="${esc(cats(t.filters))}"${FT ? ` data-yrs="${esc(yrs)}"` : ''}>
+          <div class="fx-pic">${FT ? '<i class="fx-orb" aria-hidden="true"></i>' : ''}<div class="fx-arch">${src ? `<img src="${esc(src)}" alt="${esc(t.name)}" loading="lazy" referrerpolicy="no-referrer">` : `<span>${esc(initials(t.name))}</span>`}</div>${t.exp ? `<span class="fx-badge">${esc(t.exp)}</span>` : ''}</div>
+          <div class="fx-body"><span class="fx-k">Meet the founder</span><h4>${FT ? esc(t.name).replace(/(\S+)$/, '<em>$1</em>') : esc(t.name)}</h4>${t.role ? `<p class="fx-role">${esc(t.role)}</p>` : ''}
             ${stats ? `<div class="fx-stats">${stats}</div>` : ''}
             ${t.highlights ? `<ul class="fx-hl">${lines(t.highlights).slice(0, 4).map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
             ${tr ? `<p class="fx-tr"><b>${esc(ti > 0 ? tr.slice(0, ti) : 'Trusted by')}</b>${esc(ti > 0 ? tr.slice(ti + 1).trim() : tr)}</p>` : ''}</div></article>`;
@@ -1316,6 +1341,7 @@ function trainersSection() {
             <div class="dk-nav"><button type="button" data-d="-1" aria-label="Previous trainer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-d="1" aria-label="Next trainer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><small>Scroll to meet the team</small></div></div>
           <div class="dk-deck">${full.map(dk).join('')}</div></div></div>` : '');
       deckScroll($('.dk-pin', list));
+      fitFounder($('.fx-card.fx-th', list));
     } else list.innerHTML = feat.map(lead).join('') + (full.length ? `<div class="tr-grid">${full.map(card).join('')}</div>` : '');
     const mp = $('.faculty .fm.more p'); if (mp) mp.innerHTML = more;
     const on = bar && $('button[aria-pressed="true"]', bar); applyFilter(on ? on.dataset.f : 'all');
