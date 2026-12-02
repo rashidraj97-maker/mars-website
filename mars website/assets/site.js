@@ -1162,7 +1162,7 @@ function stackScroll(list) {
 /* Founder card themes, so his card looks different from the other faculty and fits inside the window.
    0 = current look; 1 Ivory & Gold; 2 Black & Gold; 3 Editorial white & blue.
    Preview first: ?preview=founder1 / founder2 / founder3 (kept while browsing, ?preview=off turns it off); FOUNDER_THEME sets it for everyone. */
-const FOUNDER_THEME = 0;
+const FOUNDER_THEME = 2;
 const FX_NAMES = ['', 'Ivory & Gold', 'Black & Gold', 'Editorial White & Blue'];
 let founderPv = false;
 const founderTheme = (() => { let n = FOUNDER_THEME; const q = location.search, m = /[?&]preview=founder([1-3])\b/.exec(q);

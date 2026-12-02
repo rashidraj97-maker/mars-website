@@ -1621,7 +1621,7 @@ html{scroll-padding-top:96px}
 @media(max-width:380px){.sk-art{height:200px}.sk-ring{width:148px}.sk-hl li:nth-child(3){display:none}.sk-card h4{font-size:1.55rem}}
 @media(max-width:900px) and (max-height:720px){.sk-art{height:180px}.sk-ring{width:132px;padding:7px}.sk-ring::before{inset:-18px}.sk-d{-webkit-line-clamp:2;margin-bottom:12px}.sk-hl{gap:7px;margin-bottom:16px}.sk-btn{min-height:42px}}
 
-/* ===== Founder card themes (preview ?preview=founder1|2|3): different from the faculty cards, and fits the window ===== */
+/* ===== Founder card themes (live: 2 Black & Gold; others can be previewed with ?preview=founder1 or founder3): different from the faculty cards, and fits the window ===== */
 .fx-card h4 em{font-style:normal}
 .fx-orb{display:none}
 .fx-card.fx-th{grid-template-columns:auto 1fr;gap:clamp(30px,3.6vw,60px);padding:clamp(26px,4.4vh,46px) clamp(28px,3.8vw,56px);margin:6px 0 40px}
