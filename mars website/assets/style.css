@@ -1575,11 +1575,9 @@ html{scroll-padding-top:96px}
 .sk-list{position:relative}
 .trc.sk-card{position:sticky;top:150px;display:grid;grid-template-columns:1.08fr .92fr;gap:0;align-items:stretch;height:var(--skh,540px);padding:0;margin:0 0 48px;border-radius:30px;overflow:hidden;color:#fff;
   background:radial-gradient(60% 80% at 80% 50%,rgba(42,110,181,.38),transparent 65%),radial-gradient(40% 50% at 0% 100%,rgba(255,194,60,.08),transparent 70%),linear-gradient(135deg,#112A58 0%,#0B1C3E 55%,#08152F 100%);
-  border:1px solid rgba(255,255,255,.13);box-shadow:0 -26px 60px -34px rgba(0,0,0,.85),0 30px 70px -40px rgba(0,0,0,.8);transform-origin:50% 0;will-change:transform}
+  border:1px solid rgba(255,255,255,.13);box-shadow:0 -26px 60px -34px rgba(0,0,0,.85),0 30px 70px -40px rgba(0,0,0,.8);transform-origin:50% 50%;will-change:transform;transition:none}
 .trc.sk-card:hover{transform:none;box-shadow:0 -26px 60px -34px rgba(0,0,0,.85),0 30px 70px -40px rgba(0,0,0,.8)}
-.trc.sk-card:last-child{margin-bottom:0}
 .trc.sk-card[hidden]{display:none}
-.sk-card::after{content:"";position:absolute;inset:0;z-index:5;background:#030914;opacity:var(--sh,0);pointer-events:none;border-radius:inherit}
 .sk-txt{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:40px 20px 40px 52px}
 .sk-meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px}
 .sk-no{font:800 .95rem/1 "Plus Jakarta Sans",sans-serif;color:#06112A;background:#FFC23C;border-radius:10px;padding:7px 9px}

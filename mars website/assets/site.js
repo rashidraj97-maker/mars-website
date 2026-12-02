@@ -1131,33 +1131,59 @@ const stackOn = (() => { let on = STACK_LIVE; const q = location.search;
   return on; })();
 function stackScroll(list) {
   if (!list) return;
-  const DEPTH = 3, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cards = [], tops = [], ds = [], peek = 12, raf = 0;
-  const upd = () => { raf = 0;
-    const R = cards.map((c, i) => c.getBoundingClientRect().top + (ds[i] || 0) * peek), H = cards.map(c => c.offsetHeight || 1);
+  // as on futurense.com: while the next card slides up, the stuck card shrinks around its centre from 100% to 80% and ends up hidden behind it
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cards = [], tops = [], nat = [], H = [], raf = 0;
+  const upd = () => { raf = 0; const y = scrollY;
     cards.forEach((c, i) => {
-      let d = 0;
-      for (let j = i + 1; j < cards.length && d < DEPTH; j++) d += Math.min(Math.max((tops[i] + H[i] - R[j]) / H[i], 0), 1);
-      d = calm ? 0 : Math.min(d, DEPTH); ds[i] = d;
-      c.style.transform = `translate3d(0,${(-d * peek).toFixed(1)}px,0) scale(${(1 - d * .045).toFixed(4)})`;
-      c.style.setProperty('--sh', Math.min(d * .3, .65).toFixed(3));
+      let p = 0;
+      if (!calm && i < cards.length - 1) { const v = nat[i + 1] - y, start = tops[i + 1] + H[i] * .82; p = Math.min(Math.max((start - v) / (H[i] * 1.03), 0), 1); }
+      c.style.transform = `translate3d(0,0,0) scale(${(1 - p * .2).toFixed(4)})`;
     });
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(upd); };
   const layout = () => {
-    cards = $$('.sk-card', list).filter(c => !c.hidden); ds = cards.map(() => 0);
+    cards = $$('.sk-card', list).filter(c => !c.hidden);
     cards.forEach((c, i) => { const no = $('.sk-no', c); if (no) no.textContent = String(i + 1).padStart(2, '0'); });
     const h = $('header.head'), hh = h ? Math.round(h.getBoundingClientRect().height) : 70, phone = innerWidth <= 900;
-    peek = phone ? 8 : 12;
-    const base = hh + (phone ? 10 : 18) + peek * DEPTH;
-    list.style.setProperty('--skh', phone ? 'auto' : Math.round(Math.min(580, Math.max(460, innerHeight - base - 24))) + 'px');
-    tops = cards.map(c => { c.style.transform = 'none'; const t = Math.round(Math.min(base, innerHeight - c.offsetHeight - 12)); c.style.top = t + 'px'; return t; });
+    const base = hh + (phone ? 16 : 40);
+    list.style.setProperty('--skh', phone ? 'auto' : Math.round(Math.min(580, Math.max(460, innerHeight - base - 30))) + 'px');
+    cards.forEach(c => { c.style.transform = 'none'; });
+    H = cards.map(c => c.offsetHeight || 1);
+    tops = cards.map((c, i) => { const t = Math.round(Math.min(base, innerHeight - H[i] - 12)); c.style.top = t + 'px'; return t; });
+    let y = list.getBoundingClientRect().top + scrollY;   // where each card sits before it sticks
+    nat = cards.map((c, i) => { const at = y; y += H[i] + (parseFloat(getComputedStyle(c).marginBottom) || 0); return at; });
     upd();
   };
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', layout); list.addEventListener('sk:refresh', layout);
   $$('img', list).forEach(im => im.complete || im.addEventListener('load', layout, { once: true }));
   layout(); setTimeout(layout, 800);
 }
+/* Smooth "glide" scrolling with the mouse wheel, like futurense.com (it uses the Lenis library; this is the same idea in a few lines).
+   Desktop mouse and trackpad only: phones keep their own touch scrolling. Boxes that scroll on their own (chat, menus) still scroll normally. */
+(function smoothWheel() {
+  if (!stackOn || matchMedia('(pointer: coarse)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const D = document.documentElement;
+  let target = 0, cur = 0, last = null, raf = 0;
+  const own = (el, dy) => { for (; el && el !== document.body && el !== D; el = el.parentElement) { const o = getComputedStyle(el).overflowY;
+    if (/(auto|scroll|overlay)/.test(o) && el.scrollHeight > el.clientHeight + 1 && (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0)) return true; } return false; };
+  const stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; last = null; };
+  const step = () => {
+    if (last !== null && Math.abs(scrollY - last) > 3) return stop();   // the page was moved some other way (keys, scrollbar, a link)
+    cur += (target - cur) * .1; if (Math.abs(target - cur) < .5) cur = target;
+    scrollTo({ top: cur, behavior: 'instant' }); last = scrollY;
+    raf = cur === target ? (last = null, 0) : requestAnimationFrame(step);
+  };
+  addEventListener('wheel', e => {
+    if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e.target, e.deltaY)) return;
+    if (getComputedStyle(document.body).overflow === 'hidden' || getComputedStyle(D).overflow === 'hidden') return;
+    e.preventDefault();
+    if (!raf) target = cur = scrollY;
+    target = Math.max(0, Math.min(D.scrollHeight - innerHeight, target + e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1)));
+    if (!raf) raf = requestAnimationFrame(step);
+  }, { passive: false });
+  addEventListener('resize', stop);
+})();
 function trainersSection() {
   const list = $('#trlist'), bar = $('.tr-filters'); if (!list) return;
   const applyFilter = f => { $$('.tr-lead,.trc', list).forEach(e => { e.hidden = !(f === 'all' || (e.dataset.cat || '').split(' ').includes(f)); });
