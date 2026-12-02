@@ -804,7 +804,7 @@ try { var sp = JSON.parse(localStorage.getItem('mars_splash') || 'null'), td = n
 
 <div class="isowin" id="isoWin" hidden role="dialog" aria-modal="true" aria-labelledby="isoT">
   <div class="box"><div class="top"><b id="isoT">ISO 9001:2015 certificate</b><button type="button" data-close aria-label="Close">&times;</button></div>
-    <img src="iso-certificate.jpg" alt="ISO 9001:2015 certificate of MARS Training &amp; Solution" loading="lazy">
+    <img src="iso-certificate.jpg?v=2026" alt="ISO 9001:2015 certificate of MARS Training &amp; Solution" loading="lazy">
     <div class="meta" id="isoMeta"></div></div>
 </div>
 <div class="isowin" id="payWin" hidden role="dialog" aria-modal="true" aria-labelledby="payT">
@@ -996,7 +996,7 @@ function closeWin(w) { w.hidden = true; document.body.style.overflow = ''; }
 document.addEventListener('click', e => {
   if (e.target.closest('[data-isowin]')) {
     const sec = D && D.about.find(a => a.Type === 'Section' && /iso/i.test(a.Heading));
-    $('#isoMeta').innerHTML = (sec ? `<span>${esc(sec.Text)}</span>` : '') + '<a href="iso-certificate.jpg" target="_blank" rel="noopener">Open full size</a>';
+    $('#isoMeta').innerHTML = (sec ? `<span>${esc(sec.Text)}</span>` : '') + '<a href="iso-certificate.jpg?v=2026" target="_blank" rel="noopener">Open full size</a>';
     return openWin($('#isoWin'));
   }
   const w = e.target.closest('.isowin');
