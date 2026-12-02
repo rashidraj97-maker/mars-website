@@ -281,7 +281,9 @@ async function jobs(req, env, ctx, url) {
   const ip = req.headers.get('CF-Connecting-IP'), ua = req.headers.get('User-Agent');
   const calls = []; JOB_CATS[cat].forEach(q => calls.push(adzuna(env, q, loc), jooble(env, q, loc), careerjet(env, q, loc, ip, ua)));
   const got = await Promise.allSettled(calls), seen = new Set(), list = [], cut = new Date(Date.now() - JOB_DAYS * 864e5).toISOString().slice(0, 10);
+  const raw = {}, places = {};
   got.forEach(g => { if (g.status !== 'fulfilled' || !g.value) return; g.value.forEach(j => {
+    raw[j.src] = (raw[j.src] || 0) + 1; if (Object.keys(places).length < 12) places[j.location || '?'] = 1;
     if (!j.title || !/^https?:\/\//.test(j.link || '')) return; if (j.posted && j.posted < cut) return;
     if (NOT_IN.test(j.location || '') || !IN_PLACE.test(j.location || '')) return;
     if (/page not found|^n\/?a$|^null$|^undefined$/i.test(j.company || '')) j.company = '';
@@ -290,7 +292,7 @@ async function jobs(req, env, ctx, url) {
   list.sort((a, b) => (b.posted || '').localeCompare(a.posted || ''));
   const why = got.filter(g => g.status === 'rejected').map(g => String(g.reason && g.reason.message || g.reason).slice(0, 80));
   const out = { ok: true, cat, loc, at: new Date().toISOString(), jobs: list.slice(0, 40) };
-  if (!list.length && why.length) out.why = [...new Set(why)];
+  if (!list.length) { out.why = [...new Set(why)]; out.found = raw; out.places = Object.keys(places); }
   if (list.length) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=' + JOB_SECS } })));
   return json(out, 200, { 'Cache-Control': 'public, max-age=300' });
 }
