@@ -183,7 +183,7 @@ body{touch-action:manipulation}                       /* no double-tap zoom */
   html[data-ui] .msw .trk{width:40px;height:24px}
   html[data-ui] .msw .kb{width:18px;height:18px}
   html[data-ui] .msw[aria-checked=true] .kb{transform:translateX(16px)}
-  html[data-ui] .tabs{left:8px;right:8px;overflow:hidden}
+  html[data-ui] .tabs{left:8px;right:8px}
   html[data-ui] .tabs a,html[data-ui] .tabs button{min-width:0;font-size:.72rem}
   .cat{padding:10px;gap:8px}
 }
