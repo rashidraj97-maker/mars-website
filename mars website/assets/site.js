@@ -1124,7 +1124,7 @@ function pinScroll(pin) {
 /* Faculty stack (Futurense-style): each trainer is a wide card that sticks near the top while the next card slides up over it;
    the covered card shrinks a little, darkens and peeks out above, like a stack of cards.
    Preview first: ?preview=stack turns it on for the open tab (kept while browsing, ?preview=off turns it off); STACK_LIVE = true shows it to everyone. */
-const STACK_LIVE = false;
+const STACK_LIVE = true;
 const stackOn = (() => { let on = STACK_LIVE; const q = location.search;
   try { if (/[?&]preview=stack\b/.test(q)) sessionStorage.setItem('mars_pv_stack', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_stack'); if (sessionStorage.getItem('mars_pv_stack') === '1') on = true; }
   catch (e) { if (/[?&]preview=stack\b/.test(q)) on = true; }
