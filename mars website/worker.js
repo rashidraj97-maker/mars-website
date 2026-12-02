@@ -291,14 +291,8 @@ async function careerjet(env, q, loc, ip, ua) {
   const u = new URL('https://search.api.careerjet.net/v4/query');
   Object.entries({ locale_code: 'en_IN', keywords: q, location: loc === 'kolkata' ? 'Kolkata' : 'India', user_ip: ip || '1.1.1.1', user_agent: ua || 'Mozilla/5.0', sort: 'date', pagesize: 20, page_size: 20 }).forEach(([k, v]) => u.searchParams.set(k, v));
   const opt = { headers: { Authorization: 'Basic ' + btoa(key + ':'), Accept: 'application/json' } };
-  let r = await fetch(u, opt).catch(e => ({ ok: false, status: 'tls' }));
-  // Careerjet's server fails the secure handshake with Cloudflare (525) though browsers reach it fine: try its plain address once
-  if (!r.ok && /^52\d$|tls/.test(String(r.status))) {
-    const h = new URL(u); h.protocol = 'http:';
-    const r2 = await fetch(h, opt).catch(e => ({ ok: false, status: 'failed' }));
-    if (!r2.ok) throw new Error('careerjet ' + r.status + ', http ' + r2.status);
-    r = r2;
-  }
+  // Careerjet blocks Cloudflare's servers (525 on https, 403 on http, Dec 2026) though browsers reach it fine; jobs() then rests it for 6 hours
+  const r = await fetch(u, opt).catch(e => ({ ok: false, status: 'tls' }));
   if (!r.ok) throw new Error('careerjet ' + r.status);
   const d = await r.json().catch(() => ({}));
   return (d.jobs || d.results || []).map(j => ({ title: jtext(j.title), company: jtext(j.company), location: jtext(j.locations || j.location), posted: jday(j.date || j.posted_at), link: j.url || j.link,
