@@ -1,4 +1,4 @@
-/* Jobs page: "Live job alerts", the latest openings from Adzuna, Jooble and Careerjet (through /api/jobs, refreshed every 3 hours).
+/* Jobs page: "Live job alerts", the latest openings from Adzuna, Jooble and Careerjet (through /api/jobs, refreshed every 6 hours).
  * Placed right after MARS's own openings. Preview first: ?preview=jobs shows it; LIVE = true shows it to everyone. */
 (function () {
   var LIVE = true, PV = /[?&]preview=jobs\b/.test(location.search);
@@ -8,6 +8,16 @@
     ['sql', 'SQL / Database', 'SQL'], ['sap', 'SAP (FICO, MM, SD)', 'SAP'], ['ai', 'AI / Generative AI', 'Gen AI'],
     ['gsheets', 'Google Sheets / Apps Script', 'Google Sheet'], ['it', 'IT & Data roles', 'Business Analytics']
   ];
+  // ready-made searches on the big job sites, so a skill is never a dead end even when the feeds are quiet
+  var FIND = { mis: 'MIS executive', data: 'data analyst', excel: 'power bi', sql: 'sql developer', sap: 'SAP', ai: 'generative ai', gsheets: 'google apps script', it: 'business analyst' };
+  var portals = function (cat, loc) {
+    var q = FIND[cat] || 'MIS', k = loc === 'kolkata', slug = q.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    return [
+      ['Naukri', 'https://www.naukri.com/' + slug + '-jobs' + (k ? '-in-kolkata' : '')],
+      ['LinkedIn', 'https://www.linkedin.com/jobs/search/?keywords=' + encodeURIComponent(q) + '&location=' + encodeURIComponent(k ? 'Kolkata, West Bengal, India' : 'India')],
+      ['Indeed', 'https://in.indeed.com/jobs?q=' + encodeURIComponent(q) + '&l=' + encodeURIComponent(k ? 'Kolkata, West Bengal' : 'India')]
+    ];
+  };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var ago = function (d) { if (!d) return ''; var n = Math.round((Date.now() - new Date(d + 'T12:00:00+05:30')) / 864e5); return n <= 0 ? 'Today' : n === 1 ? '1 day ago' : n < 30 ? n + ' days ago' : '30+ days ago'; };
   // shown only until the job-site keys are added, and clearly marked as samples
@@ -56,6 +66,12 @@
       '#livejobs .lj-up{margin:24px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:18px 22px;border-radius:18px;background:#0E1A2B;color:#fff}' +
       '#livejobs .lj-up a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:#FFC23C;color:#0B1630;font:800 .92rem/1 Inter,sans-serif;text-decoration:none}' +
       '#livejobs .lj-empty{padding:28px;text-align:center;color:#4A5B73}' +
+      '#livejobs .lj-empty b{display:block;color:#0E1A2B;font:800 1.08rem/1.35 "Plus Jakarta Sans",Inter,sans-serif;margin-bottom:6px}' +
+      '#livejobs .lj-pt{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}' +
+      '#livejobs .lj-pt a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:#0E1A2B;color:#fff;font:700 .9rem/1 Inter,sans-serif;text-decoration:none}' +
+      '#livejobs .lj-pt a:hover{background:#2A6EB5}' +
+      '#livejobs .lj-more{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:16px 0 0;color:#4A5B73;font-size:.9rem}' +
+      '#livejobs .lj-more a{color:#2A6EB5;font-weight:700;text-decoration:none}#livejobs .lj-more a:hover{text-decoration:underline}' +
       '@media(max-width:620px){#livejobs{padding:52px 0}#livejobs .lj-cats{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}#livejobs .lj-grid{grid-template-columns:1fr}#livejobs .lj-loc{width:100%}#livejobs .lj-loc button{flex:1}}';
     document.head.appendChild(css);
     var s = document.createElement('section');
@@ -66,16 +82,20 @@
       '<div class="lj-loc" role="group" aria-label="Location"><button type="button" data-loc="kolkata" aria-pressed="true">Kolkata</button><button type="button" data-loc="india" aria-pressed="false">All India</button></div></div>' +
       '<div class="lj-cats" role="group" aria-label="Job category">' + CATS.map(function (c, i) { return '<button type="button" data-cat="' + c[0] + '" aria-pressed="' + (i === 0) + '">' + c[1] + '</button>'; }).join('') + '</div>' +
       '<div class="lj-bar"><input type="search" placeholder="Filter by title, company or place" aria-label="Filter jobs"><span class="lj-count"></span></div>' +
-      '<div class="lj-msg"></div><div class="lj-grid" aria-live="polite"></div>' +
+      '<div class="lj-msg"></div><div class="lj-grid" aria-live="polite"></div><div class="lj-more"></div>' +
       '<div class="lj-up"><span><b>Want to qualify for these roles?</b> Learn the exact skills employers ask for, with MARS.</span><a class="lj-course" href="courses.html">See MARS courses →</a></div>' +
       '</div>';
     sec.after(s);
 
-    var cat = 'mis', loc = 'kolkata', all = [], grid = s.querySelector('.lj-grid'), msg = s.querySelector('.lj-msg'), cnt = s.querySelector('.lj-count'), q = s.querySelector('.lj-bar input'), memo = {};
+    var cat = 'mis', loc = 'kolkata', all = [], grid = s.querySelector('.lj-grid'), msg = s.querySelector('.lj-msg'), cnt = s.querySelector('.lj-count'), q = s.querySelector('.lj-bar input'), more = s.querySelector('.lj-more'), memo = {};
     function draw() {
-      var f = q.value.trim().toLowerCase();
+      var f = q.value.trim().toLowerCase(), where = loc === 'kolkata' ? 'Kolkata' : 'India', skill = CATS.filter(function (x) { return x[0] === cat; })[0][1];
       var list = all.filter(function (j) { return !f || (j.title + ' ' + j.company + ' ' + j.location).toLowerCase().indexOf(f) >= 0; });
+      var pt = portals(cat, loc).map(function (p) { return '<a href="' + esc(p[1]) + '" target="_blank" rel="noopener nofollow">' + esc(p[0]) + ' →</a>'; }).join('');
       cnt.textContent = list.length ? list.length + ' opening' + (list.length > 1 ? 's' : '') : '';
+      more.innerHTML = list.length ? '<span>More ' + esc(skill) + ' jobs in ' + where + ':</span>' + pt.replace(/ →/g, '') : '';
+      if (!list.length) { grid.innerHTML = '<div class="lj-empty" style="grid-column:1/-1"><b>' + (f ? 'No openings match “' + esc(q.value.trim()) + '”.' : 'New ' + esc(skill) + ' openings are on their way.') + '</b>' +
+        'See today\'s ' + esc(skill) + ' jobs in ' + where + ' on the leading job sites:<div class="lj-pt">' + pt + '</div></div>'; return; }
       grid.innerHTML = list.length ? list.map(function (j) {
         var m = [j.location && '📍 ' + esc(j.location), j.exp && '💼 ' + esc(j.exp), j.salary && '₹ ' + esc(String(j.salary).replace(/^₹\s*/, ''))].filter(Boolean).map(function (x) { return '<span>' + x + '</span>'; }).join('');
         return '<article class="lj-c"><div class="lj-t">' + esc(j.title) + '</div><div class="lj-co">' + esc(j.company || 'Company not disclosed') + '</div><div class="lj-m">' + m + '</div>' +
@@ -87,7 +107,7 @@
       var k = cat + '|' + loc, c = CATS.filter(function (x) { return x[0] === cat; })[0];
       s.querySelector('.lj-course').href = 'courses.html?q=' + encodeURIComponent(c[2]);
       s.querySelector('.lj-course').textContent = 'Learn ' + c[2] + ' at MARS →';
-      grid.innerHTML = '<div class="lj-empty">Fetching the latest openings…</div>'; msg.innerHTML = ''; cnt.textContent = '';
+      grid.innerHTML = '<div class="lj-empty">Fetching the latest openings…</div>'; msg.innerHTML = ''; cnt.textContent = ''; more.innerHTML = '';
       var done = function (d) {
         memo[k] = d;
         if (d.sample && !PV) { s.hidden = true; return; }   // no job-site keys yet: visitors never see sample cards

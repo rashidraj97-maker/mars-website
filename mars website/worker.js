@@ -208,8 +208,8 @@ async function coursePage(req, env, ctx, slug) {
 
 /* ---------- Live job alerts: GET /api/jobs?cat=<key>&loc=kolkata|india ----------
  * Pulls the latest openings from Adzuna, Jooble and Careerjet with their official publisher APIs, merges them,
- * removes duplicates and keeps the newest first. Each category + location is saved for 3 hours, so the sources are asked
- * at most 8 times a day per search. Keys are Cloudflare secrets (Settings > Variables and Secrets of the mars-website worker):
+ * removes duplicates and keeps the newest first. Each category + location is saved for 6 hours, so the sources are asked
+ * at most 4 times a day per search. Keys are Cloudflare secrets (Settings > Variables and Secrets of the mars-website worker):
  *   ADZUNA_APP_ID + ADZUNA_APP_KEY   (developer.adzuna.com)
  *   JOOBLE_KEY                       (jooble.org/api/about)
  *   CAREERJET_KEY                    (Careerjet Publisher account > API key)
@@ -235,7 +235,7 @@ const JOB_FIT = {
   gsheets: /google sheets?|apps script|gsheets?|google workspace|appsheet/i,
   it: /analyst|data|engineer|developer|software|\bit\b|programmer|consultant/i,
 };
-const JOB_SECS = 3 * 3600, JOB_DAYS = 30;
+const JOB_SECS = 6 * 3600, JOB_DAYS = 30;   // each list is saved 6 hours, so Jooble's limited key lasts longer
 // keep only openings in India (some sources fill gaps with US or other jobs)
 const KOL = /kolk?att?a|kolkota|calcutta|howrah|salt ?lake|new ?town|rajarhat|bidhannagar|sector ?v\b|dum ?dum|barasat|garia|behala|jadavpur|park street|sealdah|esplanade|ballygunge|tollygunge|hooghly|durgapur|west bengal|\bwb\b/i;
 const IN_PLACE = /\b(india|kolkatta|kolkota|kolkata|calcutta|howrah|salt lake|new town|durgapur|siliguri|asansol|kharagpur|bhubaneswar|ranchi|patna|guwahati|delhi|new delhi|ncr|noida|gurgaon|gurugram|ghaziabad|faridabad|mumbai|navi mumbai|thane|pune|bengaluru|bangalore|hyderabad|secunderabad|chennai|ahmedabad|vadodara|surat|jaipur|lucknow|kanpur|indore|bhopal|nagpur|chandigarh|mohali|kochi|cochin|trivandrum|thiruvananthapuram|coimbatore|mysore|mysuru|mangalore|visakhapatnam|vijayawada|nashik|raipur|dehradun|ludhiana|amritsar|west bengal|maharashtra|karnataka|tamil nadu|telangana|gujarat|rajasthan|uttar pradesh|odisha|orissa|jharkhand|bihar|assam|kerala|haryana|punjab|madhya pradesh|andhra pradesh|remote)\b/i;
@@ -290,7 +290,15 @@ async function careerjet(env, q, loc, ip, ua) {
   if (!key) return null;
   const u = new URL('https://search.api.careerjet.net/v4/query');
   Object.entries({ locale_code: 'en_IN', keywords: q, location: loc === 'kolkata' ? 'Kolkata' : 'India', user_ip: ip || '1.1.1.1', user_agent: ua || 'Mozilla/5.0', sort: 'date', pagesize: 20, page_size: 20 }).forEach(([k, v]) => u.searchParams.set(k, v));
-  const r = await fetch(u, { headers: { Authorization: 'Basic ' + btoa(key + ':'), Accept: 'application/json' } });
+  const opt = { headers: { Authorization: 'Basic ' + btoa(key + ':'), Accept: 'application/json' } };
+  let r = await fetch(u, opt).catch(e => ({ ok: false, status: 'tls' }));
+  // Careerjet's server fails the secure handshake with Cloudflare (525) though browsers reach it fine: try its plain address once
+  if (!r.ok && /^52\d$|tls/.test(String(r.status))) {
+    const h = new URL(u); h.protocol = 'http:';
+    const r2 = await fetch(h, opt).catch(e => ({ ok: false, status: 'failed' }));
+    if (!r2.ok) throw new Error('careerjet ' + r.status + ', http ' + r2.status);
+    r = r2;
+  }
   if (!r.ok) throw new Error('careerjet ' + r.status);
   const d = await r.json().catch(() => ({}));
   return (d.jobs || d.results || []).map(j => ({ title: jtext(j.title), company: jtext(j.company), location: jtext(j.locations || j.location), posted: jday(j.date || j.posted_at), link: j.url || j.link,
@@ -306,7 +314,12 @@ async function jobs(req, env, ctx, url) {
   const hit = await caches.default.match(key); if (hit) return json(fix(await hit.json()), 200, { 'Cache-Control': 'public, max-age=300' });
   if (!env.ADZUNA_APP_ID && !env.JOOBLE_KEY && !env.CAREERJET_KEY && !env.CAREERJET_AFFID) return json({ ok: true, sample: true, cat, loc, jobs: [] });
   const ip = req.headers.get('CF-Connecting-IP'), ua = req.headers.get('User-Agent');
-  const calls = [joobleAll(env, JOB_CATS[cat], loc)]; JOB_CATS[cat].forEach(q => calls.push(adzuna(env, q, loc), careerjet(env, q, loc, ip, ua)));
+  // a source that just refused (Jooble 429) or cannot be reached (Careerjet 525) is left alone for a while, so every tab answers fast
+  const rest = n => new Request(`https://marstraining.in/__jobs/rest/${n}`);
+  const [jRest, cRest] = await Promise.all([caches.default.match(rest('jooble')), caches.default.match(rest('careerjet'))]);
+  const calls = [jRest ? Promise.reject(new Error('jooble: resting after 429')) : joobleAll(env, JOB_CATS[cat], loc)];
+  JOB_CATS[cat].forEach(q => calls.push(adzuna(env, q, loc), cRest ? null : careerjet(env, q, loc, ip, ua)));
+  calls.forEach(p => p && p.catch && p.catch(() => {}));
   const got = await Promise.allSettled(calls), seen = new Set(), list = [], cut = new Date(Date.now() - JOB_DAYS * 864e5).toISOString().slice(0, 10);
   const raw = {}, places = {};
   got.forEach(g => { if (g.status !== 'fulfilled' || !g.value) return; g.value.forEach(j => {
@@ -320,12 +333,28 @@ async function jobs(req, env, ctx, url) {
     const k = normT(j.title) + '|' + normT(j.company) + '|' + normT(j.location).split(' ')[0]; if (seen.has(k)) return; seen.add(k); list.push(j); }); });
   list.sort((a, b) => (b.posted || '').localeCompare(a.posted || ''));
   const why = got.filter(g => g.status === 'rejected').map(g => String(g.reason && g.reason.message || g.reason).slice(0, 80));
+  if (why.some(w => /^jooble: .* 429/.test(w))) save(rest('jooble'), { at: Date.now() }, 1800);   // rest 30 minutes
+  if (why.some(w => /^careerjet (52\d|tls)/.test(w))) save(rest('careerjet'), { at: Date.now() }, 6 * 3600);   // rest 6 hours
+  if (jRest) why.push('jooble: resting after 429'); if (cRest) why.push('careerjet: resting after connection error');
   const out = { ok: true, cat, loc, at: new Date().toISOString(), jobs: list.slice(0, 40) };
   if (list.length) { save(key, out, JOB_SECS); save(keep, out, 3 * 86400); return json(out, 200, { 'Cache-Control': 'public, max-age=300' }); }
   out.why = [...new Set(why)]; out.found = raw; out.places = Object.keys(places);
   // nothing came back (usually a job site refusing for a while): show the last list that had jobs, and ask again in 30 minutes
   const prev = (await caches.default.match(keep)) || (await caches.default.match(old9));
   if (prev) { const p = fix(await prev.json()); if ((p.jobs || []).length) { p.stale = true; p.why = out.why; save(key, p, 1800); return json(p, 200, { 'Cache-Control': 'public, max-age=300' }); } }
+  // still nothing: borrow the jobs that fit this skill (and place) from every other saved list
+  const keys = []; Object.keys(JOB_CATS).forEach(c => ['kolkata', 'india'].forEach(l => ['keep', 'v10', 'v9'].forEach(v => keys.push(`https://marstraining.in/__jobs/${v}/${c}/${l}`))));
+  const pool = await Promise.all(keys.map(k => caches.default.match(new Request(k)).then(m => m ? m.json() : null).catch(() => null)));
+  const links = new Set(), lent = [];
+  pool.forEach(d => ((d && d.jobs) || []).forEach(j => {
+    if (!j || !j.title || links.has(j.link) || (JOB_FIT[cat] && !JOB_FIT[cat].test(j.title))) return;
+    if (loc === 'kolkata' && !(KOL.test(j.location || '') || /remote/i.test(j.location || ''))) return;
+    links.add(j.link); lent.push(j); }));
+  if (lent.length) {
+    lent.sort((a, b) => (b.posted || '').localeCompare(a.posted || ''));
+    const b = fix({ ok: true, cat, loc, at: out.at, borrowed: true, why: out.why, jobs: lent.slice(0, 40) });
+    save(key, b, 1800); return json(b, 200, { 'Cache-Control': 'public, max-age=300' });
+  }
   if (out.why.length) save(key, out, 300);   // a refusal with no saved list: wait 5 minutes before asking the job sites again
   return json(out, 200, { 'Cache-Control': 'public, max-age=300' });
 }
