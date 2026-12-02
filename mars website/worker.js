@@ -224,6 +224,17 @@ const JOB_CATS = {
   gsheets: ['google apps script', 'google sheets'],
   it: ['business analyst', 'data engineer'],
 };
+// a job is kept only when its title fits the chosen skill
+const JOB_FIT = {
+  mis: /\bmis\b|reporting|\breports?\b|dashboard|excel|power ?bi|data|analyst/i,
+  data: /data|analyt|\bbi\b|power ?bi|tableau|\bsql\b|python|insight/i,
+  sap: /\bsap\b/i,
+  sql: /sql|database|\bdba\b|oracle|postgres|mysql|data engineer/i,
+  ai: /\bai\b|artificial|machine learning|\bml\b|gen ?ai|\bllm|prompt|data scien|nlp/i,
+  excel: /excel|power ?bi|\bbi\b|dashboard|\bmis\b|reporting/i,
+  gsheets: /google sheets?|apps script|gsheets?|google workspace|appsheet/i,
+  it: /analyst|data|engineer|developer|software|\bit\b|programmer|consultant/i,
+};
 const JOB_SECS = 3 * 3600, JOB_DAYS = 30;
 // keep only openings in India (some sources fill gaps with US or other jobs)
 const KOL = /kolk?att?a|kolkota|calcutta|howrah|salt ?lake|new ?town|rajarhat|bidhannagar|sector ?v\b|dum ?dum|barasat|garia|behala|jadavpur|park street|sealdah|esplanade|ballygunge|tollygunge|hooghly|durgapur|west bengal|\bwb\b/i;
@@ -276,7 +287,7 @@ async function careerjet(env, q, loc, ip, ua) {
 }
 async function jobs(req, env, ctx, url) {
   const cat = JOB_CATS[url.searchParams.get('cat')] ? url.searchParams.get('cat') : 'mis', loc = url.searchParams.get('loc') === 'india' ? 'india' : 'kolkata';
-  const key = new Request(`https://marstraining.in/__jobs/v8/${cat}/${loc}`);
+  const key = new Request(`https://marstraining.in/__jobs/v9/${cat}/${loc}`);
   const hit = await caches.default.match(key); if (hit) return json(await hit.json(), 200, { 'Cache-Control': 'public, max-age=300' });
   if (!env.ADZUNA_APP_ID && !env.JOOBLE_KEY && !env.CAREERJET_KEY && !env.CAREERJET_AFFID) return json({ ok: true, sample: true, cat, loc, jobs: [] });
   const ip = req.headers.get('CF-Connecting-IP'), ua = req.headers.get('User-Agent');
@@ -287,6 +298,7 @@ async function jobs(req, env, ctx, url) {
     raw[j.src] = (raw[j.src] || 0) + 1; if (Object.keys(places).length < 12) places[j.location || '?'] = 1;
     if (!j.title || !/^https?:\/\//.test(j.link || '')) return; if (j.posted && j.posted < cut) return;
     if (NOT_IN.test(j.location || '') || !(IN_PLACE.test(j.location || '') || KOL.test(j.location || ''))) return;
+    if (JOB_FIT[cat] && !JOB_FIT[cat].test(j.title)) return;
     if (/page not found|^n\/?a$|^null$|^undefined$/i.test(j.company || '')) j.company = '';
     if (loc === 'kolkata' && !(KOL.test(j.location || '') || /remote/i.test(j.location || ''))) return;
     const k = normT(j.title) + '|' + normT(j.company) + '|' + normT(j.location).split(' ')[0]; if (seen.has(k)) return; seen.add(k); list.push(j); }); });
