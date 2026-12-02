@@ -4,6 +4,7 @@
  *   GET  /api/catalog  compact course data (fees, offer, batches, EMI, hours) for the chat widget
  *   GET  /api/gallery  photo albums from the Drive folder "MARS Website Gallery" (saved copy, so the Gallery page shows them at once)
  *   GET  /course/<slug> Courses page with that course's link preview; the page opens the course (used by Share links)
+ *   GET  /api/jobs     live job alerts (Adzuna, Jooble, Careerjet), see the jobs section below
  *   POST /api/chat     { messages: [{ role: 'user'|'assistant', content }] } -> { ok, reply, courses: [titles], callback, cert }
  * AI: Cloudflare Workers AI (free daily allowance). If it fails or the allowance is used up, the widget answers from its own rules.
  */
@@ -205,6 +206,71 @@ async function coursePage(req, env, ctx, slug) {
   return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
 }
 
+/* ---------- Live job alerts: GET /api/jobs?cat=<key>&loc=kolkata|india ----------
+ * Pulls the latest openings from Adzuna, Jooble and Careerjet with their official publisher APIs, merges them,
+ * removes duplicates and keeps the newest first. Each category + location is saved for 3 hours, so the sources are asked
+ * at most 8 times a day per search. Keys are Cloudflare secrets (Settings > Variables and Secrets of the mars-website worker):
+ *   ADZUNA_APP_ID + ADZUNA_APP_KEY   (developer.adzuna.com)
+ *   JOOBLE_KEY                       (jooble.org/api/about)
+ *   CAREERJET_AFFID                  (careerjet.co.in/partners)
+ * A source without a key is skipped; with no keys at all the answer says so (the page then shows sample cards). */
+const JOB_CATS = {
+  mis: ['MIS executive', 'MIS analyst'],
+  data: ['data analyst', 'data analytics'],
+  sap: ['SAP FICO', 'SAP MM', 'SAP SD'],
+  sql: ['SQL developer', 'database administrator'],
+  ai: ['generative AI', 'AI engineer'],
+  excel: ['Power BI', 'advanced excel'],
+  gsheets: ['google apps script', 'google sheets'],
+  it: ['business analyst', 'data engineer'],
+};
+const JOB_SECS = 3 * 3600, JOB_DAYS = 30;
+const jtext = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+const jexp = t => { const s = String(t || ''); let m = s.match(/(\d{1,2})\s*(?:-|–|to)\s*(\d{1,2})\s*\+?\s*(?:yrs?|years?)/i); if (m) return `${m[1]}–${m[2]} yrs`;
+  m = s.match(/(\d{1,2})\s*\+\s*(?:yrs?|years?)/i) || s.match(/(?:minimum|min\.?|at least)\s*(\d{1,2})\s*(?:yrs?|years?)/i); if (m) return `${m[1]}+ yrs`;
+  return /\bfreshers?\b/i.test(s) ? 'Fresher' : ''; };
+const jday = v => { const d = new Date(v); return isNaN(d) ? '' : d.toISOString().slice(0, 10); };
+async function adzuna(env, q, loc) {
+  if (!env.ADZUNA_APP_ID || !env.ADZUNA_APP_KEY) return null;
+  const u = new URL('https://api.adzuna.com/v1/api/jobs/in/search/1');
+  Object.entries({ app_id: env.ADZUNA_APP_ID, app_key: env.ADZUNA_APP_KEY, results_per_page: 20, what_phrase: q, sort_by: 'date', max_days_old: JOB_DAYS, 'content-type': 'application/json' }).forEach(([k, v]) => u.searchParams.set(k, v));
+  if (loc === 'kolkata') u.searchParams.set('where', 'Kolkata');
+  const r = await fetch(u); if (!r.ok) throw new Error('adzuna ' + r.status);
+  return ((await r.json()).results || []).map(j => ({ title: jtext(j.title), company: jtext(j.company && j.company.display_name), location: jtext(j.location && j.location.display_name),
+    posted: jday(j.created), link: j.redirect_url, exp: jexp(j.title + ' ' + j.description), salary: j.salary_min ? inr(j.salary_min) + (j.salary_max && j.salary_max !== j.salary_min ? '–' + inr(j.salary_max) : '') + ' a year' : '', src: 'Adzuna' }));
+}
+async function jooble(env, q, loc) {
+  if (!env.JOOBLE_KEY) return null;
+  const r = await fetch('https://jooble.org/api/' + env.JOOBLE_KEY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ keywords: q, location: loc === 'kolkata' ? 'Kolkata' : 'India', page: 1 }) });
+  if (!r.ok) throw new Error('jooble ' + r.status);
+  return ((await r.json()).jobs || []).map(j => ({ title: jtext(j.title), company: jtext(j.company), location: jtext(j.location), posted: jday(j.updated), link: j.link,
+    exp: jexp(j.title + ' ' + j.snippet), salary: jtext(j.salary), src: 'Jooble' }));
+}
+async function careerjet(env, q, loc, ip, ua) {
+  if (!env.CAREERJET_AFFID) return null;
+  const u = new URL('http://public.api.careerjet.net/search');
+  Object.entries({ locale_code: 'en_IN', keywords: q, location: loc === 'kolkata' ? 'Kolkata' : 'India', affid: env.CAREERJET_AFFID, user_ip: ip || '1.1.1.1', user_agent: ua || 'Mozilla/5.0', sort: 'date', pagesize: 20 }).forEach(([k, v]) => u.searchParams.set(k, v));
+  const r = await fetch(u); if (!r.ok) throw new Error('careerjet ' + r.status);
+  return ((await r.json()).jobs || []).map(j => ({ title: jtext(j.title), company: jtext(j.company), location: jtext(j.locations), posted: jday(j.date), link: j.url,
+    exp: jexp(j.title + ' ' + j.description), salary: jtext(j.salary), src: 'Careerjet' }));
+}
+async function jobs(req, env, ctx, url) {
+  const cat = JOB_CATS[url.searchParams.get('cat')] ? url.searchParams.get('cat') : 'mis', loc = url.searchParams.get('loc') === 'india' ? 'india' : 'kolkata';
+  const key = new Request(`https://marstraining.in/__jobs/v1/${cat}/${loc}`);
+  const hit = await caches.default.match(key); if (hit) return json(await hit.json(), 200, { 'Cache-Control': 'public, max-age=300' });
+  if (!env.ADZUNA_APP_ID && !env.JOOBLE_KEY && !env.CAREERJET_AFFID) return json({ ok: true, sample: true, cat, loc, jobs: [] });
+  const ip = req.headers.get('CF-Connecting-IP'), ua = req.headers.get('User-Agent');
+  const calls = []; JOB_CATS[cat].forEach(q => calls.push(adzuna(env, q, loc), jooble(env, q, loc), careerjet(env, q, loc, ip, ua)));
+  const got = await Promise.allSettled(calls), seen = new Set(), list = [], cut = new Date(Date.now() - JOB_DAYS * 864e5).toISOString().slice(0, 10);
+  got.forEach(g => { if (g.status !== 'fulfilled' || !g.value) return; g.value.forEach(j => {
+    if (!j.title || !/^https?:\/\//.test(j.link || '')) return; if (j.posted && j.posted < cut) return;
+    const k = normT(j.title) + '|' + normT(j.company) + '|' + normT(j.location).split(' ')[0]; if (seen.has(k)) return; seen.add(k); list.push(j); }); });
+  list.sort((a, b) => (b.posted || '').localeCompare(a.posted || ''));
+  const out = { ok: true, cat, loc, at: new Date().toISOString(), jobs: list.slice(0, 40) };
+  if (list.length) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=' + JOB_SECS } })));
+  return json(out, 200, { 'Cache-Control': 'public, max-age=300' });
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
@@ -213,6 +279,9 @@ export default {
     }
     if (url.pathname === '/api/gallery' && req.method === 'GET') {
       try { return json(await gallery(ctx), 200, { 'Cache-Control': 'public, max-age=120' }); } catch (e) { return json({ ok: false, events: [] }, 503); }
+    }
+    if (url.pathname === '/api/jobs' && req.method === 'GET') {
+      try { return await jobs(req, env, ctx, url); } catch (e) { return json({ ok: false, jobs: [] }, 503); }
     }
     if (url.pathname === '/api/chat') return req.method === 'POST' ? chat(req, env, ctx) : json({ ok: false, error: 'Use POST' }, 405);
     if (url.pathname.startsWith('/api/')) return json({ ok: false, error: 'Not found' }, 404);
