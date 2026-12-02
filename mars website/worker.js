@@ -276,6 +276,7 @@ async function jobs(req, env, ctx, url) {
   got.forEach(g => { if (g.status !== 'fulfilled' || !g.value) return; g.value.forEach(j => {
     if (!j.title || !/^https?:\/\//.test(j.link || '')) return; if (j.posted && j.posted < cut) return;
     if (NOT_IN.test(j.location || '') || !IN_PLACE.test(j.location || '')) return;
+    if (/page not found|^n\/?a$|^null$|^undefined$/i.test(j.company || '')) j.company = '';
     if (loc === 'kolkata' && !/kolkata|calcutta|howrah|salt lake|new town|west bengal|remote/i.test(j.location || '')) return;
     const k = normT(j.title) + '|' + normT(j.company) + '|' + normT(j.location).split(' ')[0]; if (seen.has(k)) return; seen.add(k); list.push(j); }); });
   list.sort((a, b) => (b.posted || '').localeCompare(a.posted || ''));
