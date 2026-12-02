@@ -263,7 +263,7 @@ async function jooble(env, q, loc) {
   const tried = [];
   for (const host of ['https://in.jooble.org', 'https://jooble.org']) {
     const r = await fetch(host + '/api/' + env.JOOBLE_KEY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ keywords: q, location: loc === 'kolkata' ? 'Kolkata' : 'India', radius: loc === 'kolkata' ? '40' : undefined, page: '1' }) });
-    if (!r.ok) { tried.push(host.replace('https://', '') + ' ' + r.status); continue; }
+    if (!r.ok) { tried.push(host.replace('https://', '') + ' ' + r.status); if (r.status === 429) break; continue; }   // 429 = too many requests: stop asking for now
     const d = await r.json().catch(() => ({}));
     if (loc === 'kolkata') {   // also the general India results, keeping the Kolkata ones
       try { const r2 = await fetch(host + '/api/' + env.JOOBLE_KEY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ keywords: q + ' Kolkata', location: '', page: '1' }) });
@@ -275,6 +275,14 @@ async function jooble(env, q, loc) {
     tried.push(host.replace('https://', '') + ' 0 results');
   }
   throw new Error('jooble: ' + tried.join(', '));
+}
+// Jooble refuses bursts (429), so its searches for one skill run one after another, and stop at the first refusal
+async function joobleAll(env, qs, loc) {
+  if (!env.JOOBLE_KEY) return null;
+  const all = []; let err;
+  for (const q of qs) { try { all.push(...(await jooble(env, q, loc) || [])); } catch (e) { err = e; if (/ 429/.test(e.message)) break; } }
+  if (!all.length && err) throw err;
+  return all;
 }
 async function careerjet(env, q, loc, ip, ua) {
   // Careerjet v4: API key from the Publisher account, sent as Basic auth (key + ":")
@@ -291,10 +299,14 @@ async function careerjet(env, q, loc, ip, ua) {
 async function jobs(req, env, ctx, url) {
   const cat = JOB_CATS[url.searchParams.get('cat')] ? url.searchParams.get('cat') : 'mis', loc = url.searchParams.get('loc') === 'india' ? 'india' : 'kolkata';
   const key = new Request(`https://marstraining.in/__jobs/v10/${cat}/${loc}`);
-  const hit = await caches.default.match(key); if (hit) return json(await hit.json(), 200, { 'Cache-Control': 'public, max-age=300' });
+  // the last list that had jobs is also kept for 3 days, so a skill never shows empty when a job site refuses for a while
+  const keep = new Request(`https://marstraining.in/__jobs/keep/${cat}/${loc}`), old9 = new Request(`https://marstraining.in/__jobs/v9/${cat}/${loc}`);
+  const fix = d => { (d.jobs || []).forEach(j => { j.location = jplace(j.location); j.title = kolfix(j.title); }); return d; };
+  const save = (k, d, secs) => ctx.waitUntil(caches.default.put(k, new Response(JSON.stringify(d), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=' + secs } })));
+  const hit = await caches.default.match(key); if (hit) return json(fix(await hit.json()), 200, { 'Cache-Control': 'public, max-age=300' });
   if (!env.ADZUNA_APP_ID && !env.JOOBLE_KEY && !env.CAREERJET_KEY && !env.CAREERJET_AFFID) return json({ ok: true, sample: true, cat, loc, jobs: [] });
   const ip = req.headers.get('CF-Connecting-IP'), ua = req.headers.get('User-Agent');
-  const calls = []; JOB_CATS[cat].forEach(q => calls.push(adzuna(env, q, loc), jooble(env, q, loc), careerjet(env, q, loc, ip, ua)));
+  const calls = [joobleAll(env, JOB_CATS[cat], loc)]; JOB_CATS[cat].forEach(q => calls.push(adzuna(env, q, loc), careerjet(env, q, loc, ip, ua)));
   const got = await Promise.allSettled(calls), seen = new Set(), list = [], cut = new Date(Date.now() - JOB_DAYS * 864e5).toISOString().slice(0, 10);
   const raw = {}, places = {};
   got.forEach(g => { if (g.status !== 'fulfilled' || !g.value) return; g.value.forEach(j => {
@@ -309,8 +321,12 @@ async function jobs(req, env, ctx, url) {
   list.sort((a, b) => (b.posted || '').localeCompare(a.posted || ''));
   const why = got.filter(g => g.status === 'rejected').map(g => String(g.reason && g.reason.message || g.reason).slice(0, 80));
   const out = { ok: true, cat, loc, at: new Date().toISOString(), jobs: list.slice(0, 40) };
-  if (!list.length) { out.why = [...new Set(why)]; out.found = raw; out.places = Object.keys(places); }
-  if (list.length) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=' + JOB_SECS } })));
+  if (list.length) { save(key, out, JOB_SECS); save(keep, out, 3 * 86400); return json(out, 200, { 'Cache-Control': 'public, max-age=300' }); }
+  out.why = [...new Set(why)]; out.found = raw; out.places = Object.keys(places);
+  // nothing came back (usually a job site refusing for a while): show the last list that had jobs, and ask again in 30 minutes
+  const prev = (await caches.default.match(keep)) || (await caches.default.match(old9));
+  if (prev) { const p = fix(await prev.json()); if ((p.jobs || []).length) { p.stale = true; p.why = out.why; save(key, p, 1800); return json(p, 200, { 'Cache-Control': 'public, max-age=300' }); } }
+  if (out.why.length) save(key, out, 300);   // a refusal with no saved list: wait 5 minutes before asking the job sites again
   return json(out, 200, { 'Cache-Control': 'public, max-age=300' });
 }
 
