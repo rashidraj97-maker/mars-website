@@ -212,3 +212,5 @@ html[data-ui][data-scheme="day"][data-glow="3"] .hero:not(.fest){border:2px soli
 @keyframes gspin{to{--ga:360deg}}
 @media (prefers-reduced-motion:reduce){html[data-glow="3"] .hero{animation:none!important}}
 html[data-ui][data-scheme="day"][data-glow="4"] .hero:not(.fest){border-color:#F1E2B8;box-shadow:inset 0 0 0 1px #F6EACB,inset 0 0 42px rgba(233,185,73,.22),0 14px 36px -14px rgba(233,185,73,.55)}
+/* option 4 on every white box (preview) */
+html[data-ui][data-scheme="day"][data-glow="4"] :is(.stat,.batch,.cat,.course,.cc4,.quote,.contact,.faq,.card,.own,.minelink,.trk){border-color:#F1E2B8;box-shadow:inset 0 0 0 1px #F6EACB,inset 0 0 26px rgba(233,185,73,.16),0 10px 26px -14px rgba(233,185,73,.5)}

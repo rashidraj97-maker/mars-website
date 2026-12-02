@@ -539,7 +539,7 @@ textarea{min-height:90px;resize:vertical}
 .cc4 .lk a{color:var(--brand);text-decoration:none;min-height:28px;display:inline-flex;align-items:center}
 </style>
 <script>/* Day & Night: night unless this phone chose day */ (function () { var m = 'night'; try { if (localStorage.getItem('mars_mode') === 'day') m = 'day'; } catch (e) {} var h = document.documentElement; h.dataset.ui = '1'; h.dataset.scheme = m; try { var g = (location.search.match(/[?&]preview=glow([1-4])\b/) || [])[1]; if (g) sessionStorage.setItem('mars_glow', g); if (/[?&]preview=off\b/.test(location.search)) sessionStorage.removeItem('mars_glow'); g = sessionStorage.getItem('mars_glow'); if (g) h.dataset.glow = g; } catch (e) {}   /* not data-mode: the payment buttons use data-mode */ var t = document.querySelector('meta[name=theme-color]'); if (t) t.content = m === 'day' ? '#FAF7F2' : '#06122A'; })();</script>
-<link rel="stylesheet" href="ui.css?v=7">
+<link rel="stylesheet" href="ui.css?v=8">
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true">
