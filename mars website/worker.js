@@ -242,17 +242,17 @@ async function adzuna(env, q, loc) {
 async function jooble(env, q, loc) {
   if (!env.JOOBLE_KEY) return null;
   // India keys are issued on in.jooble.org; try it first, then the global address
-  let last = '';
+  const tried = [];
   for (const host of ['https://in.jooble.org', 'https://jooble.org']) {
     const r = await fetch(host + '/api/' + env.JOOBLE_KEY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ keywords: q, location: loc === 'kolkata' ? 'Kolkata' : '', page: '1' }) });
-    if (!r.ok) { last = 'jooble ' + host.replace('https://', '') + ' ' + r.status; continue; }
+    if (!r.ok) { tried.push(host.replace('https://', '') + ' ' + r.status); continue; }
     const d = await r.json().catch(() => ({}));
     const list = (d.jobs || []).map(j => ({ title: jtext(j.title), company: jtext(j.company), location: jtext(j.location), posted: jday(j.updated), link: j.link,
       exp: jexp(j.title + ' ' + j.snippet), salary: jtext(j.salary), src: 'Jooble' }));
     if (list.length) return list;
-    last = 'jooble ' + host.replace('https://', '') + ' 0 results (total ' + (d.totalCount || 0) + ')';
+    tried.push(host.replace('https://', '') + ' 0 results');
   }
-  throw new Error(last);
+  throw new Error('jooble: ' + tried.join(', '));
 }
 async function careerjet(env, q, loc, ip, ua) {
   if (!env.CAREERJET_AFFID) return null;
@@ -264,7 +264,7 @@ async function careerjet(env, q, loc, ip, ua) {
 }
 async function jobs(req, env, ctx, url) {
   const cat = JOB_CATS[url.searchParams.get('cat')] ? url.searchParams.get('cat') : 'mis', loc = url.searchParams.get('loc') === 'india' ? 'india' : 'kolkata';
-  const key = new Request(`https://marstraining.in/__jobs/v2/${cat}/${loc}`);
+  const key = new Request(`https://marstraining.in/__jobs/v3/${cat}/${loc}`);
   const hit = await caches.default.match(key); if (hit) return json(await hit.json(), 200, { 'Cache-Control': 'public, max-age=300' });
   if (!env.ADZUNA_APP_ID && !env.JOOBLE_KEY && !env.CAREERJET_AFFID) return json({ ok: true, sample: true, cat, loc, jobs: [] });
   const ip = req.headers.get('CF-Connecting-IP'), ua = req.headers.get('User-Agent');
