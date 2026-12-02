@@ -174,7 +174,7 @@ html[data-ui] #learnTop.on{background:#FFC23C;color:#0B1630;border-color:#FFC23C
 html,body{max-width:100%;overflow-x:hidden}
 body{touch-action:manipulation}                       /* no double-tap zoom */
 .stat,.stat *,.cat,.cat *{min-width:0;overflow-wrap:anywhere}
-@media(max-width:360px){
+@media(max-width:355px){
   html[data-ui] .bar:not(.fest){gap:6px;padding-left:10px;padding-right:10px}
   html[data-ui] .logo{height:26px}
   html[data-ui] .bar-acts{gap:4px}
@@ -187,7 +187,7 @@ body{touch-action:manipulation}                       /* no double-tap zoom */
   html[data-ui] .tabs a,html[data-ui] .tabs button{min-width:0;font-size:.72rem}
   .cat{padding:10px;gap:8px}
 }
-@media(max-width:340px){html[data-ui] .logo{height:23px}html[data-ui] .ibtn{width:32px;height:32px}html[data-ui] .bar-acts{gap:3px}html[data-ui] .bar:not(.fest){padding-left:8px;padding-right:8px}}
+@media(max-width:330px){html[data-ui] .logo{height:23px}html[data-ui] .ibtn{width:32px;height:32px}html[data-ui] .bar-acts{gap:3px}html[data-ui] .bar:not(.fest){padding-left:8px;padding-right:8px}}
 
 /* ---------- light glow for the white banner card (day mode): preview ?glow=1..4 ---------- */
 html[data-ui][data-scheme="day"][data-glow="1"] .hero:not(.fest){   /* 1 · Soft Gold Halo */
@@ -207,3 +207,7 @@ html[data-ui][data-scheme="day"][data-glow="4"] .hero:not(.fest){   /* 4 · Pear
 /* ---------- Day mode: warm inner glow on the white boxes ---------- */
 html[data-ui][data-scheme="day"] .hero:not(.fest){border-color:#F1E2B8;box-shadow:inset 0 0 0 1px #F6EACB,inset 0 0 42px rgba(233,185,73,.22),0 14px 36px -14px rgba(233,185,73,.55)}
 html[data-ui][data-scheme="day"] :is(.stat,.batch,.cat,.course,.cc4,.quote,.contact,.faq,.card,.own,.minelink,.trk){border-color:#F1E2B8;box-shadow:inset 0 0 0 1px #F6EACB,inset 0 0 26px rgba(233,185,73,.16),0 10px 26px -14px rgba(233,185,73,.5)}
+/* header: full, balanced size on normal phones */
+@media(min-width:356px){html[data-ui] .logo{height:32px}html[data-ui] .ibtn{width:38px;height:38px}html[data-ui] .ibtn svg{width:18px;height:18px}html[data-ui] .msw .trk{width:46px;height:28px}html[data-ui] .msw .kb{width:22px;height:22px}html[data-ui] .msw[aria-checked=true] .kb{transform:translateX(18px)}}
+@media(min-width:372px){html[data-ui] .logo{height:34px}html[data-ui] .ibtn{width:40px;height:40px}html[data-ui] .ibtn svg{width:19px;height:19px}html[data-ui] .msw .trk{width:48px;height:30px}html[data-ui] .msw .kb{width:24px;height:24px}}
+html[data-ui] .msw{align-self:center;align-items:center}html[data-ui] .msw .trk{align-self:center;margin:0}
