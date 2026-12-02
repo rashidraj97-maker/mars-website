@@ -1,4 +1,4 @@
-/* Jobs page: "Live job alerts", the latest openings from Adzuna, Jooble and Careerjet (through /api/jobs, refreshed every 6 hours).
+/* Jobs page: "Live job alerts", the latest openings from Jooble (through /api/jobs, refreshed every 6 hours).
  * Placed right after MARS's own openings. Preview first: ?preview=jobs shows it; LIVE = true shows it to everyone. */
 (function () {
   var LIVE = true, PV = /[?&]preview=jobs\b/.test(location.search);
@@ -113,7 +113,7 @@
         if (d.sample && !PV) { s.hidden = true; return; }   // no job-site keys yet: visitors never see sample cards
         s.hidden = false;
         if (d.sample) { all = sample(cat).filter(function (j) { return loc === 'india' || /kolkata|howrah/i.test(j.location); }); if (!all.length) all = sample(cat);
-          msg.innerHTML = '<p class="lj-note"><b>Preview with sample cards.</b> Real openings appear here automatically once the Adzuna, Jooble and Careerjet keys are added.</p>'; }
+          msg.innerHTML = '<p class="lj-note"><b>Preview with sample cards.</b> Real openings appear here automatically once the Jooble key is added.</p>'; }
         else all = d.jobs || [];
         draw();
       };

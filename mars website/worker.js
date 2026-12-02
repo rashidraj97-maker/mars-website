@@ -4,7 +4,7 @@
  *   GET  /api/catalog  compact course data (fees, offer, batches, EMI, hours) for the chat widget
  *   GET  /api/gallery  photo albums from the Drive folder "MARS Website Gallery" (saved copy, so the Gallery page shows them at once)
  *   GET  /course/<slug> Courses page with that course's link preview; the page opens the course (used by Share links)
- *   GET  /api/jobs     live job alerts (Adzuna, Jooble, Careerjet), see the jobs section below
+ *   GET  /api/jobs     live job alerts (Jooble; Adzuna and Careerjet switched off), see the jobs section below
  *   POST /api/chat     { messages: [{ role: 'user'|'assistant', content }] } -> { ok, reply, courses: [titles], callback, cert }
  * AI: Cloudflare Workers AI (free daily allowance). If it fails or the allowance is used up, the widget answers from its own rules.
  */
@@ -213,7 +213,10 @@ async function coursePage(req, env, ctx, slug) {
  *   ADZUNA_APP_ID + ADZUNA_APP_KEY   (developer.adzuna.com)
  *   JOOBLE_KEY                       (jooble.org/api/about)
  *   CAREERJET_KEY                    (Careerjet Publisher account > API key)
- * A source without a key is skipped; with no keys at all the answer says so (the page then shows sample cards). */
+ * A source without a key is skipped; with no keys at all the answer says so (the page then shows sample cards).
+ * JOB_SOURCES below says which sources are used: Jooble only since Dec 2026 (Careerjet refuses servers without a fixed IP,
+ * Adzuna has no keys yet). Set one to true to turn it back on. */
+const JOB_SOURCES = { jooble: true, adzuna: false, careerjet: false };
 const JOB_CATS = {
   mis: ['MIS executive', 'MIS analyst', 'MIS'],
   data: ['data analyst', 'data analytics'],
@@ -308,13 +311,14 @@ async function jobs(req, env, ctx, url) {
   const fix = d => { (d.jobs || []).forEach(j => { j.location = jplace(j.location); j.title = kolfix(j.title); }); return d; };
   const save = (k, d, secs) => ctx.waitUntil(caches.default.put(k, new Response(JSON.stringify(d), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=' + secs } })));
   const hit = await caches.default.match(key); if (hit) return json(fix(await hit.json()), 200, { 'Cache-Control': 'public, max-age=300' });
-  if (!env.ADZUNA_APP_ID && !env.JOOBLE_KEY && !env.CAREERJET_KEY && !env.CAREERJET_AFFID) return json({ ok: true, sample: true, cat, loc, jobs: [] });
+  const on = { jooble: JOB_SOURCES.jooble && !!env.JOOBLE_KEY, adzuna: JOB_SOURCES.adzuna && !!env.ADZUNA_APP_ID, careerjet: JOB_SOURCES.careerjet && !!(env.CAREERJET_KEY || env.CAREERJET_AFFID) };
+  if (!on.jooble && !on.adzuna && !on.careerjet) return json({ ok: true, sample: true, cat, loc, jobs: [] });
   const ip = req.headers.get('CF-Connecting-IP'), ua = req.headers.get('User-Agent');
   // a source that just refused (Jooble 429) or cannot be reached (Careerjet 525) is left alone for a while, so every tab answers fast
   const rest = n => new Request(`https://marstraining.in/__jobs/rest/${n}`);
   const [jRest, cRest] = await Promise.all([caches.default.match(rest('jooble')), caches.default.match(rest('careerjet-relay2'))]);
-  const calls = [jRest ? Promise.reject(new Error('jooble: resting after 429')) : joobleAll(env, JOB_CATS[cat], loc)];
-  JOB_CATS[cat].forEach(q => calls.push(adzuna(env, q, loc), cRest ? null : careerjet(env, q, loc, ip, ua)));
+  const calls = on.jooble ? [jRest ? Promise.reject(new Error('jooble: resting after 429')) : joobleAll(env, JOB_CATS[cat], loc)] : [];
+  JOB_CATS[cat].forEach(q => { if (on.adzuna) calls.push(adzuna(env, q, loc)); if (on.careerjet && !cRest) calls.push(careerjet(env, q, loc, ip, ua)); });
   calls.forEach(p => p && p.catch && p.catch(() => {}));
   const got = await Promise.allSettled(calls), seen = new Set(), list = [], cut = new Date(Date.now() - JOB_DAYS * 864e5).toISOString().slice(0, 10);
   const raw = {}, places = {};
@@ -334,7 +338,7 @@ async function jobs(req, env, ctx, url) {
   // Google have no fixed IP, so after that answer it rests a day; a wrong key or a block rests 6 hours
   if (why.some(w => /^careerjet 403 .*Unauthorized access from IP/i.test(w))) save(rest('careerjet-relay2'), { at: Date.now() }, 24 * 3600);
   else if (why.some(w => /^careerjet (40[13]|52\d)/.test(w))) save(rest('careerjet-relay2'), { at: Date.now() }, 6 * 3600);
-  if (jRest) why.push('jooble: resting after 429'); if (cRest) why.push('careerjet: resting after an error (wrong key or blocked)');
+  if (on.jooble && jRest) why.push('jooble: resting after 429'); if (on.careerjet && cRest) why.push('careerjet: resting after an error (wrong key or blocked)');
   const answered = src => !src || !why.some(w => w.toLowerCase().startsWith(String(src).toLowerCase()));   // true when that source answered this time
   const out = { ok: true, cat, loc, at: new Date().toISOString(), jobs: list.slice(0, 40) };
   if (list.length && why.length) {   // a source failed this time: keep its last good jobs alongside the fresh ones
