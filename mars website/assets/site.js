@@ -160,7 +160,7 @@ function offerBar() {
    two rows of logo tiles moving in opposite directions, big italic stats underneath */
 /* Photo banner behind "What we do" (the corporate section), Futurense-style: full-width photo, dark fade from the left, white heading.
    Free photo from Unsplash (Unsplash License), loaded straight from Unsplash. Preview: ?preview=corpbg; CORP_BG_LIVE = true for everyone. */
-const CORP_BG_LIVE = false, CORP_BG = 1;   // CORP_BG = which photo goes live (1-6)
+const CORP_BG_LIVE = true, CORP_BG = 6;   // CORP_BG = which photo goes live (1-6)
 const CORP_BGS = [   // free Unsplash photos: [id, short name, focus point]
   ['1542744173-8e7e53415bb0', 'Trainer & team', '60% 40%'],
   ['1522071820081-009f0129c71c', 'Hands on laptops', '50% 45%'],
