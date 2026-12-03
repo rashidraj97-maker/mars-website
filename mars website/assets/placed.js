@@ -3,13 +3,17 @@
  * To add a student: add one line to PLACED below (video 9:16 MP4 + poster JPG in assets/placements/). */
 (function () {
   const PREVIEW = /[?&]preview=placed\b/.test(location.search), LIVE = true;
+  const DUO_LIVE = false, DUO = DUO_LIVE || /[?&]preview=placed2\b/.test(location.search);   // two students side by side (preview: ?preview=placed2)
   if (!LIVE && !PREVIEW) return;
   const host = document.getElementById('placed'); if (!host) return;
 
   const PLACED = [
     { name: 'Sayens Mallick', course: 'MIS – Advanced Excel', video: 'assets/placements/sayens-mallick.mp4', poster: 'assets/placements/sayens-mallick.jpg',
       note: 'Placed by MARS after completing the Advanced Excel – MIS training.' },
+    { name: 'Tuhin Bhattacharyya', course: 'MIS – Advanced Excel', video: 'assets/placements/tuhin-bhattacharyya.mp4', poster: 'assets/placements/tuhin-bhattacharyya.jpg',
+      note: 'Placed by MARS after completing the Advanced Excel – MIS training.' },
   ];
+  const SHOW = DUO ? PLACED.slice(0, 2) : PLACED.slice(0, 1);
 
   const css = `
 .plc{position:relative;overflow:hidden;color:#fff;padding:88px 0 96px;background:#050E22;isolation:isolate}
@@ -92,12 +96,35 @@
   .plc-chip{font-size:.76rem;padding:8px 10px}.plc-chip.c1{left:calc(50% - 190px)}.plc-chip.c2{right:calc(50% - 196px);bottom:300px}.plc-chip.c3{left:calc(50% - 196px);bottom:220px}
 }
 @media (max-width:420px){.plc-stats b{font-size:1.25rem}.plc-chip.c1,.plc-chip.c3{left:4px}.plc-chip.c2{right:2px}}
-@media (prefers-reduced-motion:reduce){.plc *{animation:none!important}.plc-stamp{transform:rotate(12deg)}}`;
+@media (prefers-reduced-motion:reduce){.plc *{animation:none!important}.plc-stamp{transform:rotate(12deg)}}
+/* two students side by side */
+.plc-stage.duo{min-height:660px}
+.plc-duo{position:relative;z-index:3;display:flex;gap:28px;align-items:flex-start}
+.plc-card{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.plc-card.k0{transform:rotate(-3deg) translateY(14px)}.plc-card.k1{transform:rotate(3deg) translateY(-14px)}
+.duo .plc-phone{width:236px;border-radius:30px}.duo .plc-scr{border-radius:27px}
+.duo .plc-live{left:10px;top:10px;font-size:.6rem;padding:4px 8px}
+.duo .plc-snd{font-size:.7rem;padding:7px 11px;gap:6px}.duo .plc-snd svg{width:15px;height:15px}
+.plc-name{text-align:center;max-width:250px}
+.plc-name b{display:block;font:800 1.08rem/1.2 "Plus Jakarta Sans",Inter,sans-serif;color:#fff}
+.plc-name span{display:inline-block;margin-top:7px;padding:5px 12px;border-radius:99px;background:#FFC23C;color:#0B1630;font:800 .74rem/1.2 Inter,sans-serif}
+.duo .plc-stamp{right:-26px;top:-20px;width:100px;height:100px}
+.duo .plc-chip.c1{left:-30px;top:70px}.duo .plc-chip.c2{right:-34px;bottom:150px}.duo .plc-chip.c3{left:-40px;bottom:120px}
+@media (max-width:900px){
+  .plc-stage.duo{min-height:0;padding:36px 0 10px}
+  .plc-duo{gap:14px}.duo .plc-phone{width:min(41vw,210px);border-radius:24px}.duo .plc-scr{border-radius:21px}
+  .plc-card.k0{transform:rotate(-2deg) translateY(10px)}.plc-card.k1{transform:rotate(2deg) translateY(-6px)}
+  .plc-name b{font-size:.92rem}.plc-name span{font-size:.66rem;padding:4px 9px}
+  .duo .plc-snd{font-size:.6rem;padding:6px 8px;bottom:8px}.duo .plc-snd svg{width:13px;height:13px}
+  .duo .plc-stamp{right:-6px;top:0;width:78px;height:78px}.duo .plc-stamp b{font-size:.9rem}.duo .plc-stamp small{font-size:.5rem}.duo .plc-stamp svg{width:16px;height:16px}
+  .duo .plc-chip{display:none}
+  .duo .plc-halo{width:340px;height:340px}.duo .plc-ring{width:330px;height:330px}.duo .plc-ring.r2{width:400px;height:400px}
+}`;
 
   const p = PLACED[0];
   const WA = 'https://wa.me/919870259245?text=' + encodeURIComponent('Hi MARS, I saw your placement gallery. I want to get job-ready too. Which course should I take?');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const ticker = [...PLACED.map(x => `<span>✦ <b>${esc(x.name)}</b> · placed after ${esc(x.course)}</span>`), '<span>✦ Trained at MARS, <b>hired by industry</b></span>', '<span>✦ Your name could be <b>next</b></span>', '<span>✦ Placement assistance with every career course</span>'];
+  const ticker = [...SHOW.map(x => `<span>✦ <b>${esc(x.name)}</b> · placed after ${esc(x.course)}</span>`), '<span>✦ Trained at MARS, <b>hired by industry</b></span>', '<span>✦ Your name could be <b>next</b></span>', '<span>✦ Placement assistance with every career course</span>'];
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   host.innerHTML = `<section class="plc" aria-labelledby="plc-t"><div class="plc-sky"><i></i><i></i><i></i></div><div class="plc-dust"></div><canvas class="plc-fx"></canvas>
   <div class="wrap"><div class="plc-grid">
@@ -110,35 +137,54 @@
       <div class="plc-stats"><div><b>31+</b><span>Years of corporate exposure</span></div><div><b>500+</b><span>Organisations trained</span></div><div><b>1.1K+</b><span>Google reviews</span></div></div>
       <div class="plc-acts"><a class="go" href="courses.html">Start your journey →</a><a class="wa2" href="${WA}" target="_blank" rel="noopener">Talk to a counsellor</a></div>
     </div>
-    <div class="plc-stage">
+    ${DUO ? `<div class="plc-stage duo">
+      <span class="plc-halo"></span><span class="plc-ring"></span><span class="plc-ring r2"></span>
+      <div class="plc-duo">${SHOW.map((q, i) => `<figure class="plc-card k${i}">
+        <div class="plc-phone"><div class="plc-scr">
+          <img src="${esc(q.poster)}" alt="">
+          <video src="${esc(q.video)}" poster="${esc(q.poster)}" muted loop playsinline preload="metadata" aria-label="${esc(q.name)}: placement story"></video>
+          <span class="plc-live"><i></i>PLACED</span>
+          <button class="plc-snd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span>Hear his story</span></button>
+        </div></div>
+        <figcaption class="plc-name"><b>${esc(q.name)}</b><span>${esc(q.course)}</span></figcaption></figure>`).join('')}
+        <div class="plc-stamp" aria-hidden="true"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>PLACED</b><small>by MARS</small></div></div>
+      </div>
+      <span class="plc-chip c1"><i>X</i>Advanced Excel</span>
+      <span class="plc-chip c2"><i>✓</i>Job offers in hand</span>
+      <span class="plc-chip c3"><i>▲</i>MIS reporting</span>
+    </div>` : `    <div class="plc-stage">
       <span class="plc-halo"></span><span class="plc-ring"></span><span class="plc-ring r2"></span>
       <div class="plc-phone"><div class="plc-scr">
         <img src="${esc(p.poster)}" alt="">
         <video src="${esc(p.video)}" poster="${esc(p.poster)}" muted loop playsinline preload="metadata" aria-label="${esc(p.name)}: placement story"></video>
         <span class="plc-live"><i></i>PLACED STUDENT</span>
-        <button class="plc-snd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Tap to hear his story</button>
+        <button class="plc-snd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span>Tap to hear his story</span></button>
       </div>
         <div class="plc-stamp" aria-hidden="true"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>PLACED</b><small>by MARS</small></div></div>
       </div>
       <span class="plc-chip c1"><i>X</i>Advanced Excel</span>
       <span class="plc-chip c2"><i>✓</i>Job offer in hand</span>
       <span class="plc-chip c3"><i>▲</i>MIS reporting</span>
-    </div>
+    </div>`}
   </div></div>
   <div class="plc-tick" aria-hidden="true"><div>${ticker.join('')}${ticker.join('')}</div></div>
-  <div class="wrap" style="position:relative;z-index:2;text-align:center;margin-top:26px"><p style="margin:0;color:rgba(255,255,255,.75)"><b style="color:#fff">${esc(p.name)}</b> and many more · placed by MARS after completing their training.</p></div>
+  <div class="wrap" style="position:relative;z-index:2;text-align:center;margin-top:26px"><p style="margin:0;color:rgba(255,255,255,.75)"><b style="color:#fff">${SHOW.map(q => esc(q.name)).join(', ')}</b> and many more · placed by MARS after completing their training.</p></div>
 </section>`;
 
-  // video: plays silently when on screen; tap for sound
-  const v = host.querySelector('video'), snd = host.querySelector('.plc-snd'), img = host.querySelector('.plc-scr img');
-  v.addEventListener('playing', () => { img.style.opacity = 0; });
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) v.play().catch(() => {}); else if (v.muted) v.pause(); }), { threshold: .35 });
-  io.observe(v);
-  snd.addEventListener('click', () => {
-    if (v.muted) { v.muted = false; v.loop = false; v.currentTime = 0; v.play().catch(() => {}); snd.classList.add('on'); snd.lastChild.textContent = 'Playing with sound · tap to mute'; }
-    else { v.muted = true; v.loop = true; snd.classList.remove('on'); snd.lastChild.textContent = 'Tap to hear his story'; }
+  // videos: play silently when on screen; tap for sound (only one plays with sound at a time)
+  const players = [...host.querySelectorAll('.plc-scr')].map(scr => ({ v: scr.querySelector('video'), snd: scr.querySelector('.plc-snd'), img: scr.querySelector('img') }));
+  const idle = DUO ? 'Hear his story' : 'Tap to hear his story', quiet = P => { P.v.muted = true; P.v.loop = true; P.snd.classList.remove('on'); P.snd.querySelector('span').textContent = idle; };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.play().catch(() => {}); else if (e.target.muted) e.target.pause(); }), { threshold: .35 });
+  players.forEach(P => {
+    P.v.addEventListener('playing', () => { P.img.style.opacity = 0; });
+    io.observe(P.v);
+    P.snd.addEventListener('click', () => {
+      if (P.v.muted) { players.forEach(o => { if (o !== P && !o.v.muted) quiet(o); });
+        P.v.muted = false; P.v.loop = false; P.v.currentTime = 0; P.v.play().catch(() => {}); P.snd.classList.add('on'); P.snd.querySelector('span').textContent = DUO ? 'Tap to mute' : 'Playing with sound · tap to mute'; }
+      else quiet(P);
+    });
+    P.v.addEventListener('ended', () => { quiet(P); P.v.play().catch(() => {}); });
   });
-  v.addEventListener('ended', () => { v.muted = true; v.loop = true; v.play().catch(() => {}); snd.classList.remove('on'); snd.lastChild.textContent = 'Tap to hear his story'; });
 
   // gold confetti burst the first time the gallery comes into view
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
