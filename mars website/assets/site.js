@@ -158,6 +158,7 @@ function offerBar() {
 /* "Trusted by" strip on the home page: company names, replaced by their logo when one is in the Drive folder "MARS Client Logos" */
 /* Futurense-style client showcase (preview: ?preview=showcase): dark stage, purple spotlight,
    two rows of logo tiles moving in opposite directions, big italic stats underneath */
+const SMOOTH_LIVE = false;   // lighter logo showcase for smoother scrolling (preview: ?preview=smooth)
 const SHOWCASE = true;   // client showcase, review + demo sliders, founder spotlight and faculty deck (live)
 /* Futurense-style horizontal slider: one row of cards, purple progress bar, ‹ › buttons (preview: ?preview=showcase) */
 function hSlider(el) {
@@ -217,11 +218,23 @@ function showcase(items, mark) {
       <div><b>21,590</b><span>Batches Delivered</span></div>
     </div></div>`;
   paintLight(sec);
-  // scroll aura: the spotlight switches on and the rows glide apart as the section moves through the screen
+  // scroll aura: the rows glide apart as the section moves through the screen
+  // Smoother version (preview: ?preview=smooth; SMOOTH_LIVE = true for everyone): no blur behind the moving tiles, and the two rows
+  // are moved directly (only while the section is on screen) instead of re-styling all ~200 tiles on every scroll step
+  let smooth = SMOOTH_LIVE; try { if (/[?&]preview=smooth\b/.test(location.search)) sessionStorage.setItem('mars_pv_smooth', '1'); if (/[?&]preview=off\b/.test(location.search)) sessionStorage.removeItem('mars_pv_smooth'); if (sessionStorage.getItem('mars_pv_smooth') === '1') smooth = true; } catch (e) {}
+  if (smooth) {
+    sec.classList.add('sc-fast');
+    const sh = $$('.sc-shift', sec); let on = true, raf = 0;
+    const move = () => { raf = 0; const r = sec.getBoundingClientRect(), vh = innerHeight, q = Math.min(Math.max((vh - r.top) / (vh + r.height), 0), 1), dx = (q - .5) * 260;
+      if (sh[0]) sh[0].style.transform = `translate3d(${dx.toFixed(1)}px,0,0)`; if (sh[1]) sh[1].style.transform = `translate3d(${(-dx).toFixed(1)}px,0,0)`; };
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { on = es[0].isIntersecting; if (on) move(); }).observe(sec);
+    addEventListener('scroll', () => { if (on && !raf) raf = requestAnimationFrame(move); }, { passive: true }); addEventListener('resize', move); move();
+  } else {
   const upd = () => { const r = sec.getBoundingClientRect(), vh = innerHeight;
     const p = Math.min(Math.max((vh - r.top) / (vh * 0.9), 0), 1), q = Math.min(Math.max((vh - r.top) / (vh + r.height), 0), 1);
     sec.style.setProperty('--p', p.toFixed(3)); sec.style.setProperty('--q', q.toFixed(3)); };
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  }
   $$('.lgt img', sec).forEach(im => im.addEventListener('error', () => { im.parentNode.classList.remove('lgt'); im.parentNode.innerHTML = '<i>' + esc(im.alt) + '</i>'; }));
   $$('img.ic', sec).forEach(im => { const bad = () => { const b = document.createElement('b'); b.className = 'ini'; b.style.cssText = im.style.cssText; b.textContent = im.dataset.ini; im.replaceWith(b); };
     im.addEventListener('error', bad); im.addEventListener('load', () => { if (im.naturalWidth < 24) bad(); }); });

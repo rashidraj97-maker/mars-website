@@ -1734,3 +1734,9 @@ html{scroll-padding-top:96px}
   .fx-t3::after{top:auto!important;bottom:-24px!important;font-size:7rem!important}
   .fx-pvsw{left:8px;bottom:84px;max-width:calc(100vw - 16px);flex-wrap:nowrap}.fx-pvsw .fl{display:none}.fx-pvsw .fs{display:inline}
 }
+
+/* ===== Logo showcase, smoother scrolling (preview ?preview=smooth) =====
+   the tiles no longer blur what is behind them (it is a smooth glow, so it looks the same), and the moving rows get their own GPU layer */
+.scase.sc-fast .st-t{-webkit-backdrop-filter:none;backdrop-filter:none}
+.scase.sc-fast .sc-track{will-change:transform}
+.scase.sc-fast .sc-shift{will-change:transform}
