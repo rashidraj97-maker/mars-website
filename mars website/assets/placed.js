@@ -3,7 +3,7 @@
  * To add a student: add one line to PLACED below (video 9:16 MP4 + poster JPG in assets/placements/). */
 (function () {
   const PREVIEW = /[?&]preview=placed\b/.test(location.search), LIVE = true;
-  const DUO_LIVE = false, DUO = DUO_LIVE || /[?&]preview=placed2\b/.test(location.search);   // two students side by side (preview: ?preview=placed2)
+  const DUO_LIVE = true, DUO = DUO_LIVE || /[?&]preview=placed2\b/.test(location.search);   // two students side by side (preview: ?preview=placed2)
   if (!LIVE && !PREVIEW) return;
   const host = document.getElementById('placed'); if (!host) return;
 
