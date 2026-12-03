@@ -12,7 +12,7 @@
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
   const today = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
   const offerSeenAtStart = (store('mars_ofp2') || '').endsWith('|' + today());
-  const DEF = { img: 'assets/promo/genai-batch.jpg', btn: 'Book your seat on WhatsApp', msg: 'Hi MARS, I would like to book a seat in the new Gen AI batch starting 6 December (2 pm to 4 pm).', alt: 'New Gen AI batch starts 6 December, 2 pm to 4 pm' };
+  const DEF = { img: 'assets/promo/genai-batch.jpg?v=13dec', btn: 'Book your seat on WhatsApp', msg: 'Hi MARS, I would like to book a seat in the new Gen AI batch starting 13 December (2:30 pm to 4:30 pm).', alt: 'New Gen AI batch starts 13 December, 2:30 pm to 4:30 pm' };
   const imgOf = s => { s = String(s || '').trim(); const m = s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/); return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1200` : (/^https:\/\//.test(s) ? s : DEF.img); };
 
   const css = `
