@@ -158,6 +158,17 @@ function offerBar() {
 /* "Trusted by" strip on the home page: company names, replaced by their logo when one is in the Drive folder "MARS Client Logos" */
 /* Futurense-style client showcase (preview: ?preview=showcase): dark stage, purple spotlight,
    two rows of logo tiles moving in opposite directions, big italic stats underneath */
+/* Photo banner behind "What we do" (the corporate section), Futurense-style: full-width photo, dark fade from the left, white heading.
+   Free photo from Unsplash (Unsplash License), loaded straight from Unsplash. Preview: ?preview=corpbg; CORP_BG_LIVE = true for everyone. */
+const CORP_BG_LIVE = false;
+document.addEventListener('DOMContentLoaded', () => {
+  let on = CORP_BG_LIVE; const q = location.search;
+  try { if (/[?&]preview=corpbg\b/.test(q)) sessionStorage.setItem('mars_pv_corpbg', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_corpbg'); if (sessionStorage.getItem('mars_pv_corpbg') === '1') on = true; }
+  catch (e) { if (/[?&]preview=corpbg\b/.test(q)) on = true; }
+  const s = document.getElementById('corporate'); if (!on || !s) return;
+  s.classList.add('cp');
+  const h = s.querySelector('.sh h2'); if (h && !h.querySelector('em')) h.innerHTML = h.innerHTML.replace('the systems around them.', '<em>the systems around them.</em>');
+});
 const SMOOTH_LIVE = true;    // lighter logo showcase for smoother scrolling (preview: ?preview=smooth)
 const SHOWCASE = true;   // client showcase, review + demo sliders, founder spotlight and faculty deck (live)
 /* Futurense-style horizontal slider: one row of cards, purple progress bar, ‹ › buttons (preview: ?preview=showcase) */
