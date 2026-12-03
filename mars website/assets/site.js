@@ -158,7 +158,7 @@ function offerBar() {
 /* "Trusted by" strip on the home page: company names, replaced by their logo when one is in the Drive folder "MARS Client Logos" */
 /* Futurense-style client showcase (preview: ?preview=showcase): dark stage, purple spotlight,
    two rows of logo tiles moving in opposite directions, big italic stats underneath */
-const SMOOTH_LIVE = false;   // lighter logo showcase for smoother scrolling (preview: ?preview=smooth)
+const SMOOTH_LIVE = true;    // lighter logo showcase for smoother scrolling (preview: ?preview=smooth)
 const SHOWCASE = true;   // client showcase, review + demo sliders, founder spotlight and faculty deck (live)
 /* Futurense-style horizontal slider: one row of cards, purple progress bar, ‹ › buttons (preview: ?preview=showcase) */
 function hSlider(el) {
