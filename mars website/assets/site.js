@@ -160,14 +160,28 @@ function offerBar() {
    two rows of logo tiles moving in opposite directions, big italic stats underneath */
 /* Photo banner behind "What we do" (the corporate section), Futurense-style: full-width photo, dark fade from the left, white heading.
    Free photo from Unsplash (Unsplash License), loaded straight from Unsplash. Preview: ?preview=corpbg; CORP_BG_LIVE = true for everyone. */
-const CORP_BG_LIVE = false;
+const CORP_BG_LIVE = false, CORP_BG = 1;   // CORP_BG = which photo goes live (1-6)
+const CORP_BGS = [   // free Unsplash photos: [id, short name, focus point]
+  ['1542744173-8e7e53415bb0', 'Trainer & team', '60% 40%'],
+  ['1522071820081-009f0129c71c', 'Hands on laptops', '50% 45%'],
+  ['1758691736483-5f600b509962', 'Data presentation', '70% 40%'],
+  ['1632835298280-ad3d64834ab8', 'Computer class', '60% 35%'],
+  ['1758691736548-073bc97cdff4', 'Workshop', '65% 40%'],
+  ['1504384308090-c894fdcc538d', 'Modern office', '50% 50%']];
 document.addEventListener('DOMContentLoaded', () => {
-  let on = CORP_BG_LIVE; const q = location.search;
-  try { if (/[?&]preview=corpbg\b/.test(q)) sessionStorage.setItem('mars_pv_corpbg', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_corpbg'); if (sessionStorage.getItem('mars_pv_corpbg') === '1') on = true; }
-  catch (e) { if (/[?&]preview=corpbg\b/.test(q)) on = true; }
+  let on = CORP_BG_LIVE, n = CORP_BG, pv = false; const q = location.search, m = /[?&]preview=corpbg([1-6])?\b/.exec(q);
+  try { if (m) sessionStorage.setItem('mars_pv_corpbg', m[1] || '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_corpbg');
+    const v = +sessionStorage.getItem('mars_pv_corpbg'); if (v) { on = true; n = v; pv = true; } }
+  catch (e) { if (m) { on = true; n = +(m[1] || 1); pv = true; } }
   const s = document.getElementById('corporate'); if (!on || !s) return;
-  s.classList.add('cp');
+  const B = CORP_BGS[(n - 1) % CORP_BGS.length], u = w => `url("https://images.unsplash.com/photo-${B[0]}?auto=format&fit=crop&w=${w}&q=70")`;
+  s.classList.add('cp'); s.style.setProperty('--cpimg', u(2000)); s.style.setProperty('--cpimg-s', u(1000)); s.style.setProperty('--cppos', B[2]);
   const h = s.querySelector('.sh h2'); if (h && !h.querySelector('em')) h.innerHTML = h.innerHTML.replace('the systems around them.', '<em>the systems around them.</em>');
+  if (pv) {   // preview only: a bar to switch between the photos
+    const sw = document.createElement('div'); sw.className = 'cp-pvsw';
+    sw.innerHTML = '<b>Background</b>' + CORP_BGS.map((b, i) => `<a href="?preview=corpbg${i + 1}#corporate"${i + 1 === n ? ' aria-current="true"' : ''}>${i + 1}<span>. ${b[1]}</span></a>`).join('');
+    document.body.appendChild(sw);
+  }
 });
 const SMOOTH_LIVE = true;    // lighter logo showcase for smoother scrolling (preview: ?preview=smooth)
 const SHOWCASE = true;   // client showcase, review + demo sliders, founder spotlight and faculty deck (live)
