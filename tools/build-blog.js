@@ -147,7 +147,7 @@ ${posts.map(p => `<item><title>${esc(p.title)}</title><link>${url(p)}</link><gui
 
 /* ---- sitemap + robots ---- */
 const today = new Date().toISOString().slice(0, 10);
-const pages = [['/', '1.0'], ['/courses', '0.9'], ['/blog', '0.8'], ['/reviews', '0.6'], ['/gallery', '0.6'], ['/jobs', '0.6'], ['/corporate-enquiry', '0.6'], ['/certificate', '0.5'], ['/join', '0.4']];
+const pages = [['/', '1.0'], ['/courses', '0.9'], ['/blog', '0.8'], ['/reviews', '0.6'], ['/gallery', '0.6'], ['/jobs', '0.6'], ['/corporate-enquiry', '0.6'], ['/downloads', '0.5'], ['/certificate', '0.5'], ['/join', '0.4']];
 wr('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages.map(([u, pr]) => `<url><loc>${SITE}${u}</loc><lastmod>${u === '/blog' ? posts[0].date : today}</lastmod><priority>${pr}</priority></url>`).join('\n')}

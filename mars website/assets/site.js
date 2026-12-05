@@ -7,7 +7,7 @@ const BLOGS_LIVE = true;
 
 /* Services ▾ (Services · Downloads). Preview: ?preview=downloads (kept while browsing, ?preview=off turns it off);
    DOWNLOADS_LIVE = true shows it to everyone. Pages that already have the drop-down are left as they are. */
-const DOWNLOADS_LIVE = false;
+const DOWNLOADS_LIVE = true;
 (function servicesMenu() {
   let on = DOWNLOADS_LIVE; const q = location.search;
   try { if (/[?&]preview=downloads\b/.test(q)) sessionStorage.setItem('mars_pv_downloads', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_downloads'); if (sessionStorage.getItem('mars_pv_downloads') === '1') on = true; }

@@ -3,9 +3,9 @@
 window.MARS_DOWNLOADS = {
   "iter": 310000,
   "check": {
-    "salt": "zOLDEZ7KMGFXjywZ7SxFoQ==",
-    "iv": "Z/7/xEvATiz/7Phi",
-    "data": "SMIXhbsQmGOzjn0P31hzL3hTBCGtc6c="
+    "salt": "jrknNFGczW20Cj4A3APYvg==",
+    "iv": "BCWBcdG/e7Cp3XNo",
+    "data": "VCHYqgXF48/Bcgd3M3Xk/KdlIg34qGM="
   },
   "items": [
     {
@@ -17,8 +17,8 @@ window.MARS_DOWNLOADS = {
       "size": "33 KB",
       "name": "Excel-Keyboard-Shortcuts-MARS.pdf",
       "file": "assets/dl/5b9b8d0bd9e34ac3.bin",
-      "salt": "5S8ALZ1A4qcROVt2bDNHcw==",
-      "iv": "hzLXMVum2CSThD1Z",
+      "salt": "E+LodTQUmR+LBgkawTAE3w==",
+      "iv": "3xemL0GBHEpAzbei",
       "added": "2026-12-05"
     },
     {
@@ -30,8 +30,8 @@ window.MARS_DOWNLOADS = {
       "size": "35 KB",
       "name": "Power-BI-DAX-Starter-Sheet-MARS.pdf",
       "file": "assets/dl/db3ea69a649940b0.bin",
-      "salt": "HFjwLvu8CfJesZp3zCr1Xw==",
-      "iv": "egXRbXB21SmSAlkl",
+      "salt": "hpWgfA0tbsFyR6z4YzjBvg==",
+      "iv": "6LMWsMa3pqR6/mEi",
       "added": "2026-12-05"
     },
     {
@@ -43,8 +43,8 @@ window.MARS_DOWNLOADS = {
       "size": "20 KB",
       "name": "Excel-Practice-Workbook-Sales-Data-MARS.xlsx",
       "file": "assets/dl/58a0fa57d53744bc.bin",
-      "salt": "R7eRALYxdJ7V6D2oesFGHQ==",
-      "iv": "aK/JXjcQ/h5592a2",
+      "salt": "LTEFIpmBi3y2mVLIw4le6g==",
+      "iv": "l39C2CO43y8E/nbE",
       "added": "2026-12-05"
     }
   ]
