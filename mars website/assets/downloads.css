@@ -35,3 +35,6 @@
 #dlDlg .dl-help a{color:#128C47;font-weight:700}
 #dlDlg .dl-x{position:absolute;top:12px;right:14px;border:0;background:none;font-size:1.4rem;color:var(--muted);cursor:pointer}
 @media(max-width:760px){.dl-grid{grid-template-columns:1fr}.dl-card{flex-wrap:wrap}.dl-btn{width:100%;justify-content:center}}
+/* WhatsApp icon beside the WhatsApp links */
+a.dl-wa-link{white-space:nowrap}
+.dl-wa-ico{display:inline-block;width:1.15em;height:1.15em;margin-right:.3em;vertical-align:-.2em;fill:#25D366}

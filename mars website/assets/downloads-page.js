@@ -29,7 +29,19 @@
       list.querySelectorAll('.dl-card').forEach(c => { c.hidden = !(b.dataset.c === 'All' || c.dataset.cat === b.dataset.c); });
     });
   }
-  document.querySelectorAll('[data-dl-wa]').forEach(a => { a.href = waLink(); a.target = '_blank'; a.rel = 'noopener'; });
+  // WhatsApp icon next to the WhatsApp links: preview with ?preview=waicon (?preview=off to stop), set WA_ICON_LIVE = true to show to everyone
+  const WA_ICON_LIVE = false;
+  let waIcon = WA_ICON_LIVE;
+  try {
+    if (/[?&]preview=waicon\b/.test(location.search)) sessionStorage.setItem('mars_pv_waicon', '1');
+    if (/[?&]preview=off\b/.test(location.search)) sessionStorage.removeItem('mars_pv_waicon');
+    waIcon = waIcon || sessionStorage.getItem('mars_pv_waicon') === '1';
+  } catch (e) { waIcon = waIcon || /[?&]preview=waicon\b/.test(location.search); }
+  const WA_SVG = '<svg class="dl-wa-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"/></svg>';
+  document.querySelectorAll('[data-dl-wa]').forEach(a => {
+    a.href = waLink(); a.target = '_blank'; a.rel = 'noopener';
+    if (waIcon && !a.querySelector('.dl-wa-ico')) { a.insertAdjacentHTML('afterbegin', WA_SVG); a.classList.add('dl-wa-link'); }
+  });
 
   // crypto
   const keyFor = async (pw, salt) => subtle.deriveKey({ name: 'PBKDF2', salt: unb64(salt), iterations: D.iter, hash: 'SHA-256' },
