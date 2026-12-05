@@ -4,13 +4,29 @@ const PV_DEMOS = true; /* several demos per course + every demo on the home page
 /* Blogs page (blog.html) as the 3rd item under About ▾ (preview: ?preview=blogs, kept while browsing, ?preview=off turns it off;
    BLOGS_LIVE = true shows the menu link to everyone). Runs before the menu highlighting below. */
 const BLOGS_LIVE = true;
+
+/* Services ▾ (Services · Downloads). Preview: ?preview=downloads (kept while browsing, ?preview=off turns it off);
+   DOWNLOADS_LIVE = true shows it to everyone. Pages that already have the drop-down are left as they are. */
+const DOWNLOADS_LIVE = false;
+(function servicesMenu() {
+  let on = DOWNLOADS_LIVE; const q = location.search;
+  try { if (/[?&]preview=downloads\b/.test(q)) sessionStorage.setItem('mars_pv_downloads', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_downloads'); if (sessionStorage.getItem('mars_pv_downloads') === '1') on = true; }
+  catch (e) { if (/[?&]preview=downloads\b/.test(q)) on = true; }
+  if (!on) return;
+  const a = [...document.querySelectorAll('#nav > a')].find(x => /#services$/.test(x.getAttribute('href') || '') && x.textContent.trim() === 'Services');
+  if (!a) return;
+  const dd = document.createElement('div'); dd.className = 'dd';
+  dd.innerHTML = '<button type="button" class="ddb" aria-expanded="false" aria-haspopup="true">Services<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>' +
+    '<div class="ddm"><a href="' + a.getAttribute('href') + '"><span>Services<small>Automation, add-ins and migration</small></span></a><a href="downloads.html"><span>Downloads<small>Cheat sheets and practice files</small></span></a></div>';
+  a.replaceWith(dd);
+})();
 (function blogsMenu() {
   let on = BLOGS_LIVE; const q = location.search;
   try { if (/[?&]preview=blogs\b/.test(q)) sessionStorage.setItem('mars_pv_blogs', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_blogs'); if (sessionStorage.getItem('mars_pv_blogs') === '1') on = true; }
   catch (e) { if (/[?&]preview=blogs\b/.test(q)) on = true; }
   if (!on) return;
   document.querySelectorAll('.dd .ddm').forEach(m => {
-    if (m.querySelector('a[href$="blog.html"]')) return;
+    if (m.querySelector('a[href$="blog.html"]') || m.querySelector('a[href$="downloads.html"]')) return;
     const a = document.createElement('a'); a.href = 'blog.html'; a.innerHTML = '<span>Blogs<small>Tips, guides and news</small></span>'; m.appendChild(a);
   });
 })();

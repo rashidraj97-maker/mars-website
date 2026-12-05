@@ -1,0 +1,74 @@
+/* Downloads page: lists the resources from assets/downloads.js and unlocks them with the download password.
+   Files are stored encrypted (AES-256-GCM, key = PBKDF2-SHA256 of the password); they are decrypted here, in the browser. */
+(function () {
+  const D = window.MARS_DOWNLOADS, list = document.getElementById('dlList'), chips = document.getElementById('dlChips'), dlg = document.getElementById('dlDlg');
+  if (!D || !list || !dlg) return;
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const enc = new TextEncoder(), subtle = window.crypto && window.crypto.subtle;
+  const waMsg = 'Hi MARS, please share the password for the Downloads on your website.';
+  const waLink = () => (typeof wa === 'function' ? wa(waMsg) : 'https://wa.me/919870259245?text=' + encodeURIComponent(waMsg));
+  const KEY = 'mars_dl_pw';
+
+  // cards
+  const items = D.items || [];
+  list.innerHTML = items.map(it => `<article class="dl-card" data-cat="${esc(it.cat)}">
+      <span class="dl-ic dl-${esc(it.type).toLowerCase().replace(/[^a-z]/g, '')}">${esc(it.type)}</span>
+      <div class="dl-txt"><span class="bl-cat">${esc(it.cat)}</span><h3>${esc(it.title)}</h3><p>${esc(it.desc)}</p>
+        <span class="dl-meta">${esc(it.type)} file · ${esc(it.size)}</span></div>
+      <button type="button" class="btn pri dl-btn" data-id="${esc(it.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Download</button>
+    </article>`).join('') || '<p class="bl-empty">New resources are coming soon.</p>';
+  if (chips) {
+    const cats = ['All'].concat([...new Set(items.map(i => i.cat))]);
+    chips.innerHTML = cats.length > 2 ? cats.map((c, i) => `<button type="button" data-c="${esc(c)}"${i ? '' : ' class="on"'}>${esc(c)}</button>`).join('') : '';
+    chips.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      chips.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      list.querySelectorAll('.dl-card').forEach(c => { c.hidden = !(b.dataset.c === 'All' || c.dataset.cat === b.dataset.c); });
+    });
+  }
+  document.querySelectorAll('[data-dl-wa]').forEach(a => { a.href = waLink(); a.target = '_blank'; a.rel = 'noopener'; });
+
+  // crypto
+  const keyFor = async (pw, salt) => subtle.deriveKey({ name: 'PBKDF2', salt: unb64(salt), iterations: D.iter, hash: 'SHA-256' },
+    await subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const open = async (pw, salt, iv, data) => new Uint8Array(await subtle.decrypt({ name: 'AES-GCM', iv: unb64(iv) }, await keyFor(pw, salt), data));
+  const checkPw = async pw => { try { return new TextDecoder().decode(await open(pw, D.check.salt, D.check.iv, unb64(D.check.data))) === 'MARS-OK'; } catch (e) { return false; } };
+  const MIME = { PDF: 'application/pdf', Excel: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', Word: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', PowerPoint: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', ZIP: 'application/zip', CSV: 'text/csv' };
+  async function fetchAndSave(it, pw) {
+    const r = await fetch(it.file, { cache: 'force-cache' }); if (!r.ok) throw new Error('file');
+    const plain = await open(pw, it.salt, it.iv, new Uint8Array(await r.arrayBuffer()));
+    const url = URL.createObjectURL(new Blob([plain], { type: MIME[it.type] || 'application/octet-stream' }));
+    const a = document.createElement('a'); a.href = url; a.download = it.name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+
+  // password window
+  const form = dlg.querySelector('form'), inp = dlg.querySelector('input[type=password]'), err = dlg.querySelector('.dl-err'),
+    go = dlg.querySelector('.dl-go'), name = dlg.querySelector('.dl-name');
+  let current = null;
+  const busy = (on, label) => { go.disabled = on; go.textContent = label || 'Unlock & download'; };
+  async function start(it) {
+    current = it; err.textContent = ''; name.textContent = it.title;
+    let saved = ''; try { saved = sessionStorage.getItem(KEY) || ''; } catch (e) {}
+    if (saved && await checkPw(saved)) { try { await fetchAndSave(it, saved); return; } catch (e) { /* fall through and ask */ } }
+    inp.value = ''; busy(false);
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    setTimeout(() => inp.focus(), 50);
+  }
+  list.addEventListener('click', e => { const b = e.target.closest('.dl-btn'); if (!b) return; const it = items.find(x => x.id === b.dataset.id); if (it) start(it); });
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); if (!current) return;
+    if (!subtle) { err.textContent = 'Please open this page in an up-to-date browser (Chrome, Edge, Safari or Firefox).'; return; }
+    const pw = inp.value.trim(); if (!pw) { err.textContent = 'Please enter the password.'; return; }
+    busy(true, 'Checking…'); err.textContent = '';
+    if (!(await checkPw(pw))) { busy(false); err.textContent = 'That password is not correct. Please check it, or ask us for it on WhatsApp.'; inp.select(); return; }
+    try { sessionStorage.setItem(KEY, pw); } catch (e2) {}
+    busy(true, 'Downloading…');
+    try { await fetchAndSave(current, pw); dlg.close ? dlg.close() : dlg.removeAttribute('open'); }
+    catch (e3) { err.textContent = 'The download did not complete. Please try again.'; }
+    busy(false);
+  });
+  dlg.querySelectorAll('[data-dl-close]').forEach(b => b.addEventListener('click', () => (dlg.close ? dlg.close() : dlg.removeAttribute('open'))));
+  dlg.addEventListener('click', e => { if (e.target === dlg && dlg.close) dlg.close(); });
+})();
