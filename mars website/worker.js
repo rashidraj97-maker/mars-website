@@ -369,6 +369,44 @@ async function jobs(req, env, ctx, url) {
   return json(out, 200, { 'Cache-Control': 'public, max-age=300' });
 }
 
+/* ===== Old addresses (only reached for addresses that are NOT a page of the current site) =====
+ * The site before Nov 2026 was WordPress. Google still lists some of its pages, and the spam pages a hacker added
+ * to it in May 2026. Old real pages: 301 to the matching new page, so visitors and Google rankings carry over.
+ * Spam pages: 410 Gone, so Google removes them faster than with a plain 404. Everything else stays a normal 404. */
+const OLD_PAGES = [
+  [/^\/wp-content\/uploads\/.*course-outline/i, '/courses'],
+  [/^\/wp-content\/uploads\/.*feedback/i, '/reviews'],
+  [/^\/wp-content\/uploads\//i, '/blog'],
+  [/^\/(category\/(blogs?|news)|author|tag|feed)(\/|$)/, '/blog'],
+  [/^\/(how-to-[a-z0-9-]+|hot-performance-issues-solution-in-excel-workbooks|create-a-pivottable-with-an-external-data-source-without-opening-file)(\/|$)/, '/blog'],
+  [/^\/(course|category\/course|ms-office-365|ms-word-basic-to-advance|tableau|advance-excel|open-office|ms-teams|mis-excel-dashboard|excel-vba|post-training-supportno-conditions-apply)(\/|$)/, '/courses'],
+  [/^\/testimonials?(\/|$)/, '/reviews'],
+  [/^\/(product|product-tag|product-category)\/[a-z0-9-]+\/?$/, '/#services'],
+  [/^\/(services|shop|downloads)\/?$/, '/#services'],
+  [/^\/about(-us)?\/?$/, '/#about'],
+  [/^\/contact(-us)?\/?$/, '/#contact'],
+  [/^\/faqs?\/?$/, '/'],
+  [/^\/gallery\/$/, '/gallery'],
+];
+const SPAM = [
+  /[A-Z]{3,}/,                                   // /ndr/VIDEO-…, /TOGEL-…: the hacked pages all use CAPITAL slugs
+  /^\/\d{5,}\/?$/,                               // /120217417
+  /^\/(?=[^/]*[A-Z])[A-Z0-9-]{6,}\/?$/,          // /LK21-17-2758 (capitals, digits and dashes only)
+  /^\/(products|items|hg|e|reserve|shop\/pg)(\/|$)/,
+  /^\/cate-/,
+  /^\/zxc[a-z]*\.xml$/i,                         // the hacker's sitemaps
+  /^\/(sitemap_index|wp-sitemap|post-sitemap|page-sitemap|product-sitemap)[^/]*\.xml$/i,
+  /^\/(wp-login\.php|wp-admin|wp-json|wp-includes|xmlrpc\.php)/i,
+];
+function legacy(url) {
+  const p = url.pathname;
+  if (p === '/' || p.startsWith('/api/') || p.startsWith('/assets/') || p.startsWith('/blog/')) return null;
+  for (const [re, to] of OLD_PAGES) if (re.test(p)) return Response.redirect(url.origin + to, 301);
+  if (SPAM.some(re => re.test(p))) return new Response('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Page removed</title><p style="font:16px system-ui;margin:40px">This page no longer exists. <a href="/">Go to MARS Training &amp; Solution</a></p>',
+    { status: 410, headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': 'public, max-age=86400' } });
+  return null;
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
@@ -386,6 +424,8 @@ export default {
     if (/^\/feedback(\.html)?\/?$/i.test(url.pathname)) return Response.redirect(url.origin + '/reviews' + url.search, 301);   // old link (page renamed to Reviews)
     const cm = url.pathname.match(/^\/course\/([a-z0-9-]+)\/?$/i);
     if (cm && req.method === 'GET') return coursePage(req, env, ctx, cm[1].toLowerCase());
+    const old = legacy(url);   // old WordPress addresses and hacked spam pages (only reached when no page of the site matches)
+    if (old) return old;
     return env.ASSETS.fetch(req);
   }
 };
