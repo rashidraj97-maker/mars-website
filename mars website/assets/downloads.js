@@ -9,6 +9,58 @@ window.MARS_DOWNLOADS = {
   },
   "items": [
     {
+      "id": "e622c5f592b24c90",
+      "title": "Microsoft Excel complete notes (101 pages)",
+      "desc": "Step-by-step notes by Rashid Rizwi: Excel basics, formatting, cell references, 30+ functions, IF logic, sorting and filtering, conditional formatting, lookups, data validation and subtotals.",
+      "cat": "Excel",
+      "type": "PDF",
+      "size": "3.1 MB",
+      "name": "MS-Excel-Complete-Notes-MARS.pdf",
+      "file": "assets/dl/e622c5f592b24c90.bin",
+      "salt": "TXkXsO1c3II9d/wz+B9zew==",
+      "iv": "WbNDeiyA7htzEerO",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "144d1abd28fb4f39",
+      "title": "Advanced Excel shortcut cheat sheet (poster)",
+      "desc": "A print-ready, one-page poster of Excel shortcuts in 9 groups: basic, navigation, editing, formatting, formulas, workbook, view, selection and more.",
+      "cat": "Excel",
+      "type": "PDF",
+      "size": "1.9 MB",
+      "name": "MARS-Advanced-Excel-Shortcut-Cheat-Sheet.pdf",
+      "file": "assets/dl/144d1abd28fb4f39.bin",
+      "salt": "/DoVV1KUYr0Jdg99aDypbg==",
+      "iv": "xSUN9GfiBSxiHZxn",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "f46dd1de97ca4fa6",
+      "title": "Excel date functions: detailed notes",
+      "desc": "Definition, syntax, arguments and real-world uses of 15 date functions, including TODAY, DATE, EOMONTH, EDATE, NETWORKDAYS, WORKDAY and DATEDIF.",
+      "cat": "Excel",
+      "type": "PDF",
+      "size": "243 KB",
+      "name": "Excel-Date-Functions-Notes-MARS.pdf",
+      "file": "assets/dl/f46dd1de97ca4fa6.bin",
+      "salt": "eJdL6RvjOixHnFrbSFKswg==",
+      "iv": "p8FCeb0Mafpn7Y0l",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "30d7392a7fa14c0b",
+      "title": "Excel chart types: which chart to use when",
+      "desc": "3-page guide to 14 chart types, from column, line and pie to waterfall, funnel, treemap, map and multiple-axis charts: what each is for, with examples.",
+      "cat": "Excel",
+      "type": "PDF",
+      "size": "471 KB",
+      "name": "Excel-Chart-Types-Notes-MARS.pdf",
+      "file": "assets/dl/30d7392a7fa14c0b.bin",
+      "salt": "ktx4XtOea9q8UEwG0y9rHg==",
+      "iv": "mWyiHlvS7q3/gCI4",
+      "added": "2026-12-05"
+    },
+    {
       "id": "5b9b8d0bd9e34ac3",
       "title": "Excel keyboard shortcuts cheat sheet",
       "desc": "One page of the Excel shortcuts that save the most time, grouped by task. Print it and keep it next to your screen.",
