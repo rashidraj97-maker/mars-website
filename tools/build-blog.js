@@ -11,13 +11,23 @@ const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), wr = (f, s) => { fs
 
 const window = {}; eval(rd('assets/blog-posts.js'));
 const posts = window.MARS_POSTS.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
-posts.forEach(p => { if (!/^[a-z0-9-]+$/.test(p.slug)) throw new Error('Bad slug: ' + p.slug); });
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const fmt = d => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${MON[m - 1]} ${y}`; };
 const url = p => `${SITE}/blog/${p.slug}`;
-const ICO = { 'Excel': 'M4 4h16v16H4zM4 9h16M9 4v16', 'Power BI': 'M5 20V12M10 20V8M15 20V4M20 20v-6', 'Gen AI': 'M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z', 'Career': 'M3 8h18v12H3zM8 8V5h8v3' };
+const ICO = {   // one picture per blog category (same categories as the Courses page)
+  'Office & Productivity': 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7',
+  'Data & Analytics': 'M5 20V12M10 20V8M15 20V4M20 20v-6',
+  'AI & Programming': 'M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z',
+  'Automation & Google': 'M13 2L4 14h7l-1 8 9-12h-7z',
+  'ERP & Accounting': 'M4 4h16v16H4zM4 9h16M9 9v11M14 13h3M14 16h3',
+  'Career Skills': 'M3 8h18v12H3zM8 8V5h8v3',
+  'Excel': 'M4 4h16v16H4zM4 9h16M9 4v16', 'Power BI': 'M5 20V12M10 20V8M15 20V4M20 20v-6', 'Gen AI': 'M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z', 'Career': 'M3 8h18v12H3zM8 8V5h8v3' };
+const CATS = ['Office & Productivity', 'Data & Analytics', 'AI & Programming', 'Automation & Google', 'ERP & Accounting', 'Career Skills'];
+const slugOf = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/ /g, '-');   // same as the website's /course/<slug> links
+posts.forEach(p => { if (!/^[a-z0-9-]+$/.test(p.slug)) throw new Error('Bad slug: ' + p.slug); if (!CATS.includes(p.cat)) throw new Error('Unknown category "' + p.cat + '" in ' + p.slug + ' (use one of: ' + CATS.join(', ') + ')'); });
+if (new Set(posts.map(p => p.slug)).size !== posts.length) throw new Error('Two articles have the same slug');
 const svg = c => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[c] || ICO.Excel}"/></svg>`;
 const catCls = c => 'bl-' + c.toLowerCase().replace(/[^a-z]+/g, '');
 const meta = p => `<span class="bl-cat">${esc(p.cat)}</span><time datetime="${p.date}">${fmt(p.date)}</time><span>${p.read} min read</span>`;
@@ -43,6 +53,7 @@ posts.forEach((p, i) => {
   const graph = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'BlogPosting', '@id': url(p) + '#article', headline: p.title, description: p.excerpt, datePublished: p.date, dateModified: p.updated || p.date,
       author: AUTHOR, publisher: ORG, image: SITE + '/assets/logo.png', mainEntityOfPage: url(p), url: url(p), articleSection: p.cat, inLanguage: 'en-IN',
+      ...(p.course ? { about: { '@type': 'Course', name: p.course, url: SITE + '/course/' + slugOf(p.course), provider: ORG } } : {}),
       isPartOf: { '@type': 'Blog', '@id': SITE + '/blog#blog', name: 'MARS Blog' } },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
@@ -85,8 +96,8 @@ ${header}<main>
     <div class="bl-by"><span class="bl-av" aria-hidden="true">M</span><span><b>MARS Training Team</b>MARS Training &amp; Solution, Kolkata</span>
       <a class="bl-share" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">Share on WhatsApp</a></div>
     <article class="bl-body">${p.body.trim()}</article>
-    <div class="bl-cta"><div><b>Want to learn this hands-on?</b><span>Live classes with practice files, a certificate and placement support.</span></div>
-      <a class="btn acc" href="courses.html">See courses</a><a class="btn glass" data-enquire href="index.html#contact">Enquire now</a></div>
+    <div class="bl-cta"><div><b>${p.course ? 'Learn ' + esc(p.course) + ' with MARS' : 'Want to learn this hands-on?'}</b><span>Live classes online or in Kolkata, with practice files, a certificate and placement support.</span></div>
+      ${p.course ? `<a class="btn acc" href="/course/${slugOf(p.course)}">View the course</a>` : '<a class="btn acc" href="courses.html">See courses</a>'}<a class="btn glass" data-enquire href="index.html#contact">Enquire now</a></div>
     ${others.length ? `<h2 class="bl-next-h">More articles</h2>\n    <div class="bl-grid">${others.map(o => card(o, false)).join('')}</div>` : ''}
     <a class="bl-back" href="blog.html">← All articles</a>
   </div></section>

@@ -45,3 +45,10 @@
 .bl-crumbs a{color:var(--brand);font-weight:600;text-decoration:none}
 .bl-read .bl-back{margin:26px 0 0}
 .bl-card[hidden]{display:none}
+/* card pictures for the course categories */
+.bl-art.bl-officeproductivity{background:linear-gradient(135deg,#1E5BB8,#4C8DF0)}
+.bl-art.bl-dataanalytics{background:linear-gradient(135deg,#1D6F42,#2FA36B)}
+.bl-art.bl-aiprogramming{background:linear-gradient(135deg,#5B3FD6,#2A6EB5)}
+.bl-art.bl-automationgoogle{background:linear-gradient(135deg,#C2410C,#F59E0B)}
+.bl-art.bl-erpaccounting{background:linear-gradient(135deg,#0F766E,#14B8A6)}
+.bl-art.bl-careerskills{background:linear-gradient(135deg,#0B1E3F,#2A6EB5)}
