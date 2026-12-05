@@ -19,7 +19,8 @@ window.MARS_DOWNLOADS = {
       "file": "assets/dl/e622c5f592b24c90.bin",
       "salt": "TXkXsO1c3II9d/wz+B9zew==",
       "iv": "WbNDeiyA7htzEerO",
-      "added": "2026-12-05"
+      "added": "2026-12-05",
+      "pv": true
     },
     {
       "id": "144d1abd28fb4f39",
@@ -32,7 +33,8 @@ window.MARS_DOWNLOADS = {
       "file": "assets/dl/144d1abd28fb4f39.bin",
       "salt": "/DoVV1KUYr0Jdg99aDypbg==",
       "iv": "xSUN9GfiBSxiHZxn",
-      "added": "2026-12-05"
+      "added": "2026-12-05",
+      "pv": true
     },
     {
       "id": "f46dd1de97ca4fa6",
@@ -45,7 +47,8 @@ window.MARS_DOWNLOADS = {
       "file": "assets/dl/f46dd1de97ca4fa6.bin",
       "salt": "eJdL6RvjOixHnFrbSFKswg==",
       "iv": "p8FCeb0Mafpn7Y0l",
-      "added": "2026-12-05"
+      "added": "2026-12-05",
+      "pv": true
     },
     {
       "id": "30d7392a7fa14c0b",
@@ -58,7 +61,8 @@ window.MARS_DOWNLOADS = {
       "file": "assets/dl/30d7392a7fa14c0b.bin",
       "salt": "ktx4XtOea9q8UEwG0y9rHg==",
       "iv": "mWyiHlvS7q3/gCI4",
-      "added": "2026-12-05"
+      "added": "2026-12-05",
+      "pv": true
     },
     {
       "id": "5b9b8d0bd9e34ac3",

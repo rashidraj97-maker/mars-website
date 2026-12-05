@@ -11,7 +11,9 @@
   const KEY = 'mars_dl_pw';
 
   // cards
-  const items = D.items || [];
+  // files marked pv:true are shown only in preview (?preview=downloads), until they are approved
+  let pvOn = false; try { pvOn = sessionStorage.getItem('mars_pv_downloads') === '1' || /[?&]preview=downloads\b/.test(location.search); } catch (e) { pvOn = /[?&]preview=downloads\b/.test(location.search); }
+  const items = (D.items || []).filter(i => !i.pv || pvOn);
   list.innerHTML = items.map(it => `<article class="dl-card" data-cat="${esc(it.cat)}">
       <span class="dl-ic dl-${esc(it.type).toLowerCase().replace(/[^a-z]/g, '')}">${esc(it.type)}</span>
       <div class="dl-txt"><span class="bl-cat">${esc(it.cat)}</span><h3>${esc(it.title)}</h3><p>${esc(it.desc)}</p>
