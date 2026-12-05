@@ -1,4 +1,11 @@
 const PV_DEMOS = true; /* several demos per course + every demo on the home page (was preview-only: ?preview=demos) */
+/* Microsoft Dynamics 365 Business Central: photo cover + "D365" tile. Preview: ?preview=d365 (kept while browsing, ?preview=off turns it off);
+   D365_LIVE = true shows it to everyone. */
+const D365_LIVE = false;
+const D365 = (() => { let on = D365_LIVE; const q = location.search;
+  try { if (/[?&]preview=d365\b/.test(q)) sessionStorage.setItem('mars_pv_d365', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_d365'); if (sessionStorage.getItem('mars_pv_d365') === '1') on = true; }
+  catch (e) { if (/[?&]preview=d365\b/.test(q)) on = true; }
+  return on; })();
 /* MARS Training & Solution – website script */
 
 /* Blogs page (blog.html) as the 3rd item under About ▾ (preview: ?preview=blogs, kept while browsing, ?preview=off turns it off;
@@ -535,6 +542,7 @@ function coverOf(title) {
   if (/^gen ai/.test(t)) return { bg: '#061733', kind: 'photo', src: 'https://cdn.pixabay.com/photo/2024/02/09/15/22/ai-generated-8563259_1280.jpg', pos: '60% 35%' };   // Pixabay, free licence
   if (/^(gen ai|claude)/.test(t)) return { bg: '#1E1B4B', kind: 'ai', ic: 'AI' };
   if (has('analytics', 'mis')) return { bg: has('business') ? '#0B2E4F' : has('mis') ? '#14324F' : '#1B1340', kind: 'bars', ic: has('mis') ? 'MIS' : has('business') ? 'BA' : 'DA', ai: has(' ai') };
+  if (D365 && has('dynamics')) return { bg: '#0B2A52', kind: 'ledger', ic: 'D365' };
   if (has('sap', 'netsuite', 'tally')) return { bg: has('tally') ? '#0B5C5C' : has('netsuite') ? '#1F3A5F' : '#0A3D6B', kind: 'ledger', ic: has('tally') ? 'T' : has('netsuite') ? 'NS' : 'SAP' };
   if (HOME_PREVIEW && has('homemaker')) return { bg: '#A23E6A', kind: 'pc', ic: 'PC' };
   if (has('computer')) return { bg: '#334155', kind: 'pc', ic: 'PC' };
@@ -562,6 +570,7 @@ const PHOTOS = [
   [['calc'], '1783113938335-ba83ccde7f5f'], [['writer'], '1501504905252-473c47e087f8'], [['presentation'], '1542744173-8e7e53415bb0'],
   [['libre office', 'open office'], '1783113938335-ba83ccde7f5f'], [['excel'], '1542744173-05336fcc7ad4'], [['computer'], '1778489769184-45868633c527'], [['mis'], '1628348068343-c6a848d2b6dd']   // general names, in case a course is renamed
 ];
+if (D365) PHOTOS.unshift([['dynamics'], '1460925895917-afdab827c52f']);   // laptop with a business dashboard (Unsplash)
 const photoOf = title => { const t = String(title || '').toLowerCase(), p = PHOTOS.find(([w]) => w.some(x => t.includes(x))); return p ? { src: `https://images.unsplash.com/photo-${p[1]}?fm=jpg&q=70&w=900&auto=format&fit=crop`, pos: p[2] || 'center' } : null; };
 const photoTile = (title, k) => { const t = title.toLowerCase(), h = (...w) => w.some(x => t.includes(x));
   return h('ms office') ? 'W·P·X' : h('machine learning') ? 'ML' : h('power apps', 'powerautomate', 'power automate') ? 'PA' : h('career', 'interview') ? 'CI' : k.ic || title.slice(0, 2).toUpperCase(); };
@@ -697,6 +706,7 @@ const LINES_LIST = [   // [course title, marketing line shown on mouse-over]
   ['C++ Programming', 'The language behind games, browsers and banks'],
   ['Career Communication & Interview Skills Program', 'Speak with confidence. Crack your next interview'],
 ];
+if (D365) LINES_LIST.push(['Microsoft Dynamics 365 Business Central', 'Run the whole business on Microsoft\u2019s own ERP']);
 let LINES_MAP = null;
 const lineFor = t => { if (hasFreeBasic(t)) return HOVER_PREVIEW ? 'Your professional life is not complete without this' : ''; if (!LINES_PREVIEW) return ''; if (!LINES_MAP) LINES_MAP = Object.fromEntries(LINES_LIST.map(([k, v]) => [normT(k), v])); return (!HOME_PREVIEW && /homemaker/i.test(t)) ? '' : (LINES_MAP[normT(t)] || ''); };
 const JOBS_SRC = 'Source: Indeed India · Nov 2026';
