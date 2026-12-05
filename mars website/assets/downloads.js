@@ -74,6 +74,20 @@ window.MARS_DOWNLOADS = {
       "added": "2026-12-05"
     },
     {
+      "id": "d79f52f882eb4d01",
+      "title": "Excel VBA & Macros complete notes (90 pages)",
+      "desc": "Full course notes for all 17 modules: recording and editing macros, VBA basics, loops, functions, UserForms, charts, Outlook emails and month-end automation projects, with ready-to-use code. Written for Microsoft 365 and Excel 2016 onwards.",
+      "cat": "VBA Macros",
+      "type": "PDF",
+      "size": "1.2 MB",
+      "name": "Excel_VBA_Macros_Notes_MARS.pdf",
+      "file": "assets/dl/d79f52f882eb4d01.bin",
+      "salt": "/0kLQYIZryWrsj9mZYg7hA==",
+      "iv": "+UlEmVYgCO1pi0Bk",
+      "added": "2026-12-05",
+      "pv": true
+    },
+    {
       "id": "db3ea69a649940b0",
       "title": "Power BI DAX starter sheet",
       "desc": "One-page reference of the DAX functions beginners use most, with three ready-to-use measures.",
