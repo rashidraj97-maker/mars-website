@@ -3,7 +3,7 @@ const PV_DEMOS = true; /* several demos per course + every demo on the home page
 
 /* Blogs page (blog.html) as the 3rd item under About ▾ (preview: ?preview=blogs, kept while browsing, ?preview=off turns it off;
    BLOGS_LIVE = true shows the menu link to everyone). Runs before the menu highlighting below. */
-const BLOGS_LIVE = false;
+const BLOGS_LIVE = true;
 (function blogsMenu() {
   let on = BLOGS_LIVE; const q = location.search;
   try { if (/[?&]preview=blogs\b/.test(q)) sessionStorage.setItem('mars_pv_blogs', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_blogs'); if (sessionStorage.getItem('mars_pv_blogs') === '1') on = true; }
