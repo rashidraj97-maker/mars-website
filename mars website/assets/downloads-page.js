@@ -30,7 +30,7 @@
     });
   }
   // WhatsApp icon next to the WhatsApp links: preview with ?preview=waicon (?preview=off to stop), set WA_ICON_LIVE = true to show to everyone
-  const WA_ICON_LIVE = false;
+  const WA_ICON_LIVE = true;
   let waIcon = WA_ICON_LIVE;
   try {
     if (/[?&]preview=waicon\b/.test(location.search)) sessionStorage.setItem('mars_pv_waicon', '1');
