@@ -2,7 +2,7 @@
    The hero ("We enhance professionals.") is left exactly as it is.
    Preview only: ?preview=why (kept while browsing, ?preview=off turns it off). WHY_LIVE = true shows it to everyone. */
 (function () {
-  const WHY_LIVE = false;
+  const WHY_LIVE = true;
   const q = location.search, m = /[?&]preview=why2?\b/.test(q);
   let on = WHY_LIVE, pv = false;
   try {
