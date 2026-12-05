@@ -87,6 +87,20 @@ window.MARS_DOWNLOADS = {
       "added": "2026-12-05"
     },
     {
+      "id": "05c9a320a7db4768",
+      "title": "Microsoft Outlook student reference manual (56 pages)",
+      "desc": "Step-by-step manual for email, calendar, contacts and tasks: account setup, signatures, rules, Quick Steps, meetings, calendar sharing, email etiquette and phishing safety, plus shortcuts and review questions. For classic Outlook in Microsoft 365, 2024 and 2021.",
+      "cat": "MS Outlook",
+      "type": "PDF",
+      "size": "1.4 MB",
+      "name": "MS_Outlook_Reference_Manual_MARS.pdf",
+      "file": "assets/dl/05c9a320a7db4768.bin",
+      "salt": "4I4Wwlx0S2QoMyUFaOet/w==",
+      "iv": "3Vi+oXioPm0B+ofS",
+      "added": "2026-12-05",
+      "pv": true
+    },
+    {
       "id": "db3ea69a649940b0",
       "title": "Power BI DAX starter sheet",
       "desc": "One-page reference of the DAX functions beginners use most, with three ready-to-use measures.",
