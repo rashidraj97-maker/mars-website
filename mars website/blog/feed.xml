@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>MARS Blog</title>
+<link>https://marstraining.in/blog</link>
+<atom:link href="https://marstraining.in/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Practical Excel, Power BI and Gen AI tips, how-to guides and career advice from MARS Training &amp; Solution.</description>
+<language>en-in</language>
+<lastBuildDate>Sat, 05 Dec 2026 03:30:00 GMT</lastBuildDate>
+<item><title>XLOOKUP vs VLOOKUP: which one should you use?</title><link>https://marstraining.in/blog/xlookup-vs-vlookup</link><guid isPermaLink="true">https://marstraining.in/blog/xlookup-vs-vlookup</guid><pubDate>Sat, 05 Dec 2026 03:30:00 GMT</pubDate><category>Excel</category><description>VLOOKUP has been the go-to lookup for decades, but XLOOKUP fixes most of its weak spots. Here is how the two compare, with examples you can copy.</description></item>
+<item><title>12 Excel shortcuts every MIS professional should know</title><link>https://marstraining.in/blog/excel-shortcuts-for-mis</link><guid isPermaLink="true">https://marstraining.in/blog/excel-shortcuts-for-mis</guid><pubDate>Thu, 03 Dec 2026 03:30:00 GMT</pubDate><category>Excel</category><description>Stop reaching for the mouse. These twelve keyboard shortcuts cover the moves you make hundreds of times a day while building and checking reports.</description></item>
+<item><title>5 practical ways to use Gen AI at work (and stay safe)</title><link>https://marstraining.in/blog/gen-ai-at-work-safely</link><guid isPermaLink="true">https://marstraining.in/blog/gen-ai-at-work-safely</guid><pubDate>Tue, 01 Dec 2026 03:30:00 GMT</pubDate><category>Gen AI</category><description>ChatGPT, Gemini and Copilot can save office professionals hours every week. Five everyday uses, plus the rules that keep your company data safe.</description></item>
+</channel>
+</rss>

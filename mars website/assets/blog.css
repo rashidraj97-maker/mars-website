@@ -41,3 +41,7 @@
 .bl-read .bl-grid{grid-template-columns:repeat(2,1fr)}
 @media(max-width:900px){.bl-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.bl-grid,.bl-read .bl-grid{grid-template-columns:1fr}.bl-art{height:120px}.bl-share{margin-left:0}.bl-body{font-size:1rem}}
+.bl-crumbs{display:flex;flex-wrap:wrap;gap:8px;font-size:.88rem;color:var(--muted);margin-bottom:14px}
+.bl-crumbs a{color:var(--brand);font-weight:600;text-decoration:none}
+.bl-read .bl-back{margin:26px 0 0}
+.bl-card[hidden]{display:none}

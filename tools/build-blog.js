@@ -1,0 +1,152 @@
+/* Builds the search-engine-friendly blog from "mars website/assets/blog-posts.js":
+ *   blog/<slug>.html   one real page per article (served at https://marstraining.in/blog/<slug>)
+ *   blog.html          article cards written into the page (between the BLOG-LIST markers) + SEO tags
+ *   blog/feed.xml      RSS feed
+ *   sitemap.xml        all main pages + every article;  robots.txt points to it
+ * Run after adding or editing an article:   node tools/build-blog.js
+ */
+const fs = require('fs'), path = require('path');
+const SITE = 'https://marstraining.in', ROOT = path.join(__dirname, '..', 'mars website');
+const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), wr = (f, s) => { fs.mkdirSync(path.dirname(path.join(ROOT, f)), { recursive: true }); fs.writeFileSync(path.join(ROOT, f), s); };
+
+const window = {}; eval(rd('assets/blog-posts.js'));
+const posts = window.MARS_POSTS.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+posts.forEach(p => { if (!/^[a-z0-9-]+$/.test(p.slug)) throw new Error('Bad slug: ' + p.slug); });
+
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmt = d => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${MON[m - 1]} ${y}`; };
+const url = p => `${SITE}/blog/${p.slug}`;
+const ICO = { 'Excel': 'M4 4h16v16H4zM4 9h16M9 4v16', 'Power BI': 'M5 20V12M10 20V8M15 20V4M20 20v-6', 'Gen AI': 'M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z', 'Career': 'M3 8h18v12H3zM8 8V5h8v3' };
+const svg = c => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[c] || ICO.Excel}"/></svg>`;
+const catCls = c => 'bl-' + c.toLowerCase().replace(/[^a-z]+/g, '');
+const meta = p => `<span class="bl-cat">${esc(p.cat)}</span><time datetime="${p.date}">${fmt(p.date)}</time><span>${p.read} min read</span>`;
+const card = (p, art) => `<a class="bl-card" href="/blog/${p.slug}" data-cat="${esc(p.cat)}">` +
+  (art ? `<span class="bl-art ${catCls(p.cat)}">${svg(p.cat)}</span>` : '') +
+  `<span class="bl-meta">${meta(p)}</span><h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p><span class="bl-more">Read article →</span></a>`;
+const ORG = { '@type': 'Organization', name: 'MARS Training & Solution', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/assets/logo.png' } };
+const AUTHOR = { '@type': 'Organization', name: 'MARS Training Team', url: SITE + '/' };
+const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
+
+/* ---- pieces taken from blog.html, so every article has the same header, menu and footer ---- */
+let blog = rd('blog.html');
+const headCommon = blog.slice(blog.indexOf('<link rel="icon"'), blog.indexOf('</head>')).replace(/\n?<!-- BLOG-SEO:START -->[\s\S]*?<!-- BLOG-SEO:END -->\n?/, '\n');
+const header = blog.slice(blog.indexOf('<div class="strip">'), blog.indexOf('<main>'));
+const footer = blog.slice(blog.indexOf('</main>') + 7).replace(/<script src="assets\/blog(-posts)?\.js[^"]*"><\/script>\n?/g, '');
+
+/* ---- one page per article ---- */
+const BLOG_DIR = path.join(ROOT, 'blog');
+if (fs.existsSync(BLOG_DIR)) fs.readdirSync(BLOG_DIR).filter(f => f.endsWith('.html')).forEach(f => fs.unlinkSync(path.join(BLOG_DIR, f)));
+posts.forEach((p, i) => {
+  const others = posts.filter(x => x !== p).slice(0, 2);
+  const share = encodeURIComponent(p.title + ' – ' + url(p));
+  const graph = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'BlogPosting', '@id': url(p) + '#article', headline: p.title, description: p.excerpt, datePublished: p.date, dateModified: p.updated || p.date,
+      author: AUTHOR, publisher: ORG, image: SITE + '/assets/logo.png', mainEntityOfPage: url(p), url: url(p), articleSection: p.cat, inLanguage: 'en-IN',
+      isPartOf: { '@type': 'Blog', '@id': SITE + '/blog#blog', name: 'MARS Blog' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Blogs', item: SITE + '/blog' },
+      { '@type': 'ListItem', position: 3, name: p.title, item: url(p) }] }] };
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>${esc(p.title)} | MARS Training &amp; Solution</title>
+<meta name="description" content="${esc(p.excerpt)}">
+<meta name="author" content="MARS Training Team">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="${url(p)}">
+<link rel="alternate" type="application/rss+xml" title="MARS Blog" href="${SITE}/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MARS Training &amp; Solution">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="${esc(p.title)}">
+<meta property="og:description" content="${esc(p.excerpt)}">
+<meta property="og:url" content="${url(p)}">
+<meta property="og:image" content="${SITE}/assets/logo.png">
+<meta property="article:published_time" content="${p.date}">
+<meta property="article:section" content="${esc(p.cat)}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="${esc(p.title)}">
+<meta name="twitter:description" content="${esc(p.excerpt)}">
+${headCommon.trim()}
+${ld(graph)}
+</head>
+<body data-page="blog">
+
+${header}<main>
+  <section class="bl-read"><div class="wrap bl-wrap">
+    <nav class="bl-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><a href="blog.html">Blogs</a><span>›</span><span aria-current="page">${esc(p.cat)}</span></nav>
+    <div class="bl-meta">${meta(p)}</div>
+    <h1>${esc(p.title)}</h1>
+    <div class="bl-by"><span class="bl-av" aria-hidden="true">M</span><span><b>MARS Training Team</b>MARS Training &amp; Solution, Kolkata</span>
+      <a class="bl-share" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">Share on WhatsApp</a></div>
+    <article class="bl-body">${p.body.trim()}</article>
+    <div class="bl-cta"><div><b>Want to learn this hands-on?</b><span>Live classes with practice files, a certificate and placement support.</span></div>
+      <a class="btn acc" href="courses.html">See courses</a><a class="btn glass" data-enquire href="index.html#contact">Enquire now</a></div>
+    ${others.length ? `<h2 class="bl-next-h">More articles</h2>\n    <div class="bl-grid">${others.map(o => card(o, false)).join('')}</div>` : ''}
+    <a class="bl-back" href="blog.html">← All articles</a>
+  </div></section>
+</main>${footer}`;
+  wr(`blog/${p.slug}.html`, html);
+});
+
+/* ---- the Blogs page: cards written into the HTML + SEO tags ---- */
+const blogLd = { '@context': 'https://schema.org', '@type': 'Blog', '@id': SITE + '/blog#blog', name: 'MARS Blog', url: SITE + '/blog',
+  description: 'Practical Excel, Power BI and Gen AI tips, how-to guides and career advice from the MARS training team.', publisher: ORG, inLanguage: 'en-IN',
+  blogPost: posts.map(p => ({ '@type': 'BlogPosting', headline: p.title, url: url(p), datePublished: p.date, author: AUTHOR })) };
+const seo = `<!-- BLOG-SEO:START -->
+<link rel="canonical" href="${SITE}/blog">
+<link rel="alternate" type="application/rss+xml" title="MARS Blog" href="${SITE}/blog/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${SITE}/blog">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary">
+${ld(blogLd)}
+<!-- BLOG-SEO:END -->`;
+if (/<!-- BLOG-SEO:START -->/.test(blog)) blog = blog.replace(/<!-- BLOG-SEO:START -->[\s\S]*?<!-- BLOG-SEO:END -->/, seo);
+else blog = blog.replace('<link rel="icon"', seo + '\n<link rel="icon"');
+blog = blog.replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="MARS Blog: Excel, Power BI and Gen AI tips">')
+  .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="Practical tips, how-to guides and career advice from the MARS training team, written for working professionals.">')
+  .replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${SITE}/assets/logo.png">`);
+const list = `<!-- BLOG-LIST:START -->${posts.map(p => card(p, true)).join('\n      ')}<!-- BLOG-LIST:END -->`;
+if (/<!-- BLOG-LIST:START -->/.test(blog)) blog = blog.replace(/<!-- BLOG-LIST:START -->[\s\S]*?<!-- BLOG-LIST:END -->/, list);
+else blog = blog.replace('<div class="bl-grid" id="blogList"></div>', `<div class="bl-grid" id="blogList">\n      ${list}\n    </div>`);
+blog = blog.replace(/\n\s*<section class="bl-read" id="blogPost" hidden><\/section>/, '').replace(/<script src="assets\/blog-posts\.js[^"]*"><\/script>\n?/, '');
+wr('blog.html', blog);
+
+/* ---- RSS feed ---- */
+const rfc = d => new Date(d + 'T09:00:00+05:30').toUTCString();
+wr('blog/feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>MARS Blog</title>
+<link>${SITE}/blog</link>
+<atom:link href="${SITE}/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Practical Excel, Power BI and Gen AI tips, how-to guides and career advice from MARS Training &amp; Solution.</description>
+<language>en-in</language>
+<lastBuildDate>${rfc(posts[0].date)}</lastBuildDate>
+${posts.map(p => `<item><title>${esc(p.title)}</title><link>${url(p)}</link><guid isPermaLink="true">${url(p)}</guid><pubDate>${rfc(p.date)}</pubDate><category>${esc(p.cat)}</category><description>${esc(p.excerpt)}</description></item>`).join('\n')}
+</channel>
+</rss>
+`);
+
+/* ---- sitemap + robots ---- */
+const today = new Date().toISOString().slice(0, 10);
+const pages = [['/', '1.0'], ['/courses', '0.9'], ['/blog', '0.8'], ['/reviews', '0.6'], ['/gallery', '0.6'], ['/jobs', '0.6'], ['/corporate-enquiry', '0.6'], ['/certificate', '0.5'], ['/join', '0.4']];
+wr('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pages.map(([u, pr]) => `<url><loc>${SITE}${u}</loc><lastmod>${u === '/blog' ? posts[0].date : today}</lastmod><priority>${pr}</priority></url>`).join('\n')}
+${posts.map(p => `<url><loc>${url(p)}</loc><lastmod>${p.updated || p.date}</lastmod><priority>0.7</priority></url>`).join('\n')}
+</urlset>
+`);
+wr('robots.txt', `User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: ${SITE}/sitemap.xml
+`);
+console.log('Built', posts.length, 'articles:', posts.map(p => '/blog/' + p.slug).join(', '));
