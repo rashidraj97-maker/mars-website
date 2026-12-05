@@ -10,7 +10,7 @@
   const pvOn = k => new RegExp('[?&]preview=' + k + '\\b').test(location.search);
 
   const VREV = [
-    { name: 'Suman Hait', course: 'SAP MM', mode: 'MARS Learner', yt: 'NmAcYBlQ4J8', poster: 'https://i.ytimg.com/vi/NmAcYBlQ4J8/maxresdefault.jpg', len: '2:31', pv: 'sapmm',
+    { name: 'Suman Hait', course: 'SAP MM', mode: 'MARS Learner', yt: 'NmAcYBlQ4J8', poster: 'https://i.ytimg.com/vi/NmAcYBlQ4J8/maxresdefault.jpg', len: '2:31',
       text: 'Suman talks about his SAP MM course at MARS: why he chose it, how the trainers and classes were, what he learned and whether he would recommend MARS.' },
     { name: 'Debjit Paul', course: 'Data Analytics Course', mode: 'Classroom · Kolkata', video: 'assets/reviews/debjit-paul-clean.mp4', poster: 'assets/reviews/debjit-paul-clean.jpg', len: '0:18',
       text: 'Debjit shares his experience of learning Data Analytics at MARS: the training, the trainers and the hands-on practice.' },
@@ -34,8 +34,7 @@
 .vr-player video,.vr-player img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .vr-player video[hidden]{display:none}
 .vr-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;z-index:2}
-.vr-player.yt .vr-shade,.vr-player.yt .vr-cap>div{display:none}
-.vr-player.yt .vr-cap{justify-content:flex-end}
+.vr-player.yt img,.vr-player.yt .vr-shade,.vr-player.yt .vr-cap,.vr-player.yt .vr-play{display:none}
 .vr-player .vr-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,42,0) 45%,rgba(6,18,42,.78) 100%);transition:opacity .4s}
 .vr-play{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;background:var(--gold);color:var(--ink);box-shadow:0 18px 40px -10px rgba(0,0,0,.5);transition:transform .25s}
 .vr-play:before,.vr-play:after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(255,194,60,.7);animation:vr-ring 2.2s ease-out infinite}
@@ -106,7 +105,15 @@ body[data-page=reviews] #vrev+section{padding-top:56px}
     const r = cur = VREV[i]; v.pause(); v.controls = false; pl.classList.remove('on'); pl.classList.toggle('yt', !!r.yt);
     const fr = pl.querySelector('iframe'); if (fr) fr.remove();
     img.src = r.poster; v.setAttribute('aria-label', `${r.name}: video review`);
-    if (r.yt) { v.hidden = true; v.removeAttribute('src'); v.removeAttribute('poster'); v.load(); }
+    if (r.yt) {
+      v.hidden = true; v.removeAttribute('src'); v.removeAttribute('poster'); v.load();
+      /* YouTube's own player, started by the visitor's own click on it, so each play counts as a YouTube view */
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube.com/embed/${encodeURIComponent(r.yt)}?rel=0&playsinline=1`;
+      f.title = `${r.name}: video review`; f.loading = 'lazy'; f.allow = 'encrypted-media; picture-in-picture; fullscreen; web-share';
+      f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+      pl.appendChild(f);
+    }
     else { v.hidden = false; v.poster = r.poster; v.src = r.video; }
     pl.querySelector('.vr-cap b').textContent = r.name; pl.querySelector('.vr-cap div span').textContent = r.course; pl.querySelector('.vr-len').textContent = '▶ ' + r.len;
     host.querySelector('.vr-txt').textContent = r.text; host.querySelector('.vr-av').textContent = ini(r.name);
@@ -114,17 +121,7 @@ body[data-page=reviews] #vrev+section{padding-top:56px}
     host.querySelectorAll('.vr-row button').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
   };
   show(0);
-  pl.querySelector('.vr-play').addEventListener('click', () => {
-    pl.classList.add('on');
-    if (cur.yt) {
-      const f = document.createElement('iframe');
-      f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(cur.yt)}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
-      f.title = `${cur.name}: video review`; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
-      pl.appendChild(f); return;
-    }
-    v.controls = true; v.play().catch(() => {});
-  });
+  pl.querySelector('.vr-play').addEventListener('click', () => { if (cur.yt) return; pl.classList.add('on'); v.controls = true; v.play().catch(() => {}); });
   v.addEventListener('play', () => pl.classList.add('on'));
   v.addEventListener('ended', () => { pl.classList.remove('on'); v.controls = false; v.currentTime = 0; });
   host.querySelectorAll('.vr-row button').forEach(b => b.addEventListener('click', () => show(+b.dataset.i)));
