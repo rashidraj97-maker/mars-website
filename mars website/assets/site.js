@@ -1,6 +1,20 @@
 const PV_DEMOS = true; /* several demos per course + every demo on the home page (was preview-only: ?preview=demos) */
 /* MARS Training & Solution – website script */
 
+/* Blogs page (blog.html) as the 3rd item under About ▾ (preview: ?preview=blogs, kept while browsing, ?preview=off turns it off;
+   BLOGS_LIVE = true shows the menu link to everyone). Runs before the menu highlighting below. */
+const BLOGS_LIVE = false;
+(function blogsMenu() {
+  let on = BLOGS_LIVE; const q = location.search;
+  try { if (/[?&]preview=blogs\b/.test(q)) sessionStorage.setItem('mars_pv_blogs', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_blogs'); if (sessionStorage.getItem('mars_pv_blogs') === '1') on = true; }
+  catch (e) { if (/[?&]preview=blogs\b/.test(q)) on = true; }
+  if (!on) return;
+  document.querySelectorAll('.dd .ddm').forEach(m => {
+    if (m.querySelector('a[href$="blog.html"]')) return;
+    const a = document.createElement('a'); a.href = 'blog.html'; a.innerHTML = '<span>Blogs<small>Tips, guides and news</small></span>'; m.appendChild(a);
+  });
+})();
+
 /* ===== Settings you may change ===== */
 const SITE = {
   // Link to your enquiry / enroll app (hosted on Cloudflare at app.marstraining.in).
