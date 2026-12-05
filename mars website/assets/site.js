@@ -1,7 +1,7 @@
 const PV_DEMOS = true; /* several demos per course + every demo on the home page (was preview-only: ?preview=demos) */
 /* Microsoft Dynamics 365 Business Central: photo cover + "D365" tile. Preview: ?preview=d365 (kept while browsing, ?preview=off turns it off);
    D365_LIVE = true shows it to everyone. */
-const D365_LIVE = false;
+const D365_LIVE = true;
 const D365 = (() => { let on = D365_LIVE; const q = location.search;
   try { if (/[?&]preview=d365\b/.test(q)) sessionStorage.setItem('mars_pv_d365', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_d365'); if (sessionStorage.getItem('mars_pv_d365') === '1') on = true; }
   catch (e) { if (/[?&]preview=d365\b/.test(q)) on = true; }
