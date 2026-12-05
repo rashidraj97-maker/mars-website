@@ -97,8 +97,7 @@ window.MARS_DOWNLOADS = {
       "file": "assets/dl/05c9a320a7db4768.bin",
       "salt": "4I4Wwlx0S2QoMyUFaOet/w==",
       "iv": "3Vi+oXioPm0B+ofS",
-      "added": "2026-12-05",
-      "pv": true
+      "added": "2026-12-05"
     },
     {
       "id": "db3ea69a649940b0",
