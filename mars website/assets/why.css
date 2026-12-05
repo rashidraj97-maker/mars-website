@@ -1,0 +1,32 @@
+/* Homepage "Why MARS" strip (preview: ?preview=why / ?preview=why2) */
+.sec.why{padding:96px 0;background:#fff}
+.sec.why .sh{margin-bottom:48px}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.why-card{display:flex;flex-direction:column;padding:30px 28px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
+.why-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.why-q{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:rgba(42,110,181,.1);padding:7px 13px;border-radius:999px}
+.why-q b{font-family:"Plus Jakarta Sans",sans-serif;color:var(--ink)}
+.why-card h3{margin-top:18px;font-size:1.4rem;line-height:1.25;color:var(--ink)}
+.why-card ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:11px}
+.why-card li{position:relative;padding-left:29px;font-size:.98rem;line-height:1.45;color:var(--text)}
+.why-card li b{color:var(--ink)}
+.why-card li::before{content:"";position:absolute;left:0;top:.16em;width:19px;height:19px;border-radius:50%;background:var(--good) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.why-for{margin-top:20px;font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.why-for+ul{margin-top:10px}
+.why-card>a{margin-top:auto;padding-top:24px;font-weight:700;color:var(--brand);text-decoration:none}
+.why-card>a:hover{text-decoration:underline}
+.why-card.feat{background:var(--navy);border-color:transparent;box-shadow:var(--shadow);position:relative;overflow:hidden;isolation:isolate}
+.why-card.feat::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:#7B61FF;filter:blur(90px);opacity:.35;top:-160px;right:-120px;z-index:-1}
+.why-card.feat h3{color:#fff}
+.why-card.feat li{color:#B9C7DE}
+.why-card.feat li b{color:#fff}
+.why-card.feat .why-q{background:rgba(255,194,60,.14);color:var(--gold)}
+.why-card.feat .why-q b{color:#fff}
+.why-card.feat li::before{background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306122A' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.why-card.feat>a{color:var(--gold)}
+.why-cta{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:42px}
+@media(max-width:960px){.why-grid{grid-template-columns:1fr;max-width:620px;margin:0 auto}.sec.why{padding:64px 0}}
+/* preview badge */
+.why-pv{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 24px);padding:8px 10px 8px 14px;border-radius:999px;background:#0B1630;color:#fff;font:600 .82rem Inter,sans-serif;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+.why-pv a{color:#fff;text-decoration:none;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.1)}
+.why-pv a[aria-current]{background:var(--gold);color:#0B1630}
