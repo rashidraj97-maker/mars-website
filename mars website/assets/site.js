@@ -1305,7 +1305,14 @@ function trainersSection() {
     const m = /drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/.exec(u) || /[?&]id=([\w-]+)/.exec(/drive\.google\.com/.test(u) ? u : '');
     return m ? `https://lh3.googleusercontent.com/d/${encodeURIComponent(m[1])}=w600` : u;
   };
-  const initials = n => String(n || '').replace(/^(prof|dr|mr|mrs|ms)\.?\s+/i, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+  /* Md Zeeshan: no photo, "MD" in the round picture. Preview: ?preview=md (kept while browsing, ?preview=off turns it off); MDZ_LIVE = true for everyone. */
+  const MDZ_LIVE = false;
+  const MDZ = (() => { let on = MDZ_LIVE; const q = location.search;
+    try { if (/[?&]preview=md\b/.test(q)) sessionStorage.setItem('mars_pv_md', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_md'); if (sessionStorage.getItem('mars_pv_md') === '1') on = true; }
+    catch (e) { if (/[?&]preview=md\b/.test(q)) on = true; }
+    return on; })();
+  const isMdz = n => /^md\.?\s+zeeshan$/i.test(String(n || '').trim());
+  const initials = n => MDZ && isMdz(n) ? 'MD' : String(n || '').replace(/^(prof|dr|mr|mrs|ms)\.?\s+/i, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
   const cats = f => String(f || '').toLowerCase().split(/[,;]/).map(x => x.trim()).filter(Boolean).map(x => x.startsWith('ex') ? 'excel' : x.startsWith('da') || x.includes('power bi') ? 'data' : x.startsWith('ai') || x.includes('autom') ? 'ai' : x.startsWith('erp') || x.includes('soft') || x.includes('proj') ? 'erp' : x).join(' ');
   const chips = s => String(s || '').split(',').map(x => x.trim()).filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('');
   const lines = s => String(s || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
@@ -1314,6 +1321,7 @@ function trainersSection() {
     return src ? `<img class="${cls}" src="${esc(src)}" alt="${esc(t.name)}" width="${w}" height="${h}" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.f" data-f="${esc(ini)}">` : ini; };
   fetch(SITE.api + '?action=trainers', { cache: 'no-store' }).then(r => r.json()).then(d => {
     const rows = ((d && d.trainers) || []).filter(t => t && t.name);
+    if (MDZ) rows.forEach(t => { if (isMdz(t.name)) t.photo = ''; });
     if (!rows.length) return;
     const feat = rows.filter(t => /^feat/i.test(t.type)), full = rows.filter(t => !/^(feat|name)/i.test(t.type)), names = rows.filter(t => /^name/i.test(t.type));
     const lead = t => {
