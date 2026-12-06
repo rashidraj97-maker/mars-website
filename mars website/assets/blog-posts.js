@@ -6,6 +6,185 @@
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
   {
+    slug: 'data-analytics-for-beginners-roadmap',
+    title: 'Data analytics for beginners: a step-by-step learning roadmap',
+    cat: 'Data & Analytics',
+    course: 'Data Analytics',
+    date: '2026-12-06',
+    read: 6,
+    excerpt: 'New to data analytics? A beginner roadmap: the six-step analytics process, which tools to learn in what order, a worked example and mistakes to avoid.',
+    body: `
+<p>Every business collects data now: sales bills, attendance sheets, website visits, stock registers. Yet most of it sits unused in spreadsheets, because nobody has the time or the skills to turn it into answers. That gap is why so many students and working professionals want to learn <b>data analytics</b>, and why so many of them get stuck on the first question: where do I start?</p>
+<p>This guide gives you a clear starting point. It explains what data analytics involves in practice, the six steps every analysis follows, which tools to learn and in what order, one business question solved in four different tools, and the mistakes that slow beginners down.</p>
+
+<h2>What data analytics means in practice</h2>
+<p>Data analytics is the work of collecting, cleaning and studying data to answer business questions, and then presenting the answer so that people can act on it. It is not only about software. The real skill is turning a vague question such as "why are sales down?" into numbers you can check.</p>
+<p>Analysts usually describe four levels of analytics:</p>
+<ul>
+<li><b>Descriptive:</b> what happened? (Sales were lower in March than in February.)</li>
+<li><b>Diagnostic:</b> why did it happen? (Two large customers in the East region ordered less.)</li>
+<li><b>Predictive:</b> what is likely to happen next? (If the trend continues, April may also be lower.)</li>
+<li><b>Prescriptive:</b> what should we do about it? (Follow up with those two customers this week.)</li>
+</ul>
+<p>Most entry-level analyst work is descriptive and diagnostic. That is good news for beginners, because those two levels depend far more on solid Excel, SQL and reporting skills than on advanced mathematics.</p>
+
+<h2>The data analytics process in six steps</h2>
+<p>Whatever tool you use, a good analysis follows the same path.</p>
+<h3>1. Ask the right question</h3>
+<p>Agree on exactly what you need to find out, and for whom. "Which region's sales fell most in March compared with February?" is far more useful than "analyse the sales data".</p>
+<h3>2. Collect the data</h3>
+<p>Find where the data lives: an export from billing software, a database table, or a Google Sheet filled in through a form. Note the period it covers and who owns it.</p>
+<h3>3. Clean the data</h3>
+<p>Remove duplicates, fix inconsistent spellings ("Laptop", "laptop " and "Lap top" should be one product), convert text that looks like numbers into real numbers, and decide what to do with blanks. This step often takes the most time, and it decides whether your answer can be trusted.</p>
+<h3>4. Analyse</h3>
+<p>Summarise, compare, group and filter: totals by month, averages by product, growth compared with last year, the top ten customers. This is where formulas, pivot tables and queries come in.</p>
+<h3>5. Visualise</h3>
+<p>Turn the result into a chart or dashboard that answers the question at a glance. A simple bar chart that everyone understands beats a complicated one that nobody reads.</p>
+<h3>6. Share and act</h3>
+<p>Explain what the numbers mean, what you recommend and where the data has limits. An analysis only creates value when someone acts on it.</p>
+
+<h2>Your learning roadmap: which tools, in which order</h2>
+<p>Beginners often start with Python because it sounds the most impressive, then give up when the basics feel hard. A more reliable order builds each skill on the one before it.</p>
+<ol>
+<li><b>Excel first.</b> Formulas such as SUMIFS, COUNTIFS and XLOOKUP, data cleaning and pivot tables teach you how to think about data, and most companies still run many of their reports in Excel. If you are starting here, our guide to <a href="/blog/xlookup-vs-vlookup">XLOOKUP vs VLOOKUP</a> is a good first read.</li>
+<li><b>SQL next.</b> Business data usually lives in databases. SQL lets you pull exactly the rows you need and summarise very large tables quickly.</li>
+<li><b>Power BI for dashboards.</b> Once you can prepare data, a BI tool turns it into interactive reports that refresh automatically. Our article <a href="/blog/power-bi-for-beginners">Power BI for beginners</a> explains what that involves.</li>
+<li><b>Statistics.</b> Averages, spread, distributions and probability help you judge whether a change is real or just normal ups and downs.</li>
+<li><b>Python.</b> With pandas and charting libraries you can automate repetitive analysis, handle very large files and explore data in ways spreadsheets find difficult.</li>
+</ol>
+<p>You do not have to master one tool before touching the next, but this order keeps every step useful at work while you are still learning.</p>
+
+<h2>A worked example: one question, four tools</h2>
+<p>Suppose you have a sales table with the columns Region, Month and Amount, and your manager asks: <b>which region had the highest sales in March?</b> Here is the same answer in each tool.</p>
+<h3>Excel</h3>
+<p>For one region, with Region in column A, Month in column B and Amount in column C (rows 2 to 500):</p>
+<pre><code>=SUMIFS(C2:C500, A2:A500, "East", B2:B500, "Mar")</code></pre>
+<p>For all regions at once, a pivot table with Region in Rows, Month in Filters (set to Mar) and Sum of Amount in Values gives the full answer in seconds.</p>
+<h3>SQL</h3>
+<pre><code>SELECT region, SUM(amount) AS total_sales
+FROM sales
+WHERE month = 'Mar'
+GROUP BY region
+ORDER BY total_sales DESC;</code></pre>
+<h3>Power BI</h3>
+<p>Load the table, add a bar chart with Region on the axis and Amount as the value, then add a slicer for Month. Selecting Mar in the slicer ranks the regions instantly, and the chart updates every time the data refreshes.</p>
+<h3>Python (pandas)</h3>
+<pre><code>import pandas as pd
+
+df = pd.read_excel("sales.xlsx")
+march = df[df["Month"] == "Mar"]
+print(march.groupby("Region")["Amount"].sum().sort_values(ascending=False))</code></pre>
+<p>All four give the same answer. What changes is scale and automation: Excel is quickest for a one-off check, SQL handles big databases, Power BI suits reports that people open every week, and Python suits repeatable analysis on large or messy files.</p>
+
+<h2>Skills that matter as much as the tools</h2>
+<ul>
+<li><b>Business sense:</b> know what the numbers mean for the business, such as margin, stock, attendance or collections.</li>
+<li><b>Checking your work:</b> cross-check totals against the source before you share any report.</li>
+<li><b>Clear communication:</b> lead with the answer, then show the evidence, in plain language.</li>
+<li><b>Curiosity:</b> when a number looks odd, find out why before moving on.</li>
+<li><b>Data hygiene:</b> one header row, consistent formats and no merged cells in raw data.</li>
+</ul>
+
+<h2>Common beginner mistakes to avoid</h2>
+<ul>
+<li>Skipping data cleaning and trusting the first total you get.</li>
+<li>Learning tools without practising on real business questions.</li>
+<li>Building charts that look impressive but answer nothing.</li>
+<li>Jumping to Python before Excel and SQL feel comfortable.</li>
+<li>Presenting numbers without saying what action they suggest.</li>
+</ul>
+
+<h2>Learning data analytics with MARS</h2>
+<p>The MARS <a href="/course/data-analytics">Data Analytics course</a> follows this roadmap over 10 months (125 to 150 hours): Advanced Excel with pivot tables and dashboards, Excel VBA and macro automation, Power BI data modelling, DAX and interactive reports, SQL queries, joins, views and transactions, statistics and probability for analytics, and Python with Pandas, NumPy, Matplotlib and Seaborn. It ends with an exploratory data analysis project. Classes run live online or in the classroom in Kolkata. If you also want AI tools for formulas, code and reports, the <a href="/course/data-analytics-with-ai">Data Analytics with AI</a> program adds them.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Do I need to know coding to start learning data analytics?</h3>
+<p>No. Most people start with Excel, which needs no coding at all. SQL and Python come later, and both can be learnt from the basics with regular practice.</p>
+<h3>Is Excel enough to work in data analytics?</h3>
+<p>Excel covers a lot of day-to-day reporting, and many analyst roles use it heavily. Adding SQL and a BI tool such as Power BI widens the work you can take on, especially with larger data.</p>
+<h3>Can I learn data analytics online?</h3>
+<p>Yes. Live online classes suit analytics well, because you practise on your own computer with the same kind of files and tools you will use at work.</p>
+`
+  },
+  {
+    slug: 'data-analytics-vs-data-analysis',
+    title: 'Data analytics vs data analysis: what is the difference?',
+    cat: 'Data & Analytics',
+    course: 'Data Analytics with AI',
+    date: '2026-12-06',
+    read: 5,
+    excerpt: 'Data analytics vs data analysis in plain words: what each term means, how they differ, a worked example, the roles involved and which skills to learn first.',
+    body: `
+<p>Open a few job posts and you will see "data analysis" in one and "data analytics" in the next, often describing almost the same work. Students often ask which one they should learn, and working professionals wonder whether the Excel reports they already make count as either. The confusion is understandable, because the two terms overlap a lot.</p>
+<p>This article explains <b>data analytics vs data analysis</b> in plain words: what each term means, where they differ, one example seen both ways, the roles that use them, and which skills to learn first.</p>
+
+<h2>What is data analysis?</h2>
+<p>Data analysis is the act of examining a set of data to answer a specific question. You take the data you have, organise it, summarise it and look for patterns, differences or problems.</p>
+<p>Typical data analysis tasks include:</p>
+<ul>
+<li>Calculating totals, averages and growth for a period.</li>
+<li>Comparing branches, products, months or teams.</li>
+<li>Finding outliers, such as an invoice ten times larger than usual.</li>
+<li>Spotting a pattern, such as attendance dropping every Monday.</li>
+</ul>
+<p>The result is usually an answer to a question, for example: "sales in the East fell because two large customers ordered less".</p>
+
+<h2>What is data analytics?</h2>
+<p>Data analytics is the wider discipline that data analysis sits inside. It covers the whole cycle: deciding which questions matter, collecting and cleaning data from different sources, analysing it, automating reports, presenting results in dashboards and, at more advanced levels, estimating what is likely to happen next.</p>
+<p>Put simply, data analysis is one activity, while data analytics is the complete process, together with the tools and methods around it. Every data analytics project includes data analysis, but a one-off analysis in a spreadsheet is not a full analytics process.</p>
+
+<h2>The key differences at a glance</h2>
+<ul>
+<li><b>Scope:</b> data analysis focuses on examining a dataset; data analytics covers the full journey from raw data to decisions.</li>
+<li><b>Time:</b> analysis mostly explains what has already happened; analytics also uses past data to estimate what may happen next.</li>
+<li><b>Repetition:</b> an analysis is often a one-time answer; analytics builds repeatable reports and dashboards that refresh with new data.</li>
+<li><b>Tools:</b> analysis can be done in Excel alone; analytics usually combines Excel with SQL, a BI tool such as Power BI, and often Python.</li>
+<li><b>Output:</b> analysis gives findings; analytics gives findings plus a system that keeps producing them.</li>
+</ul>
+
+<h2>One example, seen both ways</h2>
+<p>A distributor notices that customers paid more slowly last quarter.</p>
+<h3>As data analysis</h3>
+<p>You export the invoices to Excel and work out how many days each invoice took to be paid. With the invoice date in B2 and the payment date in C2, the formula is:</p>
+<pre><code>=C2-B2</code></pre>
+<p>Format the result as a number, copy it down, then use a pivot table to average the days by customer. You find that five customers account for most of the delay, and you share that finding with the accounts team.</p>
+<h3>As data analytics</h3>
+<p>You set up a process instead. Every week, invoice and payment data is pulled from the database with SQL, cleaned automatically and loaded into a Power BI dashboard showing average days to pay by customer and month. Managers spot slow payers early, and you use past payment patterns to flag customers who are likely to pay late next month.</p>
+<p>The first approach answers this quarter's question. The second keeps answering it every week, without starting from zero.</p>
+
+<h2>Where the roles fit</h2>
+<ul>
+<li><b>Data analyst:</b> cleans and analyses data and builds reports and dashboards, usually in Excel, SQL and a BI tool, sometimes with Python.</li>
+<li><b>MIS executive or MIS analyst:</b> owns regular business reports, often in Excel and Power BI, with a strong focus on accuracy and automation.</li>
+<li><b>Business analyst:</b> connects business needs with data and systems, using analysis to define problems and requirements.</li>
+<li><b>Data scientist:</b> goes deeper into statistics, machine learning and programming to build predictive models.</li>
+</ul>
+<p>Job titles vary a lot between companies, so read the list of tasks in a job post rather than relying on the title alone.</p>
+
+<h2>Which skills should you learn first?</h2>
+<p>Because data analysis is the core of data analytics, start with the skills that make you good at analysis, then add the tools that make it repeatable:</p>
+<ol>
+<li><b>Excel:</b> formulas, lookups, data cleaning and pivot tables.</li>
+<li><b>SQL:</b> pulling and summarising data from databases.</li>
+<li><b>Power BI:</b> dashboards that refresh automatically.</li>
+<li><b>Statistics:</b> knowing when a difference is meaningful and when it is noise.</li>
+<li><b>Python:</b> automating and scaling your analysis.</li>
+</ol>
+<p>For a fuller step-by-step plan with a worked example, read our <a href="/blog/data-analytics-for-beginners-roadmap">data analytics roadmap for beginners</a>.</p>
+
+<h2>How MARS teaches the full cycle</h2>
+<p>The MARS <a href="/course/data-analytics-with-ai">Data Analytics with AI</a> program covers both sides over 12 months (135 to 150 hours): Advanced Excel, VBA automation and dashboards, Power BI and SQL for analytics, Python for data analysis and visualisation, statistics and exploratory data analysis, and AI tools such as ChatGPT and Claude for formulas, code, insights and reports. It ends with a capstone project with AI-assisted reporting. The 10-month <a href="/course/data-analytics">Data Analytics course</a> covers the same core tools without the AI module. Both run live online or in our Kolkata classroom.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Is data analysis the same as data analytics?</h3>
+<p>Not exactly. Data analysis is examining data to answer a question. Data analytics is the wider process around it, including collecting, cleaning, automating, presenting and sometimes predicting. In everyday job posts the two terms are often used interchangeably.</p>
+<h3>Which should a beginner learn first?</h3>
+<p>Start with data analysis skills in Excel, because every analytics task depends on them. Then add SQL and Power BI to make your work repeatable, and Python when you need more scale.</p>
+<h3>Can I move into data analytics from a non-technical background?</h3>
+<p>Yes. Many people move into analytics from commerce, accounts, sales or operations. The business knowledge from those roles is valuable, and the technical tools can be learnt step by step.</p>
+`
+  },
+  {
     slug: 'basic-computer-skills-for-beginners',
     title: 'Basic computer skills for beginners: where to start and why',
     cat: 'Office & Productivity',
