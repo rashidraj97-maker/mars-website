@@ -6,6 +6,99 @@
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
   {
+    slug: 'basic-computer-skills-for-beginners',
+    title: 'Basic computer skills for beginners: where to start and why',
+    cat: 'Office & Productivity',
+    course: 'Basics of Computer',
+    date: '2026-12-06',
+    read: 6,
+    excerpt: 'Learning basic computer skills from scratch? A beginner guide to Windows, files, email, Word, Excel and shortcuts, with a simple 4-week practice plan.',
+    body: `
+<p>Almost every job form, college admission, bank service and government scheme now expects you to use a computer. If you have never been taught properly, that can feel stressful: you know the computer can do a lot, but you are not sure where to click, where your files went, or how to send a document by email without help.</p>
+<p>The good news is that <b>basic computer skills</b> are learnable by anyone, at any age, in a few weeks of regular practice. This guide explains which skills matter most, in what order to learn them, the shortcuts worth memorising on day one, and a simple practice plan you can follow at home.</p>
+
+<h2>Why basic computer skills matter today</h2>
+<p>Computer skills are no longer only for office jobs. Students submit assignments online, shop owners keep records in spreadsheets, and families pay bills, book tickets and download documents through websites and email.</p>
+<p>Being comfortable with a computer also makes you more independent. You stop waiting for someone else to fill in a form, print a file or find an email. And once the basics are strong, learning bigger tools such as Advanced Excel, Tally or Power BI becomes much easier, because you are no longer fighting the computer itself.</p>
+
+<h2>The core skills to learn, in the right order</h2>
+<p>Beginners often jump straight into Excel or Word and get lost. It works better to build up in layers, where each skill supports the next one.</p>
+
+<h3>1. Using Windows with confidence</h3>
+<p>Start with the desktop, the Start menu and the taskbar. Learn to open, minimise, maximise and close windows, and to switch between open programs. Practise using the mouse properly: single click to select, double click to open, right click for more options, and click-and-drag to move things.</p>
+
+<h3>2. Files, folders and File Explorer</h3>
+<p>This is the skill that saves the most frustration. Learn how to create a folder, rename it, and save a file into it on purpose, rather than letting it land wherever the computer chooses. Understand that a deleted file usually goes to the <b>Recycle Bin</b> first, so it can be restored if you made a mistake.</p>
+<p>A simple habit helps: make one main folder (for example "My Documents 2027") with sub-folders such as Bills, Certificates, Work and Photos. When everything has a home, you will always find it again.</p>
+
+<h3>3. Internet, search and email</h3>
+<p>Learn to open a browser, type a website address, use a search engine and judge which results are reliable. Then set up an email account and practise the full cycle: write an email, attach a file, send it, reply, forward, and download an attachment you received.</p>
+
+<h3>4. Basic Word: everyday documents</h3>
+<p>In Microsoft Word, focus on what you will actually use: typing and correcting text, bold and italics, font size, alignment, bullet points, inserting a picture, and printing or saving as PDF. With just these, you can make a job application, a notice or a neat letter.</p>
+
+<h3>5. Basic Excel: simple calculations</h3>
+<p>Excel looks frightening at first, but the basics are simple. Learn what a cell, row and column are, how to type data, and how to add up numbers with a formula. Sorting and filtering a small list comes next.</p>
+
+<h2>A worked example: your first Excel formula</h2>
+<p>Suppose you want to total a week of household expenses. Type the items in column A and the amounts in column B:</p>
+<pre><code>     A            B
+1    Item         Amount
+2    Milk         420
+3    Vegetables   650
+4    Electricity  1200
+5    Mobile       299
+6    Total        =SUM(B2:B5)</code></pre>
+<p>Click cell B6, type <code>=SUM(B2:B5)</code> and press Enter. Excel shows 2569, the total of the four amounts. Change any amount and the total updates automatically. That one idea, that a formula recalculates when the data changes, is the foundation of everything people do in Excel.</p>
+
+<h2>Keyboard shortcuts every beginner should know</h2>
+<p>Shortcuts make you faster and more confident. These work in Windows and in most programs:</p>
+<ul>
+<li><b>Ctrl + C</b>: copy the selected text or file</li>
+<li><b>Ctrl + X</b>: cut</li>
+<li><b>Ctrl + V</b>: paste</li>
+<li><b>Ctrl + Z</b>: undo the last action (your best friend as a beginner)</li>
+<li><b>Ctrl + S</b>: save the file you are working on</li>
+<li><b>Ctrl + P</b>: print</li>
+<li><b>Alt + Tab</b>: switch between open windows</li>
+<li><b>Windows key + E</b>: open File Explorer</li>
+<li><b>Windows key + D</b>: show the desktop</li>
+<li><b>F2</b>: rename the selected file or folder</li>
+</ul>
+<p>Once these feel natural, you can pick up more. If you later move into reporting work, our list of <a href="/blog/excel-shortcuts-for-mis">Excel shortcuts every MIS professional should know</a> is a good next step.</p>
+
+<h2>Common beginner mistakes (and how to avoid them)</h2>
+<ul>
+<li><b>Not saving work.</b> Press Ctrl + S every few minutes, especially before closing a program.</li>
+<li><b>Saving files with names like "New Document (3)".</b> Use clear names such as "Rent receipt March".</li>
+<li><b>Keeping everything on the desktop.</b> Use folders instead, so the desktop stays clean and files are easy to find.</li>
+<li><b>Clicking every link in an email.</b> Be careful with messages asking for passwords, OTPs or urgent payments. Banks and genuine services do not ask for your OTP or password by email.</li>
+<li><b>Practising only in class.</b> Skills stick when you use them at home, even for 20 minutes a day.</li>
+</ul>
+
+<h2>A simple 4-week practice plan</h2>
+<ol>
+<li><b>Week 1:</b> Mouse and keyboard practice, the Start menu, opening and closing programs, and creating your folder structure.</li>
+<li><b>Week 2:</b> Browsing, searching and email. Send yourself an email with an attachment and download it again.</li>
+<li><b>Week 3:</b> Word. Type a one-page letter, format it, add a picture and save it as PDF.</li>
+<li><b>Week 4:</b> Excel. Make a monthly expense list, total it with SUM, then sort it from highest to lowest amount.</li>
+</ol>
+<p>At the end of the month, you will have done every core task at least once on your own, which is the real test of basic computer skills.</p>
+
+<h2>Learning with the MARS Basics of Computer course</h2>
+<p>If you prefer guided, step-by-step learning, the <a href="/course/basics-of-computer">Basics of Computer</a> course at MARS Training &amp; Solution covers exactly these foundations: the Windows desktop, taskbar, keyboard and mouse; files, folders, File Explorer and the Recycle Bin; internet browsing, search engines and email; basic Word for formatting, bullets, pictures and printing; basic Excel for formulas, formatting, sorting and filtering; and useful keyboard shortcuts.</p>
+<p>The course runs for about 2.5 months (24 hours) and you can join online or in the classroom in Kolkata. You can see the full list on our <a href="/courses">Courses</a> page.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Can I learn basic computer skills if I have never used a computer?</h3>
+<p>Yes. A beginner course starts from switching on the computer and using the mouse. What matters most is regular practice, not previous experience.</p>
+<h3>Do I need my own computer or laptop?</h3>
+<p>It helps a lot, because daily practice between classes is what makes the skills stick. Even a shared family computer is fine if you can use it regularly.</p>
+<h3>What should I learn after basic computer skills?</h3>
+<p>That depends on your goal. For office work, MS Office or Advanced Excel is a natural next step. For accounting, Tally is popular, and for reporting roles, Excel followed by Power BI is a common path.</p>
+`
+  },
+  {
     slug: 'power-bi-for-beginners',
     title: 'Power BI for beginners: what you learn in a Power BI course',
     cat: 'Data & Analytics',
