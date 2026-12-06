@@ -804,7 +804,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-play
    Fee, offer, batch, outline and demo links come live from the Google Sheet; office details from SITE above. */
 const SHARE_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
 const demoUrl = v => v.kind === 'yt' ? 'https://youtu.be/' + v.id : 'https://drive.google.com/file/d/' + v.id + '/view';
-const slugOf = t => normT(t).replace(/ /g, '-');
+const slugOf = t => normT(String(t || '').replace(/\+\+/g, 'pp')).replace(/ /g, '-');   // C++ -> cpp, so it doesn't share C's link
 const courseLink = t => SITE.website + '/course/' + slugOf(t);
 const catOf = t => CAT[normT(t)] || CAT[OUTLINE_ALIAS[normT(t)]] || null;
 function feeLine(d) {
@@ -842,7 +842,9 @@ function showCourse(c) {
     cd = document.createElement('div'); cd.className = 'mw cdw'; cd.id = 'cd'; cd.hidden = true;
     cd.setAttribute('role', 'dialog'); cd.setAttribute('aria-modal', 'true');
     document.body.appendChild(cd);
-    const close = () => { cd.hidden = true; document.body.style.overflow = ''; if (/\/course\/|[?&]course=/.test(location.href)) history.replaceState(null, '', 'courses.html'); };
+    const close = () => { cd.hidden = true; document.body.style.overflow = ''; if (/\/course\/|[?&]course=/.test(location.href)) history.replaceState(null, '', 'courses.html');
+      // a /course/<name> page shows that course's name as its heading (for Google); back to the normal Courses heading once the window closes
+      const t = $('#hero-orig'), h = $('#course-h1'); if (t && h) { const p = $('#course-intro'); if (p) p.remove(); h.replaceWith(t.content.cloneNode(true)); if (t.dataset.title) document.title = t.dataset.title; t.remove(); } };
     cd.addEventListener('click', e => { if (e.target === cd || e.target.closest('.x')) close(); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && !cd.hidden) close(); });
   }

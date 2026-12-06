@@ -64,7 +64,7 @@
       hours: (D && D.hours) || ['Mon to Thu: 10:30 AM – 7:30 PM', 'Friday: On call', 'Sat & Sun: 9:30 AM – 6:30 PM'],
       phones: [FIRST_PHONE, ...((D && D.phones) || ['74396 02303', '70444 70064'])].filter((p, i, a) => a.findIndex(q => digits(q) === digits(p)) === i) };
   }
-  const slug = t => norm(t).replace(/ /g, '-');
+  const slug = t => norm(String(t || '').replace(/\+\+/g, 'pp')).replace(/ /g, '-');   // same as site.js slugOf (C++ -> cpp)
   const dl = u => { const m = /\/d\/([\w-]{20,})|[?&]id=([\w-]{20,})/.exec(u || ''); return m ? 'https://drive.google.com/uc?export=download&id=' + (m[1] || m[2]) : u; };
   const phone = p => { const d = String(p).replace(/\D/g, '').slice(-10); return d.length === 10 ? '+91 ' + d.slice(0, 5) + ' ' + d.slice(5) : p; };
 

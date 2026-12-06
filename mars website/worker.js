@@ -4,6 +4,8 @@
  *   GET  /api/catalog  compact course data (fees, offer, batches, EMI, hours) for the chat widget
  *   GET  /api/gallery  photo albums from the Drive folder "MARS Website Gallery" (saved copy, so the Gallery page shows them at once)
  *   GET  /course/<slug> Courses page with that course's link preview; the page opens the course (used by Share links)
+ *                       Also the course's own page for Google: course name as the heading, description, Course schema
+ *   GET  /sitemap-courses.xml  every course link, from the live course list (robots.txt points to it)
  *   GET  /api/jobs     live job alerts (Jooble; Adzuna and Careerjet switched off), see the jobs section below
  *   POST /api/chat     { messages: [{ role: 'user'|'assistant', content }] } -> { ok, reply, courses: [titles], callback, cert }
  * AI: Cloudflare Workers AI (free daily allowance). If it fails or the allowance is used up, the widget answers from its own rules.
@@ -183,7 +185,7 @@ async function chat(req, env, ctx) {
 /* ---------- shared course links: marstraining.in/course/<slug> ----------
  * Sent by the website's Share button. Serves the Courses page (which then opens that course's details window)
  * with the link preview (title, fee, duration) WhatsApp and email apps show for that course. */
-const slugOf = t => normT(t).replace(/ /g, '-');
+const slugOf = t => normT(String(t || '').replace(/\+\+/g, 'pp')).replace(/ /g, '-');   // C++ -> cpp (same as site.js)
 /* Renamed courses: old and new links both open the course */
 const SLUG_ALIAS = { 'mis-with-gen-ai': 'mis-specialist-with-gen-ai', 'mis-specialist-with-gen-ai': 'mis-with-gen-ai' };
 const attr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -192,18 +194,57 @@ async function coursePage(req, env, ctx, slug) {
   let page = await env.ASSETS.fetch(new Request(origin + '/courses.html'));
   if (page.status >= 300 && page.status < 400 && page.headers.get('Location')) page = await env.ASSETS.fetch(new Request(new URL(page.headers.get('Location'), origin)));
   let html = await page.text();
-  let c = null, b = null;
-  try { const d = await catalog(ctx); c = d.courses.find(x => slugOf(x.t) === slug) || d.courses.find(x => slugOf(x.t) === SLUG_ALIAS[slug]) || d.courses.find(x => slugOf(x.t).startsWith(slug + '-')) || null; if (c) b = d.batches.find(x => normT(x.course) === normT(c.t)) || null; } catch (e) { /* preview falls back to the general one */ }
+  let c = null, b = null, known = false;   // known: the course list loaded, so "no match" really means no such course
+  try { const d = await catalog(ctx); known = true; c =d.courses.find(x => slugOf(x.t) === slug) || d.courses.find(x => slugOf(x.t) === SLUG_ALIAS[slug]) || d.courses.find(x => slugOf(x.t).startsWith(slug + '-')) || null; if (c) b = d.batches.find(x => normT(x.course) === normT(c.t)) || null; } catch (e) { /* preview falls back to the general one */ }
   const name = c ? c.t : slug.split('-').map(w => w ? w[0].toUpperCase() + w.slice(1) : '').join(' ');
   const fee = c && c.fee ? (c.price < c.fee ? `${inr(c.price)} (offer, regular ${inr(c.fee)})` : inr(c.fee)) : '';
   const desc = [fee && 'Fee ' + fee, c && c.dur, b && 'Next batch ' + niceDay(b.start), 'Live online or classroom in Kolkata', 'Certificate'].filter(Boolean).join(' · ')
     + (c && c.desc ? '. ' + c.desc : '');
-  const title = `${name} | MARS Training & Solution`, img = origin + '/assets/logo.png', link = origin + '/course/' + slug;
-  html = html.replace(/<title>[^<]*<\/title>/, `<title>${attr(title)}</title>`)
+  const title = `${name} | MARS Training & Solution`, img = origin + '/assets/logo.png', link = SITE + '/course/' + (c ? slugOf(c.t) : slug);
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${attr(c ? `${name} Course in Kolkata & Online | MARS Training & Solution` : title)}</title>`)
     .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${attr(desc.slice(0, 300))}">`)
     .replace(/<meta property="og:[^>]*>\s*/g, '')
+    .replace(/<link rel="canonical"[^>]*>\s*/g, '')
     .replace(/<head>/, `<head>\n<base href="/">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="MARS Training & Solution">\n<meta property="og:title" content="${attr(title)}">\n<meta property="og:description" content="${attr(desc.slice(0, 300))}">\n<meta property="og:url" content="${attr(link)}">\n<meta property="og:image" content="${attr(img)}">\n<meta name="twitter:card" content="summary">\n<link rel="canonical" href="${attr(link)}">`);
+  if (c) {
+    // Search engines read this page as the course's own page: its name as the main heading, what it covers, and Course details (schema.org).
+    // The details window still opens on top; closing it brings back the normal Courses heading (site.js).
+    const d0 = c.desc.length >= 255 ? c.desc.slice(0, (c.desc.lastIndexOf('. ') + 1) || 255) : c.desc;   // the saved description is cut at 260 letters: end on a full sentence
+    const intro = `${d0 ? d0.replace(/\s*$/, '').replace(/([^.!?])$/, '$1.') + ' ' : ''}${c.dur ? 'Duration: ' + c.dur + '. ' : ''}Live online from anywhere, or in the classroom at our Kolkata centre, with a certificate after the final exam.`;
+    html = html.replace(/(<section class="page-hero">[\s\S]*?)(<h1>[\s\S]*?<\/h1>\s*<p>[\s\S]*?<\/p>)/, (m, pre, orig) =>
+      `${pre}<h1 id="course-h1">${esc(name)} <span class="grad">course.</span></h1>\n    <p id="course-intro">${esc(intro)}</p>\n    <template id="hero-orig" data-title="Courses | MARS Training &amp; Solution">${orig}</template>`)
+      .replace('</head>', `${ld(courseLd(c, link))}\n</head>`);
+  } else if (known) {
+    html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');   // no such course (typo or removed course): keep it out of Google
+  }
   return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
+}
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
+const SITE = 'https://marstraining.in';
+const ADDRESS = { '@type': 'PostalAddress', streetAddress: 'Ground Floor, P-74 Nani Gopal Roy Chowdhury Avenue, CIT Road', addressLocality: 'Kolkata', addressRegion: 'West Bengal', postalCode: '700014', addressCountry: 'IN' };
+const PROVIDER = { '@type': 'EducationalOrganization', '@id': SITE + '/#org', name: 'MARS Training & Solution', url: SITE + '/', logo: SITE + '/assets/logo.png', address: ADDRESS };
+/* schema.org Course (Google "Course info"): name, description, provider, price, online + classroom instances with the course hours */
+function courseLd(c, link) {
+  const hrs = (String(c.dur).match(/(\d+(?:\.\d+)?)\s*(?:[–-]\s*\d+\s*)?hours/i) || [])[1];
+  const work = hrs ? { courseWorkload: 'PT' + Math.round(Number(hrs)) + 'H' } : {};
+  return { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Course', '@id': link + '#course', name: c.t, description: (c.desc || `${c.t} course by MARS Training & Solution, Kolkata.`).slice(0, 300), url: link, inLanguage: 'en-IN',
+      ...(c.cat ? { about: c.cat } : {}), provider: PROVIDER, educationalCredentialAwarded: 'MARS Course Completion Certificate',
+      offers: [{ '@type': 'Offer', category: 'Paid', price: c.price || c.fee, priceCurrency: 'INR', url: link }],
+      hasCourseInstance: [{ '@type': 'CourseInstance', courseMode: 'Online', ...work },
+        { '@type': 'CourseInstance', courseMode: 'Onsite', location: { '@type': 'Place', name: 'MARS Training & Solution, Kolkata', address: ADDRESS }, ...work }] },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Courses', item: SITE + '/courses' },
+      { '@type': 'ListItem', position: 3, name: c.t, item: link }] }] };
+}
+/* /sitemap-courses.xml: one link per course on the website, made from the live course list (so new courses are added by themselves) */
+async function courseSitemap(ctx) {
+  const d = await catalog(ctx), seen = new Set();
+  const urls = d.courses.map(c => slugOf(c.t)).filter(s => s && !seen.has(s) && seen.add(s));
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(s => `<url><loc>${SITE}/course/${s}</loc><priority>0.8</priority></url>`).join('\n')}\n</urlset>\n`;
+  return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
 }
 
 /* ---------- Live job alerts: GET /api/jobs?cat=<key>&loc=kolkata|india ----------
@@ -387,6 +428,8 @@ const OLD_PAGES = [
   [/^\/about(-us)?\/?$/, '/#about'],
   [/^\/contact(-us)?\/?$/, '/#contact'],
   [/^\/faqs?\/?$/, '/'],
+  [/^\/home\d*\/?$/, '/'],                       // /home2/: the old site's second home page
+  [/^\/videos?\/?$/, 'https://www.youtube.com/@marstrainingsolution9774'],   // the old Videos page listed our YouTube tutorials
   [/^\/gallery\/$/, '/gallery'],
 ];
 const SPAM = [
@@ -402,7 +445,7 @@ const SPAM = [
 function legacy(url) {
   const p = url.pathname;
   if (p === '/' || p.startsWith('/api/') || p.startsWith('/assets/') || p.startsWith('/blog/')) return null;
-  for (const [re, to] of OLD_PAGES) if (re.test(p)) return Response.redirect(url.origin + to, 301);
+  for (const [re, to] of OLD_PAGES) if (re.test(p)) return Response.redirect(/^https?:/.test(to) ? to : url.origin + to, 301);
   if (SPAM.some(re => re.test(p))) return new Response('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Page removed</title><p style="font:16px system-ui;margin:40px">This page no longer exists. <a href="/">Go to MARS Training &amp; Solution</a></p>',
     { status: 410, headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': 'public, max-age=86400' } });
   return null;
@@ -423,6 +466,9 @@ export default {
     if (url.pathname === '/api/chat') return req.method === 'POST' ? chat(req, env, ctx) : json({ ok: false, error: 'Use POST' }, 405);
     if (url.pathname.startsWith('/api/')) return json({ ok: false, error: 'Not found' }, 404);
     if (/^\/feedback(\.html)?\/?$/i.test(url.pathname)) return Response.redirect(url.origin + '/reviews' + url.search, 301);   // old link (page renamed to Reviews)
+    if (url.pathname === '/sitemap-courses.xml') {
+      try { return await courseSitemap(ctx); } catch (e) { return new Response('Course list not available, try again later', { status: 503, headers: { 'Retry-After': '600' } }); }
+    }
     const cm = url.pathname.match(/^\/course\/([a-z0-9-]+)\/?$/i);
     if (cm && req.method === 'GET') return coursePage(req, env, ctx, cm[1].toLowerCase());
     const old = legacy(url);   // old WordPress addresses and hacked spam pages (only reached when no page of the site matches)

@@ -2,7 +2,7 @@
  *   blog/<slug>.html   one real page per article (served at https://marstraining.in/blog/<slug>)
  *   blog.html          article cards written into the page (between the BLOG-LIST markers) + SEO tags
  *   blog/feed.xml      RSS feed
- *   sitemap.xml        all main pages + every article;  robots.txt points to it
+ *   sitemap.xml        all main pages + every article;  robots.txt points to it (and to /sitemap-courses.xml, made by worker.js)
  * Run after adding or editing an article:   node tools/build-blog.js
  */
 const fs = require('fs'), path = require('path');
@@ -25,7 +25,7 @@ const ICO = {   // one picture per blog category (same categories as the Courses
   'Career Skills': 'M3 8h18v12H3zM8 8V5h8v3',
   'Excel': 'M4 4h16v16H4zM4 9h16M9 4v16', 'Power BI': 'M5 20V12M10 20V8M15 20V4M20 20v-6', 'Gen AI': 'M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z', 'Career': 'M3 8h18v12H3zM8 8V5h8v3' };
 const CATS = ['Office & Productivity', 'Data & Analytics', 'AI & Programming', 'Automation & Google', 'ERP & Accounting', 'Career Skills'];
-const slugOf = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/ /g, '-');   // same as the website's /course/<slug> links
+const slugOf = t => String(t || '').replace(/\+\+/g, 'pp').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/ /g, '-');   // same as the website's /course/<slug> links
 posts.forEach(p => { if (!/^[a-z0-9-]+$/.test(p.slug)) throw new Error('Bad slug: ' + p.slug); if (!CATS.includes(p.cat)) throw new Error('Unknown category "' + p.cat + '" in ' + p.slug + ' (use one of: ' + CATS.join(', ') + ')'); });
 if (new Set(posts.map(p => p.slug)).size !== posts.length) throw new Error('Two articles have the same slug');
 const svg = c => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[c] || ICO.Excel}"/></svg>`;
@@ -159,5 +159,6 @@ Allow: /
 Disallow: /api/
 
 Sitemap: ${SITE}/sitemap.xml
-`);
+Sitemap: ${SITE}/sitemap-courses.xml
+`);   // course pages: made by worker.js from the live course list
 console.log('Built', posts.length, 'articles:', posts.map(p => '/blog/' + p.slug).join(', '));
