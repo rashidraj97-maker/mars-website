@@ -1306,7 +1306,7 @@ function trainersSection() {
     return m ? `https://lh3.googleusercontent.com/d/${encodeURIComponent(m[1])}=w600` : u;
   };
   /* Md Zeeshan: no photo, "MD" in the round picture. Preview: ?preview=md (kept while browsing, ?preview=off turns it off); MDZ_LIVE = true for everyone. */
-  const MDZ_LIVE = false;
+  const MDZ_LIVE = true;
   const MDZ = (() => { let on = MDZ_LIVE; const q = location.search;
     try { if (/[?&]preview=md\b/.test(q)) sessionStorage.setItem('mars_pv_md', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_md'); if (sessionStorage.getItem('mars_pv_md') === '1') on = true; }
     catch (e) { if (/[?&]preview=md\b/.test(q)) on = true; }
