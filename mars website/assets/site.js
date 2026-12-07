@@ -1504,10 +1504,10 @@ function trainersSection() {
   };
   const home = document.body.dataset.page === 'home' ? '' : 'index.html';
   const MSGS = [
-    { ic: IC.star, b: 'One of Kolkata\u2019s top-rated training institutes', d: 'Rated 5.0 on Google by 1.1K+ learners', m: '5.0\u2605 on Google', href: REV, cta: 'See reviews', ext: true },
-    { ic: IC.shield, b: 'ISO 9001:2015 certified', d: '31+ years of corporate & IT training', m: '31+ years of training', href: home + '#about', cta: 'About MARS' },
+    { ic: IC.star, b: 'Rated 5.0\u2605 on Google by 1.1K+ learners', d: 'Trusted by professionals across India', m: 'across India', href: REV, cta: 'See reviews', ext: true },
+    { ic: IC.shield, b: 'ISO 9001:2015 certified', d: '31+ years of corporate & IT training across India', m: '31+ years of training', href: home + '#about', cta: 'About MARS' },
     { ic: IC.org, b: 'Trusted by 500+ organisations', d: '3 Lakh+ professionals trained', m: '3 Lakh+ trained', href: 'corporate-enquiry.html', cta: 'Train your team' },
-    { ic: IC.cal, b: 'New batches starting soon', d: 'Live online or in our Kolkata classroom', m: 'Online & classroom', href: 'courses.html', cta: 'Explore courses' },
+    { ic: IC.cal, b: 'Live online classes, anywhere in India', d: 'New batches starting soon', m: 'New batches soon', href: 'courses.html', cta: 'Explore courses' },
   ];
   document.head.insertAdjacentHTML('beforeend', `<style>
 .abar{position:relative;z-index:31;background:linear-gradient(90deg,#FFC23C,#FFD36B 50%,#FFC23C);color:#0B1630;font:500 .86rem/1.3 Inter,system-ui,sans-serif;overflow:hidden}
