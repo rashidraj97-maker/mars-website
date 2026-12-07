@@ -1492,6 +1492,7 @@ function trainersSection() {
     if (/[?&]preview=topbar\b/.test(q)) sessionStorage.setItem('mars_pv_topbar', '1');
     if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_topbar');
     if (sessionStorage.getItem('mars_pv_topbar') === '1') on = true;
+    if (/[?&]preview=trust\b/.test(q) || sessionStorage.getItem('mars_pv_trust') === '1') on = false;   // the scrolling trust banner replaces it
     if (on && sessionStorage.getItem('mars_topbar_closed') === '1') on = false;
   } catch (e) {}
   if (!on || !document.body) return;
@@ -1542,4 +1543,66 @@ function trainersSection() {
   const t = setInterval(go, 4000);
   bar.addEventListener('mouseenter', () => { paused = true; }); bar.addEventListener('mouseleave', () => { paused = false; });
   bar.querySelector('.ab-x').addEventListener('click', () => { clearInterval(t); bar.remove(); try { sessionStorage.setItem('mars_topbar_closed', '1'); } catch (e) {} });
+})();
+
+/* Premium scrolling trust banner just under the logo/menu bar, on the Home page and the Courses / course pages.
+   Navy band, gold accents: fixed "MARS Training & Solution · 31 Years of Excellence" label on the left, trust points scrolling on the right.
+   Preview: ?preview=trust (kept while browsing, ?preview=off turns it off); TRUST_LIVE = true shows it to everyone. */
+(function () {
+  const TRUST_LIVE = false;
+  const q = location.search; let on = TRUST_LIVE;
+  try {
+    if (/[?&]preview=trust\b/.test(q)) sessionStorage.setItem('mars_pv_trust', '1');
+    if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_trust');
+    if (sessionStorage.getItem('mars_pv_trust') === '1') on = true;
+  } catch (e) { if (/[?&]preview=trust\b/.test(q)) on = true; }
+  const pg = document.body && document.body.dataset.page;
+  const head = document.querySelector('header.head');
+  if (!on || !head || !/^(home|courses)$/.test(pg || '') || document.querySelector('.tb')) return;
+  const REV = 'https://search.google.com/local/reviews?placeid=ChIJA2Tq7_ax5zsRdXed0byIdqg';
+  const sv = (d, f) => `<svg viewBox="0 0 24 24" ${f ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'} aria-hidden="true">${d}</svg>`;
+  const STAR = '<path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/>';
+  const I = {
+    stars: `<span class="tb-stars">${sv(STAR, 1).repeat(5)}</span>`,
+    trophy: sv('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a3 3 0 0 0 3 4.2M17 6h2.5a3 3 0 0 1-3 4.2"/>'),
+    cap: sv('<path d="M22 9L12 4 2 9l10 5z"/><path d="M6 11.2V16c3.3 2.6 8.7 2.6 12 0v-4.8M22 9v5.5"/>'),
+    org: sv('<path d="M4 21V5l8-3v19M12 9h8v12M8 9h.01M8 13h.01M8 17h.01M16 13h.01M16 17h.01M2 21h20"/>'),
+    medal: sv('<circle cx="12" cy="9" r="6"/><path d="M8.6 13.9L7 22l5-2.8 5 2.8-1.6-8.1"/><path d="M12 6.5l.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z" fill="currentColor" stroke="none"/>'),
+  };
+  const ITEMS = [
+    `<a class="tb-i" href="${REV}" target="_blank" rel="noopener" title="Read our Google reviews">${I.stars}<span><b>1,000+</b> Google Reviews</span></a>`,
+    `<span class="tb-i">${I.trophy}<span><b>ISO 9001:2015</b> Certified</span></span>`,
+    `<span class="tb-i">${I.cap}<span><b>4 Lakh+</b> Participants Trained</span></span>`,
+    `<span class="tb-i">${I.org}<span>Trusted by <b>500+</b> Corporate Clients</span></span>`,
+    `<span class="tb-i">${I.medal}<span><b>31 Years</b> of Corporate Training Excellence</span></span>`,
+  ];
+  const MOB = `<span class="tb-i tb-mo"><span><b class="g">31 Years of Excellence.</b> Your Trust, Our Achievement!</span></span>`;
+  const group = hide => `<div class="tb-g"${hide ? ' aria-hidden="true"' : ''}>${[MOB, ...ITEMS].map(x => (hide ? x.replace('<a ', '<a tabindex="-1" ') : x) + '<i class="tb-d" aria-hidden="true"></i>').join('')}</div>`;
+  document.head.insertAdjacentHTML('beforeend', `<style>
+.tb{position:relative;z-index:2;background:linear-gradient(90deg,#0B1E3F 0%,#06122A 60%,#0B1E3F 100%);color:#D6E0F0;font:500 15px/1.3 Inter,system-ui,sans-serif;border-top:1px solid rgba(255,194,60,.45);border-bottom:1px solid rgba(255,194,60,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.tb .tb-in{display:flex;align-items:center;min-height:58px}
+.tb-lab{flex:none;display:flex;flex-direction:column;justify-content:center;gap:3px;padding-right:22px;margin-right:4px;border-right:1px solid rgba(255,194,60,.35)}
+.tb-lab small{font:700 11.5px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold,#FFC23C)}
+.tb-lab span{font:700 15.5px/1.2 "Plus Jakarta Sans",Inter,sans-serif;color:#fff;letter-spacing:-.005em;white-space:nowrap}
+.tb-lab span em{font-style:normal;color:var(--gold,#FFC23C)}
+.tb-w{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+.tb-t{display:flex;width:max-content;animation:tbm 38s linear infinite}
+.tb:hover .tb-t,.tb:focus-within .tb-t{animation-play-state:paused}
+.tb-g{display:flex;align-items:center;flex:none}
+.tb-i{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;color:inherit;text-decoration:none;padding:0 4px}
+a.tb-i:hover span{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,194,60,.6);text-underline-offset:3px}
+.tb-i b{color:#fff;font-weight:800}
+.tb-i b.g{color:var(--gold,#FFC23C)}
+.tb-i svg{flex:none;width:19px;height:19px;color:var(--gold,#FFC23C)}
+.tb-stars{display:inline-flex;gap:1px}.tb-stars svg{width:14px;height:14px}
+.tb-d{flex:none;width:6px;height:6px;margin:0 26px;background:var(--gold,#FFC23C);transform:rotate(45deg);opacity:.7}
+.tb-mo,.tb-mo+.tb-d{display:none}
+@keyframes tbm{to{transform:translateX(-50%)}}
+@media(max-width:900px){.tb{font-size:13.5px}.tb .tb-in{min-height:46px;padding-left:0;padding-right:0}.tb-lab{display:none}.tb-mo,.tb-mo+.tb-d{display:inline-flex}.tb-w{-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}.tb-i svg{width:17px;height:17px}.tb-stars svg{width:12px;height:12px}.tb-d{width:5px;height:5px;margin:0 18px}.tb-t{animation-duration:34s}}
+@media (prefers-reduced-motion:reduce){.tb-t{animation:none}.tb-w{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.tb-g[aria-hidden]{display:none}}
+</style>`);
+  const tb = document.createElement('section');
+  tb.className = 'tb'; tb.setAttribute('aria-label', 'Why learners and companies trust MARS');
+  tb.innerHTML = `<div class="wrap tb-in"><div class="tb-lab"><small>MARS Training &amp; Solution</small><span><em>31 Years of Excellence.</em> Your Trust, Our Achievement!</span></div><div class="tb-w"><div class="tb-t">${group(false)}${group(true)}</div></div></div>`;
+  head.insertAdjacentElement('afterend', tb);
 })();
