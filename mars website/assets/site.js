@@ -285,7 +285,7 @@ function showcase(items, mark) {
     <div class="sc-stats">
       <div><b>31<sup>+</sup></b><span>Years of Corporate Exposure</span></div>
       <div><b>500<sup>+</sup></b><span>Organisations Trained</span></div>
-      <div><b>3 Lakh<sup>+</sup></b><span>Professionals Trained</span></div>
+      <div><b>4 Lakh<sup>+</sup></b><span>Professionals Trained</span></div>
       <div><b>21,590</b><span>Batches Delivered</span></div>
     </div></div>`;
   paintLight(sec);
@@ -1507,7 +1507,7 @@ function trainersSection() {
   const MSGS = [
     { ic: IC.star, b: 'Rated 5.0\u2605 on Google by 1.1K+ learners', d: 'Trusted by professionals across India', m: 'across India', href: REV, cta: 'See reviews', ext: true },
     { ic: IC.shield, b: 'ISO 9001:2015 certified', d: '31+ years of corporate & IT training across India', m: '31+ years of training', href: home + '#about', cta: 'About MARS' },
-    { ic: IC.org, b: 'Trusted by 500+ organisations', d: '3 Lakh+ professionals trained', m: '3 Lakh+ trained', href: 'corporate-enquiry.html', cta: 'Train your team' },
+    { ic: IC.org, b: 'Trusted by 500+ organisations', d: '4 Lakh+ professionals trained', m: '4 Lakh+ trained', href: 'corporate-enquiry.html', cta: 'Train your team' },
     { ic: IC.cal, b: 'Live online classes, anywhere in India', d: 'New batches starting soon', m: 'New batches soon', href: 'courses.html', cta: 'Explore courses' },
   ];
   document.head.insertAdjacentHTML('beforeend', `<style>
@@ -1549,7 +1549,7 @@ function trainersSection() {
    Navy band, gold accents, trust points scrolling across the full width.
    Preview: ?preview=trust (kept while browsing, ?preview=off turns it off); TRUST_LIVE = true shows it to everyone. */
 (function () {
-  const TRUST_LIVE = false;
+  const TRUST_LIVE = true;
   const q = location.search; let on = TRUST_LIVE;
   try {
     if (/[?&]preview=trust\b/.test(q)) sessionStorage.setItem('mars_pv_trust', '1');

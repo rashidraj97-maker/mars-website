@@ -56,7 +56,7 @@
     <div class="mi-num"><span id="mi-n">${reduce ? YEARS : 0}</span><sup>+</sup></div>
     <p class="mi-t">Years of Corporate Exposure</p>
     <div class="mi-line"></div>
-    <p class="mi-s">Trusted by <b>500+ organisations</b> · <b>3 Lakh+</b> professionals trained</p>
+    <p class="mi-s">Trusted by <b>500+ organisations</b> · <b>4 Lakh+</b> professionals trained</p>
   </div><button class="mi-skip" type="button">Skip</button><div class="mi-bar"></div>`;
   (document.body || document.documentElement).appendChild(box);
   document.documentElement.style.overflow = 'hidden';
