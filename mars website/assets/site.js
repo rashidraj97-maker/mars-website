@@ -14,7 +14,7 @@ const D365HV = (() => { let on = D365HV_LIVE; const q = location.search;
   catch (e) { if (/[?&]preview=d365hover\b/.test(q)) on = true; }
   return on; })();
 const subFor = t => D365HV && /dynamics 365 business central/i.test(String(t || '')) ? 'Finance \u00B7 Sales \u00B7 Purchase \u00B7 Inventory \u00B7 GST' : '';
-if (D365HV) document.head.insertAdjacentHTML('beforeend', '<style>.cc4 .hovmsg .hm-sub{font-size:.92rem;font-weight:700;line-height:1.35;letter-spacing:.02em;color:var(--gold);max-width:300px}@media (hover:none){.cc4 .hovmsg .hm-sub{display:none}}</style>');
+if (D365HV) document.head.insertAdjacentHTML('beforeend', '<style>.cc4 .hovmsg .hm-sub{font-size:.8rem;font-weight:700;line-height:1.35;letter-spacing:.01em;color:var(--gold);white-space:nowrap;max-width:none}@media (hover:none){.cc4 .hovmsg .hm-sub{display:none}}</style>');
 /* MARS Training & Solution – website script */
 
 /* Blogs page (blog.html) as the 3rd item under About ▾ (preview: ?preview=blogs, kept while browsing, ?preview=off turns it off;
