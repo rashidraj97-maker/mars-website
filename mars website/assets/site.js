@@ -8,7 +8,7 @@ const D365 = (() => { let on = D365_LIVE; const q = location.search;
   return on; })();
 /* Dynamics 365 Business Central: second line in the mouse-over panel, "Finance · Sales · Purchase · Inventory · GST".
    Preview: ?preview=d365hover (kept while browsing, ?preview=off turns it off); D365HV_LIVE = true shows it to everyone. */
-const D365HV_LIVE = false;
+const D365HV_LIVE = true;
 const D365HV = (() => { let on = D365HV_LIVE; const q = location.search;
   try { if (/[?&]preview=d365hover\b/.test(q)) sessionStorage.setItem('mars_pv_d365hv', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_d365hv'); if (sessionStorage.getItem('mars_pv_d365hv') === '1') on = true; }
   catch (e) { if (/[?&]preview=d365hover\b/.test(q)) on = true; }
