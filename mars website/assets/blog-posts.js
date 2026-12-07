@@ -6,6 +6,111 @@
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
   {
+    slug: 'excel-vba-macros-for-beginners',
+    title: 'Excel VBA macros for beginners: record and write your first macro',
+    cat: 'Automation & Google',
+    course: 'VBA/Macros',
+    date: '2026-12-07',
+    read: 6,
+    excerpt: 'A beginner guide to Excel VBA macros: record your first macro, read the code it creates, write a simple loop and avoid the mistakes most beginners make.',
+    body: `
+<p>Do you spend the first hour of every Monday doing the same things in Excel? Deleting blank rows, bolding headers, adjusting column widths, highlighting the numbers your manager wants to see. None of it is difficult, but it is slow, and doing it by hand every week invites small mistakes.</p>
+<p><b>Excel VBA macros</b> exist for exactly this kind of work. In this guide you will learn what a macro is, how to record your first one, how to read and edit the VBA code behind it, and how to write a short macro with a loop. We finish with the common mistakes beginners make and how to avoid them.</p>
+
+<h2>What is a macro, and what is VBA?</h2>
+<p>A <b>macro</b> is a saved set of instructions that Excel can run on demand. Instead of clicking through ten steps, you press one shortcut or one button and Excel does all ten for you, the same way every time.</p>
+<p><b>VBA</b> (Visual Basic for Applications) is the programming language those instructions are written in. It is built into desktop Microsoft Office, so you do not need to install anything extra. When you record a macro, Excel writes VBA code for you in the background. When you want more control, you write or edit that code yourself.</p>
+<p>Good first candidates for a macro are tasks that are:</p>
+<ul>
+<li><b>Repetitive:</b> done daily, weekly or for every new file.</li>
+<li><b>Rule-based:</b> the steps are the same each time, with no judgement involved.</li>
+<li><b>Error-prone by hand:</b> copying, formatting or checking many rows.</li>
+</ul>
+
+<h2>Step 1: Show the Developer tab</h2>
+<p>The macro tools live on the <b>Developer</b> tab, which Excel hides by default. To show it:</p>
+<ol>
+<li>Go to <b>File &gt; Options &gt; Customize Ribbon</b>.</li>
+<li>In the list on the right, tick <b>Developer</b>.</li>
+<li>Click <b>OK</b>.</li>
+</ol>
+<p>You now have buttons for Record Macro, Macros, Visual Basic and Macro Security. You only need to do this once.</p>
+
+<h2>Step 2: Record your first macro</h2>
+<p>Recording is the easiest way to start, because Excel turns your clicks into code. Try this with any small table that has headings in row 1:</p>
+<ol>
+<li>Click any cell in the table.</li>
+<li>On the Developer tab, click <b>Record Macro</b>.</li>
+<li>Give it a name without spaces, such as <code>FormatReport</code>, and optionally a shortcut key.</li>
+<li>Make the heading row bold, give it a fill colour, then select the columns and AutoFit their widths.</li>
+<li>Click <b>Stop Recording</b>.</li>
+</ol>
+<p>Now open a fresh copy of the report, press <b>Alt + F8</b>, choose <code>FormatReport</code> and click <b>Run</b>. The formatting appears in a moment.</p>
+<h3>Save the file the right way</h3>
+<p>A normal <b>.xlsx</b> workbook cannot store macros. Use <b>File &gt; Save As</b> and choose <b>Excel Macro-Enabled Workbook (*.xlsm)</b>, or your macro will be lost when you close the file.</p>
+<h3>Absolute or relative references</h3>
+<p>By default the recorder remembers exact cell addresses. If you want the macro to work from whichever cell is selected, turn on <b>Use Relative References</b> on the Developer tab before you record.</p>
+
+<h2>Step 3: Read and tidy the code</h2>
+<p>Press <b>Alt + F11</b> to open the Visual Basic Editor. Your macro is in a module under the workbook's name in the Project window. Recorded code works, but it is usually long, because it records every selection and scroll. A cleaned-up version of the formatting macro might look like this:</p>
+<pre><code>Sub FormatReport()
+    With ActiveSheet.Range("A1").CurrentRegion
+        .Rows(1).Font.Bold = True
+        .Rows(1).Interior.Color = RGB(221, 235, 247)
+        .Columns.AutoFit
+    End With
+End Sub</code></pre>
+<p>Here is what each part does:</p>
+<ul>
+<li><code>Sub FormatReport()</code> and <code>End Sub</code> mark the start and end of the macro.</li>
+<li><code>Range("A1").CurrentRegion</code> means the whole block of data around cell A1, however many rows it has today.</li>
+<li><code>With ... End With</code> lets you apply several settings to the same range without repeating its name.</li>
+<li><code>RGB(221, 235, 247)</code> is a light blue fill, written as red, green and blue values.</li>
+</ul>
+<p>Because it uses <code>CurrentRegion</code> instead of fixed addresses, this version keeps working when next week's report has more rows. That is the first habit worth learning: make your macro adapt to the data, not to one particular file.</p>
+
+<h2>Step 4: Write a macro with a loop</h2>
+<p>The recorder cannot make decisions, so this is where writing your own VBA starts to pay off. Suppose column A has product names and column C has units sold, starting in row 2. You want every product that sold fewer than 100 units highlighted in yellow:</p>
+<pre><code>Sub HighlightLowSales()
+    Dim lastRow As Long, r As Long
+    lastRow = Cells(Rows.Count, "A").End(xlUp).Row
+
+    For r = 2 To lastRow
+        If Not IsEmpty(Cells(r, "C").Value) Then
+            If Cells(r, "C").Value &lt; 100 Then
+                Cells(r, "C").Interior.Color = vbYellow
+            End If
+        End If
+    Next r
+End Sub</code></pre>
+<p>Walk through it once with a small example. If the data runs from row 2 to row 6, <code>lastRow</code> becomes 6, because <code>End(xlUp)</code> jumps from the bottom of the sheet up to the last filled cell in column A. The loop then checks rows 2, 3, 4, 5 and 6 in turn. A row with 80 units is highlighted, a row with 150 is left alone, and a blank cell is skipped instead of being treated as zero.</p>
+<p>The same pattern of finding the last row, looping and checking a condition sits behind a large share of everyday Excel automation: flagging overdue invoices, marking absentees, or copying matching rows to another sheet.</p>
+
+<h2>Common beginner mistakes to avoid</h2>
+<ul>
+<li><b>No backup:</b> actions done by a macro usually cannot be reversed with Ctrl + Z. Test on a copy of your file first.</li>
+<li><b>Hard-coded ranges:</b> code like <code>Range("A2:C50")</code> breaks when the data grows. Find the last row instead, as in the loop above.</li>
+<li><b>Too much Select and Activate:</b> recorded code selects cells before changing them. Working on ranges directly is shorter, faster and less fragile.</li>
+<li><b>Saving as .xlsx:</b> the macros are removed. Always use .xlsm for macro workbooks.</li>
+<li><b>Ignoring security:</b> only enable macros in files you trust. Excel's security settings, under <b>Developer &gt; Macro Security</b>, exist because macros can also be misused.</li>
+<li><b>Skipping variable declarations:</b> add <code>Option Explicit</code> at the top of each module so that a misspelt variable name raises an error instead of quietly creating a new one.</li>
+</ul>
+<p>If you are still building your Excel speed, our list of <a href="/blog/excel-shortcuts-for-mis">Excel shortcuts every MIS professional should know</a> is a good companion to this guide.</p>
+
+<h2>Learning VBA properly with MARS</h2>
+<p>Recording macros gets you started, but real automation needs a working knowledge of the language. The MARS <a href="/course/vba-macros">VBA/Macros</a> course covers the VBA editor, modules, objects, properties and methods; variables, data types and user-defined functions; IF, Select Case and loops; workbook, worksheet, range and chart objects; user forms for data entry; custom ribbon tabs and Excel add-ins; and error handling and report automation.</p>
+<p>The course runs for 2.5 months (24 hours) and is available online or in the classroom in Kolkata. If you also want VBA as part of a wider reporting role, it is one of the modules in our MIS programs, which you can compare on the <a href="/courses">Courses</a> page.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Do I need programming experience to learn Excel VBA?</h3>
+<p>No. A good working knowledge of Excel is enough. Most beginners start by recording macros and reading the code, then move on to writing loops and conditions once the basic structure makes sense.</p>
+<h3>Do macros work in Excel on the web or Google Sheets?</h3>
+<p>VBA macros run in desktop Excel. Excel for the web does not run them, and Google Sheets uses a different language, Google Apps Script, for automation.</p>
+<h3>What is the difference between recording a macro and writing VBA?</h3>
+<p>Recording copies your exact clicks into code, which suits simple, fixed tasks. Writing VBA lets you add decisions, loops, user input and error handling, so the macro can deal with data that changes from week to week.</p>
+`
+  },
+  {
     slug: 'data-analytics-for-beginners-roadmap',
     title: 'Data analytics for beginners: a step-by-step learning roadmap',
     cat: 'Data & Analytics',
