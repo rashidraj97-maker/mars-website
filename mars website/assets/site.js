@@ -1545,20 +1545,24 @@ function trainersSection() {
   bar.querySelector('.ab-x').addEventListener('click', () => { clearInterval(t); bar.remove(); try { sessionStorage.setItem('mars_topbar_closed', '1'); } catch (e) {} });
 })();
 
-/* Premium scrolling trust banner just under the logo/menu bar, on the Home page and the Courses / course pages.
+/* Premium scrolling trust banner just under the logo/menu bar, on the Home page and the Courses / course pages (TRUST_ALL_LIVE: every page).
    Navy band, gold accents, trust points scrolling across the full width.
    Preview: ?preview=trust (kept while browsing, ?preview=off turns it off); TRUST_LIVE = true shows it to everyone. */
 (function () {
-  const TRUST_LIVE = true;
-  const q = location.search; let on = TRUST_LIVE;
+  const TRUST_LIVE = true;        // Home + Courses / course pages
+  const TRUST_ALL_LIVE = false;   // every page (preview: ?preview=trustall)
+  const q = location.search; let on = TRUST_LIVE, all = TRUST_ALL_LIVE;
   try {
     if (/[?&]preview=trust\b/.test(q)) sessionStorage.setItem('mars_pv_trust', '1');
-    if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_trust');
+    if (/[?&]preview=trustall\b/.test(q)) sessionStorage.setItem('mars_pv_trustall', '1');
+    if (/[?&]preview=off\b/.test(q)) { sessionStorage.removeItem('mars_pv_trust'); sessionStorage.removeItem('mars_pv_trustall'); }
     if (sessionStorage.getItem('mars_pv_trust') === '1') on = true;
-  } catch (e) { if (/[?&]preview=trust\b/.test(q)) on = true; }
+    if (sessionStorage.getItem('mars_pv_trustall') === '1') all = true;
+  } catch (e) { if (/[?&]preview=trust\b/.test(q)) on = true; if (/[?&]preview=trustall\b/.test(q)) all = true; }
   const pg = document.body && document.body.dataset.page;
   const head = document.querySelector('header.head');
-  if (!on || !head || !/^(home|courses)$/.test(pg || '') || document.querySelector('.mtb')) return;
+  if (!head || document.querySelector('.mtb')) return;
+  if (!all && !(on && /^(home|courses)$/.test(pg || ''))) return;
   const REV = 'https://search.google.com/local/reviews?placeid=ChIJA2Tq7_ax5zsRdXed0byIdqg';
   const sv = (d, f) => `<svg viewBox="0 0 24 24" ${f ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'} aria-hidden="true">${d}</svg>`;
   const STAR = '<path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/>';
