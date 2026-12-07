@@ -1481,3 +1481,44 @@ function trainersSection() {
   v.addEventListener('play', () => box.classList.add('on'));
   v.addEventListener('pause', () => { if (v.currentTime < 0.2) box.classList.remove('on'); });
 })();
+
+/* "Top-rated" notice: slides in under the header once per visit (on whichever page the visitor lands), then fades away
+   before the batch pop-ups and the chat teaser. Preview: ?preview=rated (kept while browsing, ?preview=off turns it off);
+   RATED_LIVE = true shows it to everyone. */
+(function () {
+  const RATED_LIVE = false;
+  const q = location.search; let on = RATED_LIVE, pv = false;
+  try {
+    if (/[?&]preview=rated\b/.test(q)) sessionStorage.setItem('mars_pv_rated', '1');
+    if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_rated');
+    if (sessionStorage.getItem('mars_pv_rated') === '1') { on = true; pv = true; }
+  } catch (e) {}
+  if (!on) return;
+  try { if (!pv && sessionStorage.getItem('mars_rated_seen')) return; sessionStorage.setItem('mars_rated_seen', '1'); } catch (e) {}
+  const REV = 'https://search.google.com/local/reviews?placeid=ChIJA2Tq7_ax5zsRdXed0byIdqg';
+  document.head.insertAdjacentHTML('beforeend', `<style>
+.rt-toast{position:fixed;left:50%;top:96px;z-index:9000;display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px);padding:10px 10px 10px 10px;border-radius:999px;background:#fff;color:#0B1630;box-shadow:0 16px 40px -14px rgba(11,22,48,.38),0 0 0 1px rgba(11,22,48,.06);font:500 .9rem Inter,system-ui,sans-serif;opacity:0;transform:translate(-50%,-14px);transition:opacity .35s ease,transform .35s ease;pointer-events:none}
+.rt-toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.rt-ic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#FFC23C;color:#0B1630;font-size:1.05rem;box-shadow:0 0 0 5px rgba(255,194,60,.22)}
+.rt-tx{display:flex;flex-direction:column;line-height:1.3;padding-right:2px}
+.rt-tx b{font-weight:800;font-size:.97rem;letter-spacing:-.01em}
+.rt-tx span{color:#5B6478;font-size:.83rem}
+.rt-tx strong{color:#0B1630}
+.rt-tx a{color:#1E5FD8;font-weight:700;text-decoration:none;white-space:nowrap}
+.rt-tx a:hover{text-decoration:underline}
+.rt-x{flex:none;border:0;background:#F1F3F8;color:#5B6478;width:28px;height:28px;border-radius:50%;font-size:1.05rem;line-height:1;cursor:pointer}
+@media(max-width:600px){.rt-toast{border-radius:16px;width:calc(100% - 24px)}.rt-tx b{font-size:.9rem}.rt-tx span{font-size:.78rem}}
+</style>`);
+  const el = document.createElement('div');
+  el.className = 'rt-toast'; el.setAttribute('role', 'status');
+  el.innerHTML = `<span class="rt-ic" aria-hidden="true">★</span><div class="rt-tx"><b>One of Kolkata’s top-rated training institutes</b><span>Rated <strong>5.0</strong> on Google by <strong>1.1K+</strong> learners · <a href="${REV}" target="_blank" rel="noopener">See reviews →</a></span></div><button type="button" class="rt-x" aria-label="Close">×</button>`;
+  document.body.appendChild(el);
+  let timer, hover = false;
+  const place = () => { const h = document.querySelector('header'); const b = h ? h.getBoundingClientRect().bottom : 80; el.style.top = Math.max(12, Math.round(b + 12)) + 'px'; };
+  const hide = () => { el.classList.remove('on'); setTimeout(() => el.remove(), 400); };
+  const later = () => { clearTimeout(timer); timer = setTimeout(() => { if (!hover) hide(); }, 4800); };
+  el.addEventListener('mouseenter', () => { hover = true; clearTimeout(timer); });
+  el.addEventListener('mouseleave', () => { hover = false; later(); });
+  el.querySelector('.rt-x').addEventListener('click', hide);
+  setTimeout(() => { place(); el.classList.add('on'); later(); }, 1000);
+})();
