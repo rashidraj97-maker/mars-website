@@ -1504,36 +1504,39 @@ function trainersSection() {
   };
   const home = document.body.dataset.page === 'home' ? '' : 'index.html';
   const MSGS = [
-    `${IC.star}<span><b>One of Kolkata’s top-rated training institutes</b> · Rated 5.0 on Google by 1.1K+ learners</span><a href="${REV}" target="_blank" rel="noopener">See reviews →</a>`,
-    `${IC.shield}<span><b>ISO 9001:2015 certified</b> · 31+ years of corporate & IT training</span><a href="${home}#about">About MARS →</a>`,
-    `${IC.org}<span><b>Trusted by 500+ organisations</b> · 3 Lakh+ professionals trained</span><a href="corporate-enquiry.html">Train your team →</a>`,
-    `${IC.cal}<span><b>New batches starting soon</b> · Live online or in our Kolkata classroom</span><a href="courses.html">Explore courses →</a>`,
+    { ic: IC.star, b: 'One of Kolkata\u2019s top-rated training institutes', d: 'Rated 5.0 on Google by 1.1K+ learners', m: '5.0\u2605 on Google', href: REV, cta: 'See reviews', ext: true },
+    { ic: IC.shield, b: 'ISO 9001:2015 certified', d: '31+ years of corporate & IT training', m: '31+ years of training', href: home + '#about', cta: 'About MARS' },
+    { ic: IC.org, b: 'Trusted by 500+ organisations', d: '3 Lakh+ professionals trained', m: '3 Lakh+ trained', href: 'corporate-enquiry.html', cta: 'Train your team' },
+    { ic: IC.cal, b: 'New batches starting soon', d: 'Live online or in our Kolkata classroom', m: 'Online & classroom', href: 'courses.html', cta: 'Explore courses' },
   ];
   document.head.insertAdjacentHTML('beforeend', `<style>
 .abar{position:relative;z-index:31;background:linear-gradient(90deg,#FFC23C,#FFD36B 50%,#FFC23C);color:#0B1630;font:500 .86rem/1.3 Inter,system-ui,sans-serif;overflow:hidden}
 .abar .ab-in{position:relative;height:38px;max-width:1240px;margin:0 auto;padding:0 44px}
-.abar .ab-s{position:absolute;inset:0 44px;display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;opacity:0;transform:translateY(100%);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+.abar .ab-s{position:absolute;inset:0 44px;display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;color:inherit;text-decoration:none;opacity:0;transform:translateY(100%);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
 .abar .ab-s.on{opacity:1;transform:none;pointer-events:auto}
 .abar .ab-s.out{opacity:0;transform:translateY(-100%)}
 .abar svg{flex:none;width:17px;height:17px}
 .abar b{font-weight:800}
-.abar a{flex:none;color:#0B1630;font-weight:800;text-decoration:none;border-bottom:1.5px solid rgba(11,22,48,.45);white-space:nowrap}
-.abar a:hover{border-bottom-color:#0B1630}
+.abar .ab-m{display:none}
+.abar .ab-c{flex:none;font-weight:800;border-bottom:1.5px solid rgba(11,22,48,.45);white-space:nowrap}
+.abar .ab-s:hover .ab-c{border-bottom-color:#0B1630}
 .abar .ab-x{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;border-radius:50%;background:rgba(11,22,48,.1);color:#0B1630;font-size:1rem;line-height:1;cursor:pointer}
 .abar .ab-x:hover{background:rgba(11,22,48,.18)}
-@media(max-width:760px){.abar{font-size:.76rem}.abar .ab-in{height:52px;padding:0 36px 0 12px}.abar .ab-s{inset:0 36px 0 12px;justify-content:flex-start;text-align:left;gap:7px;flex-wrap:wrap;align-content:center;row-gap:1px}.abar .ab-s span{flex:1 1 70%}.abar svg{width:15px;height:15px}}
+@media(max-width:760px){.abar{font-size:.78rem}.abar .ab-in{height:44px;padding:0 40px 0 12px}.abar .ab-s{inset:0 40px 0 12px;justify-content:flex-start;text-align:left;gap:8px}.abar .ab-t{flex:1;min-width:0}.abar .ab-d{display:none}.abar .ab-m{display:inline}.abar .ab-c{border:0;font-size:1.15rem;line-height:1}.abar .ab-cw{display:none}.abar svg{width:16px;height:16px}}
 @media (prefers-reduced-motion:reduce){.abar .ab-s{transition:opacity .2s}}
 </style>`);
   const bar = document.createElement('div');
   bar.className = 'abar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Announcements');
-  bar.innerHTML = `<div class="ab-in">${MSGS.map((m, i) => `<div class="ab-s${i ? '' : ' on'}" aria-hidden="${i ? 'true' : 'false'}">${m}</div>`).join('')}<button type="button" class="ab-x" aria-label="Close announcements">×</button></div>`;
+  const slide = (x, i) => `<a class="ab-s${i ? '' : ' on'}" href="${x.href}"${x.ext ? ' target="_blank" rel="noopener"' : ''} aria-hidden="${i ? 'true' : 'false'}"${i ? ' tabindex="-1"' : ''}>${x.ic}<span class="ab-t"><b>${x.b}</b><span class="ab-d"> \u00B7 ${x.d}</span><span class="ab-m"> \u00B7 ${x.m}</span></span><span class="ab-c"><span class="ab-cw">${x.cta} </span>\u2192</span></a>`;
+  bar.innerHTML = `<div class="ab-in">${MSGS.map(slide).join('')}<button type="button" class="ab-x" aria-label="Close announcements">\u00D7</button></div>`;
   document.body.insertBefore(bar, document.body.firstChild);
   const slides = [...bar.querySelectorAll('.ab-s')]; let cur = 0, paused = false;
   const go = () => {
+    if (document.getElementById('obar')) { clearInterval(t); bar.remove(); return; }   // a running offer (Offers tab) takes the top slot
     if (paused) return;
     const a = slides[cur], n = (cur + 1) % slides.length, b = slides[n];
-    a.classList.remove('on'); a.classList.add('out'); a.setAttribute('aria-hidden', 'true');
-    b.classList.remove('out'); b.classList.add('on'); b.setAttribute('aria-hidden', 'false');
+    a.classList.remove('on'); a.classList.add('out'); a.setAttribute('aria-hidden', 'true'); a.setAttribute('tabindex', '-1');
+    b.classList.remove('out'); b.classList.add('on'); b.setAttribute('aria-hidden', 'false'); b.removeAttribute('tabindex');
     setTimeout(() => a.classList.remove('out'), 500); cur = n;
   };
   const t = setInterval(go, 4000);
