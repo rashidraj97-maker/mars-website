@@ -1579,7 +1579,7 @@ function trainersSection() {
   const group = hide => `<div class="mtb-g"${hide ? ' aria-hidden="true"' : ''}>${ITEMS.map(x => (hide ? x.replace('<a ', '<a tabindex="-1" ') : x) + '<i class="mtb-d" aria-hidden="true"></i>').join('')}</div>`;
   document.head.insertAdjacentHTML('beforeend', `<style>
 .mtb{position:relative;z-index:2;background:linear-gradient(90deg,#0B1E3F 0%,#06122A 60%,#0B1E3F 100%);color:#D6E0F0;font:500 15px/1.3 Inter,system-ui,sans-serif;border-top:1px solid rgba(255,194,60,.45);border-bottom:1px solid rgba(255,194,60,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
-.mtb .mtb-in{display:flex;align-items:center;min-height:58px}
+.mtb .mtb-in{display:flex;align-items:center;min-height:40px}
 .mtb-w{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .mtb-t{display:flex;width:max-content;animation:mtbm 38s linear infinite}
 .mtb:hover .mtb-t,.mtb:focus-within .mtb-t{animation-play-state:paused}
@@ -1587,11 +1587,11 @@ function trainersSection() {
 .mtb-i{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;color:inherit;text-decoration:none;padding:0 4px}
 a.mtb-i:hover span{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,194,60,.6);text-underline-offset:3px}
 .mtb-i b{color:#fff;font-weight:800}
-.mtb-i svg{flex:none;width:19px;height:19px;color:var(--gold,#FFC23C)}
+.mtb-i svg{flex:none;width:18px;height:18px;color:var(--gold,#FFC23C)}
 .mtb-stars{display:inline-flex;gap:1px}.mtb-stars svg{width:14px;height:14px}
 .mtb-d{flex:none;width:6px;height:6px;margin:0 26px;background:var(--gold,#FFC23C);transform:rotate(45deg);opacity:.7}
 @keyframes mtbm{to{transform:translateX(-50%)}}
-@media(max-width:900px){.mtb{font-size:13.5px}.mtb .mtb-in{min-height:46px;padding-left:0;padding-right:0}.mtb-w{-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}.mtb-i svg{width:17px;height:17px}.mtb-stars svg{width:12px;height:12px}.mtb-d{width:5px;height:5px;margin:0 18px}.mtb-t{animation-duration:34s}}
+@media(max-width:900px){.mtb{font-size:13.5px}.mtb .mtb-in{min-height:38px;padding-left:0;padding-right:0}.mtb-w{-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}.mtb-i svg{width:17px;height:17px}.mtb-stars svg{width:12px;height:12px}.mtb-d{width:5px;height:5px;margin:0 18px}.mtb-t{animation-duration:34s}}
 @media (prefers-reduced-motion:reduce){.mtb-t{animation:none}.mtb-w{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.mtb-g[aria-hidden]{display:none}}
 </style>`);
   const mtb = document.createElement('section');
