@@ -1550,7 +1550,7 @@ function trainersSection() {
    Preview: ?preview=trust (kept while browsing, ?preview=off turns it off); TRUST_LIVE = true shows it to everyone. */
 (function () {
   const TRUST_LIVE = true;        // Home + Courses / course pages
-  const TRUST_ALL_LIVE = false;   // every page (preview: ?preview=trustall)
+  const TRUST_ALL_LIVE = true;    // every page (preview: ?preview=trustall)
   const q = location.search; let on = TRUST_LIVE, all = TRUST_ALL_LIVE;
   try {
     if (/[?&]preview=trust\b/.test(q)) sessionStorage.setItem('mars_pv_trust', '1');
