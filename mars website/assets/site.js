@@ -6,6 +6,15 @@ const D365 = (() => { let on = D365_LIVE; const q = location.search;
   try { if (/[?&]preview=d365\b/.test(q)) sessionStorage.setItem('mars_pv_d365', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_d365'); if (sessionStorage.getItem('mars_pv_d365') === '1') on = true; }
   catch (e) { if (/[?&]preview=d365\b/.test(q)) on = true; }
   return on; })();
+/* Dynamics 365 Business Central: second line in the mouse-over panel, "Finance · Sales · Purchase · Inventory · GST".
+   Preview: ?preview=d365hover (kept while browsing, ?preview=off turns it off); D365HV_LIVE = true shows it to everyone. */
+const D365HV_LIVE = false;
+const D365HV = (() => { let on = D365HV_LIVE; const q = location.search;
+  try { if (/[?&]preview=d365hover\b/.test(q)) sessionStorage.setItem('mars_pv_d365hv', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_d365hv'); if (sessionStorage.getItem('mars_pv_d365hv') === '1') on = true; }
+  catch (e) { if (/[?&]preview=d365hover\b/.test(q)) on = true; }
+  return on; })();
+const subFor = t => D365HV && /dynamics 365 business central/i.test(String(t || '')) ? 'Finance \u00B7 Sales \u00B7 Purchase \u00B7 Inventory \u00B7 GST' : '';
+if (D365HV) document.head.insertAdjacentHTML('beforeend', '<style>.cc4 .hovmsg .hm-sub{font-size:.92rem;font-weight:700;line-height:1.35;letter-spacing:.02em;color:var(--gold);max-width:300px}@media (hover:none){.cc4 .hovmsg .hm-sub{display:none}}</style>');
 /* MARS Training & Solution – website script */
 
 /* Blogs page (blog.html) as the 3rd item under About ▾ (preview: ?preview=blogs, kept while browsing, ?preview=off turns it off;
@@ -733,7 +742,7 @@ const hoverMsg = t => {
   const m = lineFor(t), j = jobsFor(t);
   if (!m && !j) return '';
   const jobs = j ? `<div class="hm-j"><div class="hm-big">${TREND_IC}<b>${esc(j.n)}</b></div><div class="hm-lbl"><span class="hm-skill">${esc(j.s)} </span>jobs open in India</div><small class="hm-src">${JOBS_SRC}</small></div>` : '';
-  return `<div class="hovmsg${m ? ' msg' : ''}${j ? ' jobs' : ''}" role="note">${m ? `<span class="hm-star" aria-hidden="true">★</span><b class="hm-msg">${esc(m)}</b>` : ''}${jobs}</div>`;
+  return `<div class="hovmsg${m ? ' msg' : ''}${j ? ' jobs' : ''}" role="note">${m ? `<span class="hm-star" aria-hidden="true">★</span><b class="hm-msg">${esc(m)}</b>${subFor(t) ? `<span class="hm-sub">${esc(subFor(t))}</span>` : ''}` : ''}${jobs}</div>`;
 };
 const perkCard = t => hasFreeBasic(t) ? `<div class="sapx perk">${GIFT_IC}<span><b>Basic Excel included</b> at no extra cost</span></div>` : '';
 const perkBox = t => hasFreeBasic(t) ? `<div class="sapbox perk">${GIFT_IC}<div><b>Basic Excel course included, complimentary.</b><span>New to Excel? Start with our Basic Excel course at no extra cost, then move on to Advanced Excel.</span></div></div>` : '';
