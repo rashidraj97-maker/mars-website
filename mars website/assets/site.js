@@ -1546,7 +1546,7 @@ function trainersSection() {
 })();
 
 /* Premium scrolling trust banner just under the logo/menu bar, on the Home page and the Courses / course pages.
-   Navy band, gold accents: fixed "MARS Training & Solution · 31 Years of Excellence" label on the left, trust points scrolling on the right.
+   Navy band, gold accents, trust points scrolling across the full width.
    Preview: ?preview=trust (kept while browsing, ?preview=off turns it off); TRUST_LIVE = true shows it to everyone. */
 (function () {
   const TRUST_LIVE = false;
@@ -1576,15 +1576,10 @@ function trainersSection() {
     `<span class="mtb-i">${I.org}<span>Trusted by <b>500+</b> Corporate Clients</span></span>`,
     `<span class="mtb-i">${I.medal}<span><b>31 Years</b> of Corporate Training Excellence</span></span>`,
   ];
-  const MOB = `<span class="mtb-i mtb-mo"><span><b class="g">31 Years of Excellence.</b> Your Trust, Our Achievement!</span></span>`;
-  const group = hide => `<div class="mtb-g"${hide ? ' aria-hidden="true"' : ''}>${[MOB, ...ITEMS].map(x => (hide ? x.replace('<a ', '<a tabindex="-1" ') : x) + '<i class="mtb-d" aria-hidden="true"></i>').join('')}</div>`;
+  const group = hide => `<div class="mtb-g"${hide ? ' aria-hidden="true"' : ''}>${ITEMS.map(x => (hide ? x.replace('<a ', '<a tabindex="-1" ') : x) + '<i class="mtb-d" aria-hidden="true"></i>').join('')}</div>`;
   document.head.insertAdjacentHTML('beforeend', `<style>
 .mtb{position:relative;z-index:2;background:linear-gradient(90deg,#0B1E3F 0%,#06122A 60%,#0B1E3F 100%);color:#D6E0F0;font:500 15px/1.3 Inter,system-ui,sans-serif;border-top:1px solid rgba(255,194,60,.45);border-bottom:1px solid rgba(255,194,60,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
 .mtb .mtb-in{display:flex;align-items:center;min-height:58px}
-.mtb-lab{flex:none;display:flex;flex-direction:column;justify-content:center;gap:3px;padding-right:22px;margin-right:4px;border-right:1px solid rgba(255,194,60,.35)}
-.mtb-lab small{font:700 11.5px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold,#FFC23C)}
-.mtb-lab span{font:700 15.5px/1.2 "Plus Jakarta Sans",Inter,sans-serif;color:#fff;letter-spacing:-.005em;white-space:nowrap}
-.mtb-lab span em{font-style:normal;color:var(--gold,#FFC23C)}
 .mtb-w{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .mtb-t{display:flex;width:max-content;animation:mtbm 38s linear infinite}
 .mtb:hover .mtb-t,.mtb:focus-within .mtb-t{animation-play-state:paused}
@@ -1592,17 +1587,15 @@ function trainersSection() {
 .mtb-i{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;color:inherit;text-decoration:none;padding:0 4px}
 a.mtb-i:hover span{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,194,60,.6);text-underline-offset:3px}
 .mtb-i b{color:#fff;font-weight:800}
-.mtb-i b.g{color:var(--gold,#FFC23C)}
 .mtb-i svg{flex:none;width:19px;height:19px;color:var(--gold,#FFC23C)}
 .mtb-stars{display:inline-flex;gap:1px}.mtb-stars svg{width:14px;height:14px}
 .mtb-d{flex:none;width:6px;height:6px;margin:0 26px;background:var(--gold,#FFC23C);transform:rotate(45deg);opacity:.7}
-.mtb-mo,.mtb-mo+.mtb-d{display:none}
 @keyframes mtbm{to{transform:translateX(-50%)}}
-@media(max-width:900px){.mtb{font-size:13.5px}.mtb .mtb-in{min-height:46px;padding-left:0;padding-right:0}.mtb-lab{display:none}.mtb-mo,.mtb-mo+.mtb-d{display:inline-flex}.mtb-w{-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}.mtb-i svg{width:17px;height:17px}.mtb-stars svg{width:12px;height:12px}.mtb-d{width:5px;height:5px;margin:0 18px}.mtb-t{animation-duration:34s}}
+@media(max-width:900px){.mtb{font-size:13.5px}.mtb .mtb-in{min-height:46px;padding-left:0;padding-right:0}.mtb-w{-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}.mtb-i svg{width:17px;height:17px}.mtb-stars svg{width:12px;height:12px}.mtb-d{width:5px;height:5px;margin:0 18px}.mtb-t{animation-duration:34s}}
 @media (prefers-reduced-motion:reduce){.mtb-t{animation:none}.mtb-w{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.mtb-g[aria-hidden]{display:none}}
 </style>`);
   const mtb = document.createElement('section');
   mtb.className = 'mtb'; mtb.setAttribute('aria-label', 'Why learners and companies trust MARS');
-  mtb.innerHTML = `<div class="wrap mtb-in"><div class="mtb-lab"><small>MARS Training &amp; Solution</small><span><em>31 Years of Excellence.</em> Your Trust, Our Achievement!</span></div><div class="mtb-w"><div class="mtb-t">${group(false)}${group(true)}</div></div></div>`;
+  mtb.innerHTML = `<div class="wrap mtb-in"><div class="mtb-w"><div class="mtb-t">${group(false)}${group(true)}</div></div></div>`;
   head.insertAdjacentElement('afterend', mtb);
 })();
