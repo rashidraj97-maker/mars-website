@@ -1482,43 +1482,61 @@ function trainersSection() {
   v.addEventListener('pause', () => { if (v.currentTime < 0.2) box.classList.remove('on'); });
 })();
 
-/* "Top-rated" notice: slides in under the header once per visit (on whichever page the visitor lands), then fades away
-   before the batch pop-ups and the chat teaser. Preview: ?preview=rated (kept while browsing, ?preview=off turns it off);
-   RATED_LIVE = true shows it to everyone. */
+/* Rotating announcement bar at the very top of every page: slides between short trust messages every 4 seconds,
+   pauses on hover, and can be closed (stays closed for that visit).
+   Preview: ?preview=topbar (kept while browsing, ?preview=off turns it off); TOPBAR_LIVE = true shows it to everyone. */
 (function () {
-  const RATED_LIVE = false;
-  const q = location.search; let on = RATED_LIVE, pv = false;
+  const TOPBAR_LIVE = false;
+  const q = location.search; let on = TOPBAR_LIVE;
   try {
-    if (/[?&]preview=rated\b/.test(q)) sessionStorage.setItem('mars_pv_rated', '1');
-    if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_rated');
-    if (sessionStorage.getItem('mars_pv_rated') === '1') { on = true; pv = true; }
+    if (/[?&]preview=topbar\b/.test(q)) sessionStorage.setItem('mars_pv_topbar', '1');
+    if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_topbar');
+    if (sessionStorage.getItem('mars_pv_topbar') === '1') on = true;
+    if (on && sessionStorage.getItem('mars_topbar_closed') === '1') on = false;
   } catch (e) {}
-  if (!on) return;
-  try { if (!pv && sessionStorage.getItem('mars_rated_seen')) return; sessionStorage.setItem('mars_rated_seen', '1'); } catch (e) {}
+  if (!on || !document.body) return;
   const REV = 'https://search.google.com/local/reviews?placeid=ChIJA2Tq7_ax5zsRdXed0byIdqg';
+  const IC = {
+    star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
+    org: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-3v19M12 9h8v12M8 9h.01M8 13h.01M8 17h.01M16 13h.01M16 17h.01M2 21h20"/></svg>',
+    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',
+  };
+  const home = document.body.dataset.page === 'home' ? '' : 'index.html';
+  const MSGS = [
+    `${IC.star}<span><b>One of Kolkata’s top-rated training institutes</b> · Rated 5.0 on Google by 1.1K+ learners</span><a href="${REV}" target="_blank" rel="noopener">See reviews →</a>`,
+    `${IC.shield}<span><b>ISO 9001:2015 certified</b> · 31+ years of corporate & IT training</span><a href="${home}#about">About MARS →</a>`,
+    `${IC.org}<span><b>Trusted by 500+ organisations</b> · 3 Lakh+ professionals trained</span><a href="corporate-enquiry.html">Train your team →</a>`,
+    `${IC.cal}<span><b>New batches starting soon</b> · Live online or in our Kolkata classroom</span><a href="courses.html">Explore courses →</a>`,
+  ];
   document.head.insertAdjacentHTML('beforeend', `<style>
-.rt-toast{position:fixed;left:50%;top:96px;z-index:9000;display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px);padding:10px 10px 10px 10px;border-radius:999px;background:#fff;color:#0B1630;box-shadow:0 16px 40px -14px rgba(11,22,48,.38),0 0 0 1px rgba(11,22,48,.06);font:500 .9rem Inter,system-ui,sans-serif;opacity:0;transform:translate(-50%,-14px);transition:opacity .35s ease,transform .35s ease;pointer-events:none}
-.rt-toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-.rt-ic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#FFC23C;color:#0B1630;font-size:1.05rem;box-shadow:0 0 0 5px rgba(255,194,60,.22)}
-.rt-tx{display:flex;flex-direction:column;line-height:1.3;padding-right:2px}
-.rt-tx b{font-weight:800;font-size:.97rem;letter-spacing:-.01em}
-.rt-tx span{color:#5B6478;font-size:.83rem}
-.rt-tx strong{color:#0B1630}
-.rt-tx a{color:#1E5FD8;font-weight:700;text-decoration:none;white-space:nowrap}
-.rt-tx a:hover{text-decoration:underline}
-.rt-x{flex:none;border:0;background:#F1F3F8;color:#5B6478;width:28px;height:28px;border-radius:50%;font-size:1.05rem;line-height:1;cursor:pointer}
-@media(max-width:600px){.rt-toast{border-radius:16px;width:calc(100% - 24px)}.rt-tx b{font-size:.9rem}.rt-tx span{font-size:.78rem}}
+.abar{position:relative;z-index:31;background:linear-gradient(90deg,#FFC23C,#FFD36B 50%,#FFC23C);color:#0B1630;font:500 .86rem/1.3 Inter,system-ui,sans-serif;overflow:hidden}
+.abar .ab-in{position:relative;height:38px;max-width:1240px;margin:0 auto;padding:0 44px}
+.abar .ab-s{position:absolute;inset:0 44px;display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;opacity:0;transform:translateY(100%);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+.abar .ab-s.on{opacity:1;transform:none;pointer-events:auto}
+.abar .ab-s.out{opacity:0;transform:translateY(-100%)}
+.abar svg{flex:none;width:17px;height:17px}
+.abar b{font-weight:800}
+.abar a{flex:none;color:#0B1630;font-weight:800;text-decoration:none;border-bottom:1.5px solid rgba(11,22,48,.45);white-space:nowrap}
+.abar a:hover{border-bottom-color:#0B1630}
+.abar .ab-x{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;border-radius:50%;background:rgba(11,22,48,.1);color:#0B1630;font-size:1rem;line-height:1;cursor:pointer}
+.abar .ab-x:hover{background:rgba(11,22,48,.18)}
+@media(max-width:760px){.abar{font-size:.76rem}.abar .ab-in{height:52px;padding:0 36px 0 12px}.abar .ab-s{inset:0 36px 0 12px;justify-content:flex-start;text-align:left;gap:7px;flex-wrap:wrap;align-content:center;row-gap:1px}.abar .ab-s span{flex:1 1 70%}.abar svg{width:15px;height:15px}}
+@media (prefers-reduced-motion:reduce){.abar .ab-s{transition:opacity .2s}}
 </style>`);
-  const el = document.createElement('div');
-  el.className = 'rt-toast'; el.setAttribute('role', 'status');
-  el.innerHTML = `<span class="rt-ic" aria-hidden="true">★</span><div class="rt-tx"><b>One of Kolkata’s top-rated training institutes</b><span>Rated <strong>5.0</strong> on Google by <strong>1.1K+</strong> learners · <a href="${REV}" target="_blank" rel="noopener">See reviews →</a></span></div><button type="button" class="rt-x" aria-label="Close">×</button>`;
-  document.body.appendChild(el);
-  let timer, hover = false;
-  const place = () => { const h = document.querySelector('header'); const b = h ? h.getBoundingClientRect().bottom : 80; el.style.top = Math.max(12, Math.round(b + 12)) + 'px'; };
-  const hide = () => { el.classList.remove('on'); setTimeout(() => el.remove(), 400); };
-  const later = () => { clearTimeout(timer); timer = setTimeout(() => { if (!hover) hide(); }, 4800); };
-  el.addEventListener('mouseenter', () => { hover = true; clearTimeout(timer); });
-  el.addEventListener('mouseleave', () => { hover = false; later(); });
-  el.querySelector('.rt-x').addEventListener('click', hide);
-  setTimeout(() => { place(); el.classList.add('on'); later(); }, 1000);
+  const bar = document.createElement('div');
+  bar.className = 'abar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Announcements');
+  bar.innerHTML = `<div class="ab-in">${MSGS.map((m, i) => `<div class="ab-s${i ? '' : ' on'}" aria-hidden="${i ? 'true' : 'false'}">${m}</div>`).join('')}<button type="button" class="ab-x" aria-label="Close announcements">×</button></div>`;
+  document.body.insertBefore(bar, document.body.firstChild);
+  const slides = [...bar.querySelectorAll('.ab-s')]; let cur = 0, paused = false;
+  const go = () => {
+    if (paused) return;
+    const a = slides[cur], n = (cur + 1) % slides.length, b = slides[n];
+    a.classList.remove('on'); a.classList.add('out'); a.setAttribute('aria-hidden', 'true');
+    b.classList.remove('out'); b.classList.add('on'); b.setAttribute('aria-hidden', 'false');
+    setTimeout(() => a.classList.remove('out'), 500); cur = n;
+  };
+  const t = setInterval(go, 4000);
+  bar.addEventListener('mouseenter', () => { paused = true; }); bar.addEventListener('mouseleave', () => { paused = false; });
+  bar.querySelector('.ab-x').addEventListener('click', () => { clearInterval(t); bar.remove(); try { sessionStorage.setItem('mars_topbar_closed', '1'); } catch (e) {} });
 })();
