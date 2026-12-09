@@ -6,6 +6,87 @@
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
   {
+    slug: 'sap-fico-s4hana-changes-from-ecc',
+    title: 'SAP FICO in S/4HANA: 7 key changes from ECC you should know',
+    cat: 'ERP & Accounting',
+    course: 'SAP FICO',
+    date: '2026-12-09',
+    read: 6,
+    excerpt: 'SAP FICO in S/4HANA explained: the Universal Journal, Business Partner, new Asset Accounting and other key changes from ECC, and what to learn before 2027.',
+    body: `
+<p>If you work in SAP finance, or plan to, you have probably heard that companies are moving from SAP ECC to SAP S/4HANA. For accountants and FICO users the real question is practical: what actually changes in day-to-day work, and what should you learn first?</p>
+<p>This guide explains the seven changes in <b>SAP FICO in S/4HANA</b> that matter most, gives you a short hands-on exercise, and answers the questions interviewers often ask about the move from ECC.</p>
+
+<h2>Why S/4HANA skills matter now</h2>
+<p>SAP has announced that mainstream maintenance for SAP ERP 6.0 on enhancement packages 6, 7 and 8, the system most people call ECC, ends on 31 December 2027. Optional extended maintenance is available until the end of 2030 at an additional cost. Because of this, many companies are planning or running their move to S/4HANA, and they need finance users and consultants who understand the new design.</p>
+<p>The good news is that the core of FICO has not changed. Company codes, the chart of accounts, posting keys, the automatic payment program, dunning, cost centres and profit centres all carry over. What has changed is how the data is stored, a few master data steps and some configuration. Once you understand these, your ECC knowledge transfers well.</p>
+
+<h2>The 7 key changes in SAP FICO in S/4HANA</h2>
+
+<h3>1. The Universal Journal (table ACDOCA)</h3>
+<p>In ECC, one posting could update several separate tables: FI line items, CO line items, new general ledger totals and separate tables for assets and the Material Ledger. In S/4HANA these line items come together in one table, <b>ACDOCA</b>, known as the Universal Journal.</p>
+<p>Because financial accounting and controlling share the same line item, FI and CO reconcile by design. There is no separate reconciliation ledger to run at month end, and reports from both sides start from the same data.</p>
+
+<h3>2. Cost elements are now G/L accounts</h3>
+<p>ECC kept cost elements as separate master data, created with KA01 (primary) and KA06 (secondary). In S/4HANA, cost elements are G/L accounts. You create them in FS00, set the G/L account type to <i>Primary Costs or Revenue</i> or <i>Secondary Costs</i>, and then choose the cost element category. One master record, maintained in one place.</p>
+
+<h3>3. Business Partner replaces separate customer and vendor masters</h3>
+<p>Transactions such as XD01 and XK01 give way to a single transaction, <b>BP</b>. One business partner can carry several roles, for example FI customer, sales customer, FI supplier and purchasing supplier. A company that both buys from you and sells to you therefore needs only one record. Behind the scenes, Customer/Vendor Integration (CVI) keeps the classic customer and vendor data in sync.</p>
+
+<h3>4. New Asset Accounting is standard</h3>
+<p>S/4HANA uses the new Asset Accounting design. Parallel valuation, for example local accounting rules alongside IFRS, is handled through ledgers or accounts, and asset postings flow straight into the Universal Journal. Daily work such as asset acquisition, the depreciation run (AFAB) and retirement will feel familiar, but the configuration and some posting steps differ from classic ECC.</p>
+
+<h3>5. The Material Ledger is always active</h3>
+<p>In S/4HANA the Material Ledger is active for inventory valuation, so stock can be valued in more than one currency or valuation view. Actual costing remains optional. For FICO users this matters most at month end in manufacturing and trading companies, where inventory, production variances and finance meet.</p>
+
+<h3>6. Margin Analysis for profitability reporting</h3>
+<p>Account-based Profitability Analysis, now called <b>Margin Analysis</b>, is SAP's recommended approach in S/4HANA. Because it is built on the Universal Journal, revenue and cost of sales in profitability reports match the financial accounts. Costing-based CO-PA is still available in on-premise S/4HANA, so you may meet both on projects.</p>
+
+<h3>7. SAP Fiori apps alongside SAP GUI</h3>
+<p>S/4HANA adds <b>SAP Fiori</b>, a browser-based interface with role-based apps such as <i>Post General Journal Entries</i>, <i>Manage Journal Entries</i> and <i>Trial Balance</i>. Familiar SAP GUI transactions like FB50, FB60, FB70 and F110 still work in on-premise systems, so you do not have to unlearn them, but you should be comfortable in both. SAP is also adding AI features, including its assistant Joule, mainly through the Fiori experience.</p>
+
+<h2>Quick reference: ECC vs S/4HANA in FICO</h2>
+<pre><code>Area                ECC                          S/4HANA
+Line items          Separate FI, CO, GL tables   ACDOCA (Universal Journal)
+Cost elements       KA01 / KA06                  FS00 (G/L account type)
+Customer / vendor   XD01 / XK01                  BP (Business Partner)
+Asset Accounting    Classic or new               New Asset Accounting
+Material Ledger     Optional                     Always active
+Profitability       Costing-based CO-PA          Margin Analysis (recommended)
+Interface           SAP GUI                      SAP Fiori and SAP GUI</code></pre>
+
+<h2>Try it yourself: see FI and CO in one line item</h2>
+<p>If you have access to an S/4HANA practice system, this short exercise shows the Universal Journal in action.</p>
+<ol>
+<li>Post a journal entry with FB50 (or the <i>Post General Journal Entries</i> app): debit a primary cost G/L account such as office expenses with a cost centre on that line, and credit a bank or clearing account.</li>
+<li>Note the document number, company code and fiscal year.</li>
+<li>Open the <i>Display Line Items in General Ledger</i> app, or SE16N with table ACDOCA, and filter by company code, fiscal year and document number.</li>
+<li>Look at the expense line: the G/L account, amount, cost centre and, where it is derived, the profit centre sit in one record. In ECC you would have checked the FI and CO documents separately.</li>
+<li>Run the cost centre report S_ALR_87013611 (Cost Centres: Actual/Plan/Variance) for the same period. The same amount appears, with no reconciliation step in between.</li>
+</ol>
+
+<h2>Who should learn SAP FICO in S/4HANA?</h2>
+<ul>
+<li><b>Accountants and finance executives</b> whose company is moving to SAP from ECC, Tally or another system.</li>
+<li><b>Commerce graduates and finance students</b> (B.Com, M.Com, MBA Finance, CA, CMA) who want an ERP skill that finance teams recognise.</li>
+<li><b>SAP ECC FICO users and consultants</b> who need to update their skills before the 2027 deadline.</li>
+<li><b>MIS and reporting staff</b> who pull finance data from SAP into Excel or Power BI. If reporting is your area, our <a href="/blog/power-bi-for-beginners">Power BI for beginners</a> guide shows the next step.</li>
+</ul>
+
+<h2>Learn SAP FICO with MARS</h2>
+<p>The MARS <a href="/course/sap-fico">SAP FICO</a> course covers Financial Accounting and Controlling in S/4HANA and ECC: enterprise structure (company code, chart of accounts, fiscal year), general ledger postings and financial statements, accounts payable with the automatic payment program, accounts receivable and dunning, asset accounting from acquisition to depreciation and retirement, and controlling with cost centres, profit centres and internal orders, plus integration with SD, MM and PP.</p>
+<p>The course runs for about 3 months (30 hours), live online or in the classroom in Kolkata. If you work on the supply chain side, the <a href="/course/sap-mm-user-level">SAP MM</a> and <a href="/course/sap-sd-user-level">SAP SD</a> courses cover the purchasing and sales processes that feed finance.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Is SAP FICO still worth learning?</h3>
+<p>Finance sits at the core of every SAP ERP system, and companies moving to S/4HANA need people who understand both accounting and the system. Learning FICO with S/4HANA concepts, not ECC alone, keeps your skills current.</p>
+<h3>Do I need to know ECC before learning S/4HANA FICO?</h3>
+<p>No. Beginners can start directly with S/4HANA. Knowing the main ECC differences still helps in interviews and on projects where companies are in the middle of migrating, which is why a good course covers both.</p>
+<h3>What is ACDOCA in SAP S/4HANA?</h3>
+<p>ACDOCA is the Universal Journal table. It stores the line items of financial accounting, controlling, asset accounting and the Material Ledger in one place, so FI and CO reports work from the same data.</p>
+`,
+  },
+  {
     slug: 'excel-vba-macros-for-beginners',
     title: 'Excel VBA macros for beginners: record and write your first macro',
     cat: 'Automation & Google',
