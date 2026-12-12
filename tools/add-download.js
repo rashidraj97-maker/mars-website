@@ -6,6 +6,8 @@
  *
  *   DL_PASSWORD='...' node tools/add-download.js --file "/path/Notes.pdf" --title "Excel shortcuts" \
  *        --desc "One-page cheat sheet of the most useful shortcuts." --cat "Excel"
+ *   Optional: --sub "Adv Excel & BI" puts the file in a sub-tab of its tab (e.g. Assignments > Adv Excel & BI);
+ *             --pv shows the file only in preview (?preview=downloads) until the pv flag is removed.
  *   DL_PASSWORD='old' DL_NEW_PASSWORD='new' node tools/add-download.js --rekey      (change the password for every file)
  *   node tools/add-download.js --remove <id>                                          (take a file off the page)
  */
@@ -61,15 +63,15 @@ const sizeOf = n => n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1
     const c = await seal(np, enc.encode('MARS-OK')); cat.check = { salt: c.salt, iv: c.iv, data: b64(c.data) }; save(cat);
     return console.log('Password changed for', cat.items.length, 'files.');
   }
-  const file = arg('file'), title = arg('title'), desc = arg('desc') || '', category = arg('cat') || 'General';
+  const file = arg('file'), title = arg('title'), desc = arg('desc') || '', category = arg('cat') || 'General', sub = arg('sub') || '', pv = process.argv.includes('--pv');
   if (!file || !title) throw new Error('Use --file and --title.');
   if (!cat) { const c = await seal(pw, enc.encode('MARS-OK')); cat = { iter: ITER, check: { salt: c.salt, iv: c.iv, data: b64(c.data) }, items: [] }; }
   const bytes = fs.readFileSync(file); if (bytes.length > 24 * 1048576) throw new Error('File is larger than 24 MB (website limit 25 MB per file).');
   const s = await seal(pw, bytes), id = crypto.randomUUID().replace(/-/g, '').slice(0, 16), rel = 'assets/dl/' + id + '.bin';
   fs.writeFileSync(path.join(ROOT, rel), s.data);
   const ext = path.extname(file).slice(1).toLowerCase();
-  cat.items.unshift({ id, title, desc, cat: category, type: TYPES[ext] || ext.toUpperCase(), size: sizeOf(bytes.length), name: path.basename(file),
-    file: rel, salt: s.salt, iv: s.iv, added: new Date().toISOString().slice(0, 10) });
+  cat.items.unshift(Object.assign({ id, title, desc, cat: category }, sub ? { sub } : {}, { type: TYPES[ext] || ext.toUpperCase(), size: sizeOf(bytes.length), name: path.basename(file),
+    file: rel, salt: s.salt, iv: s.iv, added: new Date().toISOString().slice(0, 10) }, pv ? { pv: true } : {}));
   save(cat);
   console.log('Added', title, '->', rel);
 })().catch(e => { console.error('Error:', e.message); process.exit(1); });

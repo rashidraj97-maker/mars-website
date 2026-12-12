@@ -9,6 +9,36 @@ window.MARS_DOWNLOADS = {
   },
   "items": [
     {
+      "id": "55f1ec18c8b94f78",
+      "title": "Advanced Excel training assignments (15 exercises + data file)",
+      "desc": "Word assignments on simple, nested and multiple IF, IF with AND, OR and NOT, dates and DATEDIF, conditional formatting, cell references and wildcards, with the Excel Training Data workbook to practise on.",
+      "cat": "Assignments",
+      "sub": "Adv Excel & BI",
+      "type": "ZIP",
+      "size": "799 KB",
+      "name": "Advance_Excel_Training_Assignment.zip",
+      "file": "assets/dl/55f1ec18c8b94f78.bin",
+      "salt": "C+NDIRDomridi79N/JNE8w==",
+      "iv": "Dxp9RPRGZkRREGo7",
+      "added": "2026-12-12",
+      "pv": true
+    },
+    {
+      "id": "1f13c38d5aa6465c",
+      "title": "Sample Superstore dataset for Power BI practice",
+      "desc": "The Superstore sales workbook used in our BI assignments: Orders (9,994 rows), Returns and People sheets. Practise data modelling, DAX measures and dashboards.",
+      "cat": "Assignments",
+      "sub": "Adv Excel & BI",
+      "type": "Excel",
+      "size": "3.2 MB",
+      "name": "BI_Sample_Superstore.xls",
+      "file": "assets/dl/1f13c38d5aa6465c.bin",
+      "salt": "JFzOtUGlzuqfFoC/rt4O6A==",
+      "iv": "UaOgouDmfToLm9Hw",
+      "added": "2026-12-12",
+      "pv": true
+    },
+    {
       "id": "e622c5f592b24c90",
       "title": "Microsoft Excel complete notes (101 pages)",
       "desc": "Step-by-step notes by Rashid Rizwi: Excel basics, formatting, cell references, 30+ functions, IF logic, sorting and filtering, conditional formatting, lookups, data validation and subtotals.",

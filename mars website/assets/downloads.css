@@ -38,3 +38,8 @@
 /* WhatsApp icon beside the WhatsApp links */
 a.dl-wa-link{white-space:nowrap}
 .dl-wa-ico{display:inline-block;width:1.15em;height:1.15em;margin-right:.3em;vertical-align:-.2em;fill:#25D366}
+/* sub-tabs under a Downloads tab (e.g. Assignments > Adv Excel & BI) */
+.chips.dl-sub{display:inline-flex;flex-wrap:wrap;gap:6px;margin:0 0 22px;padding:6px;box-shadow:none;background:#F4F7FC}
+.chips.dl-sub[hidden]{display:none}
+.chips.dl-sub button{min-height:38px;padding:0 16px;font-size:.86rem;background:transparent}
+.chips.dl-sub button.on{background:var(--brand);color:#fff}

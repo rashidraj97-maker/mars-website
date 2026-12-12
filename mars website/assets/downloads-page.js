@@ -14,20 +14,33 @@
   // files marked pv:true are shown only in preview (?preview=downloads), until they are approved
   let pvOn = false; try { pvOn = sessionStorage.getItem('mars_pv_downloads') === '1' || /[?&]preview=downloads\b/.test(location.search); } catch (e) { pvOn = /[?&]preview=downloads\b/.test(location.search); }
   const items = (D.items || []).filter(i => !i.pv || pvOn);
-  list.innerHTML = items.map(it => `<article class="dl-card" data-cat="${esc(it.cat)}">
+  list.innerHTML = items.map(it => `<article class="dl-card" data-cat="${esc(it.cat)}" data-sub="${esc(it.sub || '')}">
       <span class="dl-ic dl-${esc(it.type).toLowerCase().replace(/[^a-z]/g, '')}">${esc(it.type)}</span>
-      <div class="dl-txt"><span class="bl-cat">${esc(it.cat)}</span><h3>${esc(it.title)}</h3><p>${esc(it.desc)}</p>
+      <div class="dl-txt"><span class="bl-cat">${esc(it.cat)}${it.sub ? ' \u00B7 ' + esc(it.sub) : ''}</span><h3>${esc(it.title)}</h3><p>${esc(it.desc)}</p>
         <span class="dl-meta">${esc(it.type)} file · ${esc(it.size)}</span></div>
       <button type="button" class="btn pri dl-btn" data-id="${esc(it.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Download</button>
     </article>`).join('') || '<p class="bl-empty">New resources are coming soon.</p>';
   if (chips) {
-    const cats = ['All'].concat([...new Set(items.map(i => i.cat))]);
+    // tabs: one per category (Assignments last); a category whose files have a "sub" (e.g. Assignments > Adv Excel & BI) gets a row of sub-tabs
+    const cats = ['All'].concat([...new Set(items.map(i => i.cat))].sort((a, b) => (a === 'Assignments') - (b === 'Assignments')));
     chips.innerHTML = cats.length > 2 ? cats.map((c, i) => `<button type="button" data-c="${esc(c)}"${i ? '' : ' class="on"'}>${esc(c)}</button>`).join('') : '';
-    chips.addEventListener('click', e => {
+    const subRow = document.createElement('div'); subRow.className = 'chips dl-sub'; subRow.hidden = true; subRow.setAttribute('aria-label', 'Filter by sub-topic');
+    (chips.closest('.bl-top') || chips).insertAdjacentElement('afterend', subRow);
+    const show = (cat, sub) => list.querySelectorAll('.dl-card').forEach(c => { c.hidden = !(cat === 'All' || (c.dataset.cat === cat && (!sub || c.dataset.sub === sub))); });
+    const pick = cat => {
+      chips.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.c === cat));
+      const subs = cat === 'All' ? [] : [...new Set(items.filter(i => i.cat === cat && i.sub).map(i => i.sub))];
+      subRow.hidden = !subs.length;
+      subRow.innerHTML = subs.map((s, i) => `<button type="button" data-s="${esc(s)}"${i ? '' : ' class="on"'}>${esc(s)}</button>`).join('');
+      show(cat, subs[0] || '');
+    };
+    chips.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.c); });
+    subRow.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
-      chips.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-      list.querySelectorAll('.dl-card').forEach(c => { c.hidden = !(b.dataset.c === 'All' || c.dataset.cat === b.dataset.c); });
+      subRow.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      show((chips.querySelector('button.on') || {}).dataset.c || 'All', b.dataset.s);
     });
+    if (/^#assignments$/i.test(location.hash) && cats.includes('Assignments')) pick('Assignments');   // marstraining.in/downloads#assignments opens the tab
   }
   // WhatsApp icon next to the WhatsApp links: preview with ?preview=waicon (?preview=off to stop), set WA_ICON_LIVE = true to show to everyone
   const WA_ICON_LIVE = true;
