@@ -87,10 +87,10 @@ body[data-page=reviews] #vrev+section{padding-top:56px}
     const ARW = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
     const st2 = document.createElement('style'); st2.textContent = `
 .vrs{position:relative}
-.vrs-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:6px 4px 26px;outline:none}
+.vrs-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:12px 22px 48px;margin:-12px -22px -22px;scroll-padding-inline:22px;outline:none}
 .vrs-track::-webkit-scrollbar{display:none}
 .vrs-track:focus-visible{box-shadow:0 0 0 2px var(--gold);border-radius:22px}
-.vrs-c{flex:0 0 calc((100% - 48px)/3);scroll-snap-align:start;display:flex;flex-direction:column;border-radius:22px;background:#fff;border:1px solid var(--line);overflow:hidden;box-shadow:0 22px 44px -30px rgba(11,30,63,.45);transition:transform .25s,box-shadow .25s}
+.vrs-c{flex:0 0 calc((100% - 48px)/2.45);scroll-snap-align:start;display:flex;flex-direction:column;border-radius:22px;background:#fff;border:1px solid var(--line);overflow:hidden;box-shadow:0 22px 44px -30px rgba(11,30,63,.45);transition:transform .25s,box-shadow .25s}
 .vrs-c:hover{transform:translateY(-4px);box-shadow:0 30px 56px -30px rgba(11,30,63,.55)}
 .vrs-m{position:relative;aspect-ratio:16/9;background:#0B1630;overflow:hidden;cursor:pointer}
 .vrs-m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
@@ -124,7 +124,7 @@ body[data-page=reviews] #vrev+section{padding-top:56px}
 .vrs-acts{display:flex;gap:10px;flex-wrap:wrap}
 .vrs-acts a{display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border-radius:12px;font-weight:800;font-size:.9rem;text-decoration:none}
 .vrs-acts .a1{background:var(--gold);color:var(--ink)}.vrs-acts .a2{background:#fff;border:1px solid var(--line);color:var(--ink)}
-@media (max-width:1024px){.vrs-c{flex-basis:calc((100% - 24px)/2)}}
+@media (max-width:1024px){.vrs-c{flex-basis:calc((100% - 24px)/1.6)}}
 @media (max-width:700px){.vrs-track{gap:16px}.vrs-c{flex-basis:84%}.vrs-arw{width:42px;height:42px;margin-top:-21px}.vrs-arw.prev{left:-8px}.vrs-arw.next{right:-8px}.vrs-foot{justify-content:center}.vrs-b{padding:18px}}`;
     document.head.appendChild(st2);
     host.innerHTML = `<section class="vr" id="video-reviews" aria-labelledby="vr-t"><div class="wrap">
