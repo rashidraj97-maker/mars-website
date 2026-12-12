@@ -8,6 +8,10 @@
   if (!LIVE && !PREVIEW) return;
   const host = document.getElementById('vrev'); if (!host) return;
   const pvOn = k => new RegExp('[?&]preview=' + k + '\\b').test(location.search);
+  /* Horizontal slider of review cards (preview: ?preview=revslider, kept while browsing; ?preview=off turns it off). */
+  const SLIDER_LIVE = false, SLIDER = SLIDER_LIVE || (() => { const q = location.search;
+    try { if (/[?&]preview=revslider\b/.test(q)) sessionStorage.setItem('mars_pv_revslider', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_revslider'); return sessionStorage.getItem('mars_pv_revslider') === '1'; }
+    catch (e) { return /[?&]preview=revslider\b/.test(q); } })();
 
   const VREV = [
     { name: 'Suman Hait', course: 'SAP MM', mode: 'MARS Learner', yt: 'NmAcYBlQ4J8', poster: 'https://i.ytimg.com/vi/NmAcYBlQ4J8/maxresdefault.jpg', len: '2:31',
@@ -77,6 +81,104 @@ body[data-page=reviews] #vrev+section{padding-top:56px}
   const G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
   const WA = 'https://wa.me/919870259245?text=' + encodeURIComponent('Hi MARS, I watched a learner video review on your website. I would like to know more about your courses.');
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  if (SLIDER) {
+    const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+    const ARW = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+    const st2 = document.createElement('style'); st2.textContent = `
+.vrs{position:relative}
+.vrs-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:6px 4px 26px;outline:none}
+.vrs-track::-webkit-scrollbar{display:none}
+.vrs-track:focus-visible{box-shadow:0 0 0 2px var(--gold);border-radius:22px}
+.vrs-c{flex:0 0 calc((100% - 48px)/3);scroll-snap-align:start;display:flex;flex-direction:column;border-radius:22px;background:#fff;border:1px solid var(--line);overflow:hidden;box-shadow:0 22px 44px -30px rgba(11,30,63,.45);transition:transform .25s,box-shadow .25s}
+.vrs-c:hover{transform:translateY(-4px);box-shadow:0 30px 56px -30px rgba(11,30,63,.55)}
+.vrs-m{position:relative;aspect-ratio:16/9;background:#0B1630;overflow:hidden;cursor:pointer}
+.vrs-m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.vrs-c:hover .vrs-m img{transform:scale(1.04)}
+.vrs-m video,.vrs-m iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;object-fit:contain;z-index:2}
+.vrs-m .vr-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,42,0) 40%,rgba(6,18,42,.7) 100%)}
+.vrs-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--ink);cursor:pointer;box-shadow:0 14px 30px -8px rgba(255,178,36,.65);transition:transform .2s}
+.vrs-play svg{width:26px;height:26px;margin-left:4px}
+.vrs-m:hover .vrs-play{transform:scale(1.08)}
+.vrs-m .vr-len{position:absolute;right:12px;bottom:12px;color:#fff}
+.vrs-yt{position:absolute;left:12px;bottom:12px;padding:5px 10px;border-radius:99px;background:rgba(255,0,0,.85);color:#fff;font:800 .7rem Inter,sans-serif;letter-spacing:.04em}
+.vrs-b{display:flex;flex-direction:column;gap:12px;padding:20px 22px 22px;flex:1}
+.vrs-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.vrs-top .st{color:#F5A623;letter-spacing:2px;font-size:1rem}
+.vrs-top .ok{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:99px;background:rgba(34,197,94,.1);color:#15803D;font:700 .7rem Inter,sans-serif}
+.vrs-top .ok svg{width:12px;height:12px}
+.vrs-b p{margin:0;color:#334155;font-size:.95rem;line-height:1.55}
+.vrs-who{margin-top:auto;display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+.vrs-who .vr-av{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;font:800 .95rem "Plus Jakarta Sans",Inter,sans-serif;color:#0B1630;background:linear-gradient(135deg,#FFE29A,#FFC23C)}
+.vrs-who b{display:block;font:800 1rem "Plus Jakarta Sans",Inter,sans-serif;color:var(--ink)}
+.vrs-who span{display:block;font-size:.82rem;color:var(--muted)}
+.vrs-arw{position:absolute;z-index:3;top:calc(50% - 60px);width:50px;height:50px;margin-top:-25px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 14px 30px -14px rgba(11,30,63,.5);transition:background .2s,opacity .2s,transform .2s}
+.vrs-arw svg{width:22px;height:22px}
+.vrs-arw:hover{background:var(--gold);transform:scale(1.06)}
+.vrs-arw.prev{left:-25px}.vrs-arw.next{right:-25px}
+.vrs-arw[disabled]{opacity:0;pointer-events:none}
+.vrs-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:4px}
+.vrs-dots{display:flex;gap:8px}
+.vrs-dots button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#CBD5E1;cursor:pointer;transition:width .25s,background .25s}
+.vrs-dots button.on{width:26px;background:var(--gold)}
+.vrs-acts{display:flex;gap:10px;flex-wrap:wrap}
+.vrs-acts a{display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border-radius:12px;font-weight:800;font-size:.9rem;text-decoration:none}
+.vrs-acts .a1{background:var(--gold);color:var(--ink)}.vrs-acts .a2{background:#fff;border:1px solid var(--line);color:var(--ink)}
+@media (max-width:1024px){.vrs-c{flex-basis:calc((100% - 24px)/2)}}
+@media (max-width:700px){.vrs-track{gap:16px}.vrs-c{flex-basis:84%}.vrs-arw{width:42px;height:42px;margin-top:-21px}.vrs-arw.prev{left:-8px}.vrs-arw.next{right:-8px}.vrs-foot{justify-content:center}.vrs-b{padding:18px}}`;
+    document.head.appendChild(st2);
+    host.innerHTML = `<section class="vr" id="video-reviews" aria-labelledby="vr-t"><div class="wrap">
+    <div class="vr-head">
+      <div><span class="eyebrow">Video reviews</span><h2 id="vr-t">Hear it from <em>our learners.</em></h2><p>Unscripted reviews from people who trained with MARS, in their own words.</p></div>
+      <a class="vr-g" href="https://search.google.com/local/reviews?placeid=ChIJA2Tq7_ax5zsRdXed0byIdqg" target="_blank" rel="noopener">${G}<b>5.0</b><span class="st">★★★★★</span><span>1.1K+ Google reviews</span></a>
+    </div>
+    <div class="vrs">
+      <button class="vrs-arw prev" type="button" aria-label="Previous video review">${ARW('M15 5l-7 7 7 7')}</button>
+      <div class="vrs-track" tabindex="0" role="region" aria-label="Video reviews: swipe or use the arrows to see more">${VREV.map((r, i) => `<article class="vrs-c">
+        <div class="vrs-m" data-i="${i}"><img src="${esc(r.poster)}" alt="" loading="${i < 3 ? 'eager' : 'lazy'}"><span class="vr-shade"></span>
+          <button class="vrs-play" type="button" aria-label="Play ${esc(r.name)}'s video review">${PLAY}</button>
+          ${r.yt ? '<span class="vrs-yt">YouTube</span>' : ''}<span class="vr-len">▶ ${esc(r.len)}</span></div>
+        <div class="vrs-b">
+          <div class="vrs-top"><span class="st" aria-label="5 out of 5">★★★★★</span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Verified learner</span></div>
+          <p>${esc(r.text)}</p>
+          <div class="vrs-who"><span class="vr-av">${esc(ini(r.name))}</span><div><b>${esc(r.name)}</b><span>${esc(r.course)}${r.mode ? ' · ' + esc(r.mode) : ''}</span></div></div>
+        </div></article>`).join('')}</div>
+      <button class="vrs-arw next" type="button" aria-label="Next video review">${ARW('M9 5l7 7-7 7')}</button>
+    </div>
+    <div class="vrs-foot"><div class="vrs-dots" role="group" aria-label="Choose a video review">${VREV.map((r, i) => `<button type="button" aria-label="${esc(r.name)}"${i ? '' : ' class="on"'}></button>`).join('')}</div>
+      <div class="vrs-acts"><a class="a1" href="courses.html">Explore courses →</a><a class="a2" href="${WA}" target="_blank" rel="noopener">Talk to us</a></div></div>
+  </div></section>`;
+    const track = host.querySelector('.vrs-track'), cards = [...track.children], dots = [...host.querySelectorAll('.vrs-dots button')];
+    const prev = host.querySelector('.vrs-arw.prev'), next = host.querySelector('.vrs-arw.next');
+    const stopAll = keep => host.querySelectorAll('.vrs-m video').forEach(x => { if (x !== keep) x.pause(); });
+    host.querySelectorAll('.vrs-m').forEach(m => m.addEventListener('click', () => {
+      if (m.querySelector('video,iframe')) return;
+      const r = VREV[+m.dataset.i];
+      if (r.yt) {   // YouTube's own player, so each play counts as a YouTube view
+        stopAll(); const f = document.createElement('iframe');
+        f.src = `https://www.youtube.com/embed/${encodeURIComponent(r.yt)}?rel=0&playsinline=1&autoplay=1`;
+        f.title = `${r.name}: video review`; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen; web-share'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+        m.appendChild(f);
+      } else {
+        const v = document.createElement('video'); v.src = r.video; v.poster = r.poster; v.controls = true; v.playsInline = true; v.setAttribute('controlslist', 'nodownload');
+        v.setAttribute('aria-label', `${r.name}: video review`); v.addEventListener('play', () => stopAll(v));
+        m.appendChild(v); v.play().catch(() => {});
+      }
+    }));
+    const step = () => cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+    const upd = () => {
+      const l = track.scrollLeft, w = track.clientWidth;
+      cards.forEach((c, k) => { const x = c.offsetLeft - cards[0].offsetLeft + c.offsetWidth * .5; dots[k].classList.toggle('on', x >= l && x <= l + w); });
+      prev.disabled = l <= 4; next.disabled = l >= track.scrollWidth - w - 4;
+    };
+    let raf = 0; track.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; upd(); }); }, { passive: true });
+    addEventListener('resize', upd);
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    dots.forEach((d, k) => d.addEventListener('click', () => track.scrollTo({ left: cards[k].offsetLeft - cards[0].offsetLeft, behavior: 'smooth' })));
+    upd();
+    return;
+  }
 
   host.innerHTML = `<section class="vr" aria-labelledby="vr-t"><div class="wrap">
     <div class="vr-head">

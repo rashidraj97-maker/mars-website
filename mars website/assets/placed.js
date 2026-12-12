@@ -6,14 +6,23 @@
   const DUO_LIVE = true, DUO = DUO_LIVE || /[?&]preview=placed2\b/.test(location.search);   // two students side by side (preview: ?preview=placed2)
   if (!LIVE && !PREVIEW) return;
   const host = document.getElementById('placed'); if (!host) return;
+  /* Horizontal slider of all job reviews (preview: ?preview=revslider, kept while browsing; ?preview=off turns it off). */
+  const SLIDER_LIVE = false, SLIDER = SLIDER_LIVE || (() => { const q = location.search;
+    try { if (/[?&]preview=revslider\b/.test(q)) sessionStorage.setItem('mars_pv_revslider', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_revslider'); return sessionStorage.getItem('mars_pv_revslider') === '1'; }
+    catch (e) { return /[?&]preview=revslider\b/.test(q); } })();
+  if (host.dataset.pv && !SLIDER) return;               // e.g. the Reviews page shows job reviews only with the slider
 
   const PLACED = [
+    { name: 'Rakesh Mondal', course: 'MIS', role: 'MIS Executive · IDFC FIRST Bank', video: 'assets/placements/rakesh-mondal.mp4', poster: 'assets/placements/rakesh-mondal.jpg', pv: 1,
+      note: 'Placed by MARS as an MIS Executive at IDFC FIRST Bank after completing the MIS training.' },
+    { name: 'Sourav Jalan', course: 'MARS Learner', video: 'assets/placements/sourav-jalan.mp4', poster: 'assets/placements/sourav-jalan.jpg', pv: 1,
+      note: 'Shares his job story after training with MARS.' },
     { name: 'Sayens Mallick', course: 'MIS – Advanced Excel', video: 'assets/placements/sayens-mallick.mp4', poster: 'assets/placements/sayens-mallick.jpg',
       note: 'Placed by MARS after completing the Advanced Excel – MIS training.' },
     { name: 'Tuhin Bhattacharyya', course: 'MIS – Advanced Excel', video: 'assets/placements/tuhin-bhattacharyya.mp4', poster: 'assets/placements/tuhin-bhattacharyya.jpg',
       note: 'Placed by MARS after completing the Advanced Excel – MIS training.' },
-  ];
-  const SHOW = DUO ? PLACED.slice(0, 2) : PLACED.slice(0, 1);
+  ].filter(x => !x.pv || SLIDER);
+  const SHOW = SLIDER ? PLACED : DUO ? PLACED.slice(0, 2) : PLACED.slice(0, 1);
 
   const css = `
 .plc{position:relative;overflow:hidden;color:#fff;padding:88px 0 96px;background:#050E22;isolation:isolate}
@@ -119,6 +128,37 @@
   .duo .plc-stamp{right:auto;left:50%;margin-left:-39px;top:-66px;width:78px;height:78px}.duo .plc-stamp b{font-size:.9rem}.duo .plc-stamp small{font-size:.5rem}.duo .plc-stamp svg{width:16px;height:16px}
   .duo .plc-chip{display:none}
   .duo .plc-halo{width:340px;height:340px}.duo .plc-ring{width:330px;height:330px}.duo .plc-ring.r2{width:400px;height:400px}
+}
+/* horizontal slider of all job reviews */
+.plc-stage.sl{min-height:0;padding:104px 0 0;display:block}
+.plc-stage.sl .plc-halo,.plc-stage.sl .plc-ring{left:50%;top:52%;transform:translate(-50%,-50%)}
+.plc-stage.sl .plc-halo{animation:none}
+.plc-sl{position:relative;z-index:3}
+.plc-track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:4px 2px 8px;outline:none}
+.plc-track::-webkit-scrollbar{display:none}
+.plc-track:focus-visible{box-shadow:0 0 0 2px #FFC23C;border-radius:18px}
+.sl .plc-card{flex:0 0 calc((100% - 22px)/2);scroll-snap-align:start}
+.sl .plc-phone{width:min(236px,100%);border-radius:30px}.sl .plc-scr{border-radius:27px}
+.sl .plc-live{left:10px;top:10px;font-size:.6rem;padding:4px 8px}
+.sl .plc-snd{font-size:.7rem;padding:7px 11px;gap:6px}.sl .plc-snd svg{width:15px;height:15px}
+.plc-name small{display:block;margin-top:6px;font:600 .78rem/1.3 Inter,sans-serif;color:rgba(255,255,255,.72)}
+.sl .plc-stamp{right:auto;left:50%;margin-left:-50px;top:-96px;width:100px;height:100px}
+.plc-arw{position:absolute;z-index:5;top:calc(50% - 46px);width:48px;height:48px;margin-top:-24px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(11,22,48,.72);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 12px 26px -10px rgba(0,0,0,.6);transition:background .2s,opacity .2s,transform .2s}
+.plc-arw svg{width:22px;height:22px}
+.plc-arw:hover{background:#FFC23C;color:#0B1630;transform:scale(1.06)}
+.plc-arw.prev{left:-24px}.plc-arw.next{right:-24px}
+.plc-arw[disabled]{opacity:0;pointer-events:none}
+.plc-dots{display:flex;justify-content:center;gap:8px;margin-top:18px}
+.plc-dots button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.3);cursor:pointer;transition:width .25s,background .25s}
+.plc-dots button.on{width:26px;background:#FFC23C}
+.plc-hint{margin:10px 0 0;text-align:center;font:600 .82rem Inter,sans-serif;color:rgba(255,255,255,.6)}
+@media (max-width:900px){
+  .plc-stage.sl{padding-top:86px}
+  .sl .plc-card{flex:0 0 66%}
+  .sl .plc-phone{width:min(240px,100%);border-radius:26px}.sl .plc-scr{border-radius:23px}
+  .sl .plc-stamp{margin-left:-39px;top:-80px;width:78px;height:78px}.sl .plc-stamp b{font-size:.9rem}.sl .plc-stamp small{font-size:.5rem}.sl .plc-stamp svg{width:16px;height:16px}
+  .plc-arw{width:40px;height:40px;margin-top:-20px}.plc-arw.prev{left:-6px}.plc-arw.next{right:-6px}
+  .sl .plc-halo{width:340px;height:340px}.sl .plc-ring{width:330px;height:330px}.sl .plc-ring.r2{width:400px;height:400px}
 }`;
 
   const p = PLACED[0];
@@ -137,7 +177,24 @@
       <div class="plc-stats"><div><b>31+</b><span>Years of corporate exposure</span></div><div><b>500+</b><span>Organisations trained</span></div><div><b>1.1K+</b><span>Google reviews</span></div></div>
       <div class="plc-acts"><a class="go" href="courses.html">Start your journey →</a><a class="wa2" href="${WA}" target="_blank" rel="noopener">Talk to a counsellor</a></div>
     </div>
-    ${DUO ? `<div class="plc-stage duo">
+    ${SLIDER ? `<div class="plc-stage sl" id="job-reviews">
+      <span class="plc-halo"></span><span class="plc-ring"></span><span class="plc-ring r2"></span>
+      <div class="plc-sl">
+        <div class="plc-stamp" aria-hidden="true"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>PLACED</b><small>by MARS</small></div></div>
+        <button class="plc-arw prev" type="button" aria-label="Previous job review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="plc-track" tabindex="0" role="region" aria-label="Job reviews: swipe or use the arrows to see more">${SHOW.map((q, i) => `<figure class="plc-card k${i}">
+          <div class="plc-phone"><div class="plc-scr">
+            <img src="${esc(q.poster)}" alt="" loading="${i < 2 ? 'eager' : 'lazy'}">
+            <video src="${esc(q.video)}" poster="${esc(q.poster)}" muted loop playsinline preload="none" aria-label="${esc(q.name)}: job review"></video>
+            <span class="plc-live"><i></i>PLACED</span>
+            <button class="plc-snd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span>Hear his story</span></button>
+          </div></div>
+          <figcaption class="plc-name"><b>${esc(q.name)}</b><span>${esc(q.course)}</span>${q.role ? `<small>${esc(q.role)}</small>` : ''}</figcaption></figure>`).join('')}</div>
+        <button class="plc-arw next" type="button" aria-label="Next job review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="plc-dots" role="group" aria-label="Choose a job review">${SHOW.map((q, i) => `<button type="button" aria-label="${esc(q.name)}"${i ? '' : ' class="on"'}></button>`).join('')}</div>
+      <p class="plc-hint">${SHOW.length} job reviews · swipe or use the arrows</p>
+    </div>` : DUO ? `<div class="plc-stage duo">
       <span class="plc-halo"></span><span class="plc-ring"></span><span class="plc-ring r2"></span>
       <div class="plc-duo">${SHOW.map((q, i) => `<figure class="plc-card k${i}">
         <div class="plc-phone"><div class="plc-scr">
@@ -173,14 +230,35 @@
 
   // videos: play silently when on screen; tap for sound (only one plays with sound at a time)
   const players = [...host.querySelectorAll('.plc-scr')].map(scr => ({ v: scr.querySelector('video'), snd: scr.querySelector('.plc-snd'), img: scr.querySelector('img') }));
-  const idle = DUO ? 'Hear his story' : 'Tap to hear his story', quiet = P => { P.v.muted = true; P.v.loop = true; P.snd.classList.remove('on'); P.snd.querySelector('span').textContent = idle; };
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.play().catch(() => {}); else if (e.target.muted) e.target.pause(); }), { threshold: .35 });
+  const idle = DUO || SLIDER ? 'Hear his story' : 'Tap to hear his story', quiet = P => { P.v.muted = true; P.v.loop = true; P.snd.classList.remove('on'); P.snd.querySelector('span').textContent = idle; };
+  const track = SLIDER && host.querySelector('.plc-track');
+  let io;
+  if (track) {   // slider: a video plays (muted) only while its card is in the slider window and the slider is on screen
+    let secOn = false; const inView = new Set();
+    const sync = () => players.forEach(P => { if (secOn && inView.has(P.v)) { if (P.v.paused) P.v.play().catch(() => {}); } else if (!P.v.paused) { if (!P.v.muted) quiet(P); P.v.pause(); } });
+    io = { observe: v => cardIO.observe(v) };
+    const cardIO = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)); sync(); }, { root: track, threshold: .6 });
+    new IntersectionObserver(es => { secOn = es[es.length - 1].isIntersecting; sync(); }, { threshold: .25 }).observe(track);
+    const cards = [...track.children], dots = [...host.querySelectorAll('.plc-dots button')], prev = host.querySelector('.plc-arw.prev'), next = host.querySelector('.plc-arw.next');
+    const step = () => cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+    const upd = () => {
+      const l = track.scrollLeft, w = track.clientWidth;
+      cards.forEach((c, k) => { const x = c.offsetLeft - cards[0].offsetLeft; dots[k].classList.toggle('on', x + c.offsetWidth * .5 >= l && x + c.offsetWidth * .5 <= l + w); });
+      prev.disabled = l <= 4; next.disabled = l >= track.scrollWidth - w - 4;
+    };
+    let raf = 0; track.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; upd(); }); }, { passive: true });
+    addEventListener('resize', upd);
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    dots.forEach((d, k) => d.addEventListener('click', () => track.scrollTo({ left: cards[k].offsetLeft - cards[0].offsetLeft, behavior: 'smooth' })));
+    upd();
+  } else io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.play().catch(() => {}); else if (e.target.muted) e.target.pause(); }), { threshold: .35 });
   players.forEach(P => {
     P.v.addEventListener('playing', () => { P.img.style.opacity = 0; });
     io.observe(P.v);
     P.snd.addEventListener('click', () => {
       if (P.v.muted) { players.forEach(o => { if (o !== P && !o.v.muted) quiet(o); });
-        P.v.muted = false; P.v.loop = false; P.v.currentTime = 0; P.v.play().catch(() => {}); P.snd.classList.add('on'); P.snd.querySelector('span').textContent = DUO ? 'Tap to mute' : 'Playing with sound · tap to mute'; }
+        P.v.muted = false; P.v.loop = false; P.v.currentTime = 0; P.v.play().catch(() => {}); P.snd.classList.add('on'); P.snd.querySelector('span').textContent = DUO || SLIDER ? 'Tap to mute' : 'Playing with sound · tap to mute'; }
       else quiet(P);
     });
     P.v.addEventListener('ended', () => { quiet(P); P.v.play().catch(() => {}); });
