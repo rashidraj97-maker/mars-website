@@ -13,7 +13,20 @@ const D365HV = (() => { let on = D365HV_LIVE; const q = location.search;
   try { if (/[?&]preview=d365hover\b/.test(q)) sessionStorage.setItem('mars_pv_d365hv', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_d365hv'); if (sessionStorage.getItem('mars_pv_d365hv') === '1') on = true; }
   catch (e) { if (/[?&]preview=d365hover\b/.test(q)) on = true; }
   return on; })();
-const subFor = t => D365HV && /dynamics 365 business central/i.test(String(t || '')) ? 'Finance \u00B7 Sales \u00B7 Purchase \u00B7 Inventory \u00B7 GST' : '';
+/* Office courses with Outlook (Complete MS Office, MS Office Mastery with Gen AI): W·P·X·O tile; modules for MS Office Mastery with Gen AI;
+   hover description for MS Office Mastery with Gen AI and SAP FICO with MM and SD Integration.
+   Preview: ?preview=office4 (kept while browsing, ?preview=off turns it off); OFX_LIVE = true shows it to everyone. */
+const OFX_LIVE = false;
+const OFX = (() => { let on = OFX_LIVE; const q = location.search;
+  try { if (/[?&]preview=office4\b/.test(q)) sessionStorage.setItem('mars_pv_office4', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_office4'); if (sessionStorage.getItem('mars_pv_office4') === '1') on = true; }
+  catch (e) { if (/[?&]preview=office4\b/.test(q)) on = true; }
+  return on; })();
+const OFX_OUTLOOK = t => /complete ms office|ms office mastery/i.test(String(t || ''));   // these two Office courses include Outlook
+const OFX_SUB = { 'ms office mastery with gen ai': 'Excel \u00B7 PowerPoint \u00B7 Word \u00B7 Outlook \u00B7 Gen AI',
+  'sap fico with mm and sd integration': 'GL \u00B7 AP \u00B7 AR \u00B7 Assets \u00B7 Controlling \u00B7 MM & SD', 'sap fico with mm and sd integrartion': 'GL \u00B7 AP \u00B7 AR \u00B7 Assets \u00B7 Controlling \u00B7 MM & SD' };
+const subFor = t => D365HV && /dynamics 365 business central/i.test(String(t || '')) ? 'Finance \u00B7 Sales \u00B7 Purchase \u00B7 Inventory \u00B7 GST'
+  : OFX ? (OFX_SUB[String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()] || '') : '';
+if (OFX) document.head.insertAdjacentHTML('beforeend', '<style>.ctile.xw{width:auto;min-width:52px;padding:0 10px;font-size:.78rem;letter-spacing:-.01em}</style>');
 if (D365HV) document.head.insertAdjacentHTML('beforeend', '<style>.cc4 .hovmsg .hm-sub{font-size:.8rem;font-weight:700;line-height:1.35;letter-spacing:.01em;color:var(--gold);white-space:nowrap;max-width:none}@media (hover:none){.cc4 .hovmsg .hm-sub{display:none}}</style>');
 /* MARS Training & Solution – website script */
 
@@ -156,6 +169,7 @@ const MODULES = {
   'advanced mis specialist': ['Advanced Excel', 'Power BI', 'Excel VBA', 'SQL'], 'advanced mis specialist with gen ai': ['Advanced Excel', 'Power BI', 'Excel VBA', 'SQL', 'Generative AI'], 'mis reporting dashboards': ['Advanced Excel', 'Power BI'],
   'advanced excel gen ai': ['Advanced Excel', 'Generative AI']
 };
+if (OFX) MODULES['ms office mastery with gen ai'] = ['MS Excel', 'MS PowerPoint', 'MS Word', 'MS Outlook', 'Generative AI'];
 const modulesFor = title => MODULES[normT(title)] || null;
 const modChips = l => `<div class="mods">${l.map(m => { const i = MOD_INFO[m] || ['', '#334155']; return `<span style="--mc:${i[1]}">${esc(m)}</span>`; }).join('<i>+</i>')}</div>`;
 function showModules(c) {
@@ -525,7 +539,7 @@ function coverOf(title) {
   const t = title.toLowerCase(), has = (...w) => w.some(x => t.includes(x));
   const grid = (bg, ic, fx) => ({ bg, kind: 'grid', ic, fx });
   if (has('advanced mis specialist with gen ai')) return { bg: '#071A3D', kind: 'misai' };
-  if (has('ms office')) return { bg: '#1E3A8A', kind: 'trio', l: [['W', '#2B579A'], ['P', '#C43E1C'], ['X', '#107C41']] };
+  if (has('ms office')) return { bg: '#1E3A8A', kind: 'trio', l: [['W', '#2B579A'], ['P', '#C43E1C'], ['X', '#107C41']].concat(OFX && OFX_OUTLOOK(t) ? [['O', '#0F6CBD']] : []) };
   if (has('libre office', 'open office')) { const k = has('calc') ? grid('#1F7A4D', 'C', '=SUMIFS(…)') : has('writer') ? { bg: '#1E4E9A', kind: 'doc', ic: 'W' } : { bg: '#B4471F', kind: 'slide', ic: 'P' }; return k; }
   if (has('vba', 'macro')) return { bg: '#0F5132', kind: 'code', ic: 'VBA', code: ['Sub MonthlyReport()', '  For Each ws In Sheets', '    ws.Calculate', 'End Sub'] };
   if (has('power query')) return grid('#0E6B3A', 'PQ', 'Merge · Append');
@@ -582,7 +596,7 @@ const PHOTOS = [
 if (D365) PHOTOS.unshift([['dynamics'], '1460925895917-afdab827c52f']);   // laptop with a business dashboard (Unsplash)
 const photoOf = title => { const t = String(title || '').toLowerCase(), p = PHOTOS.find(([w]) => w.some(x => t.includes(x))); return p ? { src: `https://images.unsplash.com/photo-${p[1]}?fm=jpg&q=70&w=900&auto=format&fit=crop`, pos: p[2] || 'center' } : null; };
 const photoTile = (title, k) => { const t = title.toLowerCase(), h = (...w) => w.some(x => t.includes(x));
-  return h('ms office') ? 'W·P·X' : h('machine learning') ? 'ML' : h('power apps', 'powerautomate', 'power automate') ? 'PA' : h('career', 'interview') ? 'CI' : k.ic || title.slice(0, 2).toUpperCase(); };
+  return h('ms office') ? (OFX && OFX_OUTLOOK(t) ? 'W·P·X·O' : 'W·P·X') : h('machine learning') ? 'ML' : h('power apps', 'powerautomate', 'power automate') ? 'PA' : h('career', 'interview') ? 'CI' : k.ic || title.slice(0, 2).toUpperCase(); };
 /* Original "AI head" artwork: glowing profile with a circuit brain and data lines (inline SVG, no image files) */
 const AIHEAD = (cls = '') => {
   const lines = [[18, 'M0 18 H70 L88 36 H170'], [40, 'M0 40 H110 L124 54 H196'], [62, 'M0 62 H60 L78 80 H150 L160 70 H214'], [84, 'M0 84 H130 L146 100 H222'], [106, 'M0 106 H80 L96 122 H170 L182 110 H226'], [128, 'M0 128 H120 L136 144 H210'], [150, 'M0 150 H70 L86 136 H190']];
@@ -641,7 +655,7 @@ function coverHtml(c) {
   else if (k.kind === 'misai') art = MISAIART();
   else if (k.kind === 'talk') art = `<span class="talk">Tell me about yourself…</span><span class="talk r">I am a…</span>`;
   const ph = k.kind !== 'photo' && k.kind !== 'ai' && k.kind !== 'misai' ? photoOf(c.title) : null;
-  if (ph) { const lab = photoTile(c.title, k); art += `<img class="cimg" src="${ph.src}" alt="" loading="lazy" style="object-position:${ph.pos}" onerror="this.parentNode.classList.remove('hasimg')"><span class="cshade"></span>${tile(lab, 'ctile' + (lab.length > 3 ? ' xs' : lab.length > 2 ? ' sm' : ''))}`; }
+  if (ph) { const lab = photoTile(c.title, k); art += `<img class="cimg" src="${ph.src}" alt="" loading="lazy" style="object-position:${ph.pos}" onerror="this.parentNode.classList.remove('hasimg')"><span class="cshade"></span>${tile(lab, 'ctile' + (lab.length > 5 ? ' xs xw' : lab.length > 3 ? ' xs' : lab.length > 2 ? ' sm' : ''))}`; }
   return `<div class="cv${ph ? ' hasimg' : ''}" style="--cv:${k.bg}" aria-hidden="true">${art}${withAi ? AIBADGE() : ''}</div>`;
 }
 /* Advanced Excel: Basic Excel included free (shown on the card and in the course details) */
@@ -716,6 +730,8 @@ const LINES_LIST = [   // [course title, marketing line shown on mouse-over]
   ['Career Communication & Interview Skills Program', 'Speak with confidence. Crack your next interview'],
 ];
 if (D365) LINES_LIST.push(['Microsoft Dynamics 365 Business Central', 'Run the whole business on Microsoft\u2019s own ERP']);
+if (OFX) LINES_LIST.push(['MS Office Mastery with Gen AI', 'All of MS Office, basic to advanced, plus Gen AI'],
+  ['SAP FICO with MM and SD Integration', 'SAP finance and controlling, linked to purchasing and sales'], ['SAP FICO with MM and SD Integrartion', 'SAP finance and controlling, linked to purchasing and sales']);
 let LINES_MAP = null;
 const lineFor = t => { if (hasFreeBasic(t)) return HOVER_PREVIEW ? 'Your professional life is not complete without this' : ''; if (!LINES_PREVIEW) return ''; if (!LINES_MAP) LINES_MAP = Object.fromEntries(LINES_LIST.map(([k, v]) => [normT(k), v])); return (!HOME_PREVIEW && /homemaker/i.test(t)) ? '' : (LINES_MAP[normT(t)] || ''); };
 const JOBS_SRC = 'Source: Indeed India · Nov 2026';
