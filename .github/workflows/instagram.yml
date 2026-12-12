@@ -1,0 +1,44 @@
+# Posts every new MARS blog article to Instagram (@marstrainingandsolution) with the official Instagram API.
+# Runs when a new article is pushed, plus once a day as a catch-up (which also renews the Instagram key).
+# Does nothing until the IG_TOKEN secret is added. Setup: tools/ig/SETUP.md
+name: Instagram blog posts
+on:
+  push:
+    branches: [main]
+    paths: ['mars website/assets/blog-posts.js']
+  schedule:
+    - cron: '20 5 * * *'          # 10:50 IST
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 'Post one article now (its slug, e.g. power-bi-for-beginners). Leave empty to post any new articles.'
+        required: false
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the card renderer
+        run: npm install --no-save --no-package-lock --no-audit --no-fund playwright-core@1
+      - name: Post new blog articles to Instagram
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          SLUG: ${{ inputs.slug }}
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node tools/ig-post.js post "$SLUG"
+      - name: Renew the Instagram key
+        if: ${{ !cancelled() && github.event_name == 'schedule' }}
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_SECRETS_PAT: ${{ secrets.GH_SECRETS_PAT }}
+        run: node tools/ig-post.js refresh
