@@ -10,7 +10,7 @@ window.MARS_DOWNLOADS = {
   "items": [
     {
       "id": "55f1ec18c8b94f78",
-      "title": "Advanced Excel training assignments (15 exercises + data file)",
+      "title": "Advanced Excel training assignments",
       "desc": "Word assignments on simple, nested and multiple IF, IF with AND, OR and NOT, dates and DATEDIF, conditional formatting, cell references and wildcards, with the Excel Training Data workbook to practise on.",
       "cat": "Assignments",
       "sub": "Advanced Excel",
