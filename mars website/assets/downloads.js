@@ -20,8 +20,7 @@ window.MARS_DOWNLOADS = {
       "file": "assets/dl/55f1ec18c8b94f78.bin",
       "salt": "C+NDIRDomridi79N/JNE8w==",
       "iv": "Dxp9RPRGZkRREGo7",
-      "added": "2026-12-12",
-      "pv": true
+      "added": "2026-12-12"
     },
     {
       "id": "1f13c38d5aa6465c",
@@ -35,8 +34,7 @@ window.MARS_DOWNLOADS = {
       "file": "assets/dl/1f13c38d5aa6465c.bin",
       "salt": "JFzOtUGlzuqfFoC/rt4O6A==",
       "iv": "UaOgouDmfToLm9Hw",
-      "added": "2026-12-12",
-      "pv": true
+      "added": "2026-12-12"
     },
     {
       "id": "e622c5f592b24c90",
