@@ -243,7 +243,7 @@
     const step = () => cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
     const upd = () => {
       const l = track.scrollLeft, w = track.clientWidth;
-      cards.forEach((c, k) => { const x = c.offsetLeft - cards[0].offsetLeft; dots[k].classList.toggle('on', x + c.offsetWidth * .5 >= l && x + c.offsetWidth * .5 <= l + w); });
+      cards.forEach((c, k) => { const x = c.offsetLeft - cards[0].offsetLeft, seen = Math.min(x + c.offsetWidth, l + w) - Math.max(x, l); dots[k].classList.toggle('on', seen >= c.offsetWidth * .6); });
       prev.disabled = l <= 4; next.disabled = l >= track.scrollWidth - w - 4;
     };
     let raf = 0; track.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; upd(); }); }, { passive: true });
