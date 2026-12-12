@@ -130,7 +130,7 @@
   .duo .plc-halo{width:340px;height:340px}.duo .plc-ring{width:330px;height:330px}.duo .plc-ring.r2{width:400px;height:400px}
 }
 /* horizontal slider of all job reviews */
-.plc-stage.sl{min-height:0;padding:104px 0 0;display:block}
+.plc-stage.sl{min-height:0;padding:104px 0 0;display:block;min-width:0}.plc-sl{min-width:0}
 .plc-stage.sl .plc-halo,.plc-stage.sl .plc-ring{left:50%;top:52%;transform:translate(-50%,-50%)}
 .plc-stage.sl .plc-halo{animation:none}
 .plc-sl{position:relative;z-index:3}
