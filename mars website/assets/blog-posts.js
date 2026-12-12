@@ -6,6 +6,97 @@
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
   {
+    slug: 'mis-course-skills-tools-careers',
+    title: 'MIS course in Kolkata: skills, tools and careers explained',
+    cat: 'Data & Analytics',
+    course: 'MIS Specialist',
+    date: '2026-12-12',
+    read: 6,
+    excerpt: 'What MIS is, the skills companies expect, the tools to learn (Advanced Excel, Power Query, Power BI, AI) and the career paths an MIS course opens up.',
+    body: `
+<p>Every company runs on reports. Sales wants yesterday's numbers by 10 am, finance needs the month-end summary, and management wants one dashboard that shows where the business stands. The people who build these reports work in MIS, and good MIS professionals are needed in almost every industry.</p>
+<p>If you are a fresher deciding what to learn, or a working professional who spends hours on Excel reports, this guide explains what MIS is, the skills an <b>MIS course</b> should teach, the tools involved, a real reporting task step by step, and the career paths that MIS training can open up.</p>
+
+<h2>What is MIS (Management Information Systems)?</h2>
+<p>MIS stands for Management Information Systems: the systems and routines that collect data from across a business and turn it into information that managers can act on. In everyday office language, "MIS" usually means the reports themselves (daily sales MIS, stock MIS, collection MIS, attendance MIS) and the team that prepares them.</p>
+<p>An MIS executive typically pulls data from billing or ERP software such as Tally or SAP, cleans and checks it, builds reports on a fixed schedule, and explains what the numbers show. The job sits between the raw data and the people who make decisions.</p>
+
+<h2>Why MIS training matters for career growth</h2>
+<ul>
+<li><b>Every department needs reports.</b> Sales, finance, HR, operations and supply chain all depend on MIS, so the skill moves easily between roles and industries.</li>
+<li><b>Visibility to management.</b> The person who can answer "what happened and why" quickly, with numbers that add up, is noticed.</li>
+<li><b>A step up from routine work.</b> Many people move from data entry, accounts or admin roles into reporting and analyst roles by adding MIS skills.</li>
+<li><b>Time saved every week.</b> A report that is built once and refreshed in a click frees hours that would otherwise go into copying and pasting.</li>
+<li><b>A base for data analytics.</b> MIS skills lead naturally into Power BI, SQL and analytics if you want to grow further.</li>
+</ul>
+
+<h2>Essential MIS skills and tools in today's corporate environment</h2>
+<p>Good <b>MIS training</b> should cover both tools and working habits. Companies look for people who can:</p>
+<ul>
+<li>Work confidently with formulas, lookups and pivot tables.</li>
+<li>Clean and combine data from different files and systems without manual retyping.</li>
+<li>Design clear reports and dashboards that answer a specific business question.</li>
+<li>Reconcile totals with the source system before a report goes out.</li>
+<li>Automate repetitive reports so they refresh with minimal effort.</li>
+<li>Meet fixed deadlines (daily, weekly, monthly) and keep data confidential.</li>
+<li>Explain the numbers in plain language to managers.</li>
+</ul>
+<p>These are the tools that turn those skills into finished reports.</p>
+<h3>Advanced Excel for MIS</h3>
+<p>Excel is still the backbone of MIS work. The functions you will use every day include SUMIFS and COUNTIFS for conditional totals, XLOOKUP or INDEX-MATCH to bring data together (see our <a href="/blog/xlookup-vs-vlookup">XLOOKUP vs VLOOKUP</a> guide), pivot tables with slicers, data validation and conditional formatting to highlight exceptions.</p>
+<h3>Power Query</h3>
+<p>Power Query, built into Excel and Power BI, cleans and combines data with recorded steps: remove blank rows, fix data types, split columns, merge two tables or combine every file in a folder. Next time you only press Refresh and the same steps run again.</p>
+<h3>MIS with Power BI</h3>
+<p>When reports need to be interactive or shared with many people, Power BI takes over: a data model with relationships, DAX measures such as month-to-date sales, and dashboards that managers can filter themselves on the web or on their phone.</p>
+<h3>Google Sheets</h3>
+<p>Many teams track work in shared Google Sheets. Functions such as QUERY, FILTER and IMPORTRANGE, plus Looker Studio for dashboards and Apps Script for automation, are useful additions for MIS roles in companies that use Google Workspace.</p>
+<h3>AI in MIS reporting</h3>
+<p>AI assistants such as Copilot in Excel, ChatGPT, Gemini and Claude can suggest formulas from a plain-English description, explain an unfamiliar formula, draft VBA code or summarise a report. They speed up the work, but an MIS professional still has to check every result against the data before it reaches management.</p>
+
+<h2>A real MIS task, step by step: the daily sales report</h2>
+<p>Here is how a typical <b>MIS reporting</b> task is built so that it takes minutes, not hours, every morning.</p>
+<ol>
+<li>Export yesterday's sales register from the billing software as an Excel or CSV file into a fixed folder.</li>
+<li>In Excel, use <i>Data &gt; Get Data &gt; From File</i> to load it into Power Query. Remove blank rows, set the date and amount columns to the right data types and merge in the product master for categories.</li>
+<li>Load the result as an Excel table named Sales.</li>
+<li>Build the summary with SUMIFS (below) and a pivot table by region and product category.</li>
+<li>Add conditional formatting to highlight regions below 90% of target.</li>
+<li>Tomorrow, replace the file in the folder and click <i>Data &gt; Refresh All</i>. Everything updates.</li>
+</ol>
+<pre><code>Actual sales for the region in A2:
+=SUMIFS(Sales[Amount], Sales[Region], A2)
+
+Achievement % against the target in B2:
+=IFERROR(SUMIFS(Sales[Amount], Sales[Region], A2) / B2, 0)
+
+Month-to-date sales (from the 1st of this month to today):
+=SUMIFS(Sales[Amount], Sales[Date], "&gt;="&amp;EOMONTH(TODAY(),-1)+1, Sales[Date], "&lt;="&amp;TODAY())</code></pre>
+<p>Before sending the report, check it the way experienced MIS teams do:</p>
+<ul>
+<li>Totals match the source system for the same date range.</li>
+<li>Headings, units and the report date are clearly shown.</li>
+<li>Exceptions (low achievement, missing data) are highlighted, not hidden.</li>
+<li>The file refreshes without manual edits.</li>
+</ul>
+
+<h2>Career opportunities after an MIS course</h2>
+<p>An <b>MIS executive course</b> prepares you for reporting roles such as MIS Executive, MIS Analyst, Reporting Analyst, Sales or Operations Analyst, HR MIS Executive and Finance MIS roles. These roles exist in manufacturing, banking and financial services, retail, logistics, healthcare, export houses and BPO or KPO companies.</p>
+<p>Employers usually judge MIS candidates by what they can show. Build a small portfolio of three or four reports (a sales dashboard, a stock report, an attendance tracker) using sample data. Many MIS professionals later move into data analytics; our <a href="/blog/data-analytics-for-beginners-roadmap">data analytics roadmap</a> shows the next steps.</p>
+
+<h2>Learn MIS with MARS Training &amp; Solution</h2>
+<p>MARS Training &amp; Solution brings 31+ years of corporate training experience to its MIS programs, with a practical, project-based approach built around the reports companies actually use. The <a href="/course/mis-specialist">MIS Specialist</a> program (6 months, 60 to 70 hours) covers Advanced Excel formulas, lookups and pivot tables, professional MIS report and dashboard design, Excel VBA for automating repetitive reports, and Power BI data modelling and interactive reports, with real business MIS projects.</p>
+<p>If you want a shorter <b>MIS reporting course</b>, <a href="/course/mis-reporting-dashboards">MIS Reporting &amp; Dashboards</a> (4.5 months, 52 hours) focuses on Advanced Excel, Power Query and Power BI. For a broader path, <a href="/course/advanced-mis-specialist">Advanced MIS Specialist</a> adds SQL, and the Gen AI versions add AI tools for formulas, code and summaries. Classes run live online or in our classroom in Kolkata. Explore the programs on our <a href="/courses">courses page</a> and use the Enquire button to ask about the next batch and enrolment.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the difference between an MIS course and an Advanced Excel course?</h3>
+<p>An Advanced Excel course teaches the tool. An MIS course uses Excel alongside Power Query, Power BI and automation to build complete, refreshable business reports and dashboards, and teaches how reports are checked and delivered in a company.</p>
+<h3>Do I need a commerce or IT background to learn MIS?</h3>
+<p>No. You need to be comfortable with a computer and basic Excel. Freshers from any stream and working professionals from accounts, sales, HR or operations can learn MIS step by step.</p>
+<h3>Should I learn Excel or Power BI first for MIS?</h3>
+<p>Start with Advanced Excel and Power Query, because most MIS data passes through Excel. Power BI is easier to learn once you are comfortable with tables, lookups and pivot tables.</p>
+`,
+  },
+  {
     slug: 'tell-me-about-yourself-interview-answer',
     title: 'Tell me about yourself: how to answer it in a job interview',
     cat: 'Career Skills',
