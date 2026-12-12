@@ -134,11 +134,11 @@
 .plc-stage.sl .plc-halo,.plc-stage.sl .plc-ring{left:50%;top:52%;transform:translate(-50%,-50%)}
 .plc-stage.sl .plc-halo{animation:none}
 .plc-sl{position:relative;z-index:3}
-.plc-track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:4px 2px 8px;outline:none}
+.plc-track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:26px 28px 46px;margin:-26px -28px -38px;scroll-padding-inline:28px;outline:none}
 .plc-track::-webkit-scrollbar{display:none}
 .plc-track:focus-visible{box-shadow:0 0 0 2px #FFC23C;border-radius:18px}
 .sl .plc-card{flex:0 0 calc((100% - 22px)/2);scroll-snap-align:start}
-.sl .plc-phone{width:min(236px,100%);border-radius:30px}.sl .plc-scr{border-radius:27px}
+.sl .plc-phone{width:min(236px,100%);border-radius:30px;box-shadow:0 22px 38px -18px rgba(0,0,0,.7),0 0 24px -6px rgba(255,194,60,.45)}.sl .plc-scr{border-radius:27px}
 .sl .plc-live{left:10px;top:10px;font-size:.6rem;padding:4px 8px}
 .sl .plc-snd{font-size:.7rem;padding:7px 11px;gap:6px}.sl .plc-snd svg{width:15px;height:15px}
 .plc-name small{display:block;margin-top:6px;font:600 .78rem/1.3 Inter,sans-serif;color:rgba(255,255,255,.72)}
