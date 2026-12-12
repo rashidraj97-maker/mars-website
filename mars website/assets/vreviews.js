@@ -9,7 +9,7 @@
   const host = document.getElementById('vrev'); if (!host) return;
   const pvOn = k => new RegExp('[?&]preview=' + k + '\\b').test(location.search);
   /* Horizontal slider of review cards (preview: ?preview=revslider, kept while browsing; ?preview=off turns it off). */
-  const SLIDER_LIVE = false, SLIDER = SLIDER_LIVE || (() => { const q = location.search;
+  const SLIDER_LIVE = true, SLIDER = SLIDER_LIVE || (() => { const q = location.search;
     try { if (/[?&]preview=revslider\b/.test(q)) sessionStorage.setItem('mars_pv_revslider', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_revslider'); return sessionStorage.getItem('mars_pv_revslider') === '1'; }
     catch (e) { return /[?&]preview=revslider\b/.test(q); } })();
 

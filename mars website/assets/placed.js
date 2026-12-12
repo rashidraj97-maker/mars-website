@@ -7,7 +7,7 @@
   if (!LIVE && !PREVIEW) return;
   const host = document.getElementById('placed'); if (!host) return;
   /* Horizontal slider of all job reviews (preview: ?preview=revslider, kept while browsing; ?preview=off turns it off). */
-  const SLIDER_LIVE = false, SLIDER = SLIDER_LIVE || (() => { const q = location.search;
+  const SLIDER_LIVE = true, SLIDER = SLIDER_LIVE || (() => { const q = location.search;
     try { if (/[?&]preview=revslider\b/.test(q)) sessionStorage.setItem('mars_pv_revslider', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_revslider'); return sessionStorage.getItem('mars_pv_revslider') === '1'; }
     catch (e) { return /[?&]preview=revslider\b/.test(q); } })();
   if (host.dataset.pv && !SLIDER) return;               // e.g. the Reviews page shows job reviews only with the slider
