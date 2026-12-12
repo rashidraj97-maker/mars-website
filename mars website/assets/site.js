@@ -16,7 +16,7 @@ const D365HV = (() => { let on = D365HV_LIVE; const q = location.search;
 /* Office courses with Outlook (Complete MS Office, MS Office Mastery with Gen AI): W·P·X·O tile; modules for MS Office Mastery with Gen AI;
    hover description for MS Office Mastery with Gen AI and SAP FICO with MM and SD Integration.
    Preview: ?preview=office4 (kept while browsing, ?preview=off turns it off); OFX_LIVE = true shows it to everyone. */
-const OFX_LIVE = false;
+const OFX_LIVE = true;
 const OFX = (() => { let on = OFX_LIVE; const q = location.search;
   try { if (/[?&]preview=office4\b/.test(q)) sessionStorage.setItem('mars_pv_office4', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_office4'); if (sessionStorage.getItem('mars_pv_office4') === '1') on = true; }
   catch (e) { if (/[?&]preview=office4\b/.test(q)) on = true; }
