@@ -6,6 +6,103 @@
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
   {
+    slug: 'tell-me-about-yourself-interview-answer',
+    title: 'Tell me about yourself: how to answer it in a job interview',
+    cat: 'Career Skills',
+    course: 'Career Communication & Interview Skills Program',
+    date: '2026-12-12',
+    read: 6,
+    excerpt: 'How to answer "Tell me about yourself" in a job interview: a simple 3-part structure, sample answers for freshers and professionals, and mistakes to avoid.',
+    body: `
+<p>Almost every job interview starts the same way: "So, tell me about yourself." It sounds like the easiest question in the room, yet many candidates either freeze or talk for five minutes about their school, their hobbies and their family. Because it comes first, your answer sets the tone for everything that follows.</p>
+<p>This guide explains what the interviewer really wants to hear, gives you a simple three-part structure, shows two sample answers (one for a fresher and one for an experienced professional), and lists the common mistakes to avoid. By the end you will be able to prepare your own answer in about half an hour.</p>
+
+<h2>What the interviewer is really asking</h2>
+<p>"Tell me about yourself" is not a request for your life story. The interviewer wants a short, clear summary of who you are professionally and why you fit this role. At the same time, they are quietly checking a few other things.</p>
+<ul>
+<li><b>Communication:</b> can you organise your thoughts and speak clearly in English (or the language of the interview)?</li>
+<li><b>Confidence:</b> do you sound calm and sure of yourself, without sounding arrogant?</li>
+<li><b>Relevance:</b> do you know what the job needs, and can you connect your experience to it?</li>
+<li><b>Preparation:</b> have you thought about this interview, or are you making it up on the spot?</li>
+</ul>
+<p>Your answer also gives the interviewer their next questions. Whatever you mention, they may ask about, so only include things you are happy to discuss in detail.</p>
+
+<h2>A simple structure: present, past, future</h2>
+<p>The easiest way to build a strong answer is to tell it in three short parts. Aim for 60 to 90 seconds in total, which is usually around 150 to 220 words when spoken at a comfortable pace.</p>
+<h3>1. Present: who you are today</h3>
+<p>Start with your current role or situation in one or two sentences. For a fresher, this is your degree and what you are focusing on. For an experienced candidate, it is your current job title, the kind of work you do and the main tools or skills you use.</p>
+<h3>2. Past: how you got here</h3>
+<p>Pick one or two experiences that support the job you are applying for: a project, an internship, a responsibility you took on, or a problem you solved. Mention a specific result where you honestly can, such as a report you automated or a process you made faster. Leave out anything that does not help your case.</p>
+<h3>3. Future: why this role</h3>
+<p>Finish by linking your story to this job. Say what you want to do next and why this company or role is a good next step. This turns your answer from a summary into a reason to hire you, and it hands the conversation back to the interviewer neatly.</p>
+
+<h2>Sample answers you can adapt</h2>
+<p>Read these for the shape, not to memorise word for word. An answer that sounds recited is easy to spot, so always rewrite it in your own words.</p>
+<h3>Fresher applying for an MIS or data role</h3>
+<pre><code>"I recently completed my B.Com, and over the last year I have
+focused on building practical data skills, especially Excel
+and reporting.
+
+During my final year, I helped the college office track
+admission enquiries in Excel. I built a sheet with lookups and
+a pivot table so the staff could see the number of enquiries
+by course each week, instead of counting them by hand.
+
+That work made me realise I enjoy turning raw data into clear
+reports, which is why I applied for this MIS Executive role.
+I would like to start my career in a team where I can learn
+from experienced analysts and keep growing my reporting skills."</code></pre>
+<p>If you are aiming for a role like this, it also helps to show you know the everyday tools. Our article on <a href="/blog/excel-shortcuts-for-mis">Excel shortcuts every MIS professional should know</a> is a good place to start.</p>
+<h3>Experienced professional changing jobs</h3>
+<pre><code>"I am an accounts executive with about four years of experience
+in a trading company, where I handle vendor payments, bank
+reconciliation and GST working.
+
+Over the last year I took on the monthly MIS for our finance
+head. I reorganised the reports so they came from one data
+sheet, which cut down repeated manual work and reduced errors.
+
+I am now looking for a role where reporting and analysis are a
+bigger part of the job, and this position combines my
+accounting background with exactly that kind of work."</code></pre>
+<p>Notice what both answers leave out: date of birth, family details, a list of every subject studied, and hobbies that have nothing to do with the job. Notice also that both end by pointing at the role.</p>
+
+<h2>Common mistakes to avoid</h2>
+<ol>
+<li><b>Repeating your resume line by line.</b> The interviewer already has it. Pick the highlights and explain why they matter.</li>
+<li><b>Starting from childhood.</b> "I was born in…" and "I completed my schooling from…" waste your best minute. Start with the present.</li>
+<li><b>Talking for too long.</b> Beyond about two minutes, attention drops. If they want more, they will ask.</li>
+<li><b>Being too vague.</b> "I am hard-working and a team player" means little without an example. Show one instead.</li>
+<li><b>Using the same answer for every job.</b> Change the "past" and "future" parts for each role so they match the job description.</li>
+<li><b>Speaking negatively about a past employer.</b> If you are leaving a job, focus on what you are moving towards, not what you are running from.</li>
+<li><b>Memorising a script.</b> Learn the three points, not the exact sentences, so you sound natural even if you are nervous.</li>
+</ol>
+
+<h2>How to practise your answer</h2>
+<p>A good answer on paper is only half the job. Delivery, meaning your pace, eye contact and body language, matters just as much. Use this short checklist before your interview.</p>
+<ul>
+<li>Write your answer in three short paragraphs: present, past, future.</li>
+<li>Underline the three key points and practise speaking from those alone.</li>
+<li>Record yourself on your phone and time it. Cut anything that pushes you past 90 seconds.</li>
+<li>Listen for filler words such as "basically", "actually" and "like", and reduce them.</li>
+<li>Practise once in front of a friend or family member and ask them what they remember. That is what the interviewer will remember too.</li>
+<li>For video interviews, check your camera angle and lighting, and look at the camera, not the screen, while you speak.</li>
+</ul>
+
+<h2>Build interview confidence with MARS</h2>
+<p>If speaking confidently in English or handling interviews is what holds you back, structured practice makes a real difference. The MARS <a href="/course/career-communication-interview-skills-program">Career Communication &amp; Interview Skills Program</a> is built for exactly this. It covers spoken English (grammar, vocabulary and fluency), pronunciation and listening skills, self-introduction and personal branding, common interview questions with mock interviews, group discussions and presentations, and body language, grooming and etiquette.</p>
+<p>The program runs for 3 months (36 to 40 hours) and you can join online or in the classroom in Kolkata. You can also browse all our <a href="/courses">courses</a> if you want to pair it with a technical skill.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How long should my answer to "Tell me about yourself" be?</h3>
+<p>Aim for 60 to 90 seconds. That is long enough to cover your present role, one or two relevant experiences and why you want the job, and short enough to keep the interviewer's attention.</p>
+<h3>Should I mention my hobbies or family background?</h3>
+<p>Usually not. Mention a hobby only if it clearly supports the role, for example a coding side project for a developer job. Personal and family details are not needed and take time away from what matters.</p>
+<h3>What if I am a fresher with no work experience?</h3>
+<p>Use your education, projects, internships, college responsibilities or courses you have completed. The structure stays the same: what you are doing now, what you have done that is relevant, and why this role is the right next step.</p>
+`
+},
+  {
     slug: 'sap-fico-s4hana-changes-from-ecc',
     title: 'SAP FICO in S/4HANA: 7 key changes from ECC you should know',
     cat: 'ERP & Accounting',
