@@ -26,7 +26,7 @@ const OFX_SUB = { 'ms office mastery with gen ai': 'Excel \u00B7 PowerPoint \u00
   'sap fico with mm and sd integration': 'GL \u00B7 AP \u00B7 AR \u00B7 Assets \u00B7 Controlling \u00B7 MM & SD', 'sap fico with mm and sd integrartion': 'GL \u00B7 AP \u00B7 AR \u00B7 Assets \u00B7 Controlling \u00B7 MM & SD' };
 const subFor = t => D365HV && /dynamics 365 business central/i.test(String(t || '')) ? 'Finance \u00B7 Sales \u00B7 Purchase \u00B7 Inventory \u00B7 GST'
   : OFX ? (OFX_SUB[String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()] || '') : '';
-if (OFX) document.head.insertAdjacentHTML('beforeend', '<style>.ctile.xw{width:auto;min-width:52px;padding:0 10px;font-size:.78rem;letter-spacing:-.01em}</style>');
+if (OFX) document.head.insertAdjacentHTML('beforeend', '<style>.cv .tile.ctile.xw{width:auto;min-width:52px;padding:0 10px;font-size:.78rem;letter-spacing:-.01em}</style>');
 if (D365HV) document.head.insertAdjacentHTML('beforeend', '<style>.cc4 .hovmsg .hm-sub{font-size:.8rem;font-weight:700;line-height:1.35;letter-spacing:.01em;color:var(--gold);white-space:nowrap;max-width:none}@media (hover:none){.cc4 .hovmsg .hm-sub{display:none}}</style>');
 /* MARS Training & Solution – website script */
 
