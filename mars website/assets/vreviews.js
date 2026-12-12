@@ -14,13 +14,15 @@
     catch (e) { return /[?&]preview=revslider\b/.test(q); } })();
 
   const VREV = [
+    { name: 'Sourav Jalan', course: 'Advanced Excel & PowerPoint', mode: 'MARS Learner', video: 'assets/reviews/sourav-jalan.mp4', poster: 'assets/reviews/sourav-jalan.jpg', len: '0:55', tall: 1, sl: 1,
+      text: 'Sourav shares his experience of learning Advanced Excel & PowerPoint at MARS, in his own words.' },
     { name: 'Suman Hait', course: 'SAP MM', mode: 'MARS Learner', yt: 'NmAcYBlQ4J8', poster: 'https://i.ytimg.com/vi/NmAcYBlQ4J8/maxresdefault.jpg', len: '2:31',
       text: 'Suman talks about his SAP MM course at MARS: why he chose it, how the trainers and classes were, what he learned and whether he would recommend MARS.' },
     { name: 'Debjit Paul', course: 'Data Analytics Course', mode: 'Classroom · Kolkata', video: 'assets/reviews/debjit-paul-clean.mp4', poster: 'assets/reviews/debjit-paul-clean.jpg', len: '0:18',
       text: 'Debjit shares his experience of learning Data Analytics at MARS: the training, the trainers and the hands-on practice.' },
     { name: 'Prasenjit Sengupta', course: 'MIS', mode: 'MARS Learner', video: 'assets/reviews/prasenjit-sengupta.mp4', poster: 'assets/reviews/prasenjit-sengupta.jpg', len: '1:20',
       text: 'Prasenjit talks about his MIS training at MARS: what he learned, how the trainers taught and how it helps him at work.' },
-  ].filter(r => !r.pv || pvOn(r.pv));
+  ].filter(r => (!r.pv || pvOn(r.pv)) && (!r.sl || SLIDER));   // sl: only in the slider (preview until it goes live)
 
   const css = `
 .vr{position:relative;padding:96px 0;background:linear-gradient(180deg,#FFFFFF 0%,#F4F7FC 100%);overflow:hidden}
@@ -96,6 +98,8 @@ body[data-page=reviews] #vrev+section{padding-top:56px}
 .vrs-m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .vrs-c:hover .vrs-m img{transform:scale(1.04)}
 .vrs-m video,.vrs-m iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;object-fit:contain;z-index:2}
+.vrs-m .vrs-bg{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(18px) brightness(.75);transform:none!important}
+.vrs-m.tall img.vrs-fg{object-fit:contain}
 .vrs-m .vr-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,42,0) 40%,rgba(6,18,42,.7) 100%)}
 .vrs-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--ink);cursor:pointer;box-shadow:0 14px 30px -8px rgba(255,178,36,.65);transition:transform .2s}
 .vrs-play svg{width:26px;height:26px;margin-left:4px}
@@ -135,7 +139,7 @@ body[data-page=reviews] #vrev+section{padding-top:56px}
     <div class="vrs">
       <button class="vrs-arw prev" type="button" aria-label="Previous video review">${ARW('M15 5l-7 7 7 7')}</button>
       <div class="vrs-track" tabindex="0" role="region" aria-label="Video reviews: swipe or use the arrows to see more">${VREV.map((r, i) => `<article class="vrs-c">
-        <div class="vrs-m" data-i="${i}"><img src="${esc(r.poster)}" alt="" loading="${i < 3 ? 'eager' : 'lazy'}"><span class="vr-shade"></span>
+        <div class="vrs-m${r.tall ? ' tall' : ''}" data-i="${i}">${r.tall ? `<img class="vrs-bg" src="${esc(r.poster)}" alt="" aria-hidden="true">` : ''}<img class="vrs-fg" src="${esc(r.poster)}" alt="" loading="${i < 3 ? 'eager' : 'lazy'}"><span class="vr-shade"></span>
           <button class="vrs-play" type="button" aria-label="Play ${esc(r.name)}'s video review">${PLAY}</button>
           ${r.yt ? '<span class="vrs-yt">YouTube</span>' : ''}<span class="vr-len">▶ ${esc(r.len)}</span></div>
         <div class="vrs-b">

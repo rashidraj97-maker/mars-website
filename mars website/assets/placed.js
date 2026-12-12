@@ -15,8 +15,6 @@
   const PLACED = [
     { name: 'Rakesh Mondal', course: 'MIS', role: 'MIS Executive · IDFC FIRST Bank', video: 'assets/placements/rakesh-mondal.mp4', poster: 'assets/placements/rakesh-mondal.jpg', pv: 1,
       note: 'Placed by MARS as an MIS Executive at IDFC FIRST Bank after completing the MIS training.' },
-    { name: 'Sourav Jalan', course: 'MARS Learner', video: 'assets/placements/sourav-jalan.mp4', poster: 'assets/placements/sourav-jalan.jpg', pv: 1,
-      note: 'Shares his job story after training with MARS.' },
     { name: 'Sayens Mallick', course: 'MIS – Advanced Excel', video: 'assets/placements/sayens-mallick.mp4', poster: 'assets/placements/sayens-mallick.jpg',
       note: 'Placed by MARS after completing the Advanced Excel – MIS training.' },
     { name: 'Tuhin Bhattacharyya', course: 'MIS – Advanced Excel', video: 'assets/placements/tuhin-bhattacharyya.mp4', poster: 'assets/placements/tuhin-bhattacharyya.jpg',
