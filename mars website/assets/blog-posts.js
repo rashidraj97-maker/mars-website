@@ -6,6 +6,100 @@
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
   {
+    slug: 'household-budget-in-excel-for-homemakers',
+    title: 'Household budget in Excel: a simple guide for homemakers',
+    cat: 'Office & Productivity',
+    course: 'Basic Computers for Homemakers',
+    date: '2026-12-13',
+    read: 6,
+    excerpt: 'Build a household budget in Excel step by step: list expenses, total them by category with SUMIF, see what is left and make a chart. No experience needed.',
+    body: `
+<p>Groceries, milk, the electricity bill, school fees, a mobile recharge, a doctor's visit: a household spends money in many small pieces, and by the end of the month it is hard to remember where it all went. A notebook helps, but adding everything up by hand takes time and small mistakes creep in.</p>
+<p>A <b>household budget in Excel</b> does the adding for you. In this guide you will build a simple monthly budget from scratch: a sheet to note every expense, totals for each category, the amount left from your monthly budget and a chart that shows the picture at a glance. You do not need any earlier Excel experience, only a computer with Microsoft Excel.</p>
+
+<h2>Why keep your household budget in Excel?</h2>
+<ul>
+<li><b>Automatic totals.</b> Type an amount once and every total updates by itself. No calculator, no re-adding.</li>
+<li><b>Clear categories.</b> You can see exactly how much went on groceries, bills or travel, not just one big number.</li>
+<li><b>Easy to compare months.</b> Copy last month's sheet, clear the amounts and start again. Over time you see which expenses are growing.</li>
+<li><b>Charts in a few clicks.</b> A pie chart makes it easy to explain the month's spending to the rest of the family.</li>
+</ul>
+
+<h2>Step 1: Set up your expense list</h2>
+<p>Open a new blank workbook. On the first sheet, type these headings in row 1: <b>Date</b> in A1, <b>Item</b> in B1, <b>Category</b> in C1 and <b>Amount</b> in D1. Make the headings bold so they stand out.</p>
+<p>Now enter your expenses, one per row. Here is a sample for the first half of a month:</p>
+<pre><code>Date     Item               Category    Amount
+01-Dec   Monthly groceries  Groceries     4500
+03-Dec   Milk (week 1)      Milk           420
+05-Dec   Electricity bill   Bills         1850
+08-Dec   Vegetables         Groceries      650
+10-Dec   Auto fare          Transport      300
+10-Dec   Milk (week 2)      Milk           420
+15-Dec   Mobile recharge    Bills          299</code></pre>
+<h3>Three small habits that save trouble later</h3>
+<ul>
+<li>Type only the number in the Amount column (4500, not "Rs 4500"), otherwise Excel cannot add it.</li>
+<li>Spell each category the same way every time. "Grocery" and "Groceries" will be counted as two different categories.</li>
+<li>Press <b>Ctrl + ;</b> (Ctrl and semicolon) in a cell to enter today's date quickly.</li>
+</ul>
+
+<h2>Step 2: Add a drop-down list for categories</h2>
+<p>A drop-down list stops spelling mistakes in the Category column. First, decide your categories, for example Groceries, Milk, Bills, Transport, Education, Health and Others.</p>
+<ol>
+<li>Select the Category cells, for example C2 to C100.</li>
+<li>Go to the <b>Data</b> tab and click <b>Data Validation</b>.</li>
+<li>Under <b>Allow</b>, choose <b>List</b>.</li>
+<li>In <b>Source</b>, type your categories separated by commas: Groceries,Milk,Bills,Transport,Education,Health,Others</li>
+<li>Click <b>OK</b>. Each cell now shows a small arrow with your list.</li>
+</ol>
+
+<h2>Step 3: Total each category with SUMIF</h2>
+<p>This is where Excel starts working for you. To the right of your list, make a small summary. Type <b>Category</b> in F1 and <b>Total</b> in G1, then type the category names below them: Groceries in F2, Milk in F3, Bills in F4 and Transport in F5.</p>
+<p>In G2, type this formula and press Enter:</p>
+<pre><code>=SUMIF($C$2:$C$100,F2,$D$2:$D$100)</code></pre>
+<p>In plain words: "look down the Category column, and wherever it matches the name in F2, add the amount next to it." The dollar signs lock the ranges, so you can copy the formula down to G3, G4 and G5 by dragging the small square at the bottom-right corner of G2.</p>
+<p>With the sample data above, the summary shows:</p>
+<pre><code>Groceries   5150   (4500 + 650)
+Milk         840   (420 + 420)
+Bills       2149   (1850 + 299)
+Transport    300</code></pre>
+<p>For the grand total of all expenses, type in G7:</p>
+<pre><code>=SUM(D2:D100)</code></pre>
+<p>With the sample data this gives 8439, which matches the four category totals added together. That is a quick check that no expense has been missed or put in a misspelt category.</p>
+
+<h2>Step 4: See how much is left</h2>
+<p>Now compare your spending with the amount you planned for the month. Type <b>Monthly budget</b> in F9 and your planned amount in G9, say 15000. In F10 type <b>Remaining</b>, and in G10:</p>
+<pre><code>=G9-G7</code></pre>
+<p>With the sample data, 15000 minus 8439 leaves 6561 for the rest of the month. Every time you add a new expense in column D, the remaining amount goes down on its own.</p>
+<h3>Make a warning appear automatically</h3>
+<p>Select G10, go to <b>Home</b>, then <b>Conditional Formatting</b>, <b>Highlight Cells Rules</b>, <b>Less Than</b>. Type 2000 and choose a red fill. When the remaining amount drops below 2000, the cell turns red, a clear signal to slow down spending.</p>
+
+<h2>Step 5: Turn the totals into a chart</h2>
+<p>Select the category names and their totals (F1 to G5). Go to the <b>Insert</b> tab and choose a <b>Pie</b> chart. Excel draws a chart that shows what share of the month's spending went to each category. Click the chart title to change it to something like "December expenses".</p>
+<p>A pie chart works well for a few categories. If you have many categories, a bar chart is usually easier to read.</p>
+
+<h2>Common mistakes to avoid</h2>
+<ul>
+<li><b>Typing text in the Amount column.</b> If a total looks too small, check for amounts entered with "Rs" or a space.</li>
+<li><b>Adding rows below the formula range.</b> The formulas above cover rows 2 to 100. If you have more expenses, extend the range, for example to row 300.</li>
+<li><b>Forgetting to save.</b> Save the file with a clear name such as "Home budget 2026" and press <b>Ctrl + S</b> often.</li>
+<li><b>Mixing months in one list.</b> Keep one sheet per month (right-click the sheet tab and choose <b>Move or Copy</b>, tick <b>Create a copy</b>) so each month's totals stay separate.</li>
+</ul>
+
+<h2>Learn it step by step with MARS</h2>
+<p>If you are new to computers, the <a href="/course/basic-computers-for-homemakers">Basic Computers for Homemakers</a> course at MARS Training &amp; Solution is designed for you. It is a friendly, step-by-step course for housewives and homemakers with no computer knowledge. You start with the mouse, keyboard and typing (including Hindi and Bengali), files, folders and pen drives, then move on to Excel for grocery lists, household budgets and expense charts, Word for letters, applications and invitation cards, and a PowerPoint family photo album.</p>
+<p>The course also covers the internet, YouTube, Gmail, Google Drive and online bill payments, along with online safety: how to spot fake calls, messages and payment fraud. It runs for about 3 months (24 to 30 hours), online or in the classroom in Kolkata. If you are completely new, our guide to <a href="/blog/basic-computer-skills-for-beginners">basic computer skills for beginners</a> is a good place to start.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Do I need to know maths to make a budget in Excel?</h3>
+<p>No. You only type the amounts. Formulas such as SUM and SUMIF do all the adding, and once they are set up you never need to touch them again.</p>
+<h3>Can I make the same budget on my phone?</h3>
+<p>Yes. The same layout and formulas also work in the Excel mobile app and in Google Sheets, though entering many rows is easier on a computer with a full keyboard.</p>
+<h3>How often should I update my household budget?</h3>
+<p>Entering expenses every day or every two days works best, because small amounts are easy to forget. A quick look at the Remaining cell once a week helps you adjust before the month ends.</p>
+`
+  },
+  {
     slug: 'mis-course-skills-tools-careers',
     title: 'MIS course in Kolkata: skills, tools and careers explained',
     cat: 'Data & Analytics',
