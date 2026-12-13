@@ -1,3 +1,9 @@
+/* Fee Refund & Cancellation Policy (/refund-policy): link in every footer and in the course window. Preview: ?preview=refund */
+const REFUND_LIVE = false;
+const REFUND_LINK = (() => { let on = REFUND_LIVE; const q = location.search;
+  try { if (/[?&]preview=refund\b/.test(q)) sessionStorage.setItem('mars_pv_refund', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_refund'); if (sessionStorage.getItem('mars_pv_refund') === '1') on = true; }
+  catch (e) { if (/[?&]preview=refund\b/.test(q)) on = true; }
+  return on || document.body && document.body.dataset.page === 'refund'; })();
 const PV_DEMOS = true; /* several demos per course + every demo on the home page (was preview-only: ?preview=demos) */
 /* Microsoft Dynamics 365 Business Central: photo cover + "D365" tile. Preview: ?preview=d365 (kept while browsing, ?preview=off turns it off);
    D365_LIVE = true shows it to everyone. */
@@ -883,7 +889,7 @@ function showCourse(c) {
     cd.setAttribute('aria-label', c.title);
     cd.innerHTML = `<div class="card"><button type="button" class="x" aria-label="Close">×</button>
       <small>${esc(c.cat)}</small><h3>${esc(c.title)}</h3><p class="sub">${esc(c.desc)}</p>
-      ${sapBox(c.title)}${perkBox(c.title)}${price}
+      ${sapBox(c.title)}${perkBox(c.title)}${price}${REFUND_LINK && d && d.fee ? '<p class="cdn cdr"><a href="/refund-policy" target="_blank" rel="noopener">Fee refund &amp; cancellation policy</a></p>' : ''}
       <dl class="cdf">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
       ${batchBox(c, d)}
       ${mods ? `<h4>Modules</h4>${modChips(mods)}` : ''}
@@ -1618,4 +1624,12 @@ a.mtb-i:hover span{color:#fff;text-decoration:underline;text-decoration-color:rg
   mtb.className = 'mtb'; mtb.setAttribute('aria-label', 'Why learners and companies trust MARS');
   mtb.innerHTML = `<div class="wrap mtb-in"><div class="mtb-w"><div class="mtb-t">${group(false)}${group(true)}</div></div></div>`;
   head.insertAdjacentElement('afterend', mtb);
+})();
+(function refundFooter() {   // "Refund & Cancellation Policy" next to the copyright line in every footer
+  if (!REFUND_LINK) return;
+  document.head.insertAdjacentHTML('beforeend', '<style>.foot .bottom .flegal{display:inline;padding:0;color:#C9D5E8;text-decoration:underline;text-underline-offset:3px}.foot .bottom .flegal:hover{color:#fff}.foot .bottom .fsep{margin:0 8px;opacity:.5}#cd .cdr a{color:#2A6EB5;font-weight:600;text-decoration:underline;text-underline-offset:3px}</style>');
+  document.querySelectorAll('.foot .bottom > span:first-child').forEach(sp => {
+    if (sp.querySelector('.flegal')) return;
+    sp.insertAdjacentHTML('beforeend', '<span class="fsep">·</span><a class="flegal" href="/refund-policy">Refund &amp; Cancellation Policy</a>');
+  });
 })();

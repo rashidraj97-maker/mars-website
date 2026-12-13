@@ -1,0 +1,26 @@
+/* Policy pages (Fee Refund & Cancellation Policy) */
+.page-hero .pol-upd{margin-top:14px;font-size:.9rem;color:#8EA2C2}
+.pol-sec{padding:64px 0 90px;background:#F6F8FC}
+.pol-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.pol-doc{background:#fff;border:1px solid #E4EAF3;border-radius:20px;padding:12px 34px;box-shadow:0 20px 50px -34px rgba(14,26,43,.35)}
+.pol-item{display:flex;gap:20px;padding:28px 0;border-bottom:1px solid #EDF1F7}
+.pol-item:last-child{border-bottom:0}
+.pol-n{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#2A6EB5,#7B61FF)}
+.pol-item h2{font-size:1.18rem;color:#0E1A2B;letter-spacing:-.01em;margin:6px 0 8px}
+.pol-item p{color:#475569;line-height:1.7;margin:0 0 8px}
+.pol-item p:last-child{margin-bottom:0}
+.pol-side{display:grid;gap:18px;position:sticky;top:96px}
+.pol-card{background:#fff;border:1px solid #E4EAF3;border-radius:18px;padding:22px}
+.pol-card h3{font-size:1.02rem;color:#0E1A2B;margin-bottom:8px}
+.pol-card p{font-size:.92rem;color:#475569;line-height:1.6;margin-bottom:14px}
+.pol-ct{display:flex;align-items:center;gap:10px;padding:7px 0;color:#0E1A2B;font-weight:600;font-size:.94rem;text-decoration:none;overflow-wrap:anywhere}
+.pol-ct:hover{color:#2A6EB5}
+.pol-ct .fi{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;flex:none}
+.pol-ct .fi svg{width:15px;height:15px}
+.pol-ct .s-ph{background:#16A34A}.pol-ct .s-ml{background:#EA4335}
+.pol-wa{display:flex;justify-content:center;margin-top:14px;width:100%}
+.pol-more a{display:block;padding:8px 0;color:#2A6EB5;font-weight:600;font-size:.94rem;text-decoration:none;border-top:1px solid #EDF1F7}
+.pol-more a:first-of-type{border-top:0}
+.pol-more a:hover{text-decoration:underline}
+@media(max-width:900px){.pol-grid{grid-template-columns:1fr}.pol-side{position:static}}
+@media(max-width:560px){.pol-sec{padding:36px 0 60px}.pol-doc{padding:4px 20px;border-radius:16px}.pol-item{gap:14px;padding:22px 0}.pol-n{flex-basis:34px;height:34px;border-radius:10px}.pol-item h2{font-size:1.06rem;margin-top:4px}}
