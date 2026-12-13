@@ -103,7 +103,7 @@
 (function () {
   const API = (typeof SITE !== 'undefined' && SITE.api) || 'https://script.google.com/macros/s/AKfycbyXxbiBJtACn_OVfPzgAOb0vXe2xJJZUjW0ouAekolDCbmyvLh4OVPH4QVZKEcaXm72/exec';
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const norm = s => String(s).replace(/[\s–—-]+/g, ' ').trim().toLowerCase();
+  const norm = s => String(s).replace(/[\s\u2013\u2014\u2018\u2019'-]+/g, '').toLowerCase();   // ignore spacing, dashes and apostrophe styles
   fetch(API + '?action=data').then(r => r.json()).then(d => {
     const p = (d.policies || []).find(x => x.Key === 'refund'); if (!p || !p.Text) return;
     const lines = String(p.Text).split(/\n+/).map(s => s.trim()).filter(Boolean);
