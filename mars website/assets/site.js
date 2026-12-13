@@ -1,5 +1,5 @@
 /* Fee Refund & Cancellation Policy (/refund-policy): link in every footer and in the course window. Preview: ?preview=refund */
-const REFUND_LIVE = false;
+const REFUND_LIVE = true;   /* live 13 Dec 2026 */
 const REFUND_LINK = (() => { let on = REFUND_LIVE; const q = location.search;
   try { if (/[?&]preview=refund\b/.test(q)) sessionStorage.setItem('mars_pv_refund', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_refund'); if (sessionStorage.getItem('mars_pv_refund') === '1') on = true; }
   catch (e) { if (/[?&]preview=refund\b/.test(q)) on = true; }
