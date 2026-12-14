@@ -1648,8 +1648,8 @@ a.mtb-i:hover span{color:#fff;text-decoration:underline;text-decoration-color:rg
 .isob.jrb{text-decoration:none}.isob.jrb svg{color:#4ADE80}
 .jrl{display:inline-flex;align-items:center;gap:12px;margin-top:22px!important;padding:12px 18px 12px 14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,194,60,.45);color:#E6EEFA;font-size:1rem!important;line-height:1.45;max-width:none!important}
 .jrl svg{width:24px;height:24px;color:#FFC23C;flex:none}.jrl b{color:#fff}
-#cd .cdj{display:flex;align-items:center;gap:9px;margin:12px 0 4px;padding:9px 12px;border-radius:12px;background:#ECFDF3;border:1px solid #BBF7D0;color:#166534;font-size:.9rem;line-height:1.4}
-#cd .cdj svg{width:18px;height:18px;flex:none;color:#16A34A}#cd .cdj b{color:#14532D}
+#cd .cdj{display:inline-flex;align-items:center;gap:8px;margin:12px 0 2px;padding:7px 14px 7px 10px;border-radius:999px;background:#EEF4FC;border:1px solid #CFE0F5;color:#1B4F86;font-size:.86rem;line-height:1.35}
+#cd .cdj svg{width:17px;height:17px;flex:none;color:#2A6EB5}#cd .cdj b{color:#123B66}
 .mtb .mtb-i svg{flex:none}
 </style>`);
   const badges = document.querySelector('.hero .badges');
