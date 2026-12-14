@@ -1,6 +1,6 @@
 /* "Job-oriented, industry-aligned courses" message: homepage hero badge, trust banner (every page), Courses page header and
    every course window. Preview: ?preview=jobready (kept while browsing, ?preview=off turns it off); JOBREADY_LIVE = true shows it to everyone. */
-const JOBREADY_LIVE = false;
+const JOBREADY_LIVE = true;   /* live 14 Dec 2026 */
 const JOBREADY = (() => { let on = JOBREADY_LIVE; const q = location.search;
   try { if (/[?&]preview=jobready\b/.test(q)) sessionStorage.setItem('mars_pv_jobready', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_jobready'); if (sessionStorage.getItem('mars_pv_jobready') === '1') on = true; }
   catch (e) { if (/[?&]preview=jobready\b/.test(q)) on = true; }
