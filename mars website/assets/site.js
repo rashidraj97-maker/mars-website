@@ -1646,8 +1646,10 @@ a.mtb-i:hover span{color:#fff;text-decoration:underline;text-decoration-color:rg
   if (!JOBREADY) return;
   document.head.insertAdjacentHTML('beforeend', `<style>
 .isob.jrb{text-decoration:none}.isob.jrb svg{color:#4ADE80}
-.jrl{display:inline-flex;align-items:center;gap:12px;margin-top:22px!important;padding:12px 18px 12px 14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,194,60,.45);color:#E6EEFA;font-size:1rem!important;line-height:1.45;max-width:none!important}
-.jrl svg{width:24px;height:24px;color:#FFC23C;flex:none}.jrl b{color:#fff}
+.page-hero .pill+.jrl{margin-left:10px}
+.jrl{display:inline-flex;align-items:center;gap:9px;margin:0 0 22px;padding:6px 16px 6px 10px;min-height:41px;border-radius:999px;background:rgba(255,194,60,.08);border:1px solid rgba(255,194,60,.45);color:#E6EEFA;font-size:.9rem;line-height:1.35;vertical-align:top}
+.jrl svg{width:20px;height:20px;color:#FFC23C;flex:none}.jrl b{color:#fff;font-weight:700}
+@media(max-width:760px){.page-hero .pill+.jrl{margin-left:0;display:flex;border-radius:16px;padding:9px 14px 9px 10px}}
 #cd .cdj{display:inline-flex;align-items:center;gap:8px;margin:12px 0 2px;padding:7px 14px 7px 10px;border-radius:999px;background:#EEF4FC;border:1px solid #CFE0F5;color:#1B4F86;font-size:.86rem;line-height:1.35}
 #cd .cdj svg{width:17px;height:17px;flex:none;color:#2A6EB5}#cd .cdj b{color:#123B66}
 .mtb .mtb-i svg{flex:none}
@@ -1656,7 +1658,7 @@ a.mtb-i:hover span{color:#fff;text-decoration:underline;text-decoration-color:rg
   if (badges && !badges.querySelector('.jrb'))
     badges.insertAdjacentHTML('beforeend', `<a class="isob jrb" href="courses.html" aria-label="All MARS courses are job-oriented and industry-aligned. Browse courses">${JR_ICON}<span><b>Job-oriented</b> courses · Industry-aligned</span></a>`);
   if (document.body.dataset.page === 'courses') {
-    const p = document.querySelector('.page-hero .wrap > p');
-    if (p && !document.querySelector('.jrl')) p.insertAdjacentHTML('afterend', `<p class="jrl">${JR_ICON}<span>Every MARS course is <b>job-oriented</b> and built around <b>current industry demand and market requirements</b>.</span></p>`);
+    const pill = document.querySelector('.page-hero .wrap > .pill');   // right after "N courses · online and classroom", same row
+    if (pill && !document.querySelector('.jrl')) pill.insertAdjacentHTML('afterend', `<span class="jrl">${JR_ICON}<span>Every MARS course is <b>job-oriented</b> and built around <b>current industry demand and market requirements</b>.</span></span>`);
   }
 })();
