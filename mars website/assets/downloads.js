@@ -37,6 +37,21 @@ window.MARS_DOWNLOADS = {
       "added": "2026-12-12"
     },
     {
+      "id": "5f05fce1e2614ea8",
+      "title": "Excel VBA & Macros assignment",
+      "desc": "VBA theory slides, notes on data types and the Type argument, and the macro-enabled VBA_Excel Assignment workbook to practise on.",
+      "cat": "Assignments",
+      "sub": "Excel VBA/Macros",
+      "type": "ZIP",
+      "size": "48 KB",
+      "name": "Excel_VBA_Macros_Assignment.zip",
+      "file": "assets/dl/5f05fce1e2614ea8.bin",
+      "salt": "MxgRyqz1BhqwGonnDdAdNg==",
+      "iv": "Ugfbrz//486hkoJD",
+      "added": "2026-12-14",
+      "pv": true
+    },
+    {
       "id": "e622c5f592b24c90",
       "title": "Microsoft Excel complete notes (101 pages)",
       "desc": "Step-by-step notes by Rashid Rizwi: Excel basics, formatting, cell references, 30+ functions, IF logic, sorting and filtering, conditional formatting, lookups, data validation and subtotals.",
