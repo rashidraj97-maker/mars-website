@@ -1656,7 +1656,7 @@ a.mtb-i:hover span{color:#fff;text-decoration:underline;text-decoration-color:rg
 </style>`);
   const badges = document.querySelector('.hero .badges');
   if (badges && !badges.querySelector('.jrb'))
-    badges.insertAdjacentHTML('beforeend', `<a class="isob jrb" href="courses.html" aria-label="All MARS courses are job-oriented and industry-aligned. Browse courses">${JR_ICON}<span><b>Job-oriented</b> courses · Industry-aligned</span></a>`);
+    badges.insertAdjacentHTML('beforeend', `<a class="isob jrb" href="courses.html" aria-label="All MARS courses are job-oriented and industry-aligned. Browse courses">${JR_ICON}<span><b style="white-space:nowrap">Job-oriented</b> courses · <span style="white-space:nowrap">Industry-aligned</span></span></a>`);
   if (document.body.dataset.page === 'courses') {
     const pill = document.querySelector('.page-hero .wrap > .pill');   // right after "N courses · online and classroom", same row
     if (pill && !document.querySelector('.jrl')) pill.insertAdjacentHTML('afterend', `<span class="jrl">${JR_ICON}<span>Every MARS course is <b>job-oriented</b> and built around <b>current industry demand and market requirements</b>.</span></span>`);
