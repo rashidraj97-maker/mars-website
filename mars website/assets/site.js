@@ -1,3 +1,11 @@
+/* "Job-oriented, industry-aligned courses" message: homepage hero badge, trust banner (every page), Courses page header and
+   every course window. Preview: ?preview=jobready (kept while browsing, ?preview=off turns it off); JOBREADY_LIVE = true shows it to everyone. */
+const JOBREADY_LIVE = false;
+const JOBREADY = (() => { let on = JOBREADY_LIVE; const q = location.search;
+  try { if (/[?&]preview=jobready\b/.test(q)) sessionStorage.setItem('mars_pv_jobready', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_jobready'); if (sessionStorage.getItem('mars_pv_jobready') === '1') on = true; }
+  catch (e) { if (/[?&]preview=jobready\b/.test(q)) on = true; }
+  return on; })();
+const JR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M8.5 13.5l2.3 2.3 4.7-4.8"/></svg>';
 /* Fee Refund & Cancellation Policy (/refund-policy): link in every footer and in the course window. Preview: ?preview=refund */
 const REFUND_LIVE = true;   /* live 13 Dec 2026 */
 const REFUND_LINK = (() => { let on = REFUND_LIVE; const q = location.search;
@@ -888,7 +896,7 @@ function showCourse(c) {
     const hl = d && d.hl && d.hl.length ? d.hl : [];
     cd.setAttribute('aria-label', c.title);
     cd.innerHTML = `<div class="card"><button type="button" class="x" aria-label="Close">×</button>
-      <small>${esc(c.cat)}</small><h3>${esc(c.title)}</h3><p class="sub">${esc(c.desc)}</p>
+      <small>${esc(c.cat)}</small><h3>${esc(c.title)}</h3><p class="sub">${esc(c.desc)}</p>${JOBREADY ? `<p class="cdj">${JR_ICON}<span><b>Job-oriented course</b> · aligned with current industry demand</span></p>` : ''}
       ${sapBox(c.title)}${perkBox(c.title)}${price}${REFUND_LINK && d && d.fee ? '<p class="cdn cdr"><a href="/refund-policy" target="_blank" rel="noopener">Fee refund &amp; cancellation policy</a></p>' : ''}
       <dl class="cdf">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
       ${batchBox(c, d)}
@@ -1602,6 +1610,7 @@ function trainersSection() {
     `<span class="mtb-i">${I.org}<span>Trusted by <b>500+</b> Corporate Clients</span></span>`,
     `<span class="mtb-i">${I.medal}<span><b>31 Years</b> of Corporate Training Excellence</span></span>`,
   ];
+  if (JOBREADY) ITEMS.splice(1, 0, `<a class="mtb-i" href="courses.html" title="Browse our job-oriented courses">${JR_ICON}<span><b>Job-Oriented</b> Courses, Aligned with Industry Demand</span></a>`);
   const group = hide => `<div class="mtb-g"${hide ? ' aria-hidden="true"' : ''}>${ITEMS.map(x => (hide ? x.replace('<a ', '<a tabindex="-1" ') : x) + '<i class="mtb-d" aria-hidden="true"></i>').join('')}</div>`;
   document.head.insertAdjacentHTML('beforeend', `<style>
 .mtb{position:relative;z-index:2;background:linear-gradient(90deg,#0B1E3F 0%,#06122A 60%,#0B1E3F 100%);color:#D6E0F0;font:500 15px/1.3 Inter,system-ui,sans-serif;border-top:1px solid rgba(255,194,60,.45);border-bottom:1px solid rgba(255,194,60,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
@@ -1632,4 +1641,22 @@ a.mtb-i:hover span{color:#fff;text-decoration:underline;text-decoration-color:rg
     if (sp.querySelector('.flegal')) return;
     sp.insertAdjacentHTML('beforeend', '<span class="fsep">·</span><a class="flegal" href="/refund-policy">Refund &amp; Cancellation Policy</a>');
   });
+})();
+(function jobReady() {   // hero badge (home) and highlighted line (Courses page); the course window and banner parts are above
+  if (!JOBREADY) return;
+  document.head.insertAdjacentHTML('beforeend', `<style>
+.isob.jrb{text-decoration:none}.isob.jrb svg{color:#4ADE80}
+.jrl{display:inline-flex;align-items:center;gap:12px;margin-top:22px!important;padding:12px 18px 12px 14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,194,60,.45);color:#E6EEFA;font-size:1rem!important;line-height:1.45;max-width:none!important}
+.jrl svg{width:24px;height:24px;color:#FFC23C;flex:none}.jrl b{color:#fff}
+#cd .cdj{display:flex;align-items:center;gap:9px;margin:12px 0 4px;padding:9px 12px;border-radius:12px;background:#ECFDF3;border:1px solid #BBF7D0;color:#166534;font-size:.9rem;line-height:1.4}
+#cd .cdj svg{width:18px;height:18px;flex:none;color:#16A34A}#cd .cdj b{color:#14532D}
+.mtb .mtb-i svg{flex:none}
+</style>`);
+  const badges = document.querySelector('.hero .badges');
+  if (badges && !badges.querySelector('.jrb'))
+    badges.insertAdjacentHTML('beforeend', `<a class="isob jrb" href="courses.html" aria-label="All MARS courses are job-oriented and industry-aligned. Browse courses">${JR_ICON}<span><b>Job-oriented</b> courses · Industry-aligned</span></a>`);
+  if (document.body.dataset.page === 'courses') {
+    const p = document.querySelector('.page-hero .wrap > p');
+    if (p && !document.querySelector('.jrl')) p.insertAdjacentHTML('afterend', `<p class="jrl">${JR_ICON}<span>Every MARS course is <b>job-oriented</b> and built around <b>current industry demand and market requirements</b>.</span></p>`);
+  }
 })();
