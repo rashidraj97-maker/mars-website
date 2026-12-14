@@ -87,6 +87,7 @@ ${headCommon.trim()}
 ${ld(graph)}
 </head>
 <body data-page="blog">
+<script src="assets/intro.js?v=8" async></script>
 
 ${header}<main>
   <section class="bl-read"><div class="wrap bl-wrap">
