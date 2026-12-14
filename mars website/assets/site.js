@@ -1674,17 +1674,3 @@ a.mtb-i:hover span{color:#fff;text-decoration:underline;text-decoration-color:rg
     if (pill && !document.querySelector('.jrl')) pill.insertAdjacentHTML('afterend', `<span class="jrl">${JR_ICON}<span>Every MARS course is <b>job-oriented</b> and built around <b>current industry demand and market requirements</b>.</span></span>`);
   }
 })();
-(function compactHero() {   // shorter blue page header on inner pages (Courses, Gallery, Jobs ...) so the first cards/photos show on the first screen
-  const LIVE = false; let on = LIVE; const q = location.search;      // preview: ?preview=hero (kept while browsing, ?preview=off turns it off)
-  try { if (/[?&]preview=hero\b/.test(q)) sessionStorage.setItem('mars_pv_hero', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_hero'); if (sessionStorage.getItem('mars_pv_hero') === '1') on = true; }
-  catch (e) { if (/[?&]preview=hero\b/.test(q)) on = true; }
-  if (!on || !document.querySelector('.page-hero')) return;
-  document.head.insertAdjacentHTML('beforeend', `<style id="phc">
-.page-hero{padding:44px 0 50px}
-.page-hero .pill{margin-bottom:14px}
-.page-hero h1{font-size:clamp(2.05rem,3.6vw,2.9rem);line-height:1.08}
-.page-hero p{margin-top:10px;max-width:78ch;font-size:1.03rem;line-height:1.55}
-.page-hero .cta{margin-top:20px}
-@media(max-width:760px){.page-hero{padding:30px 0 40px}.page-hero h1{font-size:clamp(1.85rem,8vw,2.3rem)}.page-hero p{font-size:.98rem}}
-</style>`);
-})();
