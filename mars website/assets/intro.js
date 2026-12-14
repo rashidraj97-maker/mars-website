@@ -2,7 +2,7 @@
  * Once per visit (browser tab session), about 3 seconds, closes on tap / click / any key. */
 (function () {
   const ISO = true;   // ISO + Google Reviews badges (always on)
-  const PREVIEW = /[?&]preview=(intro|iso)\b/.test(location.search), LIVE = true;
+  const PREVIEW = /[?&]preview=(intro|iso|welcome)\b/.test(location.search), LIVE = true;
   if (!LIVE && !PREVIEW) return;
   const KEY = 'mars_intro1';
   // Once per visit, whichever page is opened first. A visit ends after 30 minutes with no page opened on the
@@ -16,7 +16,9 @@
   addEventListener('pageshow', touch);
   if (!PREVIEW && inVisit) return;
   const FAST = true;   // about 1.5 s with quicker animations (live 14 Dec 2026; was 3.2 s)
-  const YEARS = 31, STAY = FAST ? 1500 : 3200;
+  // Welcome screen on screen for 3 s (was 1.5 s) so visitors can read it; preview: ?preview=welcome, WELCOME_LIVE = true for everyone
+  const WELCOME_LIVE = false, LONG = WELCOME_LIVE || /[?&]preview=welcome\b/.test(location.search);
+  const YEARS = 31, STAY = LONG ? 3000 : FAST ? 1500 : 3200;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const css = `
