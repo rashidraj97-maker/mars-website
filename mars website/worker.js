@@ -36,6 +36,29 @@ const todayIst = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0
  * so a change in the sheet (offer, batches, fees) reaches the offer window and the chat within about a minute. */
 let memo = null, refreshing = null;
 const CAT_KEY = 'https://marstraining.in/__ai/catalog-v2', FRESH_SECS = 60;
+/* GET /api/sheet?action=<read action>: the Apps Script's public read-only answers, cached at the edge so pages get them in
+   about 0.1 s instead of 2-3 s. Refreshed in the background once a copy is over a minute old (sheet edits show within about
+   a minute). Same answers the Apps Script already gives anyone; form submissions still go straight to the Apps Script. */
+const SHEET_API = DATA_URL.split('?')[0], SHEET_ACTIONS = new Set(['data', 'offers', 'clients', 'outlines', 'demos', 'jobs', 'corpform']), SHEET_FRESH = 60;
+const sheetMemo = {}, sheetBusy = {};
+async function sheetLoad(action) {
+  const r = await fetch(SHEET_API + '?action=' + action, { redirect: 'follow', cf: { cacheTtl: 0 } });
+  const body = await r.text(); JSON.parse(body);                     // only keep real JSON answers
+  const at = Date.now(); sheetMemo[action] = { at, body };
+  await caches.default.put(new Request('https://marstraining.in/__cache/sheet-' + action), new Response(body, { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=604800', 'X-At': String(at) } }));
+  return sheetMemo[action];
+}
+async function sheetAction(action, ctx) {
+  let m = sheetMemo[action];
+  if (!m) { const hit = await caches.default.match(new Request('https://marstraining.in/__cache/sheet-' + action));
+    if (hit) m = sheetMemo[action] = { at: Number(hit.headers.get('X-At')) || 0, body: await hit.text() }; }
+  if (!m) return (await sheetLoad(action)).body;
+  if (Date.now() - m.at > SHEET_FRESH * 1000 && !sheetBusy[action]) {
+    sheetBusy[action] = sheetLoad(action).catch(e => console.log('sheet refresh', action, String(e && e.message || e))).finally(() => { sheetBusy[action] = null; });
+    ctx.waitUntil(sheetBusy[action]);
+  }
+  return m.body;
+}
 async function catalog(ctx) {
   if (!memo) {
     const hit = await caches.default.match(new Request(CAT_KEY));
@@ -456,6 +479,12 @@ export default {
     const url = new URL(req.url);
     if (url.pathname === '/api/catalog' && req.method === 'GET') {
       try { return json(await catalog(ctx), 200, { 'Cache-Control': 'public, max-age=60' }); } catch (e) { return json({ ok: false, error: 'data' }, 503); }
+    }
+    if (url.pathname === '/api/sheet' && req.method === 'GET') {
+      const action = url.searchParams.get('action') || '';
+      if (!SHEET_ACTIONS.has(action)) return json({ ok: false, error: 'Unknown action' }, 400);
+      try { return new Response(await sheetAction(action, ctx), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=30' } }); }
+      catch (e) { return json({ ok: false, error: 'data' }, 503); }
     }
     if (url.pathname === '/api/gallery' && req.method === 'GET') {
       try { return json(await gallery(ctx), 200, { 'Cache-Control': 'public, max-age=120' }); } catch (e) { return json({ ok: false, events: [] }, 503); }

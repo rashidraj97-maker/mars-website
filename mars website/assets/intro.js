@@ -15,7 +15,9 @@
   touch();   // this page view starts or extends the visit
   addEventListener('pageshow', touch);
   if (!PREVIEW && inVisit) return;
-  const YEARS = 31, STAY = 3200;
+  // Speed preview (?preview=fast, /fast-preview) or FAST on: about 1.5 s instead of 3.2 s, quicker animations
+  const FAST = (() => { try { return 'fast' in document.body.dataset || /[?&]preview=fast\b/.test(location.search) || sessionStorage.getItem('mars_pv_fast') === '1' || (typeof FAST_LIVE !== 'undefined' && FAST_LIVE); } catch (e) { return false; } })();
+  const YEARS = 31, STAY = FAST ? 1500 : 3200;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const css = `
@@ -48,10 +50,12 @@
 @keyframes mi-bar{from{width:0}to{width:100%}}
 @media (prefers-reduced-motion:reduce){#mintro *{animation:none!important}}`;
 
-  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  const fastCss = c => c.replace(/animation:(mi-up|mi-grow) ([\d.]+)s ([\d.]+)s/g, (m, k, d, l) => `animation:${k} ${(d * .5).toFixed(2)}s ${(l * .4).toFixed(2)}s`)
+    .replace('transition:opacity .6s ease,transform .6s ease', 'transition:opacity .3s ease,transform .3s ease');
+  const st = document.createElement('style'); st.textContent = FAST ? fastCss(css) : css; document.head.appendChild(st);
   const box = document.createElement('div'); box.id = 'mintro'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', '31 years of corporate exposure');
   box.innerHTML = `<div class="mi-in">
-    <div class="mi-logo"><img src="assets/logo.png" alt="MARS Training & Solution"></div>
+    <div class="mi-logo"><img src="assets/${FAST ? 'logo-v2.png' : 'logo.png'}" alt="MARS Training & Solution"></div>
     ${ISO ? `<div class="mi-badges"><div class="mi-iso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.3.8 3.1 2.8 1.6-1.2 3 1.2 3-2.8 1.6-.8 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.8-3.1-2.8-1.6 1.2-3-1.2-3 2.8-1.6.8-3.1 3.2.3z"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/></svg><span><b>ISO 9001:2015</b> Certified Company</span></div><div class="mi-iso mi-g"><span class="mi-stars" aria-hidden="true">★★★★★</span><span><b>1.1K+</b> Google Reviews</span></div></div>` : ''}
     <div class="mi-num"><span id="mi-n">${reduce ? YEARS : 0}</span><sup>+</sup></div>
     <p class="mi-t">Years of Corporate Exposure</p>
@@ -62,12 +66,12 @@
   document.documentElement.style.overflow = 'hidden';
 
   // count up 0 → 31
-  if (!reduce) { const n = box.querySelector('#mi-n'), t0 = performance.now() + 250, dur = 1300;
+  if (!reduce) { const n = box.querySelector('#mi-n'), t0 = performance.now() + (FAST ? 60 : 250), dur = FAST ? 650 : 1300;
     const tick = t => { const k = Math.min(Math.max((t - t0) / dur, 0), 1); n.textContent = Math.round(YEARS * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
     requestAnimationFrame(tick); }
 
   let done = false;
-  const close = () => { if (done) return; done = true; box.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => { box.remove(); st.remove(); }, 650); removeEventListener('keydown', close); };
+  const close = () => { if (done) return; done = true; box.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => { box.remove(); st.remove(); }, FAST ? 350 : 650); removeEventListener('keydown', close); };
   box.addEventListener('click', close); addEventListener('keydown', close);
   setTimeout(close, STAY);
 })();

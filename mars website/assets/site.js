@@ -1,3 +1,15 @@
+/* Speed: sheet data from the website's cached copy (/api/sheet) instead of waiting 2-3 s for the Apps Script, lighter background
+   photos, shorter intro. Preview: ?preview=fast (kept while browsing, ?preview=off turns it off) or the page /fast-preview;
+   FAST_LIVE = true turns it on for everyone. */
+const FAST_LIVE = false;
+const FAST = (() => { let on = FAST_LIVE || 'fast' in document.body.dataset; const q = location.search;
+  try { if (/[?&]preview=fast\b/.test(q)) sessionStorage.setItem('mars_pv_fast', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_fast'); if (sessionStorage.getItem('mars_pv_fast') === '1') on = true; }
+  catch (e) { if (/[?&]preview=fast\b/.test(q)) on = true; }
+  return on; })();
+/* read-only sheet answers: the cached copy first (fast), the Apps Script itself if that fails */
+const sheetGet = (action, opt) => FAST
+  ? fetch('/api/sheet?action=' + action).then(r => r.ok ? r : Promise.reject(r.status)).catch(() => fetch(SITE.api + '?action=' + action, opt))
+  : fetch(SITE.api + '?action=' + action, opt);
 /* "Job-oriented, industry-aligned courses" message: homepage hero badge, trust banner (every page), Courses page header and
    every course window. Preview: ?preview=jobready (kept while browsing, ?preview=off turns it off); JOBREADY_LIVE = true shows it to everyone. */
 const JOBREADY_LIVE = true;   /* live 14 Dec 2026 */
@@ -222,7 +234,7 @@ function offerBar() {
     document.body.insertBefore(bar, document.body.firstChild);
   };
   try { const c = JSON.parse(sessionStorage.getItem('mars_offers1') || 'null'); if (c && Date.now() - c.at < 10 * 60e3) return show(c.l); } catch (e) {}
-  fetch(SITE.api + '?action=offers').then(r => r.json()).then(d => {
+  sheetGet('offers').then(r => r.json()).then(d => {
     const l = (d && d.ok && d.offers) || [];
     try { sessionStorage.setItem('mars_offers1', JSON.stringify({ at: Date.now(), l })); } catch (e) {}
     show(l);
@@ -249,7 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
   catch (e) { if (m) { on = true; n = +(m[1] || 1); pv = true; } }
   const s = document.getElementById('corporate'); if (!on || !s) return;
   const B = CORP_BGS[(n - 1) % CORP_BGS.length], u = w => `url("https://images.unsplash.com/photo-${B[0]}?auto=format&fit=crop&w=${w}&q=70")`;
-  s.classList.add('cp'); s.style.setProperty('--cpimg', u(2000)); s.style.setProperty('--cpimg-s', u(1000)); s.style.setProperty('--cppos', B[2]);
+  s.classList.add('cp'); s.style.setProperty('--cpimg', FAST ? u(1600).replace('q=70', 'q=60') : u(2000)); s.style.setProperty('--cpimg-s', FAST ? u(800).replace('q=70', 'q=60') : u(1000)); s.style.setProperty('--cppos', B[2]);
   const h = s.querySelector('.sh h2'); if (h && !h.querySelector('em')) h.innerHTML = h.innerHTML.replace('the systems around them.', '<em>the systems around them.</em>');
   if (pv) {   // preview only: a bar to switch between the photos
     const sw = document.createElement('div'); sw.className = 'cp-pvsw';
@@ -365,7 +377,7 @@ function clientStrip() {
   draw([]);
   if (!/^https:\/\/script\.google\.com\//.test(SITE.api)) return;
   try { const c = JSON.parse(sessionStorage.getItem('mars_logos1') || 'null'); if (c && Date.now() - c.at < 30 * 60e3) { if (c.l.length) draw(c.l); return; } } catch (e) {}
-  fetch(SITE.api + '?action=clients').then(r => r.json()).then(d => {
+  sheetGet('clients').then(r => r.json()).then(d => {
     const l = ((d && d.ok && d.logos) || []).filter(x => x && /^[\w-]+$/.test(x.id));
     try { sessionStorage.setItem('mars_logos1', JSON.stringify({ at: Date.now(), l })); } catch (e) {}
     if (l.length) draw(l);
@@ -476,7 +488,7 @@ let OUTLINES = {};
 function loadOutlines() {
   if (!/^https:\/\/script\.google\.com\//.test(SITE.api)) return Promise.resolve();
   try { const c = JSON.parse(sessionStorage.getItem('mars_outlines2') || 'null'); if (c && Date.now() - c.at < 30 * 60e3) { OUTLINES = c.o; return Promise.resolve(); } } catch (e) {}
-  return fetch(SITE.api + '?action=outlines').then(r => r.json()).then(d => {
+  return sheetGet('outlines').then(r => r.json()).then(d => {
     OUTLINES = {}; Object.entries((d && d.outlines) || {}).forEach(([t, u]) => { if (/^https:\/\//.test(u)) OUTLINES[normT(t)] = u; });
     try { sessionStorage.setItem('mars_outlines2', JSON.stringify({ at: Date.now(), o: OUTLINES })); } catch (e) {}
   }).catch(() => {});
@@ -538,7 +550,7 @@ function loadCatalog() {
     return true;
   };
   try { const c = JSON.parse(sessionStorage.getItem('mars_cat4') || 'null'); if (c && Date.now() - c.at < 10 * 60e3) return Promise.resolve(use(c.d)); } catch (e) {}
-  return fetch(SITE.api + '?action=data').then(r => r.json()).then(d => {
+  return sheetGet('data').then(r => r.json()).then(d => {
     if (!d || !d.courses) return false;
     const slim = { courses: d.courses.map(c => ({ Title: c.Title, Fee: c.Fee, Price: c.Price, Offer: c.Offer ? { label: c.Offer.label } : null, Badge: c.Badge, Highlights: c['Highlights (separate with |)'] || '', Category: c.Category || '', Description: c.Description || '', Duration: c.Duration || '', Order: c.Order })),
       emi: Object.fromEntries(Object.entries(d.emi || {}).map(([k, v]) => [k, v.map(p => ({ n: p.n }))])), batches: (d.batches || []).map(b => ({ course: b.course, start: b.start, timing: b.timing, left: b.left, seats: b.seats })) };
@@ -809,7 +821,7 @@ let DEMOS = [];
 function loadDemos() {
   if (!/^https:\/\/script\.google\.com\//.test(SITE.api)) return Promise.resolve(DEMOS);
   try { const c = JSON.parse(sessionStorage.getItem('mars_demos1') || 'null'); if (c && Date.now() - c.at < 10 * 60e3) { DEMOS = c.l; return Promise.resolve(DEMOS); } } catch (e) {}
-  return fetch(SITE.api + '?action=demos').then(r => r.json()).then(d => {
+  return sheetGet('demos').then(r => r.json()).then(d => {
     DEMOS = ((d && d.demos) || []).filter(v => v && /^[\w-]+$/.test(v.id) && (v.kind === 'yt' || v.kind === 'drive'));
     try { sessionStorage.setItem('mars_demos1', JSON.stringify({ at: Date.now(), l: DEMOS })); } catch (e) {}
     return DEMOS;
@@ -1069,7 +1081,7 @@ function jobsPage(sel, limit) {
   if (!window.DEMO_JOBS && !/^https:\/\/script\.google\.com\//.test(SITE.api)) { if (!limit) box.innerHTML = empty; return; }
   const nice = iso => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : ''; };
   const waNo = n => { const d = String(n || '').replace(/\D/g, ''); return d.length === 10 ? '91' + d : d || SITE.whatsapp; };
-  (window.DEMO_JOBS ? Promise.resolve(window.DEMO_JOBS) : fetch(SITE.api + '?action=jobs', { cache: 'no-store' }).then(r => r.json())).then(d => {
+  (window.DEMO_JOBS ? Promise.resolve(window.DEMO_JOBS) : sheetGet('jobs', { cache: 'no-store' }).then(r => r.json())).then(d => {
     let list = (d && d.jobs) || [];
     if (limit) { if (!list.length) return; list = list.slice(0, limit); box.closest('section').hidden = false; }
     if (!list.length) { box.innerHTML = empty; return; }
@@ -1140,7 +1152,7 @@ function corporatePage() {
     if (t) { const on = picked(+m[1]); t.hidden = !on; if (on && e.target.value && isOther(e.target.value)) t.focus(); }
   });
   const api = /^https:\/\/script\.google\.com\//.test(SITE.api);
-  (api ? fetch(SITE.api + '?action=corpform').then(r => r.json()) : Promise.reject()).then(d => {
+  (api ? sheetGet('corpform').then(r => r.json()) : Promise.reject()).then(d => {
     if (!d || !d.ok || !d.fields || !d.fields.length) throw 0;
     if (d.title) $('#ctitle').textContent = d.title; if (d.intro) $('#cintro').textContent = d.intro; if (d.success) $('#cok').textContent = d.success;
     draw(d.fields);
