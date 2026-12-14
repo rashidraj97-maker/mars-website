@@ -6,6 +6,98 @@
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
   {
+    slug: 'claude-ai-for-beginners-office-guide',
+    title: 'Claude AI for beginners: a practical guide for office work',
+    cat: 'AI & Programming',
+    course: 'Claude AI',
+    date: '2026-12-14',
+    read: 6,
+    excerpt: 'New to Claude AI? Learn what it does, which office tasks it handles well, how to write prompts that work and how to use it safely at work.',
+    body: `
+<p>Your manager forwards a 40-page policy document and asks for the key points by lunch. A client email needs a polite but firm reply. A spreadsheet of monthly figures needs a short written summary. Many office professionals now try an AI assistant for jobs like these, open it once, type a one-line question, get a vague answer and give up.</p>
+<p>This guide is a practical introduction to <b>Claude AI</b> for office work. You will learn what Claude is, which everyday tasks it handles well, how to write a prompt that gets a useful answer the first time, and the simple rules that keep you safe when using AI at work. You do not need any technical or coding background.</p>
+
+<h2>What is Claude AI?</h2>
+<p>Claude is an AI assistant made by Anthropic, a company that builds AI systems. Like ChatGPT, Gemini and Grok, it is a large language model: you write a request in plain language and it replies in plain language. You can use it in a web browser at claude.ai, and there are also desktop and mobile apps.</p>
+<p>Besides typing a question, you can attach files such as PDFs, Word documents and spreadsheets, and ask Claude to read, summarise or analyse them. Two features are especially useful for office work:</p>
+<ul>
+<li><b>Projects</b> let you keep related chats together with shared files and standing instructions, so you do not have to explain the same background every time.</li>
+<li><b>Artifacts</b> show longer outputs, such as a document, a table or a piece of code, in a separate panel next to the chat, where you can review and copy them easily.</li>
+</ul>
+<p>Features and plans change often, so check the current options on the Claude website before you decide how your team will use it.</p>
+
+<h2>Everyday office tasks where Claude helps</h2>
+<p>Claude is most useful for work that involves reading, writing and organising information. Good starting points:</p>
+<ul>
+<li><b>Summarising long documents:</b> policies, reports, meeting transcripts or contracts, turned into key points or an action list.</li>
+<li><b>Drafting and rewriting:</b> emails, circulars, proposals and job descriptions, or making an existing draft shorter, clearer or more formal.</li>
+<li><b>Working with data:</b> explaining what a table of figures shows, suggesting an Excel formula, or turning numbers into a short written commentary.</li>
+<li><b>Planning and structuring:</b> an outline for a presentation, a checklist for a process or the agenda for a meeting.</li>
+<li><b>Learning:</b> asking Claude to explain a concept, such as a finance term or an Excel feature, step by step and in simple language.</li>
+</ul>
+<p>Every department can find a use: HR for policies and job descriptions, sales for proposals, accounts for explaining variances, operations for SOPs. If you already use AI with Excel, PowerPoint and Word, our article on <a href="/blog/gen-ai-at-work-safely">practical ways to use Gen AI at work</a> covers more ideas.</p>
+
+<h2>How to write a prompt that works</h2>
+<p>The single biggest difference between a weak answer and a strong one is the prompt. A one-line request forces the AI to guess. A structured prompt gives it what a new colleague would need. A simple structure to remember:</p>
+<ol>
+<li><b>Role:</b> who should Claude act as? For example, "an experienced HR executive".</li>
+<li><b>Context:</b> the background: the company, the audience, the situation.</li>
+<li><b>Task:</b> exactly what you want done, in one clear sentence.</li>
+<li><b>Constraints:</b> length, tone, language, what to avoid.</li>
+<li><b>Output format:</b> bullet points, a table, an email with a subject line, and so on.</li>
+<li><b>Example:</b> if you have a sample of the style you want, share it.</li>
+</ol>
+
+<h3>A worked example</h3>
+<p>Here is a weak prompt:</p>
+<pre><code>Write an email about the new leave policy.</code></pre>
+<p>And a structured version of the same request:</p>
+<pre><code>You are an HR executive at a mid-size manufacturing company.
+Context: From 1 January, employees must apply for planned
+leave at least 7 days in advance through the HR portal.
+Emergency leave rules are unchanged.
+Task: Write an email to all employees announcing this change.
+Constraints: Under 150 words, friendly but clear, simple
+English, no jargon.
+Format: Subject line, then the email, then a 3-point summary
+of what employees need to do.</code></pre>
+<p>The second prompt takes one extra minute to write but usually gives a draft you can send after a quick check, instead of three rounds of corrections.</p>
+
+<h3>Refine instead of starting again</h3>
+<p>Treat the first answer as a draft. Follow up in the same chat: "Make it shorter", "Use a more formal tone", "Add a line about who to contact for questions". Claude keeps the earlier conversation in mind, so small follow-up instructions work well. When a prompt gives you a great result, save it in a document as a template. Over time you build your own prompt library for repeated tasks.</p>
+
+<h2>Common mistakes beginners make</h2>
+<ul>
+<li><b>Trusting every answer.</b> AI assistants can state wrong facts or figures confidently. Always check numbers, dates, names and anything legal or financial against the original source.</li>
+<li><b>Giving no context.</b> "Summarise this" is weaker than "Summarise this for our sales head, who needs the three decisions and their deadlines".</li>
+<li><b>Asking for everything at once.</b> Break a big job into steps: first the outline, then each section, then a final polish.</li>
+<li><b>Not stating the format.</b> If you need a table you can paste into Excel, say so.</li>
+<li><b>Copying the output without reading it.</b> The final document goes out in your name, so read it as carefully as if you wrote it yourself.</li>
+</ul>
+
+<h2>Using Claude responsibly at work</h2>
+<p>Before you use any AI tool with company information, run through this quick checklist:</p>
+<ol>
+<li>Does your organisation have an AI policy? Follow it, and ask which tools are approved.</li>
+<li>Remove or mask confidential details, such as customer names, personal data, salaries or passwords, unless your company has approved the tool for that data.</li>
+<li>Verify facts and calculations before sharing anything.</li>
+<li>Be open with your team about where AI helped with a draft.</li>
+<li>Keep the final judgement with a person, especially for decisions about people, money or legal matters.</li>
+</ol>
+
+<h2>Learn Claude AI with MARS</h2>
+<p>The <a href="/course/claude-ai">Claude AI course</a> at MARS Training &amp; Solution is a short, beginner-level Generative AI program for non-technical teams, taught in six one-hour sessions over about a month. It covers the AI landscape (Claude compared with ChatGPT, Gemini and Grok), what makes Claude distinct, including Projects and Artifacts, how AI helps different business departments, structured prompt design with the R-C-T-C-O-E framework, and live demos of document analysis and prompt refinement. You build your own tested prompt library and finish with responsible AI use and a 90-day adoption roadmap. You can join online or in the classroom in Kolkata.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Do I need coding knowledge to use Claude AI?</h3>
+<p>No. You use Claude by typing requests in plain English and attaching files. Coding is optional and only matters if you want Claude to help you write programs or scripts.</p>
+<h3>Is Claude better than ChatGPT or Gemini?</h3>
+<p>Each assistant has strengths, and the best choice depends on the task and on what your company has approved. Many professionals try the same prompt in more than one tool and compare. The prompt-writing skills in this guide work with all of them.</p>
+<h3>Can Claude read my Excel or PDF files?</h3>
+<p>Yes, you can attach files such as PDFs, Word documents and spreadsheets and ask Claude to summarise or analyse them. Check the results against the original file, and do not upload confidential data unless your organisation allows it.</p>
+`
+  },
+  {
     slug: 'household-budget-in-excel-for-homemakers',
     title: 'Household budget in Excel: a simple guide for homemakers',
     cat: 'Office & Productivity',
