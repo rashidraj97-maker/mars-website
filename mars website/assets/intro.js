@@ -17,7 +17,7 @@
   if (!PREVIEW && inVisit) return;
   const FAST = true;   // about 1.5 s with quicker animations (live 14 Dec 2026; was 3.2 s)
   // Welcome screen on screen for 3 s (was 1.5 s) so visitors can read it; preview: ?preview=welcome, WELCOME_LIVE = true for everyone
-  const WELCOME_LIVE = false, LONG = WELCOME_LIVE || /[?&]preview=welcome\b/.test(location.search);
+  const WELCOME_LIVE = true /* live 14 Dec 2026 */, LONG = WELCOME_LIVE || /[?&]preview=welcome\b/.test(location.search);
   const YEARS = 31, STAY = LONG ? 3000 : FAST ? 1500 : 3200;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
