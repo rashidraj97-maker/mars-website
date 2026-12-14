@@ -49,15 +49,15 @@ async function sheetLoad(action) {
   return sheetMemo[action];
 }
 async function sheetAction(action, ctx) {
-  let m = sheetMemo[action];
-  if (!m) { const hit = await caches.default.match(new Request('https://marstraining.in/__cache/sheet-' + action));
+  let m = sheetMemo[action], src = 'memo';
+  if (!m) { src = 'cache'; const hit = await caches.default.match(new Request('https://marstraining.in/__cache/sheet-' + action));
     if (hit) m = sheetMemo[action] = { at: Number(hit.headers.get('X-At')) || 0, body: await hit.text() }; }
-  if (!m) return (await sheetLoad(action)).body;
+  if (!m) return { body: (await sheetLoad(action)).body, src: 'sheet' };
   if (Date.now() - m.at > SHEET_FRESH * 1000 && !sheetBusy[action]) {
     sheetBusy[action] = sheetLoad(action).catch(e => console.log('sheet refresh', action, String(e && e.message || e))).finally(() => { sheetBusy[action] = null; });
     ctx.waitUntil(sheetBusy[action]);
   }
-  return m.body;
+  return { body: m.body, src, age: Math.round((Date.now() - m.at) / 1000) };
 }
 async function catalog(ctx) {
   if (!memo) {
@@ -483,7 +483,9 @@ export default {
     if (url.pathname === '/api/sheet' && req.method === 'GET') {
       const action = url.searchParams.get('action') || '';
       if (!SHEET_ACTIONS.has(action)) return json({ ok: false, error: 'Unknown action' }, 400);
-      try { return new Response(await sheetAction(action, ctx), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=30' } }); }
+      try { const t = Date.now(), r = await sheetAction(action, ctx);
+        return new Response(r.body, { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=30',
+          'Server-Timing': `sheet;desc="${r.src}";dur=${Date.now() - t}`, 'Timing-Allow-Origin': '*', 'X-Sheet-Age': String(r.age ?? 0) } }); }
       catch (e) { return json({ ok: false, error: 'data' }, 503); }
     }
     if (url.pathname === '/api/gallery' && req.method === 'GET') {
