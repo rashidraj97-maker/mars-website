@@ -15,8 +15,7 @@
   touch();   // this page view starts or extends the visit
   addEventListener('pageshow', touch);
   if (!PREVIEW && inVisit) return;
-  // Speed preview (?preview=fast, /fast-preview) or FAST on: about 1.5 s instead of 3.2 s, quicker animations
-  const FAST = (() => { try { return 'fast' in document.body.dataset || /[?&]preview=fast\b/.test(location.search) || sessionStorage.getItem('mars_pv_fast') === '1' || (typeof FAST_LIVE !== 'undefined' && FAST_LIVE); } catch (e) { return false; } })();
+  const FAST = true;   // about 1.5 s with quicker animations (live 14 Dec 2026; was 3.2 s)
   const YEARS = 31, STAY = FAST ? 1500 : 3200;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -55,7 +54,7 @@
   const st = document.createElement('style'); st.textContent = FAST ? fastCss(css) : css; document.head.appendChild(st);
   const box = document.createElement('div'); box.id = 'mintro'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', '31 years of corporate exposure');
   box.innerHTML = `<div class="mi-in">
-    <div class="mi-logo"><img src="assets/${FAST ? 'logo-v2.png' : 'logo.png'}" alt="MARS Training & Solution"></div>
+    <div class="mi-logo"><img src="assets/logo.png" alt="MARS Training & Solution"></div>
     ${ISO ? `<div class="mi-badges"><div class="mi-iso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.3.8 3.1 2.8 1.6-1.2 3 1.2 3-2.8 1.6-.8 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.8-3.1-2.8-1.6 1.2-3-1.2-3 2.8-1.6.8-3.1 3.2.3z"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/></svg><span><b>ISO 9001:2015</b> Certified Company</span></div><div class="mi-iso mi-g"><span class="mi-stars" aria-hidden="true">★★★★★</span><span><b>1.1K+</b> Google Reviews</span></div></div>` : ''}
     <div class="mi-num"><span id="mi-n">${reduce ? YEARS : 0}</span><sup>+</sup></div>
     <p class="mi-t">Years of Corporate Exposure</p>

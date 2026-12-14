@@ -1,7 +1,7 @@
 /* Speed: sheet data from the website's cached copy (/api/sheet) instead of waiting 2-3 s for the Apps Script, lighter background
    photos, shorter intro. Preview: ?preview=fast (kept while browsing, ?preview=off turns it off) or the page /fast-preview;
    FAST_LIVE = true turns it on for everyone. */
-const FAST_LIVE = false;
+const FAST_LIVE = true;   /* live 14 Dec 2026 */
 const FAST = (() => { let on = FAST_LIVE || 'fast' in document.body.dataset; const q = location.search;
   try { if (/[?&]preview=fast\b/.test(q)) sessionStorage.setItem('mars_pv_fast', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_fast'); if (sessionStorage.getItem('mars_pv_fast') === '1') on = true; }
   catch (e) { if (/[?&]preview=fast\b/.test(q)) on = true; }
