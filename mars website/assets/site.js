@@ -27,6 +27,8 @@ const SEO = (() => { let on = SEO_LIVE; const q = location.search;
     if (!/[?&]preview=off\b/.test(q) && /(?:^|;\s*)mars_pv_seo=1(?:;|$)/.test(document.cookie)) on = true; }
   catch (e) { if (/[?&]preview=seo\b/.test(q)) on = true; }
   return on; })();
+/* the offer line on the Courses page is put in by worker.js: preview ?preview=obar, kept while browsing by a cookie (?preview=off ends it) */
+try { if (/[?&]preview=obar\b/.test(location.search)) document.cookie = 'mars_pv_obar=1; path=/; SameSite=Lax'; if (/[?&]preview=off\b/.test(location.search)) document.cookie = 'mars_pv_obar=; path=/; max-age=0; SameSite=Lax'; } catch (e) {}
 const SEO_RELATED = {   // same list as worker.js
   'data analytics': ['Business Analytics', 'Data Analytics with AI', 'Advanced Excel', 'SQL', 'Power BI', 'Python with AI'],
   'business analytics': ['Data Analytics', 'Business Analytics with Gen AI', 'Power BI', 'SQL', 'Machine Learning (ML)'],

@@ -253,6 +253,21 @@ async function offerBarHtml(ctx) {
     return `<a class="obar" id="obar" target="_blank" rel="noopener" href="https://app.marstraining.in/#courses" aria-label="${attr('Current offers: ' + t.join('. ') + '. Open the app to enroll.')}"><b class="ol">Offer</b><span class="ow"><span class="ot" style="--n:${t.join(' ').length}">${one}${one}</span></span><span class="oc">Enroll now →</span></a>`;
   } catch (e) { return ''; }
 }
+/* GET /courses (wrangler.jsonc sends it here first): the Courses page with the running offer line already at the top, so the page
+   does not jump down when the website's script would add it. Preview: ?preview=obar (cookie mars_pv_obar keeps it); OBAR_LIVE = true: everyone. */
+const OBAR_LIVE = false;
+async function coursesPage(req, env, ctx) {
+  const url = new URL(req.url), q = url.searchParams;
+  const on = q.get('preview') !== 'off' && (OBAR_LIVE || q.get('preview') === 'obar' || /(?:^|;\s*)mars_pv_obar=1(?:;|$)/.test(req.headers.get('Cookie') || ''));
+  if (!on || req.method !== 'GET') return env.ASSETS.fetch(req);
+  let page = await env.ASSETS.fetch(new Request(url.origin + '/courses.html'));   // a clean request: never a "not modified" answer without the page
+  if (page.status >= 300 && page.status < 400 && page.headers.get('Location')) page = await env.ASSETS.fetch(new Request(new URL(page.headers.get('Location'), url.origin)));
+  if (page.status !== 200) return env.ASSETS.fetch(req);
+  let html = await page.text();
+  const bar = await offerBarHtml(ctx);
+  if (bar && !/id="obar"/.test(html)) html = html.replace(/<body([^>]*)>/, `<body$1>\n${bar}`);
+  return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': OBAR_LIVE ? 'public, max-age=0, must-revalidate' : 'private, no-store' } });
+}
 async function coursePage(req, env, ctx, slug) {
   const origin = new URL(req.url).origin, q = new URL(req.url).searchParams;
   const pv = q.get('preview') !== 'off' && (SEO_LIVE || q.get('preview') === 'seo' || /(?:^|;\s*)mars_pv_seo=1(?:;|$)/.test(req.headers.get('Cookie') || ''));
@@ -560,6 +575,7 @@ export default {
     if (url.pathname === '/sitemap-courses.xml') {
       try { return await courseSitemap(ctx); } catch (e) { return new Response('Course list not available, try again later', { status: 503, headers: { 'Retry-After': '600' } }); }
     }
+    if (url.pathname === '/courses') return coursesPage(req, env, ctx);
     const cm = url.pathname.match(/^\/course\/([a-z0-9-]+)\/?$/i);
     if (cm && req.method === 'GET') return coursePage(req, env, ctx, cm[1].toLowerCase());
     const old = legacy(url);   // old WordPress addresses and hacked spam pages (only reached when no page of the site matches)
