@@ -323,15 +323,35 @@ const CP = {
   }
 };
 /* Trainer cards from the Trainers tab, in the order of CP_TEAM; Md Zeeshan shows "MD" instead of a photo (as on the Trainers section) */
-function cpTrainers(rows) {
-  const list = CP_TEAM.map(k => (rows || []).find(t => t && t.name && normT(t.name).includes(k))).filter(Boolean);
+function cpTrainers(rows, team) {
+  const list = (team && team.length ? team : CP_TEAM).map(k => (rows || []).find(t => t && t.name && (normT(t.name).includes(normT(k)) || normT(k).includes(normT(t.name))))).filter(Boolean);
   const cards = list.length ? list.map(t => ({ name: String(t.name), img: /^md\.?\s+zeeshan$/i.test(String(t.name).trim()) ? '' : String(t.photo || ''),
     role: [t.role, t.exp].filter(Boolean).join(' · '), line: String(t.field || ''), skills: String(t.skills || '') })) : CP_TRAINERS;
   const ini = n => /^md\.?\s+zeeshan$/i.test(n.trim()) ? 'MD' : n.replace(/^(prof|dr|mr|mrs|ms)\.?\s+/i, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
   return cards.map(t => `<div class="cp-trc">${t.img ? `<img src="${attr(t.img)}" alt="${attr(t.name + ', MARS trainer')}" width="88" height="88" loading="lazy" decoding="async">` : `<span class="cp-ini" role="img" aria-label="${attr(t.name)}">${esc(ini(t.name))}</span>`}<div><h3>${esc(t.name)}</h3><small>${esc(t.role)}</small>${t.line ? `<p>${esc(t.line)}</p>` : ''}${t.skills ? `<p class="cp-skills">${esc(t.skills)}</p>` : ''}</div></div>`).join('');
 }
-function coursePage2(c, d, b, outlines, trainers) {
-  const k = normT(c.t), P = CP[k]; if (!P) return null;
+/* The "Course Pages" tab of the MARS ENQUIRY sheet (Apps Script ?action=coursepages): one row per item, Section = Intro, Level,
+   Classes, Outline, Tool, Project, Role, Trainer or FAQ. A course with an Intro row there gets a full page; anything the tab leaves
+   out comes from the built-in text above (CP). {fee} and {duration} in an FAQ answer are filled in from the Courses tab. */
+function cpSettings(title, rows) {
+  const k = normT(title), base = CP[k] || null, r = (rows || []).filter(x => x && normT(x.course) === k);
+  const by = sec => r.filter(x => String(x.section).toLowerCase() === sec).sort((a, b) => (a.order || 999) - (b.order || 999));
+  const one = sec => (by(sec)[0] || {}).text || '';
+  if (!base && !one('intro')) return null;
+  const P = Object.assign({ kw: k, who: '', level: '', load: '', tools: [], projects: [], roles: [], outline: false }, base || {});
+  if (one('intro')) P.who = one('intro');
+  if (one('level')) P.level = one('level');
+  if (one('classes')) P.load = one('classes');
+  if (by('outline').length) P.outline = /^y/i.test(one('outline'));
+  if (by('tool').length) P.tools = by('tool').map(x => [x.title, x.detail, x.text]);
+  if (by('project').length) P.projects = by('project').map(x => [x.title, x.detail, x.text]);
+  if (by('role').length) P.roles = by('role').map(x => [x.title, x.text]);
+  if (by('trainer').length) P.team = by('trainer').map(x => x.title).filter(Boolean);
+  if (by('faq').length) P.faq = by('faq').map(x => [x.title, x.text]);
+  return P;
+}
+function coursePage2(c, d, b, outlines, trainers, pages) {
+  const k = normT(c.t), P = cpSettings(c.t, pages); if (!P) return null;
   const da = d.courses.find(x => normT(x.t) === 'data analytics'), ba = d.courses.find(x => normT(x.t) === 'business analytics');
   const app = tab => 'https://app.marstraining.in/?course=' + encodeURIComponent(c.t) + '#' + tab;
   const out = P.outline ? (outlines || {})[c.t] || Object.entries(outlines || {}).find(([t]) => normT(t) === k)?.[1] || '' : '';
@@ -340,7 +360,7 @@ function coursePage2(c, d, b, outlines, trainers) {
   const emi = (c.emi || []).map(e => e.n).filter(Boolean), emiText = emi.length > 1 ? emi.slice(0, -1).join(', ') + ' or ' + emi[emi.length - 1] : String(emi[0] || '');
   const batch = b ? niceDay(b.start) + (b.timing ? ' · ' + b.timing : '') : 'New batches every few weeks';
   const feeAns = c.fee ? `The ${c.t} course fee is ${inr(c.fee)}.${offer ? ` With the current offer it is ${inr(c.price)} on full payment${c.offEnd ? ' until ' + niceDay(c.offEnd) : ''}.` : ''}${emi.length ? ` You can also pay in ${emiText} installments.` : ''} Batches run in the classroom in Kolkata and live online.` : 'Please ask us for the current fee and offer.';
-  const faq = k === 'data analytics' ? [
+  const faq = k !== 'data analytics' && k !== 'business analytics' ? [] : k === 'data analytics' ? [
     ['What is the fee for the Data Analytics course in Kolkata?', feeAns],
     ['How long is the Data Analytics course?', `${c.dur ? c.dur.replace(/^(\d)/, m => m) + '. ' : ''}That is 60 live sessions of 1.5–2 hours, about 2.5–3 hours a week, so you can study alongside a job or college.`],
     ['Can I learn data analytics in 3 months?', 'You can learn one tool well in 2–3 months, for example Advanced Excel, Power BI or SQL, each about 2.5 months at MARS. Becoming job-ready as a data analyst usually needs all of them plus real projects, which is why this program runs for 10 months.'],
@@ -359,8 +379,9 @@ function coursePage2(c, d, b, outlines, trainers) {
     ['Does MARS help with placement?', 'Yes. MARS offers placement assistance for learners, including interview preparation.'],
     ['Should I choose Business Analytics or Data Analytics?', 'Choose Business Analytics if you want statistics and machine learning to guide business decisions. Choose Data Analytics to focus on reports, dashboards and data pipelines with Excel, VBA, Power BI, SQL and Python. The comparison above shows the differences.']
   ];
+  const faqUse = P.faq && P.faq.length ? P.faq.map(([q, a]) => [q, String(a).replace(/\{fee\}/gi, feeAns).replace(/\{duration\}/gi, c.dur || '')]).filter(([q, a]) => q && a) : faq;
   const ck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
-  const cmp = da && ba ? `<div class="cp-tw"><table class="cp-t"><thead><tr><th scope="col"></th><th scope="col">Data Analytics</th><th scope="col">Business Analytics</th></tr></thead><tbody>
+  const cmp = da && ba && (k === 'data analytics' || k === 'business analytics') ? `<div class="cp-tw"><table class="cp-t"><thead><tr><th scope="col"></th><th scope="col">Data Analytics</th><th scope="col">Business Analytics</th></tr></thead><tbody>
       <tr><th scope="row">Best for</th><td>Graduates, career switchers and MIS or reporting staff who want analyst roles</td><td>Working professionals, managers and MBA students who make or support business decisions</td></tr>
       <tr><th scope="row">Tools</th><td>Advanced Excel, VBA, Power BI, SQL, Python</td><td>Advanced Excel, VBA, Power BI, SQL, Python</td></tr>
       <tr><th scope="row">Extra depth</th><td>Automation, data pipelines and AI-assisted analysis</td><td>Statistics, hypothesis testing and machine learning</td></tr>
@@ -395,15 +416,15 @@ function coursePage2(c, d, b, outlines, trainers) {
     </aside>
   </div>
 
-  <h2>Tools you will learn in the ${esc(c.t)} course</h2>
-  <div class="cp-tools">${P.tools.map(([n, h, t]) => `<div class="cp-tool"><h3>${esc(n)}${h ? ` <span>${esc(h)}</span>` : ''}</h3><p>${esc(t)}</p></div>`).join('')}</div>
+  ${P.tools.length ? `<h2>Tools you will learn in the ${esc(c.t)} course</h2>
+  <div class="cp-tools">${P.tools.map(([n, h, t]) => `<div class="cp-tool"><h3>${esc(n)}${h ? ` <span>${esc(h)}</span>` : ''}</h3><p>${esc(t)}</p></div>`).join('')}</div>` : ''}
 
-  <h2>Projects and case studies</h2>
+  ${P.projects.length ? `<h2>Projects and case studies</h2>
   <p class="cp-sub">Every module ends with hands-on practice on realistic business data. These are the main projects you build${k === 'data analytics' ? ', ending with a capstone that joins all five tools' : ''}.</p>
-  <ol class="cp-proj">${P.projects.map(([n, tool, t]) => `<li><span class="cp-tag">${esc(tool)}</span><h3>${esc(n)}</h3><p>${esc(t)}</p></li>`).join('')}</ol>
+  <ol class="cp-proj">${P.projects.map(([n, tool, t]) => `<li><span class="cp-tag">${esc(tool)}</span><h3>${esc(n)}</h3><p>${esc(t)}</p></li>`).join('')}</ol>` : ''}
 
-  <h2>Career roles this course prepares you for</h2>
-  <ul class="cp-roles">${P.roles.map(([n, t]) => `<li>${ck}<div><b>${esc(n)}</b><span>${esc(t)}</span></div></li>`).join('')}</ul>
+  ${P.roles.length ? `<h2>Career roles this course prepares you for</h2>
+  <ul class="cp-roles">${P.roles.map(([n, t]) => `<li>${ck}<div><b>${esc(n)}</b><span>${esc(t)}</span></div></li>`).join('')}</ul>` : ''}
 
   <h2>Why learn ${esc(P.kw)} at MARS Training</h2>
   <ul class="cp-why">
@@ -415,8 +436,8 @@ function coursePage2(c, d, b, outlines, trainers) {
   </ul>
   <p class="cp-sub">Classes are practical and corporate-oriented: real-world assignments and case studies from sales, finance, HR, inventory and operations, with doubt-clearing sessions at the end of every module.</p>
 
-  <h2>Your trainers</h2>
-  <div class="cp-tr">${cpTrainers(trainers)}</div>
+  ${(P.team || (CP[k] ? CP_TEAM : [])).length ? `<h2>Your trainers</h2>
+  <div class="cp-tr">${cpTrainers(trainers, P.team || CP_TEAM)}</div>` : ''}
 
   <h2>What learners say</h2>
   <div class="cp-rev">
@@ -427,15 +448,15 @@ function coursePage2(c, d, b, outlines, trainers) {
 
   ${cmp ? `<h2>Data Analytics or Business Analytics?</h2>${cmp}` : ''}
 
-  <h2>${esc(c.t)} course in Kolkata: frequently asked questions</h2>
-  <div class="cp-faq">${faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+${faqUse.length ? `<h2>${esc(c.t)} course in Kolkata: frequently asked questions</h2>
+  <div class="cp-faq">${faqUse.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : ''}
 
   ${rel.length ? `<h2>Related courses</h2><p class="cp-rel">${rel.map(x => `<a href="/course/${slugOf(x.t)}">${esc(/\b(course|program|programme)$/i.test(x.t) ? x.t : x.t + ' course')}</a>`).join('')}</p>` : ''}
   <div class="cp-end"><div><h2>Start your ${esc(P.kw)} journey</h2><p>Talk to a counsellor about batches, fees and whether this course fits your goals.</p></div>
     <div class="cp-acts"><a class="btn prime" href="${attr(app('enroll'))}" target="_blank" rel="noopener">Enroll now</a><a class="btn line" href="${attr(app('enquire'))}" target="_blank" rel="noopener">Free counselling</a><a class="btn line" href="/courses">Browse all courses</a></div></div>
 </div></section>`;
-  const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
-  return { html, faqLd, app };
+  const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqUse.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+  return { html, faqLd: faqUse.length ? faqLd : null, app };
 }
 /* GET /courses (wrangler.jsonc sends it here first): the Courses page with the running offer line already at the top, so the page
    does not jump down when the website's script would add it. Preview: ?preview=obar (cookie mars_pv_obar keeps it); OBAR_LIVE = true: everyone. */
@@ -495,17 +516,19 @@ async function coursePage(req, env, ctx, slug) {
   } else if (known) {
     html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');   // no such course (typo or removed course): keep it out of Google
   }
-  if (c && page2On(req) && CP[normT(c.t)]) {
+  let pages = null;
+  if (c && page2On(req)) { try { pages = (JSON.parse((await sheetAction('coursepages', ctx)).body) || {}).rows || []; } catch (e) { pages = []; } }
+  if (c && page2On(req) && cpSettings(c.t, pages)) {
     // full course page (phase 2): course content in the page, the catalogue behind "Browse all courses", no window opening by itself
     const d = await catalog(ctx).catch(() => null);
     let outlines = {}, trainers = []; try { outlines = (JSON.parse((await sheetAction('outlines', ctx)).body) || {}).outlines || {}; } catch (e) {}
     try { trainers = (JSON.parse((await sheetAction('trainers', ctx)).body) || {}).trainers || []; } catch (e) {}
-    const p2 = d && coursePage2(c, d, b, outlines, trainers);
+    const p2 = d && coursePage2(c, d, b, outlines, trainers, pages);
     if (p2) {
       html = html.replace(/<html([^>]*)>/, (m, a) => /class="/.test(a) ? m.replace('class="', 'class="cpage ') : `<html${a} class="cpage">`)
         .replace(/(<p class="crel" id="course-rel">[\s\S]*?<\/p>)/, `$1\n    <div class="cta"><a class="btn prime" href="${attr(p2.app('enroll'))}" target="_blank" rel="noopener">Enroll now</a><a class="btn ghost" href="${attr(p2.app('enquire'))}" target="_blank" rel="noopener">Free counselling</a></div>`)
         .replace(/(<\/div><\/section>\s*)(<section><div class="wrap">\s*<div class="tools">)/, (m, end, cat) => `${end}${p2.html}\n  <section id="catalog" hidden>${cat.slice('<section>'.length)}`)
-        .replace('</head>', `${ld(p2.faqLd)}\n</head>`);
+        .replace('</head>', `${p2.faqLd ? ld(p2.faqLd) : ''}\n</head>`);
       if (new URL(req.url).searchParams.get('preview') === 'page2' && !PAGE2_LIVE) html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
     }
   }
