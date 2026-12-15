@@ -213,16 +213,10 @@ const slugOf = t => normT(String(t || '').replace(/\+\+/g, 'pp')).replace(/ /g, 
 const SLUG_ALIAS = { 'mis-with-gen-ai': 'mis-specialist-with-gen-ai', 'mis-specialist-with-gen-ai': 'mis-with-gen-ai' };
 const attr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 /* ---------- Search-friendly course pages (SEO plan, phase 1) ----------
- * Preview: ?preview=seo (the website then keeps a mars_pv_seo cookie while browsing; ?preview=off ends it). SEO_LIVE = true: everyone.
+ * Live for everyone since 15 Dec 2026 (SEO_LIVE). With SEO_LIVE = false it is a preview again: ?preview=seo (a mars_pv_seo cookie keeps it while browsing; ?preview=off ends it).
  * Short titles with the course name first, descriptions that say what you learn, "<Course> Course in Kolkata" as the heading,
  * links to related courses, and the trust banner, offer line and job-oriented line placed in the page itself so nothing jumps while it loads. */
-const SEO_LIVE = false;
-const SEO_DESC = {   // who each analytics course is for (go into the Courses sheet when this goes live)
-  'data analytics': 'A 10-month career program in Advanced Excel, VBA, Power BI, SQL, statistics and Python, practised on real business data with assignments and projects. Built for graduates, career switchers and working professionals who want to work as data analysts.',
-  'data analytics with ai': 'The full Data Analytics program (Advanced Excel, VBA, Power BI, SQL and Python) plus AI tools such as ChatGPT and Copilot for faster analysis and reporting. A 12-month course for learners who want analyst skills and practical AI together.',
-  'business analytics': 'A 10-month program that applies Excel, VBA, Power BI, SQL, Python, statistics and machine learning to real business decisions. Built for working professionals, managers and MBA students who want to lead with data.',
-  'business analytics with gen ai': 'Business Analytics with Excel, Power BI, SQL, Python and machine learning, plus generative AI for faster insight and reporting. A 12-month program for professionals and managers who want analytics and AI skills together.'
-};
+const SEO_LIVE = true;   /* live 15 Dec 2026 */
 const SEO_META = {   // Google's description line (about 155 characters)
   'data analytics': 'Learn Advanced Excel, VBA, Power BI, SQL and Python on real business data. Live online or classroom in Kolkata. ISO 9001:2015, 31 years.',
   'business analytics': 'Use Excel, Power BI, SQL, Python and machine learning to solve business problems. Classroom in Kolkata or live online. 1,000+ Google reviews.',
@@ -268,7 +262,7 @@ async function coursePage(req, env, ctx, slug) {
   let c = null, b = null, known = false;   // known: the course list loaded, so "no match" really means no such course
   try { const d = await catalog(ctx); known = true; c =d.courses.find(x => slugOf(x.t) === slug) || d.courses.find(x => slugOf(x.t) === SLUG_ALIAS[slug]) || d.courses.find(x => slugOf(x.t).startsWith(slug + '-')) || null; if (c) b = d.batches.find(x => normT(x.course) === normT(c.t)) || null; } catch (e) { /* preview falls back to the general one */ }
   const name = c ? c.t : slug.split('-').map(w => w ? w[0].toUpperCase() + w.slice(1) : '').join(' ');
-  const cdesc = (pv && c && SEO_DESC[normT(c.t)]) || (c && c.desc) || '';
+  const cdesc = (c && c.desc) || '';   // the Courses sheet's description (the four analytics courses got their new text there on 15 Dec)
   const fee = c && c.fee ? (c.price < c.fee ? `${inr(c.price)} (offer, regular ${inr(c.fee)})` : inr(c.fee)) : '';
   const desc = pv && c ? seoMeta(c, cdesc) : [fee && 'Fee ' + fee, c && c.dur, b && 'Next batch ' + niceDay(b.start), 'Live online or classroom in Kolkata', 'Certificate'].filter(Boolean).join(' · ')
     + (c && c.desc ? '. ' + c.desc : '');
@@ -292,7 +286,7 @@ async function coursePage(req, env, ctx, slug) {
       if (links.length) rel = `\n    <p class="crel" id="course-rel"><span>Related courses:</span> ${links.join('<i aria-hidden="true"> · </i>')}</p>`;
     }
     html = html.replace(/(<section class="page-hero">[\s\S]*?)(<h1>[\s\S]*?<\/h1>\s*<p>[\s\S]*?<\/p>)/, (m, pre, orig) =>
-      `${pv ? pre.replace(/(<span class="pill">[\s\S]*?<\/span>)/, `$1<span class="jrl">${JR_ICON}<span>Every MARS course is <b>job-oriented</b> and built around <b>current industry demand and market requirements</b>.</span></span>`) : pre}`
+      `${pv && !/class="jrl"/.test(pre) ? pre.replace(/(<span class="pill">[\s\S]*?<\/span>)/, `$1<span class="jrl">${JR_ICON}<span>Every MARS course is <b>job-oriented</b> and built around <b>current industry demand and market requirements</b>.</span></span>`) : pre}`
       + (pv ? `<h1 id="course-h1">${esc(courseWord(name))} <span class="grad">in Kolkata</span></h1>` : `<h1 id="course-h1">${esc(name)} <span class="grad">course.</span></h1>`)
       + `\n    <p id="course-intro">${esc(intro)}</p>${rel}\n    <template id="hero-orig" data-title="Courses | MARS Training &amp; Solution">${orig}</template>`)
       .replace('</head>', `${ld(courseLd(pv ? Object.assign({}, c, { desc: cdesc }) : c, link))}\n</head>`);
@@ -301,7 +295,7 @@ async function coursePage(req, env, ctx, slug) {
   }
   if (pv) {
     // the trust banner space is kept from the start (style.css, html.pv-seo), the offer line is already in the page, preview copies stay out of Google
-    html = html.replace(/<html([^>]*)>/, (m, a) => /class="/.test(a) ? m.replace('class="', 'class="pv-seo ') : `<html${a} class="pv-seo">`);
+    html = html.replace(/<html([^>]*)>/, (m, a) => /\bpv-seo\b/.test(a) ? m : /class="/.test(a) ? m.replace('class="', 'class="pv-seo ') : `<html${a} class="pv-seo">`);
     const bar = await offerBarHtml(ctx);
     if (bar) html = html.replace(/<body([^>]*)>/, `<body$1>\n${bar}`);
     if (q.get('preview') === 'seo' && !SEO_LIVE) html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');

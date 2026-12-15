@@ -18,22 +18,15 @@ const JOBREADY = (() => { let on = JOBREADY_LIVE; const q = location.search;
   catch (e) { if (/[?&]preview=jobready\b/.test(q)) on = true; }
   return on; })();
 const JR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M8.5 13.5l2.3 2.3 4.7-4.8"/></svg>';
-/* Search-friendly course pages, SEO plan phase 1 (worker.js builds /course/<name>): who each analytics course is for, and related-course
-   links in the course window. Preview: ?preview=seo (a mars_pv_seo cookie keeps it while browsing, so course pages show it too;
+/* Search-friendly course pages, SEO plan phase 1 (worker.js builds /course/<name>): related-course links in the course window
+   (live 15 Dec 2026; the four analytics courses' new descriptions are in the Courses sheet). Preview: ?preview=seo (a mars_pv_seo cookie keeps it while browsing, so course pages show it too;
    ?preview=off turns it off); SEO_LIVE = true shows it to everyone (worker.js has its own SEO_LIVE). */
-const SEO_LIVE = false;
+const SEO_LIVE = true;   /* live 15 Dec 2026 */
 const SEO = (() => { let on = SEO_LIVE; const q = location.search;
   try { if (/[?&]preview=seo\b/.test(q)) document.cookie = 'mars_pv_seo=1; path=/; SameSite=Lax'; if (/[?&]preview=off\b/.test(q)) document.cookie = 'mars_pv_seo=; path=/; max-age=0; SameSite=Lax';
     if (!/[?&]preview=off\b/.test(q) && /(?:^|;\s*)mars_pv_seo=1(?:;|$)/.test(document.cookie)) on = true; }
   catch (e) { if (/[?&]preview=seo\b/.test(q)) on = true; }
-  if (on) document.documentElement.classList.add('pv-seo');
   return on; })();
-const SEO_DESC = {   // same text as worker.js; goes into the Courses sheet when this goes live
-  'data analytics': 'A 10-month career program in Advanced Excel, VBA, Power BI, SQL, statistics and Python, practised on real business data with assignments and projects. Built for graduates, career switchers and working professionals who want to work as data analysts.',
-  'data analytics with ai': 'The full Data Analytics program (Advanced Excel, VBA, Power BI, SQL and Python) plus AI tools such as ChatGPT and Copilot for faster analysis and reporting. A 12-month course for learners who want analyst skills and practical AI together.',
-  'business analytics': 'A 10-month program that applies Excel, VBA, Power BI, SQL, Python, statistics and machine learning to real business decisions. Built for working professionals, managers and MBA students who want to lead with data.',
-  'business analytics with gen ai': 'Business Analytics with Excel, Power BI, SQL, Python and machine learning, plus generative AI for faster insight and reporting. A 12-month program for professionals and managers who want analytics and AI skills together.'
-};
 const SEO_RELATED = {   // same list as worker.js
   'data analytics': ['Business Analytics', 'Data Analytics with AI', 'Advanced Excel', 'SQL', 'Power BI', 'Python with AI'],
   'business analytics': ['Data Analytics', 'Business Analytics with Gen AI', 'Power BI', 'SQL', 'Machine Learning (ML)'],
@@ -562,7 +555,7 @@ function loadCatalog() {
       const t = String(c.Title || '').trim(); if (!t) return;
       // a course added only in the Google Sheet (Courses tab, Show = Yes) still gets its card on the website
       // the Courses tab is the source: duration and description edits in the sheet show on the website
-      const ex = COURSES.find(x => normT(x.title) === normT(t)), sDur = tidyDur(c.Duration), sDesc = (SEO && SEO_DESC[normT(t)]) || String(c.Description || '').trim();
+      const ex = COURSES.find(x => normT(x.title) === normT(t)), sDur = tidyDur(c.Duration), sDesc = String(c.Description || '').trim();
       if (!ex) { COURSES.push({ cat: String(c.Category || 'Data & Analytics').trim(), title: t, desc: sDesc, badge: '', dur: sDur }); added++; }
       else { if (sDur) ex.dur = sDur; if (sDesc) ex.desc = sDesc; }
       const fee = inr(String(c.Fee).replace(/[^\d.]/g, '')), b = (d.batches || []).find(x => normT(x.course) === normT(t));

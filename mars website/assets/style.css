@@ -1772,7 +1772,7 @@ html{scroll-padding-top:96px}
 .jrl{display:inline-flex;align-items:center;gap:9px;margin:0 0 22px;padding:6px 16px 6px 10px;min-height:41px;border-radius:999px;background:rgba(255,194,60,.08);border:1px solid rgba(255,194,60,.45);color:#E6EEFA;font-size:.9rem;line-height:1.35;vertical-align:top}
 .jrl svg{width:20px;height:20px;color:#FFC23C;flex:none}.jrl b{color:#fff;font-weight:700}
 @media(max-width:760px){.page-hero .pill+.jrl{margin-left:0;display:flex;border-radius:16px;padding:9px 14px 9px 10px}}
-/* Course pages, SEO plan phase 1 (html.pv-seo, set by worker.js; preview ?preview=seo): related-course links under the intro,
+/* Courses page and course pages, SEO plan phase 1, live 15 Dec 2026 (html.pv-seo: in courses.html, and added by worker.js): related-course links under the intro,
    and nothing on the page jumps while it loads: room kept for the trust banner (site.js puts it under the menu bar),
    for the course list, and for the scroll bar when the course window opens */
 .page-hero .crel{margin-top:12px;font-size:.95rem;color:#C9D5E8}
