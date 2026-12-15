@@ -1787,3 +1787,6 @@ html.pv-seo .clist:empty{min-height:130vh}
 #cd .cdrel{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
 #cd .cdrel a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #CFE0F5;background:#F4F8FD;color:#1B4F86;font-size:.88rem;font-weight:600;text-decoration:none}
 #cd .cdrel a:hover{border-color:#2A6EB5;background:#EEF4FC}
+/* Courses page and course pages: room for the course count ("63 courses") before it is filled in, so the search row does not
+   grow when it appears (preview ?preview=obar, html.pv-obar set by worker.js) */
+html.pv-obar #count:empty{min-width:131px;min-height:50px;visibility:hidden}

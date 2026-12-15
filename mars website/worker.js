@@ -256,9 +256,11 @@ async function offerBarHtml(ctx) {
 /* GET /courses (wrangler.jsonc sends it here first): the Courses page with the running offer line already at the top, so the page
    does not jump down when the website's script would add it. Preview: ?preview=obar (cookie mars_pv_obar keeps it); OBAR_LIVE = true: everyone. */
 const OBAR_LIVE = false;
+const obarOn = req => { const q = new URL(req.url).searchParams; return q.get('preview') !== 'off' && (OBAR_LIVE || q.get('preview') === 'obar' || /(?:^|;\s*)mars_pv_obar=1(?:;|$)/.test(req.headers.get('Cookie') || '')); };
+const steadyClass = html => html.replace(/<html([^>]*)>/, (m, a) => /\bpv-obar\b/.test(a) ? m : /class="/.test(a) ? m.replace('class="', 'class="pv-obar ') : `<html${a} class="pv-obar">`);   // style.css keeps room for the course count
 async function coursesPage(req, env, ctx) {
   const url = new URL(req.url), q = url.searchParams;
-  const on = q.get('preview') !== 'off' && (OBAR_LIVE || q.get('preview') === 'obar' || /(?:^|;\s*)mars_pv_obar=1(?:;|$)/.test(req.headers.get('Cookie') || ''));
+  const on = obarOn(req);
   if (!on || req.method !== 'GET') return env.ASSETS.fetch(req);
   let page = await env.ASSETS.fetch(new Request(url.origin + '/courses.html'));   // a clean request: never a "not modified" answer without the page
   if (page.status >= 300 && page.status < 400 && page.headers.get('Location')) page = await env.ASSETS.fetch(new Request(new URL(page.headers.get('Location'), url.origin)));
@@ -266,6 +268,7 @@ async function coursesPage(req, env, ctx) {
   let html = await page.text();
   const bar = await offerBarHtml(ctx);
   if (bar && !/id="obar"/.test(html)) html = html.replace(/<body([^>]*)>/, `<body$1>\n${bar}`);
+  html = steadyClass(html);
   return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': OBAR_LIVE ? 'public, max-age=0, must-revalidate' : 'private, no-store' } });
 }
 async function coursePage(req, env, ctx, slug) {
@@ -315,6 +318,7 @@ async function coursePage(req, env, ctx, slug) {
     if (bar) html = html.replace(/<body([^>]*)>/, `<body$1>\n${bar}`);
     if (q.get('preview') === 'seo' && !SEO_LIVE) html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
   }
+  if (obarOn(req)) html = steadyClass(html);
   return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': pv && !SEO_LIVE ? 'private, no-store' : 'public, max-age=300' } });
 }
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
