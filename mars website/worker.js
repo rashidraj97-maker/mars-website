@@ -212,35 +212,101 @@ const slugOf = t => normT(String(t || '').replace(/\+\+/g, 'pp')).replace(/ /g, 
 /* Renamed courses: old and new links both open the course */
 const SLUG_ALIAS = { 'mis-with-gen-ai': 'mis-specialist-with-gen-ai', 'mis-specialist-with-gen-ai': 'mis-with-gen-ai' };
 const attr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+/* ---------- Search-friendly course pages (SEO plan, phase 1) ----------
+ * Preview: ?preview=seo (the website then keeps a mars_pv_seo cookie while browsing; ?preview=off ends it). SEO_LIVE = true: everyone.
+ * Short titles with the course name first, descriptions that say what you learn, "<Course> Course in Kolkata" as the heading,
+ * links to related courses, and the trust banner, offer line and job-oriented line placed in the page itself so nothing jumps while it loads. */
+const SEO_LIVE = false;
+const SEO_DESC = {   // who each analytics course is for (go into the Courses sheet when this goes live)
+  'data analytics': 'A 10-month career program in Advanced Excel, VBA, Power BI, SQL, statistics and Python, practised on real business data with assignments and projects. Built for graduates, career switchers and working professionals who want to work as data analysts.',
+  'data analytics with ai': 'The full Data Analytics program (Advanced Excel, VBA, Power BI, SQL and Python) plus AI tools such as ChatGPT and Copilot for faster analysis and reporting. A 12-month course for learners who want analyst skills and practical AI together.',
+  'business analytics': 'A 10-month program that applies Excel, VBA, Power BI, SQL, Python, statistics and machine learning to real business decisions. Built for working professionals, managers and MBA students who want to lead with data.',
+  'business analytics with gen ai': 'Business Analytics with Excel, Power BI, SQL, Python and machine learning, plus generative AI for faster insight and reporting. A 12-month program for professionals and managers who want analytics and AI skills together.'
+};
+const SEO_META = {   // Google's description line (about 155 characters)
+  'data analytics': 'Learn Advanced Excel, VBA, Power BI, SQL and Python on real business data. Live online or classroom in Kolkata. ISO 9001:2015, 31 years.',
+  'business analytics': 'Use Excel, Power BI, SQL, Python and machine learning to solve business problems. Classroom in Kolkata or live online. 1,000+ Google reviews.',
+  'data analytics with ai': 'Data Analytics with AI: Excel, VBA, Power BI, SQL and Python plus ChatGPT and Copilot for faster analysis. Live online or classroom in Kolkata.',
+  'business analytics with gen ai': 'Business Analytics with Gen AI: Excel, Power BI, SQL, Python, machine learning and AI tools. Live online or classroom in Kolkata. ISO 9001:2015.'
+};
+const RELATED = {   // course -> related courses (links on its page and in its course window)
+  'data analytics': ['Business Analytics', 'Data Analytics with AI', 'Advanced Excel', 'SQL', 'Power BI', 'Python with AI'],
+  'business analytics': ['Data Analytics', 'Business Analytics with Gen AI', 'Power BI', 'SQL', 'Machine Learning (ML)'],
+  'data analytics with ai': ['Data Analytics', 'Business Analytics with Gen AI', 'Gen AI (ChatGPT, Gemini & Copilot)'],
+  'business analytics with gen ai': ['Business Analytics', 'Data Analytics with AI', 'Machine Learning (ML)'],
+  'advanced excel': ['Data Analytics', 'Business Analytics', 'Power BI', 'VBA/Macros'],
+  'sql': ['Data Analytics', 'Business Analytics', 'Power BI'],
+  'power bi': ['Data Analytics', 'Business Analytics', 'Advanced Excel', 'SQL'],
+  'python with ai': ['Data Analytics', 'Business Analytics', 'Machine Learning (ML)'],
+  'machine learning ml': ['Business Analytics', 'Python with AI']
+};
+const JR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M8.5 13.5l2.3 2.3 4.7-4.8"/></svg>';
+const courseWord = name => /\b(course|program|programme)$/i.test(name) ? name : name + ' Course';
+const seoTitle = name => { const b = courseWord(name); for (const t of [`${b} in Kolkata & Online | MARS`, `${b} in Kolkata | MARS`, `${b} | MARS Training`]) if (t.length <= 60) return t; return `${b} | MARS`; };
+const seoMeta = (c, desc) => {
+  if (SEO_META[normT(c.t)]) return SEO_META[normT(c.t)];
+  const first = ((desc.match(/^[\s\S]*?[.!?](?=\s|$)/) || [desc])[0] || '').trim();
+  for (const tail of [' Live online or classroom in Kolkata. ISO 9001:2015, 31 years.', ' Live online or classroom in Kolkata.', '']) if (first && (first + tail).length <= 160) return first + tail;
+  return (first || desc).slice(0, 157).replace(/[\s,;:]+\S*$/, '') + '…';
+};
+/* The running offer line, made here so it is in the page from the start (the website's script sees it and does not add another) */
+async function offerBarHtml(ctx) {
+  try {
+    const d = JSON.parse((await sheetAction('offers', ctx)).body);
+    const t = ((d && d.ok && d.offers) || []).map(o => String(o.text || '').trim()).filter(Boolean);
+    if (!t.length) return '';
+    const one = t.map(x => `<span>${esc(x)}</span>`).join('<i aria-hidden="true">✦</i>') + '<i aria-hidden="true">✦</i>';
+    return `<a class="obar" id="obar" target="_blank" rel="noopener" href="https://app.marstraining.in/#courses" aria-label="${attr('Current offers: ' + t.join('. ') + '. Open the app to enroll.')}"><b class="ol">Offer</b><span class="ow"><span class="ot" style="--n:${t.join(' ').length}">${one}${one}</span></span><span class="oc">Enroll now →</span></a>`;
+  } catch (e) { return ''; }
+}
 async function coursePage(req, env, ctx, slug) {
-  const origin = new URL(req.url).origin;
+  const origin = new URL(req.url).origin, q = new URL(req.url).searchParams;
+  const pv = q.get('preview') !== 'off' && (SEO_LIVE || q.get('preview') === 'seo' || /(?:^|;\s*)mars_pv_seo=1(?:;|$)/.test(req.headers.get('Cookie') || ''));
   let page = await env.ASSETS.fetch(new Request(origin + '/courses.html'));
   if (page.status >= 300 && page.status < 400 && page.headers.get('Location')) page = await env.ASSETS.fetch(new Request(new URL(page.headers.get('Location'), origin)));
   let html = await page.text();
   let c = null, b = null, known = false;   // known: the course list loaded, so "no match" really means no such course
   try { const d = await catalog(ctx); known = true; c =d.courses.find(x => slugOf(x.t) === slug) || d.courses.find(x => slugOf(x.t) === SLUG_ALIAS[slug]) || d.courses.find(x => slugOf(x.t).startsWith(slug + '-')) || null; if (c) b = d.batches.find(x => normT(x.course) === normT(c.t)) || null; } catch (e) { /* preview falls back to the general one */ }
   const name = c ? c.t : slug.split('-').map(w => w ? w[0].toUpperCase() + w.slice(1) : '').join(' ');
+  const cdesc = (pv && c && SEO_DESC[normT(c.t)]) || (c && c.desc) || '';
   const fee = c && c.fee ? (c.price < c.fee ? `${inr(c.price)} (offer, regular ${inr(c.fee)})` : inr(c.fee)) : '';
-  const desc = [fee && 'Fee ' + fee, c && c.dur, b && 'Next batch ' + niceDay(b.start), 'Live online or classroom in Kolkata', 'Certificate'].filter(Boolean).join(' · ')
+  const desc = pv && c ? seoMeta(c, cdesc) : [fee && 'Fee ' + fee, c && c.dur, b && 'Next batch ' + niceDay(b.start), 'Live online or classroom in Kolkata', 'Certificate'].filter(Boolean).join(' · ')
     + (c && c.desc ? '. ' + c.desc : '');
   const title = `${name} | MARS Training & Solution`, img = origin + '/assets/logo.png', link = SITE + '/course/' + (c ? slugOf(c.t) : slug);
-  html = html.replace(/<title>[^<]*<\/title>/, `<title>${attr(c ? `${name} Course in Kolkata & Online | MARS Training & Solution` : title)}</title>`)
+  const pageTitle = c ? (pv ? seoTitle(name) : `${name} Course in Kolkata & Online | MARS Training & Solution`) : title;
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${attr(pageTitle)}</title>`)
     .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${attr(desc.slice(0, 300))}">`)
     .replace(/<meta property="og:[^>]*>\s*/g, '')
     .replace(/<link rel="canonical"[^>]*>\s*/g, '')
-    .replace(/<head>/, `<head>\n<base href="/">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="MARS Training & Solution">\n<meta property="og:title" content="${attr(title)}">\n<meta property="og:description" content="${attr(desc.slice(0, 300))}">\n<meta property="og:url" content="${attr(link)}">\n<meta property="og:image" content="${attr(img)}">\n<meta name="twitter:card" content="summary">\n<link rel="canonical" href="${attr(link)}">`);
+    .replace(/<head>/, `<head>\n<base href="/">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="MARS Training & Solution">\n<meta property="og:title" content="${attr(pv && c ? pageTitle : title)}">\n<meta property="og:description" content="${attr(desc.slice(0, 300))}">\n<meta property="og:url" content="${attr(link)}">\n<meta property="og:image" content="${attr(img)}">\n<meta name="twitter:card" content="summary">\n<link rel="canonical" href="${attr(link)}">`);
   if (c) {
     // Search engines read this page as the course's own page: its name as the main heading, what it covers, and Course details (schema.org).
     // The details window still opens on top; closing it brings back the normal Courses heading (site.js).
-    const d0 = c.desc.length >= 255 ? c.desc.slice(0, (c.desc.lastIndexOf('. ') + 1) || 255) : c.desc;   // the saved description is cut at 260 letters: end on a full sentence
-    const intro = `${d0 ? d0.replace(/\s*$/, '').replace(/([^.!?])$/, '$1.') + ' ' : ''}${c.dur ? 'Duration: ' + c.dur + '. ' : ''}Live online from anywhere, or in the classroom at our Kolkata centre, with a certificate after the final exam.`;
+    const d0 = cdesc.length >= 255 ? cdesc.slice(0, (cdesc.lastIndexOf('. ') + 1) || 255) : cdesc;   // the saved description is cut at 260 letters: end on a full sentence
+    const intro = `${d0 ? d0.replace(/\s*$/, '').replace(/([^.!?])$/, '$1.') + ' ' : ''}${c.dur ? 'Duration: ' + c.dur + '. ' : ''}Live online from anywhere${pv ? ' in India' : ''}, or in the classroom at our Kolkata centre, with a certificate after the final exam.`;
+    let rel = '';
+    if (pv) {
+      const d = await catalog(ctx).catch(() => null);
+      const links = (RELATED[normT(c.t)] || []).map(t => d && d.courses.find(x => normT(x.t) === normT(t))).filter(Boolean)
+        .map(x => `<a href="/course/${slugOf(x.t)}" data-course="${attr(x.t)}">${esc(/\b(course|program|programme)$/i.test(x.t) ? x.t : x.t + ' course')}</a>`);
+      if (links.length) rel = `\n    <p class="crel" id="course-rel"><span>Related courses:</span> ${links.join('<i aria-hidden="true"> · </i>')}</p>`;
+    }
     html = html.replace(/(<section class="page-hero">[\s\S]*?)(<h1>[\s\S]*?<\/h1>\s*<p>[\s\S]*?<\/p>)/, (m, pre, orig) =>
-      `${pre}<h1 id="course-h1">${esc(name)} <span class="grad">course.</span></h1>\n    <p id="course-intro">${esc(intro)}</p>\n    <template id="hero-orig" data-title="Courses | MARS Training &amp; Solution">${orig}</template>`)
-      .replace('</head>', `${ld(courseLd(c, link))}\n</head>`);
+      `${pv ? pre.replace(/(<span class="pill">[\s\S]*?<\/span>)/, `$1<span class="jrl">${JR_ICON}<span>Every MARS course is <b>job-oriented</b> and built around <b>current industry demand and market requirements</b>.</span></span>`) : pre}`
+      + (pv ? `<h1 id="course-h1">${esc(courseWord(name))} <span class="grad">in Kolkata</span></h1>` : `<h1 id="course-h1">${esc(name)} <span class="grad">course.</span></h1>`)
+      + `\n    <p id="course-intro">${esc(intro)}</p>${rel}\n    <template id="hero-orig" data-title="Courses | MARS Training &amp; Solution">${orig}</template>`)
+      .replace('</head>', `${ld(courseLd(pv ? Object.assign({}, c, { desc: cdesc }) : c, link))}\n</head>`);
   } else if (known) {
     html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');   // no such course (typo or removed course): keep it out of Google
   }
-  return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
+  if (pv) {
+    // the trust banner space is kept from the start (style.css, html.pv-seo), the offer line is already in the page, preview copies stay out of Google
+    html = html.replace(/<html([^>]*)>/, (m, a) => /class="/.test(a) ? m.replace('class="', 'class="pv-seo ') : `<html${a} class="pv-seo">`);
+    const bar = await offerBarHtml(ctx);
+    if (bar) html = html.replace(/<body([^>]*)>/, `<body$1>\n${bar}`);
+    if (q.get('preview') === 'seo' && !SEO_LIVE) html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
+  }
+  return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': pv && !SEO_LIVE ? 'private, no-store' : 'public, max-age=300' } });
 }
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;

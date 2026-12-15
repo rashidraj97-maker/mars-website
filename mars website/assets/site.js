@@ -18,6 +18,33 @@ const JOBREADY = (() => { let on = JOBREADY_LIVE; const q = location.search;
   catch (e) { if (/[?&]preview=jobready\b/.test(q)) on = true; }
   return on; })();
 const JR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M8.5 13.5l2.3 2.3 4.7-4.8"/></svg>';
+/* Search-friendly course pages, SEO plan phase 1 (worker.js builds /course/<name>): who each analytics course is for, and related-course
+   links in the course window. Preview: ?preview=seo (a mars_pv_seo cookie keeps it while browsing, so course pages show it too;
+   ?preview=off turns it off); SEO_LIVE = true shows it to everyone (worker.js has its own SEO_LIVE). */
+const SEO_LIVE = false;
+const SEO = (() => { let on = SEO_LIVE; const q = location.search;
+  try { if (/[?&]preview=seo\b/.test(q)) document.cookie = 'mars_pv_seo=1; path=/; SameSite=Lax'; if (/[?&]preview=off\b/.test(q)) document.cookie = 'mars_pv_seo=; path=/; max-age=0; SameSite=Lax';
+    if (!/[?&]preview=off\b/.test(q) && /(?:^|;\s*)mars_pv_seo=1(?:;|$)/.test(document.cookie)) on = true; }
+  catch (e) { if (/[?&]preview=seo\b/.test(q)) on = true; }
+  if (on) document.documentElement.classList.add('pv-seo');
+  return on; })();
+const SEO_DESC = {   // same text as worker.js; goes into the Courses sheet when this goes live
+  'data analytics': 'A 10-month career program in Advanced Excel, VBA, Power BI, SQL, statistics and Python, practised on real business data with assignments and projects. Built for graduates, career switchers and working professionals who want to work as data analysts.',
+  'data analytics with ai': 'The full Data Analytics program (Advanced Excel, VBA, Power BI, SQL and Python) plus AI tools such as ChatGPT and Copilot for faster analysis and reporting. A 12-month course for learners who want analyst skills and practical AI together.',
+  'business analytics': 'A 10-month program that applies Excel, VBA, Power BI, SQL, Python, statistics and machine learning to real business decisions. Built for working professionals, managers and MBA students who want to lead with data.',
+  'business analytics with gen ai': 'Business Analytics with Excel, Power BI, SQL, Python and machine learning, plus generative AI for faster insight and reporting. A 12-month program for professionals and managers who want analytics and AI skills together.'
+};
+const SEO_RELATED = {   // same list as worker.js
+  'data analytics': ['Business Analytics', 'Data Analytics with AI', 'Advanced Excel', 'SQL', 'Power BI', 'Python with AI'],
+  'business analytics': ['Data Analytics', 'Business Analytics with Gen AI', 'Power BI', 'SQL', 'Machine Learning (ML)'],
+  'data analytics with ai': ['Data Analytics', 'Business Analytics with Gen AI', 'Gen AI (ChatGPT, Gemini & Copilot)'],
+  'business analytics with gen ai': ['Business Analytics', 'Data Analytics with AI', 'Machine Learning (ML)'],
+  'advanced excel': ['Data Analytics', 'Business Analytics', 'Power BI', 'VBA/Macros'],
+  'sql': ['Data Analytics', 'Business Analytics', 'Power BI'],
+  'power bi': ['Data Analytics', 'Business Analytics', 'Advanced Excel', 'SQL'],
+  'python with ai': ['Data Analytics', 'Business Analytics', 'Machine Learning (ML)'],
+  'machine learning ml': ['Business Analytics', 'Python with AI']
+};
 /* Fee Refund & Cancellation Policy (/refund-policy): link in every footer and in the course window. Preview: ?preview=refund */
 const REFUND_LIVE = true;   /* live 13 Dec 2026 */
 const REFUND_LINK = (() => { let on = REFUND_LIVE; const q = location.search;
@@ -535,7 +562,7 @@ function loadCatalog() {
       const t = String(c.Title || '').trim(); if (!t) return;
       // a course added only in the Google Sheet (Courses tab, Show = Yes) still gets its card on the website
       // the Courses tab is the source: duration and description edits in the sheet show on the website
-      const ex = COURSES.find(x => normT(x.title) === normT(t)), sDur = tidyDur(c.Duration), sDesc = String(c.Description || '').trim();
+      const ex = COURSES.find(x => normT(x.title) === normT(t)), sDur = tidyDur(c.Duration), sDesc = (SEO && SEO_DESC[normT(t)]) || String(c.Description || '').trim();
       if (!ex) { COURSES.push({ cat: String(c.Category || 'Data & Analytics').trim(), title: t, desc: sDesc, badge: '', dur: sDur }); added++; }
       else { if (sDur) ex.dur = sDur; if (sDesc) ex.desc = sDesc; }
       const fee = inr(String(c.Fee).replace(/[^\d.]/g, '')), b = (d.batches || []).find(x => normT(x.course) === normT(t));
@@ -886,6 +913,12 @@ function batchBox(c, d) {
     <div class="bbs"><div><b>2</b><span>classes a week</span></div><div><b>1.5 hrs</b><span>per class</span></div><div><b>3 hrs</b><span>live learning a week</span></div></div>
     ${plan}</div>`;
 }
+/* Related courses in the course window (SEO plan): real links to each course's own page; a click opens it right here */
+function relatedRow(title) {
+  if (!SEO) return '';
+  const l = (SEO_RELATED[normT(title)] || []).map(t => COURSES.find(x => normT(x.title) === normT(t))).filter(Boolean);
+  return l.length ? `<h4>Related courses</h4><p class="cdrel">${l.map(x => `<a href="/course/${slugOf(x.title)}" data-course="${esc(x.title)}">${esc(x.title)}</a>`).join('')}</p>` : '';
+}
 /* Course details window: opened from a course card or a shared link */
 function showCourse(c) {
   let cd = $('#cd');
@@ -895,7 +928,7 @@ function showCourse(c) {
     document.body.appendChild(cd);
     const close = () => { cd.hidden = true; document.body.style.overflow = ''; if (/\/course\/|[?&]course=/.test(location.href)) history.replaceState(null, '', 'courses.html');
       // a /course/<name> page shows that course's name as its heading (for Google); back to the normal Courses heading once the window closes
-      const t = $('#hero-orig'), h = $('#course-h1'); if (t && h) { const p = $('#course-intro'); if (p) p.remove(); h.replaceWith(t.content.cloneNode(true)); if (t.dataset.title) document.title = t.dataset.title; t.remove(); } };
+      const t = $('#hero-orig'), h = $('#course-h1'); if (t && h) { const p = $('#course-intro'); if (p) p.remove(); const rl = $('#course-rel'); if (rl) rl.remove(); h.replaceWith(t.content.cloneNode(true)); if (t.dataset.title) document.title = t.dataset.title; t.remove(); } };
     cd.addEventListener('click', e => { if (e.target === cd || e.target.closest('.x')) close(); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && !cd.hidden) close(); });
   }
@@ -914,6 +947,7 @@ function showCourse(c) {
       ${batchBox(c, d)}
       ${mods ? `<h4>Modules</h4>${modChips(mods)}` : ''}
       ${hl.length ? `<h4>What you will learn</h4><ul class="cdl">${hl.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      ${relatedRow(c.title)}
       <div class="act"><a class="btn en" href="${esc(enroll(c.title))}" target="_blank" rel="noopener">Enroll now</a><a class="btn ghost" href="${esc(enquire(c.title))}" target="_blank" rel="noopener">Enquire / free counselling</a>
       ${out ? `<a class="btn ghost" href="${esc(out)}" target="_blank" rel="noopener">Course outline (PDF)</a>` : ''}${PV_DEMOS && demosFor(c.title).length > 1 ? demosFor(c.title).map((v, k) => `<a class="btn ghost dmb" href="#" data-play="${DEMOS.indexOf(v)}">▶ Demo class ${k + 1}${v.title ? ': ' + esc(v.title) : ''}</a>`).join('') : demo ? `<a class="btn ghost" href="#" data-play="${DEMOS.indexOf(demo)}">▶ Watch demo class</a>` : ''}
       <a class="btn ghost" href="#" data-share="${esc(c.title)}">${SHARE_IC}Share</a></div>

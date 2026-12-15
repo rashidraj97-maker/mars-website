@@ -1766,3 +1766,24 @@ html{scroll-padding-top:96px}
 .cp-pvsw a{color:#fff;text-decoration:none;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.08)}
 .cp-pvsw a[aria-current]{background:#FFC23C;color:#06112A}
 @media(max-width:760px){.cp-pvsw{left:8px;bottom:84px;flex-wrap:nowrap}.cp-pvsw span{display:none}.cp-pvsw a{padding:8px 12px}}
+
+/* Job-oriented line in the Courses hero: also here (not only in site.js) so a course page that already has it in its HTML shows it styled from the start */
+.page-hero .pill+.jrl{margin-left:10px}
+.jrl{display:inline-flex;align-items:center;gap:9px;margin:0 0 22px;padding:6px 16px 6px 10px;min-height:41px;border-radius:999px;background:rgba(255,194,60,.08);border:1px solid rgba(255,194,60,.45);color:#E6EEFA;font-size:.9rem;line-height:1.35;vertical-align:top}
+.jrl svg{width:20px;height:20px;color:#FFC23C;flex:none}.jrl b{color:#fff;font-weight:700}
+@media(max-width:760px){.page-hero .pill+.jrl{margin-left:0;display:flex;border-radius:16px;padding:9px 14px 9px 10px}}
+/* Course pages, SEO plan phase 1 (html.pv-seo, set by worker.js; preview ?preview=seo): related-course links under the intro,
+   and nothing on the page jumps while it loads: room kept for the trust banner (site.js puts it under the menu bar),
+   for the course list, and for the scroll bar when the course window opens */
+.page-hero .crel{margin-top:12px;font-size:.95rem;color:#C9D5E8}
+.page-hero .crel span{color:#9FB2CF;margin-right:4px}
+.page-hero .crel a{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:rgba(255,194,60,.6);text-underline-offset:3px;white-space:nowrap}
+.page-hero .crel a:hover{text-decoration-color:#FFC23C}
+.page-hero .crel i{font-style:normal;opacity:.6}
+html.pv-seo{scrollbar-gutter:stable}
+html.pv-seo .head+main{margin-top:42px}
+@media(max-width:900px){html.pv-seo .head+main{margin-top:40px}}
+html.pv-seo .clist:empty{min-height:130vh}
+#cd .cdrel{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
+#cd .cdrel a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #CFE0F5;background:#F4F8FD;color:#1B4F86;font-size:.88rem;font-weight:600;text-decoration:none}
+#cd .cdrel a:hover{border-color:#2A6EB5;background:#EEF4FC}
