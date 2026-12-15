@@ -6,6 +6,94 @@
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
   {
+    slug: 'google-sheets-query-function-guide',
+    title: 'Google Sheets QUERY function: a practical guide with examples',
+    cat: 'Automation & Google',
+    course: 'Google Sheet',
+    date: '2026-12-15',
+    read: 6,
+    excerpt: 'Learn the Google Sheets QUERY function step by step: select, where, group by, order by and label, with ready-to-use formulas for everyday reports.',
+    body: `<p>Your sales sheet has hundreds of rows, and every week someone asks for the same thing: totals by region, only last month's orders, the top five products. Filtering, copying and pasting into a new tab takes time, and the copy is out of date the moment new data arrives.</p>
+<p>The <b>Google Sheets QUERY function</b> solves this with one formula. It lets you pick columns, filter rows, group, sort and total your data, and the result updates on its own. This guide explains how QUERY works, walks through the clauses you will use most, and gives you ready-to-use formulas for everyday reports.</p>
+
+<h2>What the QUERY function does</h2>
+<p>QUERY reads a range of data and returns a new table based on an instruction you write in a simple, SQL-like language. If you have ever written a SQL statement, it will feel familiar. If you have not, do not worry: the language is short and readable.</p>
+<p>The syntax has three parts:</p>
+<pre><code>=QUERY(data, query, [headers])</code></pre>
+<ul>
+<li><b>data</b>: the range to read, for example <code>A1:E200</code> or a whole sheet range such as <code>Sales!A:E</code>.</li>
+<li><b>query</b>: the instruction, written inside double quotes, for example <code>"select C, E where B = 'East'"</code>.</li>
+<li><b>headers</b> (optional): how many header rows the data has. Usually <code>1</code>. If you leave it out, Sheets tries to guess.</li>
+</ul>
+<p>Inside the query, you refer to columns by their letters (A, B, C), written in capitals. Text values go in single quotes, because the whole query is already inside double quotes.</p>
+
+<h2>A sample dataset to practise on</h2>
+<p>To follow along, create a sheet with these headers in row 1 and add 20 or 30 rows of made-up data below them:</p>
+<ul>
+<li><b>A</b>: Date</li>
+<li><b>B</b>: Region (East, West, North, South)</li>
+<li><b>C</b>: Salesperson</li>
+<li><b>D</b>: Product</li>
+<li><b>E</b>: Amount</li>
+</ul>
+<p>Put your QUERY formulas in an empty area or on a separate tab, so the result has room to spill into the cells below and to the right.</p>
+
+<h2>The five clauses you will use most</h2>
+<p>A query is built from clauses. They must appear in a fixed order: <b>select, where, group by, pivot, order by, limit, label</b>. You do not need all of them, but the ones you use must follow this order.</p>
+
+<h3>1. SELECT: choose the columns</h3>
+<pre><code>=QUERY(A1:E200, "select A, C, E", 1)</code></pre>
+<p>This returns only the Date, Salesperson and Amount columns. Use <code>select *</code> to return every column.</p>
+
+<h3>2. WHERE: filter the rows</h3>
+<pre><code>=QUERY(A1:E200, "select * where B = 'East' and E &gt; 5000", 1)</code></pre>
+<p>This keeps only East region rows with an amount above 5,000. You can combine conditions with <code>and</code> and <code>or</code>, and use operators such as <code>=</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>contains</code> and <code>starts with</code>. To skip blank rows, add <code>where A is not null</code>.</p>
+
+<h3>3. GROUP BY: summarise</h3>
+<pre><code>=QUERY(A1:E200, "select B, sum(E) where A is not null group by B", 1)</code></pre>
+<p>This gives one row per region with its total amount, much like a small pivot table. Other aggregate functions are <code>count</code>, <code>avg</code>, <code>max</code> and <code>min</code>. Every column in the select list that is not inside an aggregate function must also appear in the group by clause.</p>
+
+<h3>4. ORDER BY and LIMIT: sort and keep the top rows</h3>
+<pre><code>=QUERY(A1:E200, "select D, sum(E) where A is not null group by D order by sum(E) desc limit 5", 1)</code></pre>
+<p>This is a "top five products by sales" report in a single formula. Use <code>asc</code> for smallest first.</p>
+
+<h3>5. LABEL: rename the result headers</h3>
+<p>By default, a total column gets a header such as "sum Amount". The label clause gives it a cleaner name:</p>
+<pre><code>=QUERY(A1:E200, "select B, sum(E) where A is not null group by B label sum(E) 'Total sales'", 1)</code></pre>
+
+<h2>Making QUERY dynamic with cell references</h2>
+<p>A report becomes much more useful when the user can change the filter without touching the formula. Suppose cell H1 holds a region name chosen from a drop-down list. You can join it into the query text with the <code>&amp;</code> operator:</p>
+<pre><code>=QUERY(A1:E200, "select A, C, D, E where B = '"&amp;H1&amp;"'", 1)</code></pre>
+<p>Look carefully at the quotes: a single quote opens the text value, a double quote closes the query text, <code>&amp;H1&amp;</code> inserts the cell, then a double quote reopens the query text and a single quote closes the value. For a number in H2, no single quotes are needed:</p>
+<pre><code>=QUERY(A1:E200, "select * where E &gt;= "&amp;H2, 1)</code></pre>
+<p>Dates need the <code>date</code> keyword and the format yyyy-mm-dd, for example <code>where A &gt;= date '2026-04-01'</code>. To use a date from a cell, wrap the cell in <code>TEXT(H3, "yyyy-mm-dd")</code> when joining it in.</p>
+
+<h2>Common QUERY mistakes and how to fix them</h2>
+<ul>
+<li><b>Clauses in the wrong order.</b> Writing <code>order by</code> before <code>group by</code> gives a parse error. Follow the order listed above.</li>
+<li><b>Text without single quotes.</b> <code>where B = East</code> fails; it must be <code>where B = 'East'</code>.</li>
+<li><b>Mixed data in one column.</b> QUERY treats each column as one data type, decided by the majority of its values. If a column is mostly numbers, text entries in it can come back blank. Keep each column clean and consistent.</li>
+<li><b>Case-sensitive matching.</b> Text comparisons and <code>contains</code> are case-sensitive, so 'east' does not match 'East'. To ignore case, use <code>where lower(B) = 'east'</code>.</li>
+<li><b>No room for the result.</b> If cells below or to the right of the formula are not empty, you get a #REF! error. Clear the area or move the formula.</li>
+<li><b>Using letters with array data.</b> When the data argument is a joined array in curly braces or comes from IMPORTRANGE, refer to columns as <code>Col1</code>, <code>Col2</code> and so on instead of A, B.</li>
+</ul>
+
+<h2>When to use QUERY instead of other formulas</h2>
+<p>QUERY is not a replacement for everything. For fetching a single value, such as one product's price, a lookup function is simpler; our article on <a href="/blog/xlookup-vs-vlookup">XLOOKUP vs VLOOKUP</a> explains those, and both functions work in Google Sheets too. FILTER and SORT are also good for straightforward filtering.</p>
+<p>QUERY shines when you need several steps at once: filter, group, total, sort and rename in one formula. That makes it ideal for weekly summaries, dashboard source tables and MIS reports that must refresh automatically as new rows arrive, for example from a Google Form.</p>
+
+<h2>Learn Google Sheets properly with MARS</h2>
+<p>The MARS <a href="/course/google-sheet">Google Sheet course</a> takes you from the basics to advanced reporting in 2.5 months (20 to 25 hours), online or in the classroom in Kolkata. It covers formatting, data validation and conditional formatting; IF, SUMIFS, COUNTIFS and IFERROR; VLOOKUP, XLOOKUP and INDEX-MATCH; FILTER, SORT, UNIQUE and QUERY; IMPORTRANGE and array formulas; pivot tables, charts and MIS reports; and sharing, permissions and version history. You practise each topic on real-style business data.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Do I need to know SQL to use the QUERY function?</h3>
+<p>No. QUERY uses a small set of SQL-like words such as select, where and group by, and you can learn the useful ones in an afternoon of practice. Knowing SQL helps, but it is not required.</p>
+<h3>Does the QUERY result update automatically?</h3>
+<p>Yes. QUERY is a normal formula, so when the source data changes or new rows are added within the range, the result recalculates. Using an open-ended range such as <code>A:E</code> with <code>where A is not null</code> picks up new rows as they arrive.</p>
+<h3>Is there a QUERY function in Excel?</h3>
+<p>Excel does not have a QUERY worksheet function like Google Sheets. In Excel, similar results come from functions such as FILTER, SORT and UNIQUE, from pivot tables, or from Power Query, which is a separate data tool rather than a formula.</p>`
+  },
+  {
     slug: 'claude-ai-for-beginners-office-guide',
     title: 'Claude AI for beginners: a practical guide for office work',
     cat: 'AI & Programming',
