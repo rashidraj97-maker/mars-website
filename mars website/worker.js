@@ -258,7 +258,7 @@ async function offerBarHtml(ctx) {
  * course outlines), career roles, why MARS, trainers, a learner review, Data Analytics vs Business Analytics, FAQs and related courses.
  * The course window no longer opens by itself on these pages and the full catalogue sits behind "Browse all courses".
  * Preview: ?preview=page2 (a mars_pv_page2 cookie keeps it while browsing; ?preview=off ends it). PAGE2_LIVE = true: everyone. */
-const PAGE2_LIVE = false;
+const PAGE2_LIVE = true;   /* live 15 Dec 2026 */
 const page2On = req => { const q = new URL(req.url).searchParams; return q.get('preview') !== 'off' && (PAGE2_LIVE || q.get('preview') === 'page2' || /(?:^|;\s*)mars_pv_page2=1(?:;|$)/.test(req.headers.get('Cookie') || '')); };
 const CP_TEAM = ['rashid rizwi', 'biswajit paul', 'ashirwad patil', 'sanjay shah', 'asif iqbal', 'zeeshan'];   // who teaches the Data Analytics and Business Analytics batches (names as in the Trainers tab)
 const CP_TRAINERS = [
@@ -439,7 +439,7 @@ function coursePage2(c, d, b, outlines, trainers) {
 }
 /* GET /courses (wrangler.jsonc sends it here first): the Courses page with the running offer line already at the top, so the page
    does not jump down when the website's script would add it. Preview: ?preview=obar (cookie mars_pv_obar keeps it); OBAR_LIVE = true: everyone. */
-const OBAR_LIVE = false;
+const OBAR_LIVE = true;   /* live 15 Dec 2026 */
 const obarOn = req => { const q = new URL(req.url).searchParams; return q.get('preview') !== 'off' && (OBAR_LIVE || q.get('preview') === 'obar' || /(?:^|;\s*)mars_pv_obar=1(?:;|$)/.test(req.headers.get('Cookie') || '')); };
 const steadyClass = html => html.replace(/<html([^>]*)>/, (m, a) => /\bpv-obar\b/.test(a) ? m : /class="/.test(a) ? m.replace('class="', 'class="pv-obar ') : `<html${a} class="pv-obar">`);   // style.css keeps room for the course count
 async function coursesPage(req, env, ctx) {
