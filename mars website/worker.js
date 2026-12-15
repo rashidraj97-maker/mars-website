@@ -253,6 +253,181 @@ async function offerBarHtml(ctx) {
     return `<a class="obar" id="obar" target="_blank" rel="noopener" href="https://app.marstraining.in/#courses" aria-label="${attr('Current offers: ' + t.join('. ') + '. Open the app to enroll.')}"><b class="ol">Offer</b><span class="ow"><span class="ot" style="--n:${t.join(' ').length}">${one}${one}</span></span><span class="oc">Enroll now →</span></a>`;
   } catch (e) { return ''; }
 }
+/* ---------- Full course pages, SEO plan phase 2 ----------
+ * /course/data-analytics and /course/business-analytics become complete course pages: at a glance, tools, projects (from the MARS
+ * course outlines), career roles, why MARS, trainers, a learner review, Data Analytics vs Business Analytics, FAQs and related courses.
+ * The course window no longer opens by itself on these pages and the full catalogue sits behind "Browse all courses".
+ * Preview: ?preview=page2 (a mars_pv_page2 cookie keeps it while browsing; ?preview=off ends it). PAGE2_LIVE = true: everyone. */
+const PAGE2_LIVE = false;
+const page2On = req => { const q = new URL(req.url).searchParams; return q.get('preview') !== 'off' && (PAGE2_LIVE || q.get('preview') === 'page2' || /(?:^|;\s*)mars_pv_page2=1(?:;|$)/.test(req.headers.get('Cookie') || '')); };
+const CP_TRAINERS = [
+  { name: 'Prof. Rashid Rizwi', img: '/assets/trainers/rashid-rizwi.jpg', role: 'Founder & Lead Trainer · Microsoft Office Specialist (MOS) · MCA', line: 'Designed the MARS analytics programs around 31 years of corporate training in Excel, VBA, Power BI and MIS dashboards.', skills: 'Advanced Excel, VBA Macros, Power Query, Power Pivot, Power BI, Tableau' },
+  { name: 'Biswajit Paul', img: '/assets/trainers/biswajit.jpg', role: 'Data Analytics & AI Trainer · 20+ years experience', line: 'Ran a 36-hour Excel + AI program at Orient Paper (C.K. Birla Group), rated 4.6/5 and repeated the next month.', skills: 'Power BI, DAX, Python, SAS, Machine Learning, Fabric' }
+];
+const CP = {
+  'data analytics': {
+    kw: 'data analytics', who: 'Built for students, freshers and graduates aiming for data analyst roles, working professionals in MIS, accounts, finance, sales, HR and operations, and managers who want data-driven reporting.',
+    level: 'Beginner to advanced', load: '60 live sessions of 1.5–2 hours, about 2.5–3 hours a week',
+    tools: [
+      ['Advanced Excel', '28 hours', 'Formulas, lookups, dynamic arrays, Pivot Tables and MIS dashboards on real sales, finance and HR data.'],
+      ['Excel VBA & Macros', '22 hours', 'One-click automation, UserForms, multi-file consolidation, PDF reports and Outlook emails.'],
+      ['Power BI', '20 hours', 'Power Query, star-schema data models, DAX time intelligence for the Indian financial year, and secure sharing.'],
+      ['SQL Server', '18 hours', 'Database design, joins, CTEs, window functions, stored procedures, query tuning and AI-assisted SQL.'],
+      ['Python with AI', '24 hours', 'pandas, matplotlib, SQL and API integration, machine-learning basics and generative AI for analysis.']
+    ],
+    projects: [
+      ['Monthly Sales & Profitability MIS Dashboard', 'Excel', 'Turn a raw sales register into an interactive MIS dashboard with Pivot Tables, Slicers, Timelines and dynamic charts.'],
+      ['Automated Branch MIS Pipeline', 'Excel VBA', 'Consolidate branch files into a master report with one click, split regional summaries into PDFs and email them through Outlook.'],
+      ['Sales Performance Dashboard with Row-Level Security', 'Power BI', 'Model sales, product, customer and calendar tables, add Indian financial-year YTD and MTD measures, and publish it so each regional manager sees only their territory.'],
+      ['Customer Segmentation & Profitability Query Pack', 'SQL Server', 'Write executive queries for ABC customer segmentation, profitability and top products per category with joins, CTEs and window functions, then speed them up with indexes.'],
+      ['Sales Forecast & Customer Churn Model', 'Python', 'Pull SQL data into pandas, clean it, and train and evaluate a regression model for sales forecasting and a classification model for customer churn.'],
+      ['Capstone: End-to-End Corporate Analytics Project', 'All five tools', 'A SQL database, a Python cleaning and prediction layer, a secured multi-page Power BI dashboard and a one-click VBA MIS workbook, presented to your trainer for review.']
+    ],
+    roles: [
+      ['Data Analyst', 'Cleans, analyses and explains business data with Excel, SQL, Power BI and Python.'],
+      ['MIS Executive / MIS Analyst', 'Builds and automates the daily, weekly and monthly reports a business runs on.'],
+      ['Power BI / BI Developer', 'Designs data models and interactive dashboards for managers.'],
+      ['Reporting Analyst', 'Owns accurate, on-time reporting for finance, sales, HR or operations.'],
+      ['Business Analyst (entry level)', 'Uses data to support decisions and process improvements.']
+    ],
+    outline: true
+  },
+  'business analytics': {
+    kw: 'business analytics', who: 'Built for working professionals, managers and team leads, MIS and reporting professionals moving into analytics, MBA students and fresh graduates, and business owners who want to make decisions from data.',
+    level: 'Intermediate to advanced', load: 'Live classes every week, with weekday and weekend batches',
+    tools: [
+      ['Advanced Excel', '', 'Functions, lookups, data validation, professional subtotal and Pivot Table reports, and charts.'],
+      ['Excel VBA & Macros', '', 'Automation, user-defined functions, UserForms, add-ins and data exchange with MS Access.'],
+      ['Power BI', '', 'Shaping and combining data, data models and DAX, interactive reports and dashboards, and direct connectivity.'],
+      ['SQL', '', 'Relational databases, queries and subqueries, joins, views, indexes and transactions.'],
+      ['Statistics & Python', '', 'Descriptive statistics, probability, hypothesis testing, NumPy, pandas, Matplotlib and Seaborn.'],
+      ['Machine Learning', '', 'Regression, decision trees, random forests, Naive Bayes, SVM, K-Means clustering and PCA in scikit-learn.']
+    ],
+    projects: [
+      ['Sales MIS Report Pack', 'Excel', 'Multi-level subtotal reports, Pivot Tables with running totals and % of parent, calculated fields and one slicer driving several reports.'],
+      ['Interactive Business Dashboard', 'Power BI', 'Shape and combine Excel and database sources, build relationships and DAX measures, and publish an interactive dashboard.'],
+      ['Business Database Analysis', 'SQL', 'Answer everyday reporting questions with joins, subqueries and views on a relational business database.'],
+      ['A/B Test & Hypothesis Testing', 'Statistics', 'Compare two versions of a campaign or process with t-tests and p-values, and explain whether the difference is real.'],
+      ['Exploratory Data Analysis (EDA) Project', 'Python', 'Clean a real dataset, treat missing values, find patterns with Matplotlib and Seaborn, and present the findings.'],
+      ['Customer Segmentation & Prediction Model', 'Machine Learning', 'Group customers with K-Means clustering and build a regression or classification model, from data preparation to evaluation.']
+    ],
+    roles: [
+      ['Business Analyst', 'Turns business data into clear recommendations for managers.'],
+      ['Data Analyst', 'Analyses sales, cost and customer data with Excel, SQL, Power BI and Python.'],
+      ['Business Intelligence Analyst', 'Builds the dashboards and measures leadership tracks.'],
+      ['Analytics roles in finance, sales, HR and operations', 'Brings forecasting and testing into an existing function.'],
+      ['Managers and team leads', 'Lead with numbers: set targets, test ideas and track results.']
+    ],
+    outline: false   // the Business Analytics outline PDF still says 12 months: link it again once it is updated
+  }
+};
+function coursePage2(c, d, b, outlines) {
+  const k = normT(c.t), P = CP[k]; if (!P) return null;
+  const da = d.courses.find(x => normT(x.t) === 'data analytics'), ba = d.courses.find(x => normT(x.t) === 'business analytics');
+  const app = tab => 'https://app.marstraining.in/?course=' + encodeURIComponent(c.t) + '#' + tab;
+  const out = P.outline ? (outlines || {})[c.t] || Object.entries(outlines || {}).find(([t]) => normT(t) === k)?.[1] || '' : '';
+  const offer = c.price < c.fee;
+  const feeLine = c.fee ? `${inr(c.price)}${offer ? ` <s>${inr(c.fee)}</s> <em>${esc(c.off || 'Offer price')}</em>` : ''}` : 'Fee on request';
+  const emi = (c.emi || []).map(e => e.n).filter(Boolean);
+  const batch = b ? niceDay(b.start) + (b.timing ? ' · ' + b.timing : '') : 'New batches every few weeks';
+  const feeAns = c.fee ? `The ${c.t} course fee is ${inr(c.fee)}.${offer ? ` With the current offer it is ${inr(c.price)} on full payment${c.offEnd ? ' until ' + niceDay(c.offEnd) : ''}.` : ''}${emi.length ? ` You can also pay in ${emi.join(' or ')} installments.` : ''} The fee covers live classes, course material, practice datasets and the certificate exam.` : 'Please ask us for the current fee and offer.';
+  const faq = k === 'data analytics' ? [
+    ['What is the fee for the Data Analytics course in Kolkata?', feeAns],
+    ['How long is the Data Analytics course?', `${c.dur ? c.dur.replace(/^(\d)/, m => m) + '. ' : ''}That is 60 live sessions of 1.5–2 hours, about 2.5–3 hours a week, so you can study alongside a job or college.`],
+    ['Can I learn data analytics in 3 months?', 'You can learn one tool well in 2–3 months, for example Advanced Excel, Power BI or SQL, each about 2.5 months at MARS. Becoming job-ready as a data analyst usually needs all of them plus real projects, which is why this program runs for 10 months.'],
+    ['Do I need a coding or IT background?', 'No. Basic computer knowledge is enough: using a keyboard and mouse, managing files and basic arithmetic. The course starts from Excel fundamentals and builds up to SQL and Python step by step.'],
+    ['Can I join online from outside Kolkata?', 'Yes. Batches run in the classroom at our Kolkata centre on CIT Road and live online, so you can join from anywhere in India, with weekday and weekend timings.'],
+    ['What certificate will I get?', 'After all five tracks and the capstone project you take the MARS course completion assessment and receive the MARS Training & Solution Course Completion Certificate. MARS is an ISO 9001:2015 certified training organisation.'],
+    ['Does MARS help with placement?', 'Yes. MARS provides placement assistance for learners, and the final module covers interview preparation and building a portfolio around your capstone project. Placement assistance is support, not a job guarantee: your skills and project work make the difference.'],
+    ['Should I choose Data Analytics or Business Analytics?', 'Choose Data Analytics to build reports, dashboards and data pipelines with Excel, VBA, Power BI, SQL and Python. Choose Business Analytics if you also want statistics and machine learning to guide business decisions. The comparison above shows the differences.']
+  ] : [
+    ['What is the fee for the Business Analytics course in Kolkata?', feeAns],
+    ['What does a business analyst do?', 'A business analyst turns business data into decisions: finding trends in sales, costs or customers, testing ideas, forecasting results and presenting clear recommendations to managers. Everyday tools include Excel, Power BI and SQL, and increasingly Python and machine learning.'],
+    ['What skills will I learn in this course?', 'Advanced Excel and VBA, Power BI dashboards, SQL, statistics and hypothesis testing, Python for data analysis, and machine-learning models such as regression, decision trees, random forests and K-Means clustering.'],
+    ['How long is the Business Analytics course?', `${c.dur ? c.dur + ', ' : ''}with live classes every week and weekday or weekend batches, so you can study alongside your job.`],
+    ['Who should join the Business Analytics course?', 'Working professionals, managers and team leads, MIS and reporting professionals moving into analytics, MBA students and fresh graduates, and business owners who want to make decisions from data.'],
+    ['Can I join online from outside Kolkata?', 'Yes. Batches run in the classroom at our Kolkata centre on CIT Road and live online, so you can join from anywhere in India.'],
+    ['Does MARS help with placement?', 'Yes. MARS provides placement assistance for learners, including interview preparation. Placement assistance is support, not a job guarantee: your skills and project work make the difference.'],
+    ['Should I choose Business Analytics or Data Analytics?', 'Choose Business Analytics if you want statistics and machine learning to guide business decisions. Choose Data Analytics to focus on reports, dashboards and data pipelines with Excel, VBA, Power BI, SQL and Python. The comparison above shows the differences.']
+  ];
+  const ck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+  const cmp = da && ba ? `<div class="cp-tw"><table class="cp-t"><thead><tr><th scope="col"></th><th scope="col">Data Analytics</th><th scope="col">Business Analytics</th></tr></thead><tbody>
+      <tr><th scope="row">Best for</th><td>Graduates, career switchers and MIS or reporting staff who want analyst roles</td><td>Working professionals, managers and MBA students who make or support business decisions</td></tr>
+      <tr><th scope="row">Tools</th><td>Advanced Excel, VBA, Power BI, SQL, Python</td><td>Advanced Excel, VBA, Power BI, SQL, Python</td></tr>
+      <tr><th scope="row">Extra depth</th><td>Automation, data pipelines and AI-assisted analysis</td><td>Statistics, hypothesis testing and machine learning</td></tr>
+      <tr><th scope="row">Duration</th><td>${esc(da.dur)}</td><td>${esc(ba.dur)}</td></tr>
+      <tr><th scope="row">Fee</th><td>${da.fee ? inr(da.fee) : 'On request'}</td><td>${ba.fee ? inr(ba.fee) : 'On request'}</td></tr>
+      <tr><th scope="row">With AI</th><td><a href="/course/data-analytics-with-ai">Data Analytics with AI</a></td><td><a href="/course/business-analytics-with-gen-ai">Business Analytics with Gen AI</a></td></tr>
+    </tbody></table></div>` : '';
+  const rel = (RELATED[k] || []).map(t => d.courses.find(x => normT(x.t) === normT(t))).filter(Boolean);
+  const html = `
+<section class="cp" id="course-page" aria-label="${attr(c.t)} course details"><div class="wrap">
+  <div class="cp-grid">
+    <div class="cp-main">
+      <h2>${esc(c.t)} course at a glance</h2>
+      <p class="cp-lead">${esc(P.who)}</p>
+      <dl class="cp-facts">
+        <div><dt>Duration</dt><dd>${esc(c.dur || '')}</dd></div>
+        <div><dt>Classes</dt><dd>${esc(P.load)}</dd></div>
+        <div><dt>Next batch</dt><dd>${esc(batch)}</dd></div>
+        <div><dt>Mode</dt><dd>Classroom in Kolkata or live online</dd></div>
+        <div><dt>Level</dt><dd>${esc(P.level)}</dd></div>
+        <div><dt>Certificate</dt><dd>MARS Course Completion Certificate · ISO 9001:2015 certified institute</dd></div>
+      </dl>
+    </div>
+    <aside class="cp-box" aria-label="Fee and enrolment">
+      <span class="cp-k">Course fee</span>
+      <div class="cp-fee">${feeLine}</div>
+      ${offer ? '<p class="cp-note">Offer price on full payment</p>' : ''}${emi.length ? `<p class="cp-note">Or pay in ${emi.join(' or ')} easy installments</p>` : ''}
+      <a class="btn prime" href="${attr(app('enroll'))}" target="_blank" rel="noopener">Enroll now</a>
+      <a class="btn line" href="${attr(app('enquire'))}" target="_blank" rel="noopener">Free counselling</a>
+      ${out ? `<a class="btn line" href="${attr(out)}" target="_blank" rel="noopener">Course outline (PDF)</a>` : ''}
+      <a class="cp-small" href="/refund-policy">Fee refund &amp; cancellation policy</a>
+    </aside>
+  </div>
+
+  <h2>Tools you will learn in the ${esc(c.t)} course</h2>
+  <div class="cp-tools">${P.tools.map(([n, h, t]) => `<div class="cp-tool"><h3>${esc(n)}${h ? ` <span>${esc(h)}</span>` : ''}</h3><p>${esc(t)}</p></div>`).join('')}</div>
+
+  <h2>Projects and case studies</h2>
+  <p class="cp-sub">Every module ends with hands-on practice on realistic business data. These are the main projects you build${k === 'data analytics' ? ', ending with a capstone that joins all five tools' : ''}.</p>
+  <ol class="cp-proj">${P.projects.map(([n, tool, t]) => `<li><span class="cp-tag">${esc(tool)}</span><h3>${esc(n)}</h3><p>${esc(t)}</p></li>`).join('')}</ol>
+
+  <h2>Career roles this course prepares you for</h2>
+  <ul class="cp-roles">${P.roles.map(([n, t]) => `<li>${ck}<div><b>${esc(n)}</b><span>${esc(t)}</span></div></li>`).join('')}</ul>
+
+  <h2>Why learn ${esc(P.kw)} at MARS Training</h2>
+  <ul class="cp-why">
+    <li><b>31 years</b><span>of corporate and professional training</span></li>
+    <li><b>ISO 9001:2015</b><span>certified training organisation</span></li>
+    <li><b>4 lakh+</b><span>participants trained</span></li>
+    <li><b>500+</b><span>corporate clients</span></li>
+    <li><b>1,000+</b><span>Google reviews</span></li>
+  </ul>
+  <p class="cp-sub">Classes are practical and corporate-oriented: real-world assignments and case studies from sales, finance, HR, inventory and operations, with doubt-clearing sessions at the end of every module.</p>
+
+  <h2>Your trainers</h2>
+  <div class="cp-tr">${CP_TRAINERS.map(t => `<div class="cp-trc"><img src="${attr(t.img)}" alt="${attr(t.name + ', MARS trainer')}" width="88" height="88" loading="lazy" decoding="async"><div><h3>${esc(t.name)}</h3><small>${esc(t.role)}</small><p>${esc(t.line)}</p><p class="cp-skills">${esc(t.skills)}</p></div></div>`).join('')}</div>
+
+  <h2>What learners say</h2>
+  <div class="cp-rev">
+    <div class="cp-vid"><video controls preload="none" playsinline poster="/assets/reviews/debjit-paul-clean.jpg" width="1280" height="720"><source src="/assets/reviews/debjit-paul-clean.mp4" type="video/mp4"></video></div>
+    <div class="cp-revt"><b>Debjit Paul</b><span>Data Analytics course · Classroom, Kolkata</span><p>Debjit shares his experience of learning Data Analytics at MARS: the training, the trainers and the hands-on practice.</p>
+      <a href="https://search.google.com/local/reviews?placeid=ChIJA2Tq7_ax5zsRdXed0byIdqg" target="_blank" rel="noopener">Read 1,000+ reviews on Google</a> · <a href="/reviews">More learner reviews</a></div>
+  </div>
+
+  ${cmp ? `<h2>Data Analytics or Business Analytics?</h2>${cmp}` : ''}
+
+  <h2>${esc(c.t)} course in Kolkata: frequently asked questions</h2>
+  <div class="cp-faq">${faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+
+  ${rel.length ? `<h2>Related courses</h2><p class="cp-rel">${rel.map(x => `<a href="/course/${slugOf(x.t)}">${esc(/\b(course|program|programme)$/i.test(x.t) ? x.t : x.t + ' course')}</a>`).join('')}</p>` : ''}
+  <div class="cp-end"><div><h2>Start your ${esc(P.kw)} journey</h2><p>Talk to a counsellor about batches, fees and whether this course fits your goals.</p></div>
+    <div class="cp-acts"><a class="btn prime" href="${attr(app('enroll'))}" target="_blank" rel="noopener">Enroll now</a><a class="btn line" href="${attr(app('enquire'))}" target="_blank" rel="noopener">Free counselling</a><a class="btn line" href="/courses">Browse all courses</a></div></div>
+</div></section>`;
+  const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+  return { html, faqLd, app };
+}
 /* GET /courses (wrangler.jsonc sends it here first): the Courses page with the running offer line already at the top, so the page
    does not jump down when the website's script would add it. Preview: ?preview=obar (cookie mars_pv_obar keeps it); OBAR_LIVE = true: everyone. */
 const OBAR_LIVE = false;
@@ -311,6 +486,19 @@ async function coursePage(req, env, ctx, slug) {
   } else if (known) {
     html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');   // no such course (typo or removed course): keep it out of Google
   }
+  if (c && page2On(req) && CP[normT(c.t)]) {
+    // full course page (phase 2): course content in the page, the catalogue behind "Browse all courses", no window opening by itself
+    const d = await catalog(ctx).catch(() => null);
+    let outlines = {}; try { outlines = (JSON.parse((await sheetAction('outlines', ctx)).body) || {}).outlines || {}; } catch (e) {}
+    const p2 = d && coursePage2(c, d, b, outlines);
+    if (p2) {
+      html = html.replace(/<html([^>]*)>/, (m, a) => /class="/.test(a) ? m.replace('class="', 'class="cpage ') : `<html${a} class="cpage">`)
+        .replace(/(<p class="crel" id="course-rel">[\s\S]*?<\/p>)/, `$1\n    <div class="cta"><a class="btn prime" href="${attr(p2.app('enroll'))}" target="_blank" rel="noopener">Enroll now</a><a class="btn ghost" href="${attr(p2.app('enquire'))}" target="_blank" rel="noopener">Free counselling</a></div>`)
+        .replace(/(<\/div><\/section>\s*)(<section><div class="wrap">\s*<div class="tools">)/, (m, end, cat) => `${end}${p2.html}\n  <section id="catalog" hidden>${cat.slice('<section>'.length)}`)
+        .replace('</head>', `${ld(p2.faqLd)}\n</head>`);
+      if (new URL(req.url).searchParams.get('preview') === 'page2' && !PAGE2_LIVE) html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
+    }
+  }
   if (pv) {
     // the trust banner space is kept from the start (style.css, html.pv-seo), the offer line is already in the page, preview copies stay out of Google
     html = html.replace(/<html([^>]*)>/, (m, a) => /\bpv-seo\b/.test(a) ? m : /class="/.test(a) ? m.replace('class="', 'class="pv-seo ') : `<html${a} class="pv-seo">`);
@@ -319,7 +507,7 @@ async function coursePage(req, env, ctx, slug) {
     if (q.get('preview') === 'seo' && !SEO_LIVE) html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
   }
   if (obarOn(req)) html = steadyClass(html);
-  return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': pv && !SEO_LIVE ? 'private, no-store' : 'public, max-age=300' } });
+  return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': (pv && !SEO_LIVE) || (page2On(req) && !PAGE2_LIVE) ? 'private, no-store' : 'public, max-age=300' } });
 }
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;

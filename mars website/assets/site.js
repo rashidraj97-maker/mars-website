@@ -28,6 +28,7 @@ const SEO = (() => { let on = SEO_LIVE; const q = location.search;
   catch (e) { if (/[?&]preview=seo\b/.test(q)) on = true; }
   return on; })();
 /* the offer line on the Courses page is put in by worker.js: preview ?preview=obar, kept while browsing by a cookie (?preview=off ends it) */
+try { if (/[?&]preview=page2\b/.test(location.search)) document.cookie = 'mars_pv_page2=1; path=/; SameSite=Lax'; if (/[?&]preview=off\b/.test(location.search)) document.cookie = 'mars_pv_page2=; path=/; max-age=0; SameSite=Lax'; } catch (e) {}   // full course pages (worker.js, phase 2)
 try { if (/[?&]preview=obar\b/.test(location.search)) document.cookie = 'mars_pv_obar=1; path=/; SameSite=Lax'; if (/[?&]preview=off\b/.test(location.search)) document.cookie = 'mars_pv_obar=; path=/; max-age=0; SameSite=Lax'; } catch (e) {}
 const SEO_RELATED = {   // same list as worker.js
   'data analytics': ['Business Analytics', 'Data Analytics with AI', 'Advanced Excel', 'SQL', 'Power BI', 'Python with AI'],
@@ -537,7 +538,7 @@ function coursesPage() {
   }
   draw();
   const want = (location.pathname.match(/\/course\/([a-z0-9-]+)/i) || [])[1] || params.get('course');
-  if (want) { const w0 = String(want).toLowerCase(), w = SLUG_ALIAS[w0] || w0, c = COURSES.find(x => slugOf(x.title) === w) || COURSES.find(x => slugOf(x.title).startsWith(w + '-')); if (c) showCourse(c); }
+  if (want && !document.documentElement.classList.contains('cpage')) { const w0 = String(want).toLowerCase(), w = SLUG_ALIAS[w0] || w0, c = COURSES.find(x => slugOf(x.title) === w) || COURSES.find(x => slugOf(x.title).startsWith(w + '-')); if (c) showCourse(c); }
   loadOutlines().then(draw);
   loadDemos().then(l => { if (l.length) draw(); });
   loadCatalog().then(ok => { if (ok) draw(); });
