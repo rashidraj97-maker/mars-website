@@ -260,6 +260,7 @@ async function offerBarHtml(ctx) {
  * Preview: ?preview=page2 (a mars_pv_page2 cookie keeps it while browsing; ?preview=off ends it). PAGE2_LIVE = true: everyone. */
 const PAGE2_LIVE = false;
 const page2On = req => { const q = new URL(req.url).searchParams; return q.get('preview') !== 'off' && (PAGE2_LIVE || q.get('preview') === 'page2' || /(?:^|;\s*)mars_pv_page2=1(?:;|$)/.test(req.headers.get('Cookie') || '')); };
+const CP_TEAM = ['rashid rizwi', 'biswajit paul', 'ashirwad patil', 'sanjay shah', 'asif iqbal', 'zeeshan'];   // who teaches the Data Analytics and Business Analytics batches (names as in the Trainers tab)
 const CP_TRAINERS = [
   { name: 'Prof. Rashid Rizwi', img: '/assets/trainers/rashid-rizwi.jpg', role: 'Founder & Lead Trainer · Microsoft Office Specialist (MOS) · MCA', line: 'Designed the MARS analytics programs around 31 years of corporate training in Excel, VBA, Power BI and MIS dashboards.', skills: 'Advanced Excel, VBA Macros, Power Query, Power Pivot, Power BI, Tableau' },
   { name: 'Biswajit Paul', img: '/assets/trainers/biswajit.jpg', role: 'Data Analytics & AI Trainer · 20+ years experience', line: 'Ran a 36-hour Excel + AI program at Orient Paper (C.K. Birla Group), rated 4.6/5 and repeated the next month.', skills: 'Power BI, DAX, Python, SAS, Machine Learning, Fabric' }
@@ -318,10 +319,18 @@ const CP = {
       ['Analytics roles in finance, sales, HR and operations', 'Brings forecasting and testing into an existing function.'],
       ['Managers and team leads', 'Lead with numbers: set targets, test ideas and track results.']
     ],
-    outline: false   // the Business Analytics outline PDF still says 12 months: link it again once it is updated
+    outline: false   // the Business Analytics outline PDF has old phone numbers and outside links: link it again once it is updated
   }
 };
-function coursePage2(c, d, b, outlines) {
+/* Trainer cards from the Trainers tab, in the order of CP_TEAM; Md Zeeshan shows "MD" instead of a photo (as on the Trainers section) */
+function cpTrainers(rows) {
+  const list = CP_TEAM.map(k => (rows || []).find(t => t && t.name && normT(t.name).includes(k))).filter(Boolean);
+  const cards = list.length ? list.map(t => ({ name: String(t.name), img: /^md\.?\s+zeeshan$/i.test(String(t.name).trim()) ? '' : String(t.photo || ''),
+    role: [t.role, t.exp].filter(Boolean).join(' · '), line: String(t.field || ''), skills: String(t.skills || '') })) : CP_TRAINERS;
+  const ini = n => /^md\.?\s+zeeshan$/i.test(n.trim()) ? 'MD' : n.replace(/^(prof|dr|mr|mrs|ms)\.?\s+/i, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+  return cards.map(t => `<div class="cp-trc">${t.img ? `<img src="${attr(t.img)}" alt="${attr(t.name + ', MARS trainer')}" width="88" height="88" loading="lazy" decoding="async">` : `<span class="cp-ini" role="img" aria-label="${attr(t.name)}">${esc(ini(t.name))}</span>`}<div><h3>${esc(t.name)}</h3><small>${esc(t.role)}</small>${t.line ? `<p>${esc(t.line)}</p>` : ''}${t.skills ? `<p class="cp-skills">${esc(t.skills)}</p>` : ''}</div></div>`).join('');
+}
+function coursePage2(c, d, b, outlines, trainers) {
   const k = normT(c.t), P = CP[k]; if (!P) return null;
   const da = d.courses.find(x => normT(x.t) === 'data analytics'), ba = d.courses.find(x => normT(x.t) === 'business analytics');
   const app = tab => 'https://app.marstraining.in/?course=' + encodeURIComponent(c.t) + '#' + tab;
@@ -338,7 +347,7 @@ function coursePage2(c, d, b, outlines) {
     ['Do I need a coding or IT background?', 'No. Basic computer knowledge is enough: using a keyboard and mouse, managing files and basic arithmetic. The course starts from Excel fundamentals and builds up to SQL and Python step by step.'],
     ['Can I join online from outside Kolkata?', 'Yes. Batches run in the classroom at our Kolkata centre on CIT Road and live online, so you can join from anywhere in India, with weekday and weekend timings.'],
     ['What certificate will I get?', 'After all five tracks and the capstone project you take the MARS course completion assessment and receive the MARS Training & Solution Course Completion Certificate. MARS is an ISO 9001:2015 certified training organisation.'],
-    ['Does MARS help with placement?', 'Yes. MARS provides placement assistance for learners, and the final module covers interview preparation and building a portfolio around your capstone project. Placement assistance is support, not a job guarantee: your skills and project work make the difference.'],
+    ['Does MARS help with placement?', 'Yes. MARS offers placement assistance for learners, and the final module covers interview preparation and building a portfolio around your capstone project.'],
     ['Should I choose Data Analytics or Business Analytics?', 'Choose Data Analytics to build reports, dashboards and data pipelines with Excel, VBA, Power BI, SQL and Python. Choose Business Analytics if you also want statistics and machine learning to guide business decisions. The comparison above shows the differences.']
   ] : [
     ['What is the fee for the Business Analytics course in Kolkata?', feeAns],
@@ -347,7 +356,7 @@ function coursePage2(c, d, b, outlines) {
     ['How long is the Business Analytics course?', `${c.dur ? c.dur + ', ' : ''}with live classes every week and weekday or weekend batches, so you can study alongside your job.`],
     ['Who should join the Business Analytics course?', 'Working professionals, managers and team leads, MIS and reporting professionals moving into analytics, MBA students and fresh graduates, and business owners who want to make decisions from data.'],
     ['Can I join online from outside Kolkata?', 'Yes. Batches run in the classroom at our Kolkata centre on CIT Road and live online, so you can join from anywhere in India.'],
-    ['Does MARS help with placement?', 'Yes. MARS provides placement assistance for learners, including interview preparation. Placement assistance is support, not a job guarantee: your skills and project work make the difference.'],
+    ['Does MARS help with placement?', 'Yes. MARS offers placement assistance for learners, including interview preparation.'],
     ['Should I choose Business Analytics or Data Analytics?', 'Choose Business Analytics if you want statistics and machine learning to guide business decisions. Choose Data Analytics to focus on reports, dashboards and data pipelines with Excel, VBA, Power BI, SQL and Python. The comparison above shows the differences.']
   ];
   const ck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
@@ -407,7 +416,7 @@ function coursePage2(c, d, b, outlines) {
   <p class="cp-sub">Classes are practical and corporate-oriented: real-world assignments and case studies from sales, finance, HR, inventory and operations, with doubt-clearing sessions at the end of every module.</p>
 
   <h2>Your trainers</h2>
-  <div class="cp-tr">${CP_TRAINERS.map(t => `<div class="cp-trc"><img src="${attr(t.img)}" alt="${attr(t.name + ', MARS trainer')}" width="88" height="88" loading="lazy" decoding="async"><div><h3>${esc(t.name)}</h3><small>${esc(t.role)}</small><p>${esc(t.line)}</p><p class="cp-skills">${esc(t.skills)}</p></div></div>`).join('')}</div>
+  <div class="cp-tr">${cpTrainers(trainers)}</div>
 
   <h2>What learners say</h2>
   <div class="cp-rev">
@@ -489,8 +498,9 @@ async function coursePage(req, env, ctx, slug) {
   if (c && page2On(req) && CP[normT(c.t)]) {
     // full course page (phase 2): course content in the page, the catalogue behind "Browse all courses", no window opening by itself
     const d = await catalog(ctx).catch(() => null);
-    let outlines = {}; try { outlines = (JSON.parse((await sheetAction('outlines', ctx)).body) || {}).outlines || {}; } catch (e) {}
-    const p2 = d && coursePage2(c, d, b, outlines);
+    let outlines = {}, trainers = []; try { outlines = (JSON.parse((await sheetAction('outlines', ctx)).body) || {}).outlines || {}; } catch (e) {}
+    try { trainers = (JSON.parse((await sheetAction('trainers', ctx)).body) || {}).trainers || []; } catch (e) {}
+    const p2 = d && coursePage2(c, d, b, outlines, trainers);
     if (p2) {
       html = html.replace(/<html([^>]*)>/, (m, a) => /class="/.test(a) ? m.replace('class="', 'class="cpage ') : `<html${a} class="cpage">`)
         .replace(/(<p class="crel" id="course-rel">[\s\S]*?<\/p>)/, `$1\n    <div class="cta"><a class="btn prime" href="${attr(p2.app('enroll'))}" target="_blank" rel="noopener">Enroll now</a><a class="btn ghost" href="${attr(p2.app('enquire'))}" target="_blank" rel="noopener">Free counselling</a></div>`)
