@@ -328,9 +328,9 @@ function coursePage2(c, d, b, outlines) {
   const out = P.outline ? (outlines || {})[c.t] || Object.entries(outlines || {}).find(([t]) => normT(t) === k)?.[1] || '' : '';
   const offer = c.price < c.fee;
   const feeLine = c.fee ? `${inr(c.price)}${offer ? ` <s>${inr(c.fee)}</s> <em>${esc(c.off || 'Offer price')}</em>` : ''}` : 'Fee on request';
-  const emi = (c.emi || []).map(e => e.n).filter(Boolean);
+  const emi = (c.emi || []).map(e => e.n).filter(Boolean), emiText = emi.length > 1 ? emi.slice(0, -1).join(', ') + ' or ' + emi[emi.length - 1] : String(emi[0] || '');
   const batch = b ? niceDay(b.start) + (b.timing ? ' · ' + b.timing : '') : 'New batches every few weeks';
-  const feeAns = c.fee ? `The ${c.t} course fee is ${inr(c.fee)}.${offer ? ` With the current offer it is ${inr(c.price)} on full payment${c.offEnd ? ' until ' + niceDay(c.offEnd) : ''}.` : ''}${emi.length ? ` You can also pay in ${emi.join(' or ')} installments.` : ''} The fee covers live classes, course material, practice datasets and the certificate exam.` : 'Please ask us for the current fee and offer.';
+  const feeAns = c.fee ? `The ${c.t} course fee is ${inr(c.fee)}.${offer ? ` With the current offer it is ${inr(c.price)} on full payment${c.offEnd ? ' until ' + niceDay(c.offEnd) : ''}.` : ''}${emi.length ? ` You can also pay in ${emiText} installments.` : ''} Batches run in the classroom in Kolkata and live online.` : 'Please ask us for the current fee and offer.';
   const faq = k === 'data analytics' ? [
     ['What is the fee for the Data Analytics course in Kolkata?', feeAns],
     ['How long is the Data Analytics course?', `${c.dur ? c.dur.replace(/^(\d)/, m => m) + '. ' : ''}That is 60 live sessions of 1.5–2 hours, about 2.5–3 hours a week, so you can study alongside a job or college.`],
@@ -378,7 +378,7 @@ function coursePage2(c, d, b, outlines) {
     <aside class="cp-box" aria-label="Fee and enrolment">
       <span class="cp-k">Course fee</span>
       <div class="cp-fee">${feeLine}</div>
-      ${offer ? '<p class="cp-note">Offer price on full payment</p>' : ''}${emi.length ? `<p class="cp-note">Or pay in ${emi.join(' or ')} easy installments</p>` : ''}
+      ${offer ? '<p class="cp-note">Offer price on full payment</p>' : ''}${emi.length ? `<p class="cp-note">Or pay in ${emiText} easy installments</p>` : ''}
       <a class="btn prime" href="${attr(app('enroll'))}" target="_blank" rel="noopener">Enroll now</a>
       <a class="btn line" href="${attr(app('enquire'))}" target="_blank" rel="noopener">Free counselling</a>
       ${out ? `<a class="btn line" href="${attr(out)}" target="_blank" rel="noopener">Course outline (PDF)</a>` : ''}
