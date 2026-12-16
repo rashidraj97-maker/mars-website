@@ -41,15 +41,6 @@ const SEO_RELATED = {   // same list as worker.js
   'python with ai': ['Data Analytics', 'Business Analytics', 'Machine Learning (ML)'],
   'machine learning ml': ['Business Analytics', 'Python with AI']
 };
-/* Offer line at the top scrolls about 2.3x faster. Preview: ?preview=offerspeed (?preview=off ends it) */
-(() => { const q = location.search; let on = false;
-  try { if (/[?&]preview=offerspeed\b/.test(q)) sessionStorage.setItem('mars_pv_offerspeed', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_offerspeed'); on = sessionStorage.getItem('mars_pv_offerspeed') === '1'; }
-  catch (e) { on = /[?&]preview=offerspeed\b/.test(q); }
-  if (!on) return;
-  const st = document.createElement('style'); st.id = 'pv-offerspeed';
-  st.textContent = '.obar .ot{animation-duration:calc(var(--n,60) * .12s + 6s)}';
-  document.head.appendChild(st);
-})();
 /* Fee Refund & Cancellation Policy (/refund-policy): link in every footer and in the course window. Preview: ?preview=refund */
 const REFUND_LIVE = true;   /* live 13 Dec 2026 */
 const REFUND_LINK = (() => { let on = REFUND_LIVE; const q = location.search;
