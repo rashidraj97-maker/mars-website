@@ -6,6 +6,101 @@
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
   {
+    slug: 'tallyprime-for-beginners-company-ledgers-vouchers',
+    title: 'TallyPrime for beginners: company, ledgers and first vouchers',
+    cat: 'ERP & Accounting',
+    course: 'Tally',
+    date: '2026-12-16',
+    read: 6,
+    excerpt: 'TallyPrime for beginners: create a company, set up ledgers in the right groups and record your first vouchers, with a worked example to practise.',
+    body: `<p>You have joined a small business as an accounts assistant, or you want to keep the books for your family shop, and everyone tells you to "learn Tally". You open the software and see a list of menus, groups and voucher types, and it is not obvious where to begin.</p>
+<p>This <b>TallyPrime for beginners</b> guide walks you through the first steps in the right order: creating a company, setting up ledgers, recording your first vouchers and checking the reports. It ends with a small worked example you can practise on your own.</p>
+
+<h2>What TallyPrime does (and why the order matters)</h2>
+<p>TallyPrime is accounting and business management software from Tally Solutions, and the successor to Tally.ERP 9. It records every transaction as a voucher, posts it to ledgers, and builds reports such as the Day Book, Trial Balance, Profit &amp; Loss A/c and Balance Sheet automatically.</p>
+<p>Because reports are built from ledgers, and ledgers belong to groups, the setup order matters. A ledger placed in the wrong group shows up in the wrong place in the Balance Sheet. Getting the basics right at the start saves hours of correction later.</p>
+
+<h2>Step 1: Create the company</h2>
+<p>Everything in TallyPrime lives inside a company. Use <b>Alt+K</b> (Company) and choose <b>Create</b>, then fill in:</p>
+<ul>
+<li><b>Name and mailing name</b>: the legal name of the business.</li>
+<li><b>Address, state and country</b>: the state matters later for GST.</li>
+<li><b>Financial year beginning from</b>: in India this is usually 1 April.</li>
+<li><b>Books beginning from</b>: the date you start entering transactions.</li>
+</ul>
+<p>Save with <b>Ctrl+A</b>. If the business is registered under GST, press <b>F11</b> (Company Features) and enable GST, then enter the GSTIN and registration details. For your first practice company, you can leave GST off and add it once you are comfortable.</p>
+
+<h2>Step 2: Understand groups and create ledgers</h2>
+<p>A <b>ledger</b> is an account: a customer, a supplier, a bank account, an expense. Every ledger must sit under a <b>group</b>, and TallyPrime comes with ready-made groups. Two ledgers, Cash and Profit &amp; Loss A/c, are created for you.</p>
+<p>Create new ledgers from <b>Gateway of Tally &gt; Create &gt; Ledger</b>, or press <b>Alt+G</b> (Go To) and type "Create Ledger". The list below shows where common ledgers belong:</p>
+<ul>
+<li><b>Owner's capital</b> → Capital Account</li>
+<li><b>Bank account</b> → Bank Accounts</li>
+<li><b>Customers</b> → Sundry Debtors</li>
+<li><b>Suppliers</b> → Sundry Creditors</li>
+<li><b>Purchase of goods</b> → Purchase Accounts</li>
+<li><b>Sale of goods</b> → Sales Accounts</li>
+<li><b>Rent, electricity, office expenses</b> → Indirect Expenses</li>
+<li><b>GST ledgers (CGST, SGST, IGST)</b> → Duties &amp; Taxes</li>
+</ul>
+<p>The most common beginner mistake is putting a customer under Sundry Creditors or an expense under Direct Expenses when it belongs under Indirect Expenses. Ask yourself one question: "Is this something we own, owe, earn or spend?"</p>
+
+<h2>Step 3: Record your first vouchers</h2>
+<p>Open <b>Gateway of Tally &gt; Vouchers</b>. Each voucher type has a function key, which makes data entry fast once you know them:</p>
+<ul>
+<li><b>F4 Contra</b>: cash to bank, bank to cash, or between bank accounts.</li>
+<li><b>F5 Payment</b>: money going out (rent, salary, paying a supplier).</li>
+<li><b>F6 Receipt</b>: money coming in (capital, payment from a customer).</li>
+<li><b>F7 Journal</b>: adjustments with no cash or bank movement.</li>
+<li><b>F8 Sales</b> and <b>F9 Purchase</b>: buying and selling goods or services.</li>
+</ul>
+<p>If you need a ledger that does not exist yet while entering a voucher, press <b>Alt+C</b> to create it without leaving the screen. Save each voucher with <b>Ctrl+A</b>.</p>
+
+<h2>A worked example you can practise</h2>
+<p>Create a practice company called "Practice Stationers" and enter these six transactions. GST is left out to keep the logic clear.</p>
+<ol>
+<li>The owner brings ₹50,000 cash into the business. <b>Receipt (F6)</b>: Cash Dr, Capital Cr.</li>
+<li>₹40,000 of that cash is deposited in the bank. <b>Contra (F4)</b>: Bank Dr, Cash Cr.</li>
+<li>Goods worth ₹20,000 are bought on credit from XYZ Suppliers. <b>Purchase (F9)</b>: Purchase Dr, XYZ Suppliers Cr.</li>
+<li>Goods worth ₹15,000 are sold on credit to ABC Retail. <b>Sales (F8)</b>: ABC Retail Dr, Sales Cr.</li>
+<li>Rent of ₹5,000 is paid from the bank. <b>Payment (F5)</b>: Rent Dr, Bank Cr.</li>
+<li>ABC Retail pays ₹10,000 into the bank. <b>Receipt (F6)</b>: Bank Dr, ABC Retail Cr.</li>
+</ol>
+<p>Now open the <b>Trial Balance</b>. If every entry is correct, you should see:</p>
+<pre><code>Ledger              Debit (₹)   Credit (₹)
+Cash                  10,000
+Bank                  45,000
+Capital                            50,000
+Purchase              20,000
+XYZ Suppliers                      20,000
+Sales                              15,000
+ABC Retail             5,000
+Rent                   5,000
+Total                 85,000       85,000</code></pre>
+<p>Both totals match, so the books balance. If they do not, open the <b>Day Book</b>, find the entry with the wrong amount or ledger, and correct it. Finally, look at the Profit &amp; Loss A/c and Balance Sheet to see how the same entries appear there.</p>
+
+<h2>Common mistakes to avoid</h2>
+<ul>
+<li><b>Wrong voucher type</b>: using Payment for a cash deposit into the bank instead of Contra.</li>
+<li><b>Wrong group</b>: a ledger in the wrong group gives a wrong Balance Sheet even when the Trial Balance matches.</li>
+<li><b>Wrong dates</b>: entering vouchers before the "books beginning from" date, or in the wrong financial year.</li>
+<li><b>Duplicate ledgers</b>: "ABC Retail" and "ABC Retails" become two separate customers. Search before you create.</li>
+<li><b>No backups</b>: take regular backups of your company data, especially before year-end work.</li>
+</ul>
+
+<h2>Learning TallyPrime with MARS</h2>
+<p>The <a href="/course/tally">Tally course at MARS Training &amp; Solution</a> covers accounting and GST in TallyPrime step by step: company creation, ledgers and groups, accounting vouchers for sales, purchase, payment and receipt, inventory with stock items, godowns and units, GST setup, invoices and GST reports, bank reconciliation, payroll basics, and financial reports such as the Balance Sheet, P&amp;L and MIS reports. It runs for 2 months (20–24 hours), online or in the classroom in Kolkata.</p>
+<p>If you later want to work with larger ERP systems, our article on <a href="/blog/sap-fico-s4hana-changes-from-ecc">SAP FICO in S/4HANA</a> gives a feel for how finance works in SAP.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Is TallyPrime the same as Tally.ERP 9?</h3>
+<p>TallyPrime is the newer product from Tally Solutions that replaced Tally.ERP 9. The accounting concepts, groups and voucher types are familiar, but the interface and navigation are different, with features such as Go To (Alt+G) for quick access.</p>
+<h3>Do I need to know accounting before learning Tally?</h3>
+<p>It helps to understand debit and credit, but you do not need a commerce degree. A good course teaches the accounting logic behind each voucher alongside the software, as in the worked example above.</p>
+<h3>Can TallyPrime help with GST returns?</h3>
+<p>Yes. Once GST is enabled and your ledgers and invoices are set up correctly, TallyPrime generates GST reports such as GSTR-1 and GSTR-3B from your vouchers, which makes return preparation much easier.</p>`
+  },
+  {
     slug: 'google-sheets-query-function-guide',
     title: 'Google Sheets QUERY function: a practical guide with examples',
     cat: 'Automation & Google',
