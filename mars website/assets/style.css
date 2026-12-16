@@ -1868,3 +1868,7 @@ html.pv-obar #count:empty{min-width:131px;min-height:50px;visibility:hidden}
 .cp-acts{display:flex;gap:10px;flex-wrap:wrap}
 @media(max-width:900px){.cp-grid,.cp-rev{grid-template-columns:1fr}.cp-box{position:static}}
 @media(max-width:560px){.cp{padding:40px 0 56px}.cp h2{margin-top:48px}.cp-facts{grid-template-columns:1fr}.cp-proj,.cp-tr,.cp-tools,.cp-roles{grid-template-columns:1fr}.cp-trc{flex-direction:column}.cp-end{padding:24px}.cp-acts .btn{flex:1 1 100%}}
+
+/* Corporate feedback: a full-width card (an appreciation email) at the top of the homepage list */
+.fbk.fbk-wide{grid-column:1/-1}
+.fbk.fbk-wide blockquote{font-size:1.06rem}
