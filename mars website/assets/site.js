@@ -41,12 +41,6 @@ const SEO_RELATED = {   // same list as worker.js
   'python with ai': ['Data Analytics', 'Business Analytics', 'Machine Learning (ML)'],
   'machine learning ml': ['Business Analytics', 'Python with AI']
 };
-/* Baccarose appreciation email in "Rated by the teams we train" (homepage) and on the Reviews page. Preview: ?preview=feedback (?preview=off ends it) */
-(() => { const q = location.search; let on = false;
-  try { if (/[?&]preview=feedback\b/.test(q)) sessionStorage.setItem('mars_pv_feedback', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_feedback'); on = sessionStorage.getItem('mars_pv_feedback') === '1'; }
-  catch (e) { on = /[?&]preview=feedback\b/.test(q); }
-  if (on) document.querySelectorAll('[data-pv="fb-baccarose"]').forEach(el => { el.hidden = false; });
-})();
 /* Fee Refund & Cancellation Policy (/refund-policy): link in every footer and in the course window. Preview: ?preview=refund */
 const REFUND_LIVE = true;   /* live 13 Dec 2026 */
 const REFUND_LINK = (() => { let on = REFUND_LIVE; const q = location.search;
