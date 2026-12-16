@@ -41,6 +41,16 @@ const SEO_RELATED = {   // same list as worker.js
   'python with ai': ['Data Analytics', 'Business Analytics', 'Machine Learning (ML)'],
   'machine learning ml': ['Business Analytics', 'Python with AI']
 };
+/* Homepage hero a little higher (less space above the "31+ yrs" badge). Preview: ?preview=hero (?preview=off ends it); HERO_LIVE = true: everyone. */
+const HERO_LIVE = false;
+(() => { const q = location.search; let on = HERO_LIVE;
+  try { if (/[?&]preview=hero\b/.test(q)) sessionStorage.setItem('mars_pv_hero', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_hero'); if (sessionStorage.getItem('mars_pv_hero') === '1') on = true; }
+  catch (e) { if (/[?&]preview=hero\b/.test(q)) on = true; }
+  if (!on || HERO_LIVE) return;
+  const st = document.createElement('style'); st.id = 'pv-hero';
+  st.textContent = '.hero .wrap{padding-top:44px;padding-bottom:84px}@media(max-width:980px){.hero .wrap{padding-top:32px;padding-bottom:72px}}';
+  document.head.appendChild(st);
+})();
 /* Fee Refund & Cancellation Policy (/refund-policy): link in every footer and in the course window. Preview: ?preview=refund */
 const REFUND_LIVE = true;   /* live 13 Dec 2026 */
 const REFUND_LINK = (() => { let on = REFUND_LIVE; const q = location.search;
