@@ -6,6 +6,104 @@
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
   {
+    slug: 'group-discussion-tips-gd-round',
+    title: 'Group discussion tips: how to stand out in a GD round',
+    cat: 'Career Skills',
+    course: 'Career Communication & Interview Skills Program',
+    date: '2026-12-17',
+    read: 6,
+    excerpt: 'Group discussion tips for placements and job interviews: what evaluators look for, how to enter and steer a GD, summarise well and avoid common mistakes.',
+    body: `
+<p>Many campus placements, management traineeships and entry-level corporate jobs include a group discussion round. You sit with a group of other candidates, someone announces a topic, and within a minute everyone is talking at once. Good candidates often get filtered out here, not because they lack ideas, but because they speak too late, too loudly or without structure.</p>
+<p>This article explains what evaluators look for in a group discussion, how to use the first minute of preparation, practical phrases for entering and steering the conversation, and the mistakes that cost candidates the most. It ends with a simple practice plan you can start this week.</p>
+
+<h2>What a group discussion round actually tests</h2>
+<p>A group discussion (GD) is not a debate competition, and there is usually no winner on the topic itself. The panel is watching how you think and behave in a team, because that is close to how you will act in meetings once you are hired.</p>
+<ul>
+<li><b>Content:</b> do you add relevant points, examples and fresh angles, or repeat what others said?</li>
+<li><b>Communication:</b> are you clear, audible and easy to follow in English?</li>
+<li><b>Listening:</b> do you respond to what others actually say, or wait for your turn and deliver a prepared speech?</li>
+<li><b>Leadership:</b> do you help the group move forward, for example by bringing it back to the topic or summarising?</li>
+<li><b>Composure:</b> do you stay calm and polite when someone interrupts or disagrees with you?</li>
+</ul>
+<p>The format varies by employer. Many GDs run for around 10 to 20 minutes, and some panels ask one candidate to summarise at the end. Topics can be current affairs, business or abstract (for example, a single word such as "Red" or "Bridges").</p>
+
+<h2>Use the first minute well</h2>
+<p>Most GDs give you a minute or two to think after the topic is announced. Do not spend it worrying about who will speak first. Use it to jot down a quick structure on paper.</p>
+<h3>A simple note-taking frame</h3>
+<pre><code>Topic: "Work from home is here to stay"
+
+Define:   What does "work from home" mean here? Full-time? Hybrid?
+For:      Saves travel time | wider talent pool | lower office costs
+Against:  Weaker team bonding | not possible for every role
+          | home distractions and internet issues
+Angles:   Employee view | company view | city/traffic view
+Example:  A role that suits remote work vs one that cannot
+Close:    Likely a hybrid future, depending on the job</code></pre>
+<p>This frame gives you three or four points to contribute across the discussion, not just one opening line.</p>
+
+<h2>Starting, entering and steering the discussion</h2>
+<h3>Should you start the GD?</h3>
+<p>Opening the discussion can earn you attention, but only if you start well. A good opening defines the topic, sets a direction or raises a fair question. If you have nothing clear to say yet, it is better to make a strong second or third contribution than a weak first one.</p>
+<p>Example opening: "Before we take sides, it may help to agree on what we mean by work from home. Are we talking about full-time remote work or a hybrid model? The answer may be different for each."</p>
+<h3>Phrases for entering politely</h3>
+<p>Entering is the hardest part when several people are talking. Wait for a small pause, make brief eye contact with the group, and use a bridge that connects to the last speaker.</p>
+<ul>
+<li>"Building on what you just said…"</li>
+<li>"I'd like to add a different angle to this…"</li>
+<li>"I partly agree, but I think we're missing one point…"</li>
+<li>"Can I give a practical example here?"</li>
+</ul>
+<h3>Disagreeing without arguing</h3>
+<p>Disagree with the idea, never the person. Phrases such as "I see it a little differently" or "That's true for large companies, but small businesses may face a different situation" keep the tone professional while still making your point.</p>
+<h3>Bringing the group back</h3>
+<p>When the discussion drifts or turns into a shouting match, a calm intervention shows leadership: "We've covered the employee side well. Shall we look at what this means for the company?" You do not need to speak the most to be noticed. One well-timed redirect can count for more than five rushed points.</p>
+
+<h2>How to summarise if you are asked</h2>
+<p>If the panel asks for a summary, keep it neutral and short, around 30 to 60 seconds. A summary is not the place to add new arguments or to repeat only your own points.</p>
+<ol>
+<li>Restate the topic in one line.</li>
+<li>Mention the main points made in favour.</li>
+<li>Mention the main points made against.</li>
+<li>Give the overall direction the group reached, or say that opinions were divided.</li>
+</ol>
+<p>Example: "We discussed whether work from home is here to stay. The group felt it saves travel time and widens the talent pool, but raised concerns about team bonding and roles that need physical presence. Overall, most of us saw a hybrid model as the likely future."</p>
+
+<h2>Common mistakes that cost candidates</h2>
+<ol>
+<li><b>Staying silent.</b> If you do not speak, the panel cannot assess you. Aim to contribute several times, briefly.</li>
+<li><b>Dominating.</b> Speaking constantly or cutting people off shows poor teamwork, not confidence.</li>
+<li><b>Shouting to be heard.</b> Raise your clarity, not your volume. A firm, steady voice works better.</li>
+<li><b>Inventing facts.</b> Quoting a figure you are unsure of is risky. A general point with a clear example is safer and still persuasive.</li>
+<li><b>Ignoring quieter members.</b> Inviting someone in ("We haven't heard your view yet") is a simple, positive leadership signal.</li>
+<li><b>Poor body language.</b> Avoid pointing fingers, crossing arms or looking only at the panel. Speak to the group.</li>
+</ol>
+
+<h2>A one-week practice plan</h2>
+<p>Group discussion skill improves quickly with deliberate practice. If you have an interview or placement drive coming up, try this.</p>
+<ul>
+<li><b>Days 1 and 2:</b> Read the news for 15 minutes a day and note two topics. For each, write the note-taking frame above.</li>
+<li><b>Day 3:</b> Record yourself speaking for one minute on a topic. Listen for filler words and unclear sentences.</li>
+<li><b>Day 4:</b> Practise five bridging phrases aloud until they feel natural.</li>
+<li><b>Days 5 and 6:</b> Hold a mock GD with three or four friends, online or in person, and take turns as the observer.</li>
+<li><b>Day 7:</b> Practise a 45-second summary of one of your mock discussions.</li>
+</ul>
+<p>Group discussions often sit alongside a personal interview, so prepare both together. Our guide on <a href="/blog/tell-me-about-yourself-interview-answer">how to answer "Tell me about yourself"</a> covers the question that usually opens the interview round.</p>
+
+<h2>Practise group discussions with MARS</h2>
+<p>Reading tips helps, but confidence comes from speaking in front of others and getting honest feedback. The MARS <a href="/course/career-communication-interview-skills-program">Career Communication &amp; Interview Skills Program</a> includes group discussions and presentations alongside spoken English (grammar, vocabulary and fluency), pronunciation and listening skills, self-introduction and personal branding, interview questions with mock interviews, and body language, grooming and etiquette.</p>
+<p>The program runs for 3 months (36 to 40 hours), and you can join online or in the classroom in Kolkata. You can also browse all our <a href="/courses">courses</a> to pair it with a technical skill.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How many times should I speak in a group discussion?</h3>
+<p>There is no fixed number. It is better to make a few clear, relevant contributions spread across the discussion than to speak constantly. Quality, timing and how you respond to others matter more than the count.</p>
+<h3>What if I don't know much about the GD topic?</h3>
+<p>Listen carefully for the first minute, then add value by asking a useful question, giving a simple everyday example or summarising the points made so far. Never invent facts to sound informed.</p>
+<h3>Is it a good idea to always start the group discussion?</h3>
+<p>Only when you have a clear opening, such as defining the topic or setting a direction. A confused start can hurt you, while a strong later entry is noticed just as much.</p>
+`,
+  },
+  {
     slug: 'tallyprime-for-beginners-company-ledgers-vouchers',
     title: 'TallyPrime for beginners: company, ledgers and first vouchers',
     cat: 'ERP & Accounting',
