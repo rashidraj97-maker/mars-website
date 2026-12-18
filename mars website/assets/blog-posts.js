@@ -6,6 +6,96 @@
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
   {
+    slug: 'ms-office-skills-checklist-for-jobs',
+    title: 'MS Office skills for office jobs: a practical checklist',
+    cat: 'Office & Productivity',
+    course: 'MS Office',
+    date: '2026-12-18',
+    read: 6,
+    excerpt: 'What MS Office skills do employers expect? A practical checklist for Excel, Word and PowerPoint, with a worked SUMIFS example and common mistakes to avoid.',
+    body: `<p>Almost every office job advert asks for "good knowledge of MS Office", but few say what that actually means. Is typing a letter in Word enough? Do you need pivot tables? Should your PowerPoint slides look a certain way? If you are a student, a fresher or someone returning to work, that vague line can feel worrying.</p>
+<p>This article turns "MS Office skills" into a clear, practical checklist for Excel, Word and PowerPoint. For each application you will see what employers usually expect on day one, a small worked example, and the common habits that make your work look professional. Use it to test yourself honestly and find the gaps worth filling first.</p>
+
+<h2>What "MS Office skills" means in a real office</h2>
+<p>In most offices, Microsoft Office is used for three kinds of work: handling numbers and lists (Excel), writing documents and letters (Word), and presenting information to others (PowerPoint). Interviewers rarely ask you to recite features. Instead, they give you a small task, such as "total these sales by region" or "format this report", and watch how you do it.</p>
+<p>So the goal is not to know every button. It is to finish common tasks correctly, quickly and neatly, without breaking the file for the next person who opens it.</p>
+
+<h2>Excel skills checklist</h2>
+<p>Excel is usually the skill that separates candidates, because so much office data lives in spreadsheets. Here is a sensible order to learn it in.</p>
+<h3>Foundation</h3>
+<ul>
+<li>Move around quickly: <b>Ctrl + Arrow keys</b> to jump to the edge of data, <b>Ctrl + Home</b> to return to cell A1.</li>
+<li>Understand relative and absolute references, and press <b>F4</b> while editing a formula to add the $ signs.</li>
+<li>Use SUM, AVERAGE, MIN, MAX, COUNT and IF confidently.</li>
+<li>Sort and filter a list, freeze the header row (View &gt; Freeze Panes) and set up a page to print properly.</li>
+</ul>
+<h3>Everyday analysis</h3>
+<ul>
+<li>Conditional totals with SUMIFS and COUNTIFS.</li>
+<li>Lookups with VLOOKUP or INDEX-MATCH (and XLOOKUP if your version has it). Our article on <a href="/blog/xlookup-vs-vlookup">XLOOKUP vs VLOOKUP</a> explains when to use which.</li>
+<li>Data validation drop-down lists (Data &gt; Data Validation) so others enter clean data.</li>
+<li>Conditional formatting to highlight overdue dates, low stock or targets missed.</li>
+<li>Pivot tables (Insert &gt; PivotTable) with slicers to summarise thousands of rows in seconds.</li>
+</ul>
+<h3>A quick worked example</h3>
+<p>Suppose column A holds the region, column B the month and column C the sales amount for rows 2 to 6:</p>
+<pre><code>Region   Month   Sales
+East     Jan     500
+West     Jan     300
+East     Feb     200
+East     Jan     100
+West     Feb     400</code></pre>
+<p>To total East sales for January, use:</p>
+<pre><code>=SUMIFS(C2:C6, A2:A6, "East", B2:B6, "Jan")</code></pre>
+<p>Excel adds only the rows where both conditions match (500 and 100), so the result is 600. Notice that the range to add comes first in SUMIFS, followed by each criteria range and its criteria. Getting that order right is a classic interview check.</p>
+
+<h2>Word skills checklist</h2>
+<p>Many people think they know Word because they can type in it. Professional Word use is really about structure, so that long documents stay consistent and easy to update.</p>
+<ul>
+<li><b>Styles:</b> apply Heading 1, Heading 2 and Normal from Home &gt; Styles instead of manually changing fonts. Change a style once and every heading updates.</li>
+<li><b>Automatic table of contents:</b> once headings use styles, insert one from References &gt; Table of Contents and update it with a click.</li>
+<li><b>Page breaks and sections:</b> press <b>Ctrl + Enter</b> for a new page instead of pressing Enter many times. Use section breaks when one part needs landscape pages or different headers.</li>
+<li><b>Tables:</b> insert, merge cells, repeat the header row across pages, and keep tables aligned.</li>
+<li><b>Templates:</b> save a letterhead or report format as a template so every document starts the same way.</li>
+<li><b>Mail merge:</b> create personalised letters, certificates or labels from an Excel list using the Mailings tab. This one skill can save an office hours of copy-and-paste work.</li>
+</ul>
+<p>A simple self-test: take a 10-page report, apply heading styles, add a table of contents and page numbers, and make the first page a cover page without a number. If you can do that without searching for help, your Word skills are in good shape.</p>
+
+<h2>PowerPoint skills checklist</h2>
+<p>PowerPoint is less about decoration and more about making a message clear to a busy audience.</p>
+<ul>
+<li><b>Slide Master:</b> set fonts, colours and the company logo once in View &gt; Slide Master, so every slide matches.</li>
+<li><b>Layouts and placeholders:</b> use the built-in layouts rather than random text boxes, so content lines up.</li>
+<li><b>SmartArt:</b> turn a bullet list into a process or hierarchy diagram in a few clicks.</li>
+<li><b>Charts:</b> insert charts linked to data, and keep one clear point per chart.</li>
+<li><b>Animation and transitions:</b> use them sparingly to reveal points in order, not for effect.</li>
+<li><b>Presenting:</b> <b>F5</b> starts the slide show from the beginning and <b>Shift + F5</b> from the current slide; use Presenter View to see your notes.</li>
+</ul>
+<p>A good rule for office presentations: one idea per slide, a headline that states the conclusion, and no more text than you would comfortably read aloud.</p>
+
+<h2>Common mistakes that make Office work look unprofessional</h2>
+<ol>
+<li><b>Typing numbers as text in Excel</b>, so totals silently ignore them. Check that numbers align to the right by default.</li>
+<li><b>Hard-coding values in formulas</b>, such as =C2*18%, instead of referring to a cell that holds the rate.</li>
+<li><b>Merging cells in data tables</b>, which breaks sorting, filtering and pivot tables.</li>
+<li><b>Formatting Word documents by hand</b> with spaces and repeated Enter keys instead of styles and page breaks.</li>
+<li><b>Overloaded slides</b> with full paragraphs, many fonts and clashing colours.</li>
+<li><b>Poor file names</b> like "final_new_2.xlsx". Use clear names with dates so colleagues can find the right version.</li>
+</ol>
+<p>If you want to speed up once the basics are solid, our list of <a href="/blog/excel-shortcuts-for-mis">Excel shortcuts every MIS professional should know</a> is a good next step.</p>
+
+<h2>Learning these skills with MARS</h2>
+<p>The <a href="/course/ms-office">MS Office course</a> at MARS Training &amp; Solution follows the same path as this checklist. It is a 57.5-hour program for professionals, run over about 6 months in 1.5-hour sessions. You start with basic Excel (interface, cell references, formulas, sorting and filtering), move to advanced Excel with logical, date, text and lookup functions including VLOOKUP and INDEX-MATCH, data validation, conditional formatting, protection and auditing, and then pivot tables, slicers, charts and MIS reports. The course then covers PowerPoint (slide masters, SmartArt, charts, multimedia and animations) and Word (styles, tables, long documents, templates and mail merge), and ends with a 2-hour doubt-clearing session. You can join online or in the classroom in Kolkata.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Which MS Office application should I learn first?</h3>
+<p>For most office roles, start with Excel, because it is used daily for reports and data and is often tested in interviews. Word and PowerPoint are usually quicker to learn once you are comfortable with the Office ribbon and file handling.</p>
+<h3>How do I show MS Office skills on my resume?</h3>
+<p>Be specific rather than writing "MS Office". List what you can do, for example "Excel: SUMIFS, VLOOKUP, pivot tables, conditional formatting; Word: styles, mail merge; PowerPoint: slide masters, charts", and be ready to demonstrate any of them in a practical test.</p>
+<h3>Are these skills the same in older versions of Office?</h3>
+<p>Most of the checklist works in any recent version of Microsoft Office, because styles, pivot tables, SUMIFS, mail merge and the Slide Master have been around for many years. Newer functions such as XLOOKUP and dynamic array formulas need Microsoft 365 or a recent version of Excel.</p>`
+  },
+  {
     slug: 'group-discussion-tips-gd-round',
     title: 'Group discussion tips: how to stand out in a GD round',
     cat: 'Career Skills',
