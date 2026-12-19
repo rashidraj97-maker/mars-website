@@ -80,7 +80,7 @@ async function loadCatalog(ctx) {
     const t = String(c.Title).trim(), fee = num(c.Fee), price = num(c.Price) || fee, o = c.Offer || null;
     return { t, cat: String(c.Category || ''), dur: tidyDur(c.Duration), fee, price, off: o ? String(o.label || '') : '', offName: o ? String(o.name || '') : '', offEnd: o ? isoDay(o.end) : '',
       badge: String(c.Badge || ''), desc: String(c.Description || '').replace(/\s*\((?:about\s*)?\d+(?:\s*[–-]\s*\d+)?\s*hours\)/gi, '').slice(0, 260), hl: String(c['Highlights (separate with |)'] || '').split('|').map(x => x.trim()).filter(Boolean).slice(0, 6),
-      mods: MODULES[normT(t)] || null, emi: ((d.emi || {})[t] || []).map(p => ({ n: p.n, extra: p.extra, total: p.total, first: (p.amounts || [])[0] || Math.ceil(p.total / p.n) })) };
+      mods: MODULES[normT(t)] || null, emi: ((d.emi || {})[t] || []).map(p => ({ n: p.n, extra: p.extra, total: p.total, first: (p.amounts || [])[0] || Math.ceil(p.total / p.n), amounts: p.amounts || [] })) };
   });
   const batches = (d.batches || []).map(b => ({ course: String(b.course || ''), start: isoDay(b.start), timing: String(b.timing || ''), mode: String(b.mode || ''), left: b.left }))
     .filter(b => b.course && b.start && b.start >= today && b.left !== 0).sort((a, b) => a.start < b.start ? -1 : 1);

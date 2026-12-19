@@ -6,6 +6,16 @@
 (function () {
   if (window.__marsShare) return; window.__marsShare = true;
   const PREVIEW = !!window.MARS_SHARE_PREVIEW;
+  /* Installments with their amounts and EMI charge (from the EMI Plans tab); offers never apply to installments.
+     Preview: ?preview=shareemi (kept while browsing, ?preview=off turns it off); EMI_LIVE = true for every share. */
+  const EMI_LIVE = false, EMI_ON = EMI_LIVE || (() => { const q = location.search;
+    try { if (/[?&]preview=shareemi\b/.test(q)) sessionStorage.setItem('mars_pv_shareemi', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_shareemi'); return sessionStorage.getItem('mars_pv_shareemi') === '1'; }
+    catch (e) { return /[?&]preview=shareemi\b/.test(q); } })();
+  // one EMI plan -> { n, total, extra, amounts } (amounts worked out like the server does when only the first payment is known)
+  const toPlan = p => { if (!p || !(p.n > 1) || !(p.total > 0)) return null;
+    let a = Array.isArray(p.amounts) && p.amounts.length === p.n ? p.amounts.map(Number) : null;
+    if (!a) { const first = Number(p.first) || Math.ceil(p.total / p.n), rest = p.total - first, each = Math.floor(rest / (p.n - 1)); a = [first]; for (let i = 1; i < p.n; i++) a.push(i === p.n - 1 ? rest - each * (p.n - 2) : each); }
+    return { n: p.n, total: Number(p.total), extra: Number(p.extra) || 0, amounts: a }; };
   const ADDRESS = 'Ground Floor, P-74, Nani Gopal Roy Chowdhury Avenue, CIT Road, Kolkata – 700014';
   const FIRST_PHONE = '98702 59245';   // shown first in the share message, before the numbers from the sheet
   const SITE_URL = 'https://marstraining.in', APP_URL = 'https://app.marstraining.in/?install=1';
@@ -59,7 +69,8 @@
     const offEnd = app.offEnd || (c && c.offEnd) || '';
     const batch = app.batch || (D && D.batches || []).find(b => norm(b.course) === norm(title)) || (w && w.batch) || null;
     const emi = app.emi || (w && w.emi) || (c && c.emi || []).map(p => p.n);
-    return { title, fee, price, offEnd, dur: app.dur || (c && c.dur) || '', batch, emi: [...new Set(emi)].filter(n => n > 1),
+    const plans = (app.plans || (c && c.emi) || []).map(toPlan).filter(Boolean).filter((p, i, a) => a.findIndex(q => q.n === p.n) === i).sort((x, y) => x.n - y.n);
+    return { title, fee, price, offEnd, dur: app.dur || (c && c.dur) || '', batch, emi: [...new Set(emi)].filter(n => n > 1), plans,
       outline: app.outline || siteOutline(title) || (out ? out.href : ''), demo: demoLink(title),
       hours: (D && D.hours) || ['Mon to Thu: 10:30 AM – 7:30 PM', 'Friday: On call', 'Sat & Sun: 9:30 AM – 6:30 PM'],
       phones: [FIRST_PHONE, ...((D && D.phones) || ['74396 02303', '70444 70064'])].filter((p, i, a) => a.findIndex(q => digits(q) === digits(p)) === i) };
@@ -76,7 +87,11 @@
     else L.push('💰 *Fee:* please call us');
     if (x.dur) L.push(`⏳ *Duration:* ${x.dur}`);
     if (x.batch && x.batch.start) L.push(`📅 *Next batch:* ${day(x.batch.start)}${x.batch.timing ? ' · ' + nice(x.batch.timing) : ''}${x.batch.left > 0 && x.batch.left <= 5 ? ` (only ${x.batch.left} seats left)` : ''}`);
-    if (x.emi.length) L.push(`💳 *Easy payment:* pay in ${x.emi.join(' or ')} installments`);
+    if (EMI_ON && x.plans.length) {
+      L.push('💳 *Pay in installments (EMI):*');
+      x.plans.forEach(p => L.push(`• ${p.n} installments: ${p.amounts.map(inr).join(' + ')} = ${inr(p.total)}${p.extra ? ` (includes ${inr(p.extra)} EMI charge)` : ''}`));
+      L.push(x.price < x.fee ? `_The offer price is for full payment only. Installments are on the regular fee of ${inr(x.fee)} plus the EMI charge; no discount or offer applies to them._` : '_No discount or offer applies to installment payments._');
+    } else if (x.emi.length) L.push(`💳 *Easy payment:* pay in ${x.emi.join(' or ')} installments`);
     L.push('🏫 Live online from anywhere, or classroom in Kolkata', '🎓 Certificate on completion', '');
     L.push(`📄 *Course outline (PDF):*\n${x.outline ? dl(x.outline) : 'ask us and we will send it'}`);
     if (x.demo) L.push(`▶️ *Watch a demo class:*\n${x.demo}`);
@@ -152,7 +167,7 @@
       };
       const API = (window.APP_CONFIG && window.APP_CONFIG.API_URL) || (typeof SITE !== 'undefined' && SITE.api) || '';
       if (!API) return done(null, 'no server');
-      fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'shareCourse', course: title, name, email, wa: wa.startsWith('91') && wa.length === 12 ? wa.slice(2) : wa }) })
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'shareCourse', emiDetail: EMI_ON ? 1 : 0, course: title, name, email, wa: wa.startsWith('91') && wa.length === 12 ? wa.slice(2) : wa }) })
         .then(r => r.json()).then(r => done(r, r.ok ? '' : r.error)).catch(() => done(null, 'network error, please try again'));
       }
     };
