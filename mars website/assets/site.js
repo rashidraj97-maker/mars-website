@@ -907,15 +907,9 @@ function batchBox(c, d) {
   const plan = hrs >= 6 ? `<p class="bbp">That's about <b>${Math.round(hrs / 1.5)} live classes</b> in this course, ${hrs} hours in total, with plenty of hands-on practice.</p>` : '';
   return `<div class="bbox"><div class="bbh"><span class="bbi">${CAL_IC}</span><div><b>How your batch runs</b><small>Learn without disturbing your job or college</small></div></div>
     <div class="bbs"><div><b>2</b><span>classes a week</span></div><div><b>1.5 hrs</b><span>per class</span></div><div><b>3 hrs</b><span>live learning a week</span></div></div>
-    ${plan}${PACE ? PACE_NOTE : ''}</div>`;
+    ${plan}${PACE_NOTE}</div>`;
 }
-/* "Flexible Pacing – At No Extra Cost" note at the foot of the batch box. Preview: ?preview=pace (kept while browsing,
-   ?preview=off turns it off); PACE_LIVE = true shows it to everyone. */
-const PACE_LIVE = false;
-const PACE = (() => { let on = PACE_LIVE; const q = location.search;
-  try { if (/[?&]preview=pace\b/.test(q)) sessionStorage.setItem('mars_pv_pace', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_pace'); if (sessionStorage.getItem('mars_pv_pace') === '1') on = true; }
-  catch (e) { if (/[?&]preview=pace\b/.test(q)) on = true; }
-  return on; })();
+/* "Flexible Pacing – At No Extra Cost" note at the foot of the batch box, in every course window (live 19 Dec 2026) */
 const PACE_NOTE = `<div class="bbf"><span class="bbfi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
   <div><b>Flexible Pacing – At No Extra Cost</b><p>Course duration, number of classes and total hours may vary between one-to-one and batch learning. One-to-one learners may complete the course sooner depending on their learning pace. Any additional classes required to complete a module are included in the course fee, at no extra cost. Most sessions are 1.5 hours, while selected intensive modules may run for 2 hours.</p></div></div>`;
 /* Related courses in the course window (SEO plan): real links to each course's own page; a click opens it right here */
