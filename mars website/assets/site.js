@@ -1108,18 +1108,10 @@ function joinPage() {
   });
 }
 
-/* "Are You Hiring?" employer job requirement form on the Jobs page. Apps Script (action submitEmployer) saves it to the
-   "Employer Requirements" tab first, keeps any JD file in Drive, then emails it to MARS with the file attached.
-   Preview: ?preview=hire (kept while browsing, ?preview=off turns it off); HIRE_LIVE = true shows it to everyone. */
-const HIRE_LIVE = false;
-const HIRE = (() => { let on = HIRE_LIVE; const q = location.search;
-  try { if (/[?&]preview=hire\b/.test(q)) sessionStorage.setItem('mars_pv_hire', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_hire'); if (sessionStorage.getItem('mars_pv_hire') === '1') on = true; }
-  catch (e) { if (/[?&]preview=hire\b/.test(q)) on = true; }
-  return on; })();
+/* "Are You Hiring?" employer job requirement form on the Jobs page (live 19 Dec 2026). Apps Script (action submitEmployer) saves it
+   to the "Employer Requirements" tab first, keeps any JD file in Drive, then emails it to mars.admission@gmail.com with the file attached. */
 function employerForm() {
-  const form = $('#eform'); if (!form || !HIRE) return;
-  document.querySelectorAll('[data-pv="hire"]').forEach(x => { x.hidden = false; });
-  if (location.hash === '#hire') setTimeout(() => $('#hire').scrollIntoView(), 60);   // the section was hidden when the page loaded
+  const form = $('#eform'); if (!form) return;
   const err = $('#eerr'), btn = $('#ebtn'), done = $('#edone'), MAIL = 'mars.admission@gmail.com';
   const newId = () => { try { return crypto.randomUUID(); } catch (e) { return Date.now().toString(36) + Math.random().toString(36).slice(2); } };
   let sid = newId(), started = Date.now(), busy = false;   // sid: the same id on a retry, so one requirement is never saved twice
