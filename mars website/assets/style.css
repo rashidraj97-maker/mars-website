@@ -1172,6 +1172,11 @@ html{scroll-padding-top:96px}
 .bbox .bbp,.bbox .bbt{margin:12px 0 0;font-size:.88rem;color:var(--text)}
 .bbox .bbt{margin-top:6px;padding-top:8px;border-top:1px dashed #CFE0F7}
 .bbox .bbp b,.bbox .bbt b{color:var(--ink)}
+.bbox .bbf{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-left:4px solid #16A34A;border-radius:12px}
+.bbox .bbfi{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#E8F7EE;color:#15803D;flex:none}
+.bbox .bbfi svg{width:18px;height:18px}
+.bbox .bbf b{display:block;color:var(--ink);font-size:.95rem;line-height:1.25}
+.bbox .bbf p{margin:4px 0 0;font-size:.85rem;line-height:1.5;color:var(--muted)}
 
 /* Futurense-style client showcase */
 .logos.scase{background:#07070C;border:0;padding:70px 0 80px;color:#fff;overflow:hidden}
