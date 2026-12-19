@@ -234,6 +234,62 @@ const RELATED = {   // course -> related courses (links on its page and in its c
   'python with ai': ['Data Analytics', 'Business Analytics', 'Machine Learning (ML)'],
   'machine learning ml': ['Business Analytics', 'Python with AI']
 };
+/* ---------- SAP course pages (SEO plan for SAP FICO, MM and SD) ----------
+ * Full course pages for the six SAP courses (content from the "Course Pages" tab), titles and descriptions aimed at
+ * "SAP FICO / MM / SD course in Kolkata" and "SAP consultant training in Kolkata", SAP-to-SAP related links, and a
+ * User Level vs Consultant Level table on the MM and SD pages.
+ * Preview: ?preview=sap (a mars_pv_sap cookie keeps it while browsing; ?preview=off ends it). SAP_LIVE = true: everyone. */
+const SAP_LIVE = false;
+const sapOn = req => { const q = new URL(req.url).searchParams; return q.get('preview') !== 'off' && (SAP_LIVE || q.get('preview') === 'sap' || /(?:^|;\s*)mars_pv_sap=1(?:;|$)/.test(req.headers.get('Cookie') || '')); };
+const isSap = t => /^sap (fico|mm|sd)\b/.test(normT(t));
+const SAP_NAME = { 'sap fico with mm and sd integrartion': 'SAP FICO with MM and SD Integration' };   // the course name as shown (spelling fixed)
+const sapName = t => SAP_NAME[normT(t)] || t;
+const SAP_SEO = {   // [Google title, main heading before "in Kolkata", Google description]
+  'sap fico': ['SAP FICO Course in Kolkata (S/4HANA) | MARS Training', 'SAP FICO Course',
+    'SAP FICO course in Kolkata on S/4HANA: general ledger, payables, receivables, asset accounting and controlling, hands-on. Classroom or live online.'],
+  'sap mm user level': ['SAP MM Course in Kolkata (User Level, S/4HANA) | MARS', 'SAP MM Course (User Level)',
+    'SAP MM course in Kolkata for end users: master data, purchase orders, goods receipt, inventory and invoice verification in S/4HANA. Classroom or online.'],
+  'sap mm consultant level': ['SAP MM Consultant Training in Kolkata (S/4HANA) | MARS', 'SAP MM Consultant Training',
+    'SAP MM consultant training in Kolkata: S/4HANA configuration, procure-to-pay, stock transfer and FI, SD and EWM integration, with a capstone project.'],
+  'sap sd user level': ['SAP SD Course in Kolkata (User Level, S/4HANA) | MARS', 'SAP SD Course (User Level)',
+    'SAP SD course in Kolkata for end users: order-to-cash, sales orders, delivery, billing, pricing and returns in SAP S/4HANA. Classroom or live online.'],
+  'sap sd consultant level': ['SAP SD Consultant Training in Kolkata (S/4HANA) | MARS', 'SAP SD Consultant Training',
+    'SAP SD consultant training in Kolkata: order-to-cash configuration, pricing, shipping, billing and MM and FI integration in S/4HANA. Classroom or online.'],
+  'sap fico with mm and sd integration': ['SAP FICO with MM & SD Integration Course, Kolkata | MARS', 'SAP FICO with MM & SD Integration Course',
+    'SAP FICO with MM and SD integration in Kolkata: FI, CO, procure-to-pay, order-to-cash, GST and a capstone project on S/4HANA. Classroom or online.']
+};
+const sapSeo = t => SAP_SEO[normT(sapName(t))] || null;
+const SAP_RELATED = {
+  'sap fico': ['SAP FICO with MM and SD Integration', 'SAP MM (User Level)', 'SAP SD (User Level)', 'SAP Business One'],
+  'sap fico with mm and sd integration': ['SAP FICO', 'SAP MM (Consultant Level)', 'SAP SD (Consultant Level)'],
+  'sap mm user level': ['SAP MM (Consultant Level)', 'SAP FICO', 'SAP SD (User Level)', 'SAP FICO with MM and SD Integration'],
+  'sap mm consultant level': ['SAP MM (User Level)', 'SAP FICO with MM and SD Integration', 'SAP SD (Consultant Level)'],
+  'sap sd user level': ['SAP SD (Consultant Level)', 'SAP FICO', 'SAP MM (User Level)', 'SAP FICO with MM and SD Integration'],
+  'sap sd consultant level': ['SAP SD (User Level)', 'SAP FICO with MM and SD Integration', 'SAP MM (Consultant Level)']
+};
+/* related course titles for a course (SAP links only in the SAP preview / once SAP_LIVE), matched to the course list by either spelling */
+const relTitles = (t, sap) => (sap && SAP_RELATED[normT(sapName(t))]) || RELATED[normT(t)] || [];
+const findCourse = (d, t) => d && d.courses.find(x => normT(x.t) === normT(t) || normT(sapName(x.t)) === normT(t));
+const SAP_LEVELS = {   // User Level vs Consultant Level, on the SAP MM and SD pages
+  mm: { user: 'SAP MM (User Level)', cons: 'SAP MM (Consultant Level)', rows: [
+    ['Best for', 'Purchase, stores and inventory staff who use SAP every day', 'Graduates, engineers and SAP users aiming for SAP MM consultant roles'],
+    ['What you learn', 'Master data, purchase requisitions and orders, goods receipt, stock movements, invoice verification and reports', 'Everything in User Level plus configuration, release strategy, pricing, stock transport orders, and FI, SD and EWM integration'],
+    ['Outcome', 'Run procure-to-pay confidently as an SAP MM user', 'Configure, test and support SAP MM on S/4HANA, with a capstone project and interview preparation']] },
+  sd: { user: 'SAP SD (User Level)', cons: 'SAP SD (Consultant Level)', rows: [
+    ['Best for', 'Sales, billing and customer-service staff who use SAP every day', 'Graduates and SAP users aiming for SAP SD consultant roles'],
+    ['What you learn', 'Customer and material data, sales orders, delivery, post goods issue, billing, pricing, returns and reports', 'Everything in User Level plus configuration, pricing procedures, availability check, credit management, output and MM and FI integration'],
+    ['Outcome', 'Run order-to-cash confidently as an SAP SD user', 'Configure and support SAP SD on S/4HANA, with an end-to-end case study and interview preparation']] }
+};
+function sapLevels(k, d) {
+  const m = k.match(/^sap (mm|sd) (user|consultant) level$/); if (!m) return '';
+  const L = SAP_LEVELS[m[1]], u = findCourse(d, L.user), c = findCourse(d, L.cons); if (!u || !c) return '';
+  const head = x => `<a href="/course/${slugOf(x.t)}">${esc(x.t)}</a>`;
+  return `<h2>${m[1].toUpperCase() === 'MM' ? 'SAP MM' : 'SAP SD'}: User Level or Consultant Level?</h2><div class="cp-tw"><table class="cp-t"><thead><tr><th scope="col"></th><th scope="col">${head(u)}</th><th scope="col">${head(c)}</th></tr></thead><tbody>
+      ${L.rows.map(r => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('\n      ')}
+      <tr><th scope="row">Duration</th><td>${esc(u.dur || '')}</td><td>${esc(c.dur || '')}</td></tr>
+      <tr><th scope="row">Fee</th><td>${u.fee ? inr(u.fee) : 'On request'}</td><td>${c.fee ? inr(c.fee) : 'On request'}</td></tr>
+    </tbody></table></div>`;
+}
 const JR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M8.5 13.5l2.3 2.3 4.7-4.8"/></svg>';
 const courseWord = name => /\b(course|program|programme)$/i.test(name) ? name : name + ' Course';
 const seoTitle = name => { const b = courseWord(name); for (const t of [`${b} in Kolkata & Online | MARS`, `${b} in Kolkata | MARS`, `${b} | MARS Training`]) if (t.length <= 60) return t; return `${b} | MARS`; };
@@ -334,7 +390,7 @@ function cpTrainers(rows, team) {
    Classes, Outline, Tool, Project, Role, Trainer or FAQ. A course with an Intro row there gets a full page; anything the tab leaves
    out comes from the built-in text above (CP). {fee} and {duration} in an FAQ answer are filled in from the Courses tab. */
 function cpSettings(title, rows) {
-  const k = normT(title), base = CP[k] || null, r = (rows || []).filter(x => x && normT(x.course) === k);
+  const k = normT(title), k2 = normT(sapName(title)), base = CP[k] || null, r = (rows || []).filter(x => x && (normT(x.course) === k || normT(x.course) === k2));   // either spelling of a course name
   const by = sec => r.filter(x => String(x.section).toLowerCase() === sec).sort((a, b) => (a.order || 999) - (b.order || 999));
   const one = sec => (by(sec)[0] || {}).text || '';
   if (!base && !one('intro')) return null;
@@ -350,8 +406,9 @@ function cpSettings(title, rows) {
   if (by('faq').length) P.faq = by('faq').map(x => [x.title, x.text]);
   return P;
 }
-function coursePage2(c, d, b, outlines, trainers, pages) {
+function coursePage2(c, d, b, outlines, trainers, pages, sapPv) {
   const k = normT(c.t), P = cpSettings(c.t, pages); if (!P) return null;
+  const sap = !!sapPv && isSap(c.t), nm = sap ? sapName(c.t) : c.t, kw = sap ? nm : P.kw;   // SAP pages: the course name as written, spelling fixed
   const da = d.courses.find(x => normT(x.t) === 'data analytics'), ba = d.courses.find(x => normT(x.t) === 'business analytics');
   const app = tab => 'https://app.marstraining.in/?course=' + encodeURIComponent(c.t) + '#' + tab;
   const out = P.outline ? (outlines || {})[c.t] || Object.entries(outlines || {}).find(([t]) => normT(t) === k)?.[1] || '' : '';
@@ -359,7 +416,7 @@ function coursePage2(c, d, b, outlines, trainers, pages) {
   const feeLine = c.fee ? `${inr(c.price)}${offer ? ` <s>${inr(c.fee)}</s> <em>${esc(c.off || 'Offer price')}</em>` : ''}` : 'Fee on request';
   const emi = (c.emi || []).map(e => e.n).filter(Boolean), emiText = emi.length > 1 ? emi.slice(0, -1).join(', ') + ' or ' + emi[emi.length - 1] : String(emi[0] || '');
   const batch = b ? niceDay(b.start) + (b.timing ? ' · ' + b.timing : '') : 'New batches every few weeks';
-  const feeAns = c.fee ? `The ${c.t} course fee is ${inr(c.fee)}.${offer ? ` With the current offer it is ${inr(c.price)} on full payment${c.offEnd ? ' until ' + niceDay(c.offEnd) : ''}.` : ''}${emi.length ? ` You can also pay in ${emiText} installments.` : ''} Batches run in the classroom in Kolkata and live online.` : 'Please ask us for the current fee and offer.';
+  const feeAns = c.fee ? `The ${nm} course fee is ${inr(c.fee)}.${offer ? ` With the current offer it is ${inr(c.price)} on full payment${c.offEnd ? ' until ' + niceDay(c.offEnd) : ''}.` : ''}${emi.length ? ` You can also pay in ${emiText} installments.` : ''} Batches run in the classroom in Kolkata and live online.` : 'Please ask us for the current fee and offer.';
   const faq = k !== 'data analytics' && k !== 'business analytics' ? [] : k === 'data analytics' ? [
     ['What is the fee for the Data Analytics course in Kolkata?', feeAns],
     ['How long is the Data Analytics course?', `${c.dur ? c.dur.replace(/^(\d)/, m => m) + '. ' : ''}That is 60 live sessions of 1.5–2 hours, about 2.5–3 hours a week, so you can study alongside a job or college.`],
@@ -389,12 +446,12 @@ function coursePage2(c, d, b, outlines, trainers, pages) {
       <tr><th scope="row">Fee</th><td>${da.fee ? inr(da.fee) : 'On request'}</td><td>${ba.fee ? inr(ba.fee) : 'On request'}</td></tr>
       <tr><th scope="row">With AI</th><td><a href="/course/data-analytics-with-ai">Data Analytics with AI</a></td><td><a href="/course/business-analytics-with-gen-ai">Business Analytics with Gen AI</a></td></tr>
     </tbody></table></div>` : '';
-  const rel = (RELATED[k] || []).map(t => d.courses.find(x => normT(x.t) === normT(t))).filter(Boolean);
+  const rel = relTitles(c.t, sap).map(t => findCourse(d, t)).filter(Boolean);
   const html = `
-<section class="cp" id="course-page" aria-label="${attr(c.t)} course details"><div class="wrap">
+<section class="cp" id="course-page" aria-label="${attr(nm)} course details"><div class="wrap">
   <div class="cp-grid">
     <div class="cp-main">
-      <h2>${esc(c.t)} course at a glance</h2>
+      <h2>${esc(nm)} course at a glance</h2>
       <p class="cp-lead">${esc(P.who)}</p>
       <dl class="cp-facts">
         <div><dt>Duration</dt><dd>${esc(c.dur || '')}</dd></div>
@@ -416,17 +473,17 @@ function coursePage2(c, d, b, outlines, trainers, pages) {
     </aside>
   </div>
 
-  ${P.tools.length ? `<h2>Tools you will learn in the ${esc(c.t)} course</h2>
+  ${P.tools.length ? `<h2>${sap ? 'Modules covered in the' : 'Tools you will learn in the'} ${esc(nm)} course</h2>
   <div class="cp-tools">${P.tools.map(([n, h, t]) => `<div class="cp-tool"><h3>${esc(n)}${h ? ` <span>${esc(h)}</span>` : ''}</h3><p>${esc(t)}</p></div>`).join('')}</div>` : ''}
 
   ${P.projects.length ? `<h2>Projects and case studies</h2>
-  <p class="cp-sub">Every module ends with hands-on practice on realistic business data. These are the main projects you build${k === 'data analytics' ? ', ending with a capstone that joins all five tools' : ''}.</p>
+  <p class="cp-sub">${sap ? 'Every module includes hands-on practice in SAP on realistic business scenarios. These are the main exercises and projects you complete.' : `Every module ends with hands-on practice on realistic business data. These are the main projects you build${k === 'data analytics' ? ', ending with a capstone that joins all five tools' : ''}.`}</p>
   <ol class="cp-proj">${P.projects.map(([n, tool, t]) => `<li><span class="cp-tag">${esc(tool)}</span><h3>${esc(n)}</h3><p>${esc(t)}</p></li>`).join('')}</ol>` : ''}
 
   ${P.roles.length ? `<h2>Career roles this course prepares you for</h2>
   <ul class="cp-roles">${P.roles.map(([n, t]) => `<li>${ck}<div><b>${esc(n)}</b><span>${esc(t)}</span></div></li>`).join('')}</ul>` : ''}
 
-  <h2>Why learn ${esc(P.kw)} at MARS Training</h2>
+  <h2>Why learn ${esc(kw)} at MARS Training</h2>
   <ul class="cp-why">
     <li><b>31 years</b><span>of corporate and professional training</span></li>
     <li><b>ISO 9001:2015</b><span>certified training organisation</span></li>
@@ -440,19 +497,20 @@ function coursePage2(c, d, b, outlines, trainers, pages) {
   <div class="cp-tr">${cpTrainers(trainers, P.team || CP_TEAM)}</div>` : ''}
 
   <h2>What learners say</h2>
-  <div class="cp-rev">
+  ${CP[k] ? `<div class="cp-rev">
     <div class="cp-vid"><video controls preload="none" playsinline poster="/assets/reviews/debjit-paul-clean.jpg" width="1280" height="720"><source src="/assets/reviews/debjit-paul-clean.mp4" type="video/mp4"></video></div>
     <div class="cp-revt"><b>Debjit Paul</b><span>Data Analytics course · Classroom, Kolkata</span><p>Debjit shares his experience of learning Data Analytics at MARS: the training, the trainers and the hands-on practice.</p>
       <a href="https://search.google.com/local/reviews?placeid=ChIJA2Tq7_ax5zsRdXed0byIdqg" target="_blank" rel="noopener">Read 1,000+ reviews on Google</a> · <a href="/reviews">More learner reviews</a></div>
-  </div>
+  </div>` : `<div class="cp-rev cp-rev1"><div class="cp-revt"><b>1,000+ Google reviews</b><p>Read what MARS learners and corporate teams say about our trainers, classes and support.</p>
+      <a href="https://search.google.com/local/reviews?placeid=ChIJA2Tq7_ax5zsRdXed0byIdqg" target="_blank" rel="noopener">Read reviews on Google</a> · <a href="/reviews">More learner reviews</a></div></div>`}
 
-  ${cmp ? `<h2>Data Analytics or Business Analytics?</h2>${cmp}` : ''}
+  ${cmp ? `<h2>Data Analytics or Business Analytics?</h2>${cmp}` : ''}${sap ? sapLevels(normT(c.t), d) : ''}
 
-${faqUse.length ? `<h2>${esc(c.t)} course in Kolkata: frequently asked questions</h2>
+${faqUse.length ? `<h2>${esc(nm)} course in Kolkata: frequently asked questions</h2>
   <div class="cp-faq">${faqUse.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : ''}
 
-  ${rel.length ? `<h2>Related courses</h2><p class="cp-rel">${rel.map(x => `<a href="/course/${slugOf(x.t)}">${esc(/\b(course|program|programme)$/i.test(x.t) ? x.t : x.t + ' course')}</a>`).join('')}</p>` : ''}
-  <div class="cp-end"><div><h2>Start your ${esc(P.kw)} journey</h2><p>Talk to a counsellor about batches, fees and whether this course fits your goals.</p></div>
+  ${rel.length ? `<h2>Related courses</h2><p class="cp-rel">${rel.map(x => { const n = sap ? sapName(x.t) : x.t; return `<a href="/course/${slugOf(x.t)}">${esc(/\b(course|program|programme)$/i.test(n) ? n : n + ' course')}</a>`; }).join('')}</p>` : ''}
+  <div class="cp-end"><div><h2>Start your ${esc(kw)} journey</h2><p>Talk to a counsellor about batches, fees and whether this course fits your goals.</p></div>
     <div class="cp-acts"><a class="btn prime" href="${attr(app('enroll'))}" target="_blank" rel="noopener">Enroll now</a><a class="btn line" href="${attr(app('enquire'))}" target="_blank" rel="noopener">Free counselling</a><a class="btn line" href="/courses">Browse all courses</a></div></div>
 </div></section>`;
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqUse.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
@@ -477,20 +535,21 @@ async function coursesPage(req, env, ctx) {
   return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': OBAR_LIVE ? 'public, max-age=0, must-revalidate' : 'private, no-store' } });
 }
 async function coursePage(req, env, ctx, slug) {
-  const origin = new URL(req.url).origin, q = new URL(req.url).searchParams;
+  const origin = new URL(req.url).origin, q = new URL(req.url).searchParams, sapPv = sapOn(req);
   const pv = q.get('preview') !== 'off' && (SEO_LIVE || q.get('preview') === 'seo' || /(?:^|;\s*)mars_pv_seo=1(?:;|$)/.test(req.headers.get('Cookie') || ''));
   let page = await env.ASSETS.fetch(new Request(origin + '/courses.html'));
   if (page.status >= 300 && page.status < 400 && page.headers.get('Location')) page = await env.ASSETS.fetch(new Request(new URL(page.headers.get('Location'), origin)));
   let html = await page.text();
   let c = null, b = null, known = false;   // known: the course list loaded, so "no match" really means no such course
   try { const d = await catalog(ctx); known = true; c =d.courses.find(x => slugOf(x.t) === slug) || d.courses.find(x => slugOf(x.t) === SLUG_ALIAS[slug]) || d.courses.find(x => slugOf(x.t).startsWith(slug + '-')) || null; if (c) b = d.batches.find(x => normT(x.course) === normT(c.t)) || null; } catch (e) { /* preview falls back to the general one */ }
-  const name = c ? c.t : slug.split('-').map(w => w ? w[0].toUpperCase() + w.slice(1) : '').join(' ');
+  const sapS = sapPv && c ? sapSeo(c.t) : null;   // SAP preview: SAP titles, headings and descriptions
+  const name = c ? (sapPv ? sapName(c.t) : c.t) : slug.split('-').map(w => w ? w[0].toUpperCase() + w.slice(1) : '').join(' ');
   const cdesc = (c && c.desc) || '';   // the Courses sheet's description (the four analytics courses got their new text there on 15 Dec)
   const fee = c && c.fee ? (c.price < c.fee ? `${inr(c.price)} (offer, regular ${inr(c.fee)})` : inr(c.fee)) : '';
-  const desc = pv && c ? seoMeta(c, cdesc) : [fee && 'Fee ' + fee, c && c.dur, b && 'Next batch ' + niceDay(b.start), 'Live online or classroom in Kolkata', 'Certificate'].filter(Boolean).join(' · ')
+  const desc = sapS ? sapS[2] : pv && c ? seoMeta(c, cdesc) : [fee && 'Fee ' + fee, c && c.dur, b && 'Next batch ' + niceDay(b.start), 'Live online or classroom in Kolkata', 'Certificate'].filter(Boolean).join(' · ')
     + (c && c.desc ? '. ' + c.desc : '');
   const title = `${name} | MARS Training & Solution`, img = origin + '/assets/logo.png', link = SITE + '/course/' + (c ? slugOf(c.t) : slug);
-  const pageTitle = c ? (pv ? seoTitle(name) : `${name} Course in Kolkata & Online | MARS Training & Solution`) : title;
+  const pageTitle = c ? (sapS ? sapS[0] : pv ? seoTitle(name) : `${name} Course in Kolkata & Online | MARS Training & Solution`) : title;
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${attr(pageTitle)}</title>`)
     .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${attr(desc.slice(0, 300))}">`)
     .replace(/<meta property="og:[^>]*>\s*/g, '')
@@ -504,13 +563,13 @@ async function coursePage(req, env, ctx, slug) {
     let rel = '';
     if (pv) {
       const d = await catalog(ctx).catch(() => null);
-      const links = (RELATED[normT(c.t)] || []).map(t => d && d.courses.find(x => normT(x.t) === normT(t))).filter(Boolean)
-        .map(x => `<a href="/course/${slugOf(x.t)}" data-course="${attr(x.t)}">${esc(/\b(course|program|programme)$/i.test(x.t) ? x.t : x.t + ' course')}</a>`);
+      const links = relTitles(c.t, sapPv).map(t => findCourse(d, t)).filter(Boolean)
+        .map(x => { const n = sapPv ? sapName(x.t) : x.t; return `<a href="/course/${slugOf(x.t)}" data-course="${attr(x.t)}">${esc(/\b(course|program|programme)$/i.test(n) ? n : n + ' course')}</a>`; });
       if (links.length) rel = `\n    <p class="crel" id="course-rel"><span>Related courses:</span> ${links.join('<i aria-hidden="true"> · </i>')}</p>`;
     }
     html = html.replace(/(<section class="page-hero">[\s\S]*?)(<h1>[\s\S]*?<\/h1>\s*<p>[\s\S]*?<\/p>)/, (m, pre, orig) =>
       `${pv && !/class="jrl"/.test(pre) ? pre.replace(/(<span class="pill">[\s\S]*?<\/span>)/, `$1<span class="jrl">${JR_ICON}<span>Every MARS course is <b>job-oriented</b> and built around <b>current industry demand and market requirements</b>.</span></span>`) : pre}`
-      + (pv ? `<h1 id="course-h1">${esc(courseWord(name))} <span class="grad">in Kolkata</span></h1>` : `<h1 id="course-h1">${esc(name)} <span class="grad">course.</span></h1>`)
+      + (pv ? `<h1 id="course-h1">${esc(sapS ? sapS[1] : courseWord(name))} <span class="grad">in Kolkata</span></h1>` : `<h1 id="course-h1">${esc(name)} <span class="grad">course.</span></h1>`)
       + `\n    <p id="course-intro">${esc(intro)}</p>${rel}\n    <template id="hero-orig" data-title="Courses | MARS Training &amp; Solution">${orig}</template>`)
       .replace('</head>', `${ld(courseLd(pv ? Object.assign({}, c, { desc: cdesc }) : c, link))}\n</head>`);
   } else if (known) {
@@ -518,12 +577,12 @@ async function coursePage(req, env, ctx, slug) {
   }
   let pages = null;
   if (c && page2On(req)) { try { pages = (JSON.parse((await sheetAction('coursepages', ctx)).body) || {}).rows || []; } catch (e) { pages = []; } }
-  if (c && page2On(req) && cpSettings(c.t, pages)) {
+  if (c && page2On(req) && (!isSap(c.t) || sapPv) && cpSettings(c.t, pages)) {   // SAP full pages: preview only until SAP_LIVE
     // full course page (phase 2): course content in the page, the catalogue behind "Browse all courses", no window opening by itself
     const d = await catalog(ctx).catch(() => null);
     let outlines = {}, trainers = []; try { outlines = (JSON.parse((await sheetAction('outlines', ctx)).body) || {}).outlines || {}; } catch (e) {}
     try { trainers = (JSON.parse((await sheetAction('trainers', ctx)).body) || {}).trainers || []; } catch (e) {}
-    const p2 = d && coursePage2(c, d, b, outlines, trainers, pages);
+    const p2 = d && coursePage2(c, d, b, outlines, trainers, pages, sapPv);
     if (p2) {
       html = html.replace(/<html([^>]*)>/, (m, a) => /class="/.test(a) ? m.replace('class="', 'class="cpage ') : `<html${a} class="cpage">`)
         .replace(/(<p class="crel" id="course-rel">[\s\S]*?<\/p>)/, `$1\n    <div class="cta"><a class="btn prime" href="${attr(p2.app('enroll'))}" target="_blank" rel="noopener">Enroll now</a><a class="btn ghost" href="${attr(p2.app('enquire'))}" target="_blank" rel="noopener">Free counselling</a></div>`)
@@ -539,8 +598,9 @@ async function coursePage(req, env, ctx, slug) {
     if (bar) html = html.replace(/<body([^>]*)>/, `<body$1>\n${bar}`);
     if (q.get('preview') === 'seo' && !SEO_LIVE) html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
   }
+  if (sapPv && !SAP_LIVE && q.get('preview') === 'sap') html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');   // preview copies stay out of Google
   if (obarOn(req)) html = steadyClass(html);
-  return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': (pv && !SEO_LIVE) || (page2On(req) && !PAGE2_LIVE) ? 'private, no-store' : 'public, max-age=300' } });
+  return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': (pv && !SEO_LIVE) || (page2On(req) && !PAGE2_LIVE) || (sapPv && !SAP_LIVE) ? 'private, no-store' : 'public, max-age=300' } });
 }
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
