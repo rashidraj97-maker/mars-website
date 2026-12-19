@@ -244,19 +244,25 @@ const sapOn = req => { const q = new URL(req.url).searchParams; return q.get('pr
 const isSap = t => /^sap (fico|mm|sd)\b/.test(normT(t));
 const SAP_NAME = { 'sap fico with mm and sd integrartion': 'SAP FICO with MM and SD Integration' };   // the course name as shown (spelling fixed)
 const sapName = t => SAP_NAME[normT(t)] || t;
-const SAP_SEO = {   // [Google title, main heading before "in Kolkata", Google description]
+const SAP_SEO = {   // [Google title, main heading before "in Kolkata", Google description, opening sentence on the page]
   'sap fico': ['SAP FICO Course in Kolkata (S/4HANA) | MARS Training', 'SAP FICO Course',
-    'SAP FICO course in Kolkata on S/4HANA: general ledger, payables, receivables, asset accounting and controlling, hands-on. Classroom or live online.'],
+    'SAP FICO course in Kolkata on S/4HANA: general ledger, payables, receivables, asset accounting and controlling, hands-on. Classroom or live online.',
+    'SAP Financial Accounting and Controlling on S/4HANA: general ledger, accounts payable and receivable, asset accounting, cost centres and profit centres, practised hands-on in SAP.'],
   'sap mm user level': ['SAP MM Course in Kolkata (User Level, S/4HANA) | MARS', 'SAP MM Course (User Level)',
-    'SAP MM course in Kolkata for end users: master data, purchase orders, goods receipt, inventory and invoice verification in S/4HANA. Classroom or online.'],
+    'SAP MM course in Kolkata for end users: master data, purchase orders, goods receipt, inventory and invoice verification in S/4HANA. Classroom or online.',
+    'SAP S/4HANA Materials Management for end users: master data, the full procure-to-pay cycle, goods receipt, inventory and invoice verification, practised hands-on in SAP.'],
   'sap mm consultant level': ['SAP MM Consultant Training in Kolkata (S/4HANA) | MARS', 'SAP MM Consultant Training',
-    'SAP MM consultant training in Kolkata: S/4HANA configuration, procure-to-pay, stock transfer and FI, SD and EWM integration, with a capstone project.'],
+    'SAP MM consultant training in Kolkata: S/4HANA configuration, procure-to-pay, stock transfer and FI, SD and EWM integration, with a capstone project.',
+    'Consultant-level SAP MM on S/4HANA: configuration, procure-to-pay, stock transport orders, valuation and integration with FI, SD and EWM, ending in a capstone project.'],
   'sap sd user level': ['SAP SD Course in Kolkata (User Level, S/4HANA) | MARS', 'SAP SD Course (User Level)',
-    'SAP SD course in Kolkata for end users: order-to-cash, sales orders, delivery, billing, pricing and returns in SAP S/4HANA. Classroom or live online.'],
+    'SAP SD course in Kolkata for end users: order-to-cash, sales orders, delivery, billing, pricing and returns in SAP S/4HANA. Classroom or live online.',
+    'SAP S/4HANA Sales & Distribution for end users: sales orders, pricing, delivery, billing, returns and credit memos, practised hands-on in SAP.'],
   'sap sd consultant level': ['SAP SD Consultant Training in Kolkata (S/4HANA) | MARS', 'SAP SD Consultant Training',
-    'SAP SD consultant training in Kolkata: order-to-cash configuration, pricing, shipping, billing and MM and FI integration in S/4HANA. Classroom or online.'],
+    'SAP SD consultant training in Kolkata: order-to-cash configuration, pricing, shipping, billing and MM and FI integration in S/4HANA. Classroom or online.',
+    'Consultant-level SAP SD on S/4HANA: sales document configuration, pricing procedures, availability check, credit management, shipping, billing and MM and FI integration.'],
   'sap fico with mm and sd integration': ['SAP FICO with MM & SD Integration Course, Kolkata | MARS', 'SAP FICO with MM & SD Integration Course',
-    'SAP FICO with MM and SD integration in Kolkata: FI, CO, procure-to-pay, order-to-cash, GST and a capstone project on S/4HANA. Classroom or online.']
+    'SAP FICO with MM and SD integration in Kolkata: FI, CO, procure-to-pay, order-to-cash, GST and a capstone project on S/4HANA. Classroom or online.',
+    'SAP Financial Accounting and Controlling on S/4HANA with procure-to-pay (MM) and order-to-cash (SD) integration, Indian GST and period-end closing, ending in a two-part capstone project.']
 };
 const sapSeo = t => SAP_SEO[normT(sapName(t))] || null;
 const SAP_RELATED = {
@@ -384,7 +390,8 @@ function cpTrainers(rows, team) {
   const cards = list.length ? list.map(t => ({ name: String(t.name), img: /^md\.?\s+zeeshan$/i.test(String(t.name).trim()) ? '' : String(t.photo || ''),
     role: [t.role, t.exp].filter(Boolean).join(' · '), line: String(t.field || ''), skills: String(t.skills || '') })) : CP_TRAINERS;
   const ini = n => /^md\.?\s+zeeshan$/i.test(n.trim()) ? 'MD' : n.replace(/^(prof|dr|mr|mrs|ms)\.?\s+/i, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
-  return cards.map(t => `<div class="cp-trc">${t.img ? `<img src="${attr(t.img)}" alt="${attr(t.name + ', MARS trainer')}" width="88" height="88" loading="lazy" decoding="async">` : `<span class="cp-ini" role="img" aria-label="${attr(t.name)}">${esc(ini(t.name))}</span>`}<div><h3>${esc(t.name)}</h3><small>${esc(t.role)}</small>${t.line ? `<p>${esc(t.line)}</p>` : ''}${t.skills ? `<p class="cp-skills">${esc(t.skills)}</p>` : ''}</div></div>`).join('');
+  const pic = u => { const m = /drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/.exec(u); return m ? `https://lh3.googleusercontent.com/d/${encodeURIComponent(m[1])}=w200` : u; };   // a Drive share link is a page, not a picture
+  return cards.map(t => `<div class="cp-trc">${t.img ? `<img src="${attr(pic(t.img))}" alt="${attr(t.name + ', MARS trainer')}" width="88" height="88" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : `<span class="cp-ini" role="img" aria-label="${attr(t.name)}">${esc(ini(t.name))}</span>`}<div><h3>${esc(t.name)}</h3><small>${esc(t.role)}</small>${t.line ? `<p>${esc(t.line)}</p>` : ''}${t.skills ? `<p class="cp-skills">${esc(t.skills)}</p>` : ''}</div></div>`).join('');
 }
 /* The "Course Pages" tab of the MARS ENQUIRY sheet (Apps Script ?action=coursepages): one row per item, Section = Intro, Level,
    Classes, Outline, Tool, Project, Role, Trainer or FAQ. A course with an Intro row there gets a full page; anything the tab leaves
@@ -544,7 +551,7 @@ async function coursePage(req, env, ctx, slug) {
   try { const d = await catalog(ctx); known = true; c =d.courses.find(x => slugOf(x.t) === slug) || d.courses.find(x => slugOf(x.t) === SLUG_ALIAS[slug]) || d.courses.find(x => slugOf(x.t).startsWith(slug + '-')) || null; if (c) b = d.batches.find(x => normT(x.course) === normT(c.t)) || null; } catch (e) { /* preview falls back to the general one */ }
   const sapS = sapPv && c ? sapSeo(c.t) : null;   // SAP preview: SAP titles, headings and descriptions
   const name = c ? (sapPv ? sapName(c.t) : c.t) : slug.split('-').map(w => w ? w[0].toUpperCase() + w.slice(1) : '').join(' ');
-  const cdesc = (c && c.desc) || '';   // the Courses sheet's description (the four analytics courses got their new text there on 15 Dec)
+  const cdesc = (sapS && sapS[3]) || (c && c.desc) || '';   // SAP preview: the page's own opening sentence   // the Courses sheet's description (the four analytics courses got their new text there on 15 Dec)
   const fee = c && c.fee ? (c.price < c.fee ? `${inr(c.price)} (offer, regular ${inr(c.fee)})` : inr(c.fee)) : '';
   const desc = sapS ? sapS[2] : pv && c ? seoMeta(c, cdesc) : [fee && 'Fee ' + fee, c && c.dur, b && 'Next batch ' + niceDay(b.start), 'Live online or classroom in Kolkata', 'Certificate'].filter(Boolean).join(' · ')
     + (c && c.desc ? '. ' + c.desc : '');
