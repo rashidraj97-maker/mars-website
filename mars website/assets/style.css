@@ -534,6 +534,8 @@ html{scroll-padding-top:96px}
 @media(max-width:900px){.join{grid-template-columns:1fr}.jform{order:-1}}
 @media(max-width:560px){.jform,.jdone{padding:22px}.jform .row2{grid-template-columns:1fr}}
 /* Jobs page: "Are You Hiring?" employer form */
+.jh-row{display:flex;align-items:center;flex-wrap:wrap;gap:14px 30px}
+.jh-row .hire-tab{margin-top:0}
 .hire-tab{display:inline-flex;align-items:center;gap:14px;margin-top:22px;padding:10px 12px 10px 10px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,194,60,.55);color:#fff;text-decoration:none;box-shadow:0 12px 30px -18px rgba(0,0,0,.8);transition:background .2s,transform .2s,border-color .2s}
 .hire-tab:hover{background:rgba(255,194,60,.13);border-color:var(--gold);transform:translateY(-2px)}
 .hire-tab .ht-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--gold);color:var(--ink);flex:none}
