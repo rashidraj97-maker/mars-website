@@ -451,6 +451,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (document.body.dataset.page === 'join') joinPage();
   if (document.body.dataset.page === 'corporate') corporatePage();
   if (document.body.dataset.page === 'jobs') jobsPage('#jobsAll', 0);
+  if (document.body.dataset.page === 'jobs') employerForm();
   if (document.body.dataset.page === 'home') jobsPage('#jobsHome', 3);
   if (document.body.dataset.page === 'home') trainersSection();
   // course count on every page that shows one (Courses page banner, homepage stat and button)
@@ -1105,6 +1106,62 @@ function joinPage() {
       form.hidden = true; $('#jdone').hidden = false; $('#jdone').scrollIntoView({ behavior: 'smooth', block: 'center' });
     } catch (x) { fail('Could not send. Check your internet connection, or email your resume to ' + SITE.email + '.'); }
   });
+}
+
+/* "Are You Hiring?" employer job requirement form on the Jobs page. Apps Script (action submitEmployer) saves it to the
+   "Employer Requirements" tab first, keeps any JD file in Drive, then emails it to MARS with the file attached.
+   Preview: ?preview=hire (kept while browsing, ?preview=off turns it off); HIRE_LIVE = true shows it to everyone. */
+const HIRE_LIVE = false;
+const HIRE = (() => { let on = HIRE_LIVE; const q = location.search;
+  try { if (/[?&]preview=hire\b/.test(q)) sessionStorage.setItem('mars_pv_hire', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_hire'); if (sessionStorage.getItem('mars_pv_hire') === '1') on = true; }
+  catch (e) { if (/[?&]preview=hire\b/.test(q)) on = true; }
+  return on; })();
+function employerForm() {
+  const form = $('#eform'); if (!form || !HIRE) return;
+  document.querySelectorAll('[data-pv="hire"]').forEach(x => { x.hidden = false; });
+  if (location.hash === '#hire') setTimeout(() => $('#hire').scrollIntoView(), 60);   // the section was hidden when the page loaded
+  const err = $('#eerr'), btn = $('#ebtn'), done = $('#edone'), MAIL = 'mars.admission@marstraining.in';
+  const newId = () => { try { return crypto.randomUUID(); } catch (e) { return Date.now().toString(36) + Math.random().toString(36).slice(2); } };
+  let sid = newId(), started = Date.now(), busy = false;   // sid: the same id on a retry, so one requirement is never saved twice
+  const mob = v => { let d = String(v || '').replace(/\D/g, ''); if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2); else if (d.length === 11 && d[0] === '0') d = d.slice(1); return d; };
+  const clear = lab => { lab.classList.remove('bad'); const m = lab.querySelector('.fe'); if (m) m.remove(); const el = lab.querySelector('input,select,textarea'); if (el) el.removeAttribute('aria-invalid'); };
+  const mark = (name, msg) => { const el = form.elements[name], lab = el.closest('label'); lab.classList.add('bad'); el.setAttribute('aria-invalid', 'true');
+    const m = document.createElement('span'); m.className = 'fe'; m.textContent = msg; lab.appendChild(m); };
+  form.addEventListener('input', e => { const lab = e.target.closest('label'); if (lab && lab.classList.contains('bad')) clear(lab); });
+  form.addEventListener('change', e => { const lab = e.target.closest('label'); if (lab && lab.classList.contains('bad')) clear(lab); });
+  const reset = () => { busy = false; btn.disabled = false; btn.textContent = 'Submit requirement'; };
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); if (busy) return;
+    err.hidden = true; form.querySelectorAll('label.bad').forEach(clear);
+    const v = n => String(form.elements[n].value || '').trim(), bad = [], add = (n, m) => { if (!bad.some(b => b[0] === n)) bad.push([n, m]); };
+    if (!v('company')) add('company', 'Please enter the company or organisation name.');
+    if (!v('person')) add('person', 'Please enter the contact person\u2019s name.');
+    if (!v('email')) add('email', 'Please enter your official email address.');
+    else if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v('email'))) add('email', 'Please enter a valid email address, e.g. name@company.com.');
+    if (!v('mobile')) add('mobile', 'Please enter a mobile number.');
+    else if (!/^[6-9]\d{9}$/.test(mob(v('mobile')))) add('mobile', 'Please enter a valid 10-digit mobile number.');
+    if (!v('title')) add('title', 'Please enter the job title or position.');
+    if (!v('location')) add('location', 'Please enter the job location.');
+    if (!/^\d{1,4}$/.test(v('vacancies')) || +v('vacancies') < 1) add('vacancies', 'Please enter the number of vacancies (1 or more).');
+    if (!v('skills')) add('skills', 'Please list the skills required.');
+    if (!v('description')) add('description', 'Please describe the job and its requirements.');
+    else if (v('description').length < 20) add('description', 'Please add a few more details about the role.');
+    const file = form.jd.files[0];
+    if (file && !/\.(pdf|docx?)$/i.test(file.name)) add('jd', 'Please attach a PDF or Word file.');
+    else if (file && file.size > 5 * 1024 * 1024) add('jd', 'This file is larger than 5 MB. Please attach a smaller file.');
+    if (bad.length) { bad.forEach(b => mark(b[0], b[1])); form.elements[bad[0][0]].focus(); err.textContent = bad.length === 1 ? 'Please check the highlighted field.' : 'Please check the ' + bad.length + ' highlighted fields.'; err.hidden = false; return; }
+    if (!/^https:\/\/script\.google\.com\//.test(SITE.api)) { err.textContent = 'Online submissions are not available right now. Please email your requirement to ' + MAIL + '.'; err.hidden = false; return; }
+    busy = true; btn.disabled = true; btn.textContent = 'Submitting\u2026';
+    try {
+      const d = Object.fromEntries(new FormData(form)); delete d.jd; d.mobile = mob(d.mobile);
+      const jd = file ? { name: file.name, data: await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(file); }) } : null;
+      const res = await fetch(SITE.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...d, action: 'submitEmployer', jd, sid, t: Date.now() - started }) }).then(r => r.json());
+      if (!res || !res.ok) { err.textContent = (res && res.error) || 'Something went wrong. Please try again.'; err.hidden = false; return reset(); }
+      const ref = $('#eref'); ref.hidden = !res.ref; ref.textContent = res.ref ? 'Your reference number: ' + res.ref : '';
+      form.hidden = true; done.hidden = false; done.scrollIntoView({ behavior: 'smooth', block: 'center' }); busy = false;
+    } catch (x) { err.textContent = 'Could not submit. Please check your internet connection and try again, or email your requirement to ' + MAIL + '.'; err.hidden = false; reset(); }
+  });
+  $('#eagain').addEventListener('click', () => { form.reset(); sid = newId(); started = Date.now(); reset(); done.hidden = true; form.hidden = false; form.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 }
 
 /* Job openings: read from the "Job Openings" tab of the Google Sheet through Apps Script */

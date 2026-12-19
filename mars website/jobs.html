@@ -52,10 +52,68 @@
     <span class="pill"><b>Jobs</b> Placement opportunities</span>
     <h1>Current job <span class="grad">openings.</span></h1>
     <p>Jobs shared with MARS by companies and hiring partners. Apply on WhatsApp with your CV. New openings are added regularly.</p>
+    <a class="hire-link" href="#hire" data-pv="hire" hidden>Are you hiring? Share your job requirement &rarr;</a>
   </div></section>
   <div id="placed"></div>
   <section class="sec" style="padding-top:56px"><div class="wrap">
     <div class="jobs" id="jobsAll"><p class="jload">Loading openings…</p></div>
+  </div></section>
+  <section class="sec hire" id="hire" data-pv="hire" hidden><div class="wrap">
+    <div class="sh c"><span class="eyebrow">For employers &amp; recruiters</span><h2>Are You Hiring? Share Your Job Requirements With Us.</h2>
+      <p>Companies, HR teams and recruiters can share their open positions with MARS. We will connect you with suitable candidates from our student and alumni network.</p></div>
+    <div class="join">
+      <aside class="jside">
+        <h3>Why hire through MARS</h3>
+        <ul class="why">
+          <li><b>Job-ready candidates</b><span>Learners trained in Excel, Power BI, SQL, Tally, SAP, AI and more.</span></li>
+          <li><b>Profiles that fit your role</b><span>We share candidates who match your skills, experience and location.</span></li>
+          <li><b>Freshers and experienced professionals</b><span>From our current students and alumni network.</span></li>
+          <li><b>A quick response</b><span>Our team reviews every requirement and gets in touch with you.</span></li>
+        </ul>
+        <p class="small">Prefer to talk? Call <a href="tel:+919870259245">+91 98702 59245</a> or email <a href="mailto:mars.admission@marstraining.in">mars.admission@marstraining.in</a>.</p>
+      </aside>
+      <form class="jform eform" id="eform" novalidate>
+        <h3>Submit a job requirement</h3>
+        <p class="ehint">Fields marked <b>*</b> are required.</p>
+        <fieldset><legend>Company &amp; contact</legend>
+          <div class="row2">
+            <label>Company / Organisation name *<input name="company" required maxlength="120" autocomplete="organization"></label>
+            <label>Contact person&rsquo;s name *<input name="person" required maxlength="80" autocomplete="name"></label>
+          </div>
+          <div class="row2">
+            <label>Designation<input name="designation" maxlength="80" autocomplete="organization-title" placeholder="e.g. HR Manager"></label>
+            <label>Official email address *<input name="email" type="email" required maxlength="120" autocomplete="email" placeholder="name@company.com"></label>
+          </div>
+          <label class="half">Mobile number *<input name="mobile" type="tel" inputmode="numeric" required maxlength="16" autocomplete="tel" placeholder="10-digit mobile"></label>
+        </fieldset>
+        <fieldset><legend>Position details</legend>
+          <div class="row2">
+            <label>Job title / position *<input name="title" required maxlength="120" placeholder="e.g. MIS Executive"></label>
+            <label>Job location *<input name="location" required maxlength="120" placeholder="e.g. Kolkata (Park Street) / Remote"></label>
+          </div>
+          <div class="row2">
+            <label>Number of vacancies *<input name="vacancies" type="number" min="1" max="9999" step="1" inputmode="numeric" required></label>
+            <label>Employment type<select name="type"><option value="">Select</option><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Internship</option></select></label>
+          </div>
+          <div class="row2">
+            <label><span>Salary range <small>(optional)</small></span><input name="salary" maxlength="80" placeholder="e.g. ₹3–4.5 LPA"></label>
+            <label>Preferred joining date<input name="joining" type="date"></label>
+          </div>
+          <label>Required qualification / experience<input name="qualification" maxlength="600" placeholder="e.g. Graduate, 1–3 years in MIS reporting"></label>
+          <label>Required skills / technical expertise *<textarea name="skills" rows="2" required maxlength="800" placeholder="e.g. Advanced Excel, Power BI, SQL"></textarea></label>
+          <label>Job description / detailed requirements *<textarea name="description" rows="5" required maxlength="4000" placeholder="Responsibilities, working hours, benefits and anything else candidates should know"></textarea></label>
+          <label class="file"><span>Upload job description <small>(optional, PDF or Word, up to 5 MB)</small></span><input name="jd" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
+        </fieldset>
+        <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="err" id="eerr" role="alert" hidden></p>
+        <button class="btn prime" type="submit" id="ebtn">Submit requirement</button>
+        <p class="small eprivacy">We use these details only to respond to your hiring requirement.</p>
+      </form>
+      <div class="jdone" id="edone" hidden><span class="tick">✓</span><h3>Requirement received</h3>
+        <p>Thank you for sharing your hiring requirements with MARS Training &amp; Solution. Our team will review your requirements and get in touch with you shortly.</p>
+        <p class="eref" id="eref" hidden></p>
+        <button class="btn line" type="button" id="eagain">Submit another requirement</button></div>
+    </div>
   </div></section>
   <section class="sec alt"><div class="wrap">
     <div class="cta-band">
