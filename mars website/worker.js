@@ -210,7 +210,8 @@ async function chat(req, env, ctx) {
  * with the link preview (title, fee, duration) WhatsApp and email apps show for that course. */
 const slugOf = t => normT(String(t || '').replace(/\+\+/g, 'pp')).replace(/ /g, '-');   // C++ -> cpp (same as site.js)
 /* Renamed courses: old and new links both open the course */
-const SLUG_ALIAS = { 'mis-with-gen-ai': 'mis-specialist-with-gen-ai', 'mis-specialist-with-gen-ai': 'mis-with-gen-ai' };
+const SLUG_ALIAS = { 'mis-with-gen-ai': 'mis-specialist-with-gen-ai', 'mis-specialist-with-gen-ai': 'mis-with-gen-ai',
+  'sap-fico-with-mm-and-sd-integration': 'sap-fico-with-mm-and-sd-integrartion' };   // the new SAP address works while the course list still has the old name
 const attr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 /* ---------- Search-friendly course pages (SEO plan, phase 1) ----------
  * Live for everyone since 15 Dec 2026 (SEO_LIVE). With SEO_LIVE = false it is a preview again: ?preview=seo (a mars_pv_seo cookie keeps it while browsing; ?preview=off ends it).
@@ -238,11 +239,11 @@ const RELATED = {   // course -> related courses (links on its page and in its c
  * Full course pages for the six SAP courses (content from the "Course Pages" tab), titles and descriptions aimed at
  * "SAP FICO / MM / SD course in Kolkata" and "SAP consultant training in Kolkata", SAP-to-SAP related links, and a
  * User Level vs Consultant Level table on the MM and SD pages.
- * Preview: ?preview=sap (a mars_pv_sap cookie keeps it while browsing; ?preview=off ends it). SAP_LIVE = true: everyone. */
-const SAP_LIVE = false;
-const sapOn = req => { const q = new URL(req.url).searchParams; return q.get('preview') !== 'off' && (SAP_LIVE || q.get('preview') === 'sap' || /(?:^|;\s*)mars_pv_sap=1(?:;|$)/.test(req.headers.get('Cookie') || '')); };
+ * Live 19 Dec 2026. The Integration course was renamed in the Courses tab on the same day (spelling fixed); its old address
+ * /course/sap-fico-with-mm-and-sd-integrartion moves to the new one with a 301 (SLUG_MOVED). */
+const SLUG_MOVED = { 'sap-fico-with-mm-and-sd-integrartion': 'sap-fico-with-mm-and-sd-integration' };
 const isSap = t => /^sap (fico|mm|sd)\b/.test(normT(t));
-const SAP_NAME = { 'sap fico with mm and sd integrartion': 'SAP FICO with MM and SD Integration' };   // the course name as shown (spelling fixed)
+const SAP_NAME = { 'sap fico with mm and sd integrartion': 'SAP FICO with MM and SD Integration' };   // the old spelling, in case it comes back in a sheet
 const sapName = t => SAP_NAME[normT(t)] || t;
 const SAP_SEO = {   // [Google title, main heading before "in Kolkata", Google description, opening sentence on the page]
   'sap fico': ['SAP FICO Course in Kolkata (S/4HANA) | MARS Training', 'SAP FICO Course',
@@ -273,8 +274,8 @@ const SAP_RELATED = {
   'sap sd user level': ['SAP SD (Consultant Level)', 'SAP FICO', 'SAP MM (User Level)', 'SAP FICO with MM and SD Integration'],
   'sap sd consultant level': ['SAP SD (User Level)', 'SAP FICO with MM and SD Integration', 'SAP MM (Consultant Level)']
 };
-/* related course titles for a course (SAP links only in the SAP preview / once SAP_LIVE), matched to the course list by either spelling */
-const relTitles = (t, sap) => (sap && SAP_RELATED[normT(sapName(t))]) || RELATED[normT(t)] || [];
+/* related course titles for a course, matched to the course list by either spelling */
+const relTitles = t => SAP_RELATED[normT(sapName(t))] || RELATED[normT(t)] || [];
 const findCourse = (d, t) => d && d.courses.find(x => normT(x.t) === normT(t) || normT(sapName(x.t)) === normT(t));
 const SAP_LEVELS = {   // User Level vs Consultant Level, on the SAP MM and SD pages
   mm: { user: 'SAP MM (User Level)', cons: 'SAP MM (Consultant Level)', rows: [
@@ -413,9 +414,9 @@ function cpSettings(title, rows) {
   if (by('faq').length) P.faq = by('faq').map(x => [x.title, x.text]);
   return P;
 }
-function coursePage2(c, d, b, outlines, trainers, pages, sapPv) {
+function coursePage2(c, d, b, outlines, trainers, pages) {
   const k = normT(c.t), P = cpSettings(c.t, pages); if (!P) return null;
-  const sap = !!sapPv && isSap(c.t), nm = sap ? sapName(c.t) : c.t, kw = sap ? nm : P.kw;   // SAP pages: the course name as written, spelling fixed
+  const sap = isSap(c.t), nm = sap ? sapName(c.t) : c.t, kw = sap ? nm : P.kw;   // SAP pages: the course name as written, spelling fixed
   const da = d.courses.find(x => normT(x.t) === 'data analytics'), ba = d.courses.find(x => normT(x.t) === 'business analytics');
   const app = tab => 'https://app.marstraining.in/?course=' + encodeURIComponent(c.t) + '#' + tab;
   const out = P.outline ? (outlines || {})[c.t] || Object.entries(outlines || {}).find(([t]) => normT(t) === k)?.[1] || '' : '';
@@ -453,7 +454,7 @@ function coursePage2(c, d, b, outlines, trainers, pages, sapPv) {
       <tr><th scope="row">Fee</th><td>${da.fee ? inr(da.fee) : 'On request'}</td><td>${ba.fee ? inr(ba.fee) : 'On request'}</td></tr>
       <tr><th scope="row">With AI</th><td><a href="/course/data-analytics-with-ai">Data Analytics with AI</a></td><td><a href="/course/business-analytics-with-gen-ai">Business Analytics with Gen AI</a></td></tr>
     </tbody></table></div>` : '';
-  const rel = relTitles(c.t, sap).map(t => findCourse(d, t)).filter(Boolean);
+  const rel = relTitles(c.t).map(t => findCourse(d, t)).filter(Boolean);
   const html = `
 <section class="cp" id="course-page" aria-label="${attr(nm)} course details"><div class="wrap">
   <div class="cp-grid">
@@ -542,15 +543,16 @@ async function coursesPage(req, env, ctx) {
   return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': OBAR_LIVE ? 'public, max-age=0, must-revalidate' : 'private, no-store' } });
 }
 async function coursePage(req, env, ctx, slug) {
-  const origin = new URL(req.url).origin, q = new URL(req.url).searchParams, sapPv = sapOn(req);
+  const origin = new URL(req.url).origin, q = new URL(req.url).searchParams;
   const pv = q.get('preview') !== 'off' && (SEO_LIVE || q.get('preview') === 'seo' || /(?:^|;\s*)mars_pv_seo=1(?:;|$)/.test(req.headers.get('Cookie') || ''));
   let page = await env.ASSETS.fetch(new Request(origin + '/courses.html'));
   if (page.status >= 300 && page.status < 400 && page.headers.get('Location')) page = await env.ASSETS.fetch(new Request(new URL(page.headers.get('Location'), origin)));
   let html = await page.text();
   let c = null, b = null, known = false;   // known: the course list loaded, so "no match" really means no such course
   try { const d = await catalog(ctx); known = true; c =d.courses.find(x => slugOf(x.t) === slug) || d.courses.find(x => slugOf(x.t) === SLUG_ALIAS[slug]) || d.courses.find(x => slugOf(x.t).startsWith(slug + '-')) || null; if (c) b = d.batches.find(x => normT(x.course) === normT(c.t)) || null; } catch (e) { /* preview falls back to the general one */ }
-  const sapS = sapPv && c ? sapSeo(c.t) : null;   // SAP preview: SAP titles, headings and descriptions
-  const name = c ? (sapPv ? sapName(c.t) : c.t) : slug.split('-').map(w => w ? w[0].toUpperCase() + w.slice(1) : '').join(' ');
+  if (known && !c && SLUG_MOVED[slug]) return Response.redirect(origin + '/course/' + SLUG_MOVED[slug] + new URL(req.url).search, 301);   // renamed course: old address moves for good
+  const sapS = c ? sapSeo(c.t) : null;   // SAP courses: their own titles, headings and descriptions
+  const name = c ? sapName(c.t) : slug.split('-').map(w => w ? w[0].toUpperCase() + w.slice(1) : '').join(' ');
   const cdesc = (sapS && sapS[3]) || (c && c.desc) || '';   // SAP preview: the page's own opening sentence   // the Courses sheet's description (the four analytics courses got their new text there on 15 Dec)
   const fee = c && c.fee ? (c.price < c.fee ? `${inr(c.price)} (offer, regular ${inr(c.fee)})` : inr(c.fee)) : '';
   const desc = sapS ? sapS[2] : pv && c ? seoMeta(c, cdesc) : [fee && 'Fee ' + fee, c && c.dur, b && 'Next batch ' + niceDay(b.start), 'Live online or classroom in Kolkata', 'Certificate'].filter(Boolean).join(' · ')
@@ -570,8 +572,8 @@ async function coursePage(req, env, ctx, slug) {
     let rel = '';
     if (pv) {
       const d = await catalog(ctx).catch(() => null);
-      const links = relTitles(c.t, sapPv).map(t => findCourse(d, t)).filter(Boolean)
-        .map(x => { const n = sapPv ? sapName(x.t) : x.t; return `<a href="/course/${slugOf(x.t)}" data-course="${attr(x.t)}">${esc(/\b(course|program|programme)$/i.test(n) ? n : n + ' course')}</a>`; });
+      const links = relTitles(c.t).map(t => findCourse(d, t)).filter(Boolean)
+        .map(x => { const n = sapName(x.t); return `<a href="/course/${slugOf(x.t)}" data-course="${attr(x.t)}">${esc(/\b(course|program|programme)$/i.test(n) ? n : n + ' course')}</a>`; });
       if (links.length) rel = `\n    <p class="crel" id="course-rel"><span>Related courses:</span> ${links.join('<i aria-hidden="true"> · </i>')}</p>`;
     }
     html = html.replace(/(<section class="page-hero">[\s\S]*?)(<h1>[\s\S]*?<\/h1>\s*<p>[\s\S]*?<\/p>)/, (m, pre, orig) =>
@@ -584,12 +586,12 @@ async function coursePage(req, env, ctx, slug) {
   }
   let pages = null;
   if (c && page2On(req)) { try { pages = (JSON.parse((await sheetAction('coursepages', ctx)).body) || {}).rows || []; } catch (e) { pages = []; } }
-  if (c && page2On(req) && (!isSap(c.t) || sapPv) && cpSettings(c.t, pages)) {   // SAP full pages: preview only until SAP_LIVE
+  if (c && page2On(req) && cpSettings(c.t, pages)) {
     // full course page (phase 2): course content in the page, the catalogue behind "Browse all courses", no window opening by itself
     const d = await catalog(ctx).catch(() => null);
     let outlines = {}, trainers = []; try { outlines = (JSON.parse((await sheetAction('outlines', ctx)).body) || {}).outlines || {}; } catch (e) {}
     try { trainers = (JSON.parse((await sheetAction('trainers', ctx)).body) || {}).trainers || []; } catch (e) {}
-    const p2 = d && coursePage2(c, d, b, outlines, trainers, pages, sapPv);
+    const p2 = d && coursePage2(c, d, b, outlines, trainers, pages);
     if (p2) {
       html = html.replace(/<html([^>]*)>/, (m, a) => /class="/.test(a) ? m.replace('class="', 'class="cpage ') : `<html${a} class="cpage">`)
         .replace(/(<p class="crel" id="course-rel">[\s\S]*?<\/p>)/, `$1\n    <div class="cta"><a class="btn prime" href="${attr(p2.app('enroll'))}" target="_blank" rel="noopener">Enroll now</a><a class="btn ghost" href="${attr(p2.app('enquire'))}" target="_blank" rel="noopener">Free counselling</a></div>`)
@@ -605,9 +607,8 @@ async function coursePage(req, env, ctx, slug) {
     if (bar) html = html.replace(/<body([^>]*)>/, `<body$1>\n${bar}`);
     if (q.get('preview') === 'seo' && !SEO_LIVE) html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
   }
-  if (sapPv && !SAP_LIVE && q.get('preview') === 'sap') html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');   // preview copies stay out of Google
   if (obarOn(req)) html = steadyClass(html);
-  return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': (pv && !SEO_LIVE) || (page2On(req) && !PAGE2_LIVE) || (sapPv && !SAP_LIVE) ? 'private, no-store' : 'public, max-age=300' } });
+  return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': (pv && !SEO_LIVE) || (page2On(req) && !PAGE2_LIVE) ? 'private, no-store' : 'public, max-age=300' } });
 }
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;

@@ -29,7 +29,6 @@ const SEO = (() => { let on = SEO_LIVE; const q = location.search;
   return on; })();
 /* the offer line on the Courses page is put in by worker.js: preview ?preview=obar, kept while browsing by a cookie (?preview=off ends it) */
 try { if (/[?&]preview=page2\b/.test(location.search)) document.cookie = 'mars_pv_page2=1; path=/; SameSite=Lax'; if (/[?&]preview=off\b/.test(location.search)) document.cookie = 'mars_pv_page2=; path=/; max-age=0; SameSite=Lax'; } catch (e) {}   // full course pages (worker.js, phase 2)
-try { if (/[?&]preview=sap\b/.test(location.search)) document.cookie = 'mars_pv_sap=1; path=/; SameSite=Lax'; if (/[?&]preview=off\b/.test(location.search)) document.cookie = 'mars_pv_sap=; path=/; max-age=0; SameSite=Lax'; } catch (e) {}   // SAP course pages (worker.js)
 try { if (/[?&]preview=obar\b/.test(location.search)) document.cookie = 'mars_pv_obar=1; path=/; SameSite=Lax'; if (/[?&]preview=off\b/.test(location.search)) document.cookie = 'mars_pv_obar=; path=/; max-age=0; SameSite=Lax'; } catch (e) {}
 const SEO_RELATED = {   // same list as worker.js
   'data analytics': ['Business Analytics', 'Data Analytics with AI', 'Advanced Excel', 'SQL', 'Power BI', 'Python with AI'],
@@ -40,7 +39,13 @@ const SEO_RELATED = {   // same list as worker.js
   'sql': ['Data Analytics', 'Business Analytics', 'Power BI'],
   'power bi': ['Data Analytics', 'Business Analytics', 'Advanced Excel', 'SQL'],
   'python with ai': ['Data Analytics', 'Business Analytics', 'Machine Learning (ML)'],
-  'machine learning ml': ['Business Analytics', 'Python with AI']
+  'machine learning ml': ['Business Analytics', 'Python with AI'],
+  'sap fico': ['SAP FICO with MM and SD Integration', 'SAP MM (User Level)', 'SAP SD (User Level)', 'SAP Business One'],
+  'sap fico with mm and sd integration': ['SAP FICO', 'SAP MM (Consultant Level)', 'SAP SD (Consultant Level)'],
+  'sap mm user level': ['SAP MM (Consultant Level)', 'SAP FICO', 'SAP SD (User Level)', 'SAP FICO with MM and SD Integration'],
+  'sap mm consultant level': ['SAP MM (User Level)', 'SAP FICO with MM and SD Integration', 'SAP SD (Consultant Level)'],
+  'sap sd user level': ['SAP SD (Consultant Level)', 'SAP FICO', 'SAP MM (User Level)', 'SAP FICO with MM and SD Integration'],
+  'sap sd consultant level': ['SAP SD (User Level)', 'SAP FICO with MM and SD Integration', 'SAP MM (Consultant Level)']
 };
 /* Fee Refund & Cancellation Policy (/refund-policy): link in every footer and in the course window. Preview: ?preview=refund */
 const REFUND_LIVE = true;   /* live 13 Dec 2026 */
