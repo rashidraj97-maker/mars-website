@@ -1481,14 +1481,22 @@ const graceDays = () => { const g = S.emi_grace_days; return Math.max(0, Math.ro
 function payCtx() {
   const t = tt(), c = D && D.courses.find(x => x.Title === $('#pcourse').value), bs = c && t === 'batch' ? batchesOf(c.Title) : [];
   const b = bs.find(x => x.id === $('#pbatch').value) || null, start = b ? b.start : $('#pf').elements.batch.value;
-  return { c, b, start, plans: c ? ((t === 'individual' ? D.emiInd : D.emi) || {})[c.Title] || [] : [], hasBatches: bs.length > 0 };
+  return { c, b, start, plans: c ? ((t === 'individual' ? indPlans() : D.emi) || {})[c.Title] || [] : [], hasBatches: bs.length > 0 };
 }
 function lastDate(c, b, start, p) {
   if (b && isoOk(b.end)) return b.end;
   const base = isoOk(start) && start > TODAY ? start : TODAY;
   return addDays(base, p.within || durDays(c.Duration) || 90);
 }
-const dueDates = n => Array.from({ length: n - 1 }, (_, i) => addDays(TODAY, gapDays() * (i + 1)));   // fixed: every 30 days from today
+const dueDates = (n, p) => Array.from({ length: n - 1 }, (_, i) => addDays(TODAY, ((p && p.gap) || gapDays()) * (i + 1)));   // fixed: every 30 days from today (15 for one-to-one up to Rs 20,000)
+/* One-to-one courses with a fee up to Rs 20,000: only 2 installments, 50% + 50%, the second due 15 days after the first payment.
+   The plans come from the server (emiIndShort). Preview: ?preview=emi15 (kept while browsing, ?preview=off turns it off); EMI15_LIVE = true for everyone. */
+const EMI15_LIVE = false;
+const EMI15 = (() => { let on = EMI15_LIVE; const q = location.search;
+  try { if (/[?&]preview=emi15\b/.test(q)) sessionStorage.setItem('mars_pv_emi15', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_emi15'); if (sessionStorage.getItem('mars_pv_emi15') === '1') on = true; }
+  catch (e) { if (/[?&]preview=emi15\b/.test(q)) on = true; }
+  return on; })();
+const indPlans = () => EMI15 && D.emiIndShort && Object.keys(D.emiIndShort).length ? D.emiIndShort : D.emiInd;
 function drawPlans() {
   const x = payCtx(), a = x.c && feeT(x.c) ? priceT(x.c) : 0, of = offerT(x.c);
   $('#planWrap').hidden = !a || !x.plans.length;
@@ -1497,10 +1505,10 @@ function drawPlans() {
   const opts = [{ n: 1, total: a, amounts: [a] }].concat(x.plans);
   if (!opts.some(p => p.n === selPlan)) selPlan = 1;
   $('#plans').innerHTML = opts.map(p => {
-    const ds = p.n > 1 ? dueDates(p.n) : [], ok = p.n === 1 || (ready && ds[ds.length - 1] <= lastDate(x.c, x.b, x.start, p));
+    const ds = p.n > 1 ? dueDates(p.n, p) : [], ok = p.n === 1 || (ready && ds[ds.length - 1] <= lastDate(x.c, x.b, x.start, p));
     if (!ok && selPlan === p.n) selPlan = 1;
     const sub = p.n === 1 ? 'Pay the whole fee at once' + (of ? ` (offer price: you save ${inr(of.off)})` : '') : !ready ? 'Choose a batch first' : !ok ? 'Not available: the course ends before the last installment' :
-      `${inr(p.amounts[0])} today, then ${p.amounts.slice(1).map(inr).join(' + ')} every ${gapDays()} days. Total ${inr(p.total)}${p.extra ? ` (${inr(p.extra)} extra)` : ''}${of ? '. Offers apply to full payment only' : ''}`;
+      p.short ? `${inr(p.amounts[0])} today (50%), then ${inr(p.amounts[1])} (50%) ${p.gap} days later. Total ${inr(p.total)}, no extra charge${of ? '. Offers apply to full payment only' : ''}` : `${inr(p.amounts[0])} today, then ${p.amounts.slice(1).map(inr).join(' + ')} every ${gapDays()} days. Total ${inr(p.total)}${p.extra ? ` (${inr(p.extra)} extra)` : ''}${of ? '. Offers apply to full payment only' : ''}`;
     return `<button type="button" class="plan" role="radio" aria-checked="${p.n === selPlan}" data-plan="${p.n}"${ok ? '' : ' disabled'}><span class="dot"></span><span class="pt"><b>${p.n === 1 ? 'Full payment' : p.n + ' installments (EMI)'}</b><small>${esc(sub)}</small></span><span class="now">${inr(p.amounts[0])}<small>${p.n === 1 ? 'total' : 'today'}</small></span></button>`;
   }).join('');
   $$('#plans .plan').forEach(b => b.setAttribute('aria-checked', Number(b.dataset.plan) === selPlan));
@@ -1510,9 +1518,9 @@ function drawSched() {
   const x = payCtx(), p = x.plans.find(q => q.n === selPlan);
   $('#sched').hidden = !p;
   if (!p) { updPay(); return; }
-  const ds = dueDates(p.n), g = graceDays();
+  const ds = dueDates(p.n, p), g = p.grace != null ? p.grace : graceDays();
   $('#sched').innerHTML = p.amounts.map((amount, i) => `<div class="srow"><span class="n">${i + 1}</span><span class="when">${i ? `<b>Due ${esc(nice(ds[i - 1]))}</b>${g ? `<small>Pay by ${esc(nice(addDays(ds[i - 1], g)))}</small>` : ''}` : '<b>Today</b><small>At enrollment</small>'}</span><b>${inr(amount)}</b></div>`).join('') +
-    `<p>Dates are fixed: every ${gapDays()} days from your payment date${g ? `, with ${g} extra days to pay` : ''}. We email you a payment link before each due date.${S.emi_note && !/set automatically from your payment date/.test(S.emi_note) ? ' ' + esc(S.emi_note) : ''}</p>` +
+    `<p>${p.short ? `The second installment is due ${p.gap} days after your payment date and must be paid by then. No third installment is possible for this course.` : `Dates are fixed: every ${gapDays()} days from your payment date${g ? `, with ${g} extra days to pay` : ''}.`} We email you a payment link before each due date.${S.emi_note && !/set automatically from your payment date/.test(S.emi_note) ? ' ' + esc(S.emi_note) : ''}</p>` +
     (lateFor(p.total) ? `<p class="lfnote"><b>Late payment:</b> a fine of ${inr(lateFor(p.total))} is added to each installment not paid by its ${g ? '"Pay by"' : 'due'} date.</p>` : '');
   updPay();
 }
@@ -1591,7 +1599,7 @@ function resumeSplit() {
 }
 document.addEventListener('click', e => { if (e.target.id === 'splitCancel') { $('#otpBox').hidden = true; toast('Your online payment is saved. Come back here to finish the cash part.'); } });
 document.addEventListener('click', e => { const b = e.target.closest('.plan'); if (b && !b.disabled) { selPlan = Number(b.dataset.plan); drawPlans(); } });
-function schedDates() { const p = payCtx().plans.find(q => q.n === selPlan); return { dates: p ? dueDates(p.n) : [] }; }
+function schedDates() { const p = payCtx().plans.find(q => q.n === selPlan); return { dates: p ? dueDates(p.n, p) : [] }; }
 
 function startBuy(course, batch) {
   $('#paid').hidden = true; $('#pf').hidden = false; $('#pe').textContent = '';
@@ -1748,7 +1756,7 @@ $('#pf').addEventListener('submit', e => {
   if (bad) return err(bad);
   const sd = schedDates();
   if (sd.error) return err(sd.error);
-  f.plan = selPlan; f.dates = sd.dates;
+  f.plan = selPlan; f.dates = sd.dates; if (EMI15) f.emiRule = 'short15';
   err(''); b.disabled = true; $('#pay span').textContent = 'Please wait…';
   const reset = () => { b.disabled = false; updFee(); };
   const otp = $('#otpIn').value.replace(/\D/g, '');
