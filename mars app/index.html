@@ -1489,14 +1489,9 @@ function lastDate(c, b, start, p) {
   return addDays(base, p.within || durDays(c.Duration) || 90);
 }
 const dueDates = (n, p) => Array.from({ length: n - 1 }, (_, i) => addDays(TODAY, ((p && p.gap) || gapDays()) * (i + 1)));   // fixed: every 30 days from today (15 for one-to-one up to Rs 20,000)
-/* One-to-one courses with a fee up to Rs 20,000: only 2 installments, 50% + 50%, the second due 15 days after the first payment.
-   The plans come from the server (emiIndShort). Preview: ?preview=emi15 (kept while browsing, ?preview=off turns it off); EMI15_LIVE = true for everyone. */
-const EMI15_LIVE = false;
-const EMI15 = (() => { let on = EMI15_LIVE; const q = location.search;
-  try { if (/[?&]preview=emi15\b/.test(q)) sessionStorage.setItem('mars_pv_emi15', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_emi15'); if (sessionStorage.getItem('mars_pv_emi15') === '1') on = true; }
-  catch (e) { if (/[?&]preview=emi15\b/.test(q)) on = true; }
-  return on; })();
-const indPlans = () => EMI15 && D.emiIndShort && Object.keys(D.emiIndShort).length ? D.emiIndShort : D.emiInd;
+/* One-to-one courses with a fee up to Rs 20,000 (live 19 Dec 2026): the server sends one plan, 2 installments of (fee + Rs 300) / 2,
+   the second due 15 days after the first payment (p.short, p.gap, p.grace, p.extra). */
+const indPlans = () => D.emiInd;
 function drawPlans() {
   const x = payCtx(), a = x.c && feeT(x.c) ? priceT(x.c) : 0, of = offerT(x.c);
   $('#planWrap').hidden = !a || !x.plans.length;
@@ -1756,7 +1751,7 @@ $('#pf').addEventListener('submit', e => {
   if (bad) return err(bad);
   const sd = schedDates();
   if (sd.error) return err(sd.error);
-  f.plan = selPlan; f.dates = sd.dates; if (EMI15) f.emiRule = 'short15';
+  f.plan = selPlan; f.dates = sd.dates;
   err(''); b.disabled = true; $('#pay span').textContent = 'Please wait…';
   const reset = () => { b.disabled = false; updFee(); };
   const otp = $('#otpIn').value.replace(/\D/g, '');
