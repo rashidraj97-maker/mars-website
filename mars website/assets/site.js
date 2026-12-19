@@ -1120,7 +1120,7 @@ function employerForm() {
   const form = $('#eform'); if (!form || !HIRE) return;
   document.querySelectorAll('[data-pv="hire"]').forEach(x => { x.hidden = false; });
   if (location.hash === '#hire') setTimeout(() => $('#hire').scrollIntoView(), 60);   // the section was hidden when the page loaded
-  const err = $('#eerr'), btn = $('#ebtn'), done = $('#edone'), MAIL = 'mars.admission@marstraining.in';
+  const err = $('#eerr'), btn = $('#ebtn'), done = $('#edone'), MAIL = 'mars.admission@gmail.com';
   const newId = () => { try { return crypto.randomUUID(); } catch (e) { return Date.now().toString(36) + Math.random().toString(36).slice(2); } };
   let sid = newId(), started = Date.now(), busy = false;   // sid: the same id on a retry, so one requirement is never saved twice
   const mob = v => { let d = String(v || '').replace(/\D/g, ''); if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2); else if (d.length === 11 && d[0] === '0') d = d.slice(1); return d; };
