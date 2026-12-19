@@ -564,7 +564,7 @@ function loadCatalog() {
       else { if (sDur) ex.dur = sDur; if (sDesc) ex.desc = sDesc; }
       const fee = inr(String(c.Fee).replace(/[^\d.]/g, '')), b = (d.batches || []).find(x => normT(x.course) === normT(t));
       CAT[normT(t)] = { fee, price: c.Price ? inr(c.Price) : fee, off: c.Offer ? (c.Offer.label || '') : '', badge: String(c.Badge || '').trim(),
-        emi: ((d.emi || {})[t] || []).map(p => p.n), batch: b ? { start: b.start, timing: b.timing, left: b.left, seats: b.seats } : null,
+        emi: ((d.emi || {})[t] || []).map(p => p.n), plans: ((d.emi || {})[t] || []).filter(p => p.n > 1 && p.total > 0 && Array.isArray(p.amounts) && p.amounts.length === p.n), batch: b ? { start: b.start, timing: b.timing, left: b.left, seats: b.seats } : null,
         hl: String(c.Highlights || '').split('|').map(x => x.trim()).filter(Boolean) };
     });
     // arrange the cards in the order of the sheet's Order column (Courses tab); courses not in the sheet go last
@@ -573,12 +573,12 @@ function loadCatalog() {
     $$('[data-courses]').forEach(e => { e.dataset.to = COURSES.length; e.textContent = COURSES.length; }), $$('[data-courses-round]').forEach(e => { e.textContent = (e.dataset.label || '{n}').replace('{n}', Math.floor(COURSES.length / 10) * 10 + '+'); });
     return true;
   };
-  try { const c = JSON.parse(sessionStorage.getItem('mars_cat4') || 'null'); if (c && Date.now() - c.at < 10 * 60e3) return Promise.resolve(use(c.d)); } catch (e) {}
+  try { const c = JSON.parse(sessionStorage.getItem('mars_cat5') || 'null'); if (c && Date.now() - c.at < 10 * 60e3) return Promise.resolve(use(c.d)); } catch (e) {}
   return sheetGet('data').then(r => r.json()).then(d => {
     if (!d || !d.courses) return false;
     const slim = { courses: d.courses.map(c => ({ Title: c.Title, Fee: c.Fee, Price: c.Price, Offer: c.Offer ? { label: c.Offer.label } : null, Badge: c.Badge, Highlights: c['Highlights (separate with |)'] || '', Category: c.Category || '', Description: c.Description || '', Duration: c.Duration || '', Order: c.Order })),
-      emi: Object.fromEntries(Object.entries(d.emi || {}).map(([k, v]) => [k, v.map(p => ({ n: p.n }))])), batches: (d.batches || []).map(b => ({ course: b.course, start: b.start, timing: b.timing, left: b.left, seats: b.seats })) };
-    try { sessionStorage.setItem('mars_cat4', JSON.stringify({ at: Date.now(), d: slim })); } catch (e) {}
+      emi: Object.fromEntries(Object.entries(d.emi || {}).map(([k, v]) => [k, v.map(p => ({ n: p.n, total: p.total, extra: p.extra, amounts: p.amounts }))])), batches: (d.batches || []).map(b => ({ course: b.course, start: b.start, timing: b.timing, left: b.left, seats: b.seats })) };
+    try { sessionStorage.setItem('mars_cat5', JSON.stringify({ at: Date.now(), d: slim })); } catch (e) {}
     return use(slim);
   }).catch(() => false);
 }
@@ -886,6 +886,12 @@ function feeLine(d) {
   if (!d || !d.fee) return '';
   return d.price < d.fee ? `${rupee(d.price)} (${d.off ? d.off + ', ' : 'offer, '}regular ${rupee(d.fee)})` : rupee(d.fee);
 }
+/* Installments in shared course details (amounts + EMI charge). Preview: ?preview=shareemi (kept while browsing, ?preview=off
+   turns it off); SHARE_EMI_LIVE = true for everyone. Same switch as share-course.js. */
+const SHARE_EMI_LIVE = false;
+const SHARE_EMI = SHARE_EMI_LIVE || (() => { const q = location.search;
+  try { if (/[?&]preview=shareemi\b/.test(q)) sessionStorage.setItem('mars_pv_shareemi', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_shareemi'); return sessionStorage.getItem('mars_pv_shareemi') === '1'; }
+  catch (e) { return /[?&]preview=shareemi\b/.test(q); } })();
 /* Short message: the key facts, then the course link, which opens the full details on the website */
 function shareText(c, bold) {
   const B = t => bold ? '*' + t + '*' : t, d = catOf(c.title), L = [];
@@ -893,6 +899,11 @@ function shareText(c, bold) {
   const f = feeLine(d);
   L.push([f ? 'Fee ' + f : 'Fee: please call us', c.dur].filter(Boolean).join(' · '));
   if (d && d.batch && d.batch.start) L.push('Next batch: ' + niceDate(d.batch.start) + (d.batch.timing ? ' · ' + d.batch.timing : ''));
+  if (SHARE_EMI && d && d.plans && d.plans.length) {   // installments with their amounts and EMI charge; offers never apply to them
+    L.push(B('Pay in installments (EMI):'));
+    d.plans.forEach(p => L.push('• ' + p.n + ' installments: ' + p.amounts.map(rupee).join(' + ') + ' = ' + rupee(p.total) + (p.extra ? ' (includes ' + rupee(p.extra) + ' EMI charge)' : '')));
+    L.push(d.price < d.fee ? 'The offer price is for full payment only. Installments are on the regular fee of ' + rupee(d.fee) + ' plus the EMI charge; no discount or offer applies to them.' : 'No discount or offer applies to installment payments.');
+  }
   L.push('Live online or classroom in Kolkata · Certificate on completion');
   L.push('', B('Full details, course outline, demo class & enroll:'), courseLink(c.title), '');
   L.push('Visit us: CIT Road, Kolkata', '🕘 ' + SITE.hours.join(' | '));

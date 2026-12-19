@@ -33,7 +33,7 @@
   const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
   const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  let D = null; fetch((window.MARS_AI_API || '') + '/api/catalog').then(r => r.json()).then(d => { D = d; }).catch(() => {});
+  let D = null; const catP = fetch((window.MARS_AI_API || '') + '/api/catalog').then(r => r.json()).then(d => { D = d; }).catch(() => {});   // fees, offers, EMI plans
 
   const ICON = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
   // add "Share" after Enquire on every card (cards are drawn and re-drawn by the filters)
@@ -128,7 +128,7 @@
   // The website fetches the outline and demo lists from the MARS server a moment after the page opens. Start that as soon as
   // the Share window opens and, if the visitor is quicker, wait for it (at most 4 s) so the message always has the outline link.
   let readyP = null;
-  const ready = () => readyP || (readyP = Promise.race([Promise.all([
+  const ready = () => readyP || (readyP = Promise.race([Promise.all([catP,
     typeof loadOutlines === 'function' && typeof OUTLINES === 'object' && !Object.keys(OUTLINES).length ? loadOutlines() : 0,
     typeof loadDemos === 'function' && typeof DEMOS !== 'undefined' && !DEMOS.length ? loadDemos() : 0]).catch(() => {}), new Promise(r => setTimeout(r, 4000))]));
   let root;
@@ -154,7 +154,7 @@
       if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail('Please check the email ID.');
       if (waIn && !wa) return fail('Please enter a 10-digit Indian mobile number, or an international number with its country code (e.g. +971 50 123 4567).');
       const btn = f.querySelector('.sc-go'); btn.disabled = true; btn.textContent = 'Sending…';
-      if (details(title, card).outline) send(); else ready().then(send);   // outline list still loading: wait for it
+      if (details(title, card).outline && D) send(); else ready().then(send);   // outline list or course data (fees, EMI) still loading: wait for it
       function send() {
       const x = details(title, card), msg = message(x, name), waUrl = wa ? 'https://wa.me/' + wa + '?text=' + encodeURIComponent(msg) : '';
       if (waUrl) window.open(waUrl, '_blank', 'noopener');   // WhatsApp opens with the message ready
