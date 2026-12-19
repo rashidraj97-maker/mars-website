@@ -6,6 +6,104 @@
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
   {
+    slug: 'machine-learning-for-beginners-guide',
+    title: 'Machine learning for beginners: how a model learns, step by step',
+    cat: 'AI & Programming',
+    course: 'Machine Learning (ML)',
+    date: '2026-12-19',
+    read: 6,
+    excerpt: 'New to machine learning? Learn how a model learns from data, the main types of ML, a first Python example with scikit-learn and the mistakes beginners make.',
+    body: `<p>Machine learning is everywhere in the news, but most explanations either stay vague ("computers that learn") or jump straight into heavy maths. If you are a student, a fresher or an analyst who works with Excel and wants to move further, it is hard to know what machine learning actually involves day to day.</p>
+<p>This beginner's guide explains machine learning in plain language: what a model is, how it learns from data, the main types of problems it solves, and the step-by-step workflow used in real projects. You will also see a short Python example and the common mistakes that trip up beginners.</p>
+
+<h2>What is machine learning, in simple terms?</h2>
+<p>In normal programming, you write the rules. For example: "if the invoice is more than 30 days old, mark it overdue". In machine learning, you give the computer many past examples together with the right answers, and it works out the rules (the patterns) by itself.</p>
+<p>The result of this learning is called a <b>model</b>. A model is simply a function that takes inputs, such as the area and age of a flat, and produces an output, such as an estimated price. Once trained, it can make predictions for new cases it has never seen.</p>
+<p>A few terms you will meet on day one:</p>
+<ul>
+<li><b>Features</b>: the input columns used to make a prediction (area, number of bedrooms, age).</li>
+<li><b>Target</b> or <b>label</b>: the value you want to predict (price).</li>
+<li><b>Training</b>: the process of fitting the model to past data.</li>
+<li><b>Prediction</b>: the model's answer for a new row of data.</li>
+</ul>
+
+<h2>The main types of machine learning</h2>
+<h3>Supervised learning</h3>
+<p>The data includes the correct answer for each example. The model learns the link between features and target. Supervised learning has two common forms:</p>
+<ul>
+<li><b>Regression</b> predicts a number: next month's sales, delivery time, the price of a used car.</li>
+<li><b>Classification</b> predicts a category: will a customer leave or stay, is an email spam or not, is a loan application high or low risk.</li>
+</ul>
+<h3>Unsupervised learning</h3>
+<p>There is no target column. The model looks for structure on its own. The best-known example is <b>clustering</b>, such as grouping customers by buying behaviour so that marketing can treat each group differently. Techniques like <b>PCA</b> (principal component analysis) reduce many columns to a few, which helps with visualising and simplifying data.</p>
+<h3>Where deep learning fits</h3>
+<p>Deep learning uses neural networks with many layers. It powers image recognition, speech-to-text and modern language tools. It builds on the same ideas, so it makes sense to learn classic machine learning first.</p>
+
+<h2>The machine learning workflow, step by step</h2>
+<p>Real projects follow a fairly standard sequence. Knowing it helps you see where each skill fits.</p>
+<ol>
+<li><b>Define the problem.</b> What exactly are you predicting, and how will the answer be used? "Predict which customers may not renew next month" is far better than "use AI on customer data".</li>
+<li><b>Collect and understand the data.</b> This is exploratory data analysis (EDA): check column types, ranges, missing values and outliers, and draw a few charts.</li>
+<li><b>Clean and prepare.</b> Fill or remove missing values, fix wrong entries, convert text categories into numbers, and create useful new columns. This is called feature engineering.</li>
+<li><b>Split the data.</b> Keep part of the data aside as a <b>test set</b> that the model never sees during training.</li>
+<li><b>Train a model.</b> Start with a simple algorithm, such as linear regression or logistic regression, as a baseline.</li>
+<li><b>Evaluate.</b> Measure performance on the test set with a suitable metric.</li>
+<li><b>Improve and tune.</b> Try better features, other algorithms (decision trees, random forests) and different settings, always checking against the test results.</li>
+<li><b>Use the model.</b> Make predictions on new data and explain the results to the people who will act on them.</li>
+</ol>
+<p>Notice that only one step is "train a model". Most of the time goes into understanding and preparing data, which is why strong Excel, SQL and Pandas skills matter so much. Our <a href="/blog/data-analytics-for-beginners-roadmap">data analytics learning roadmap</a> covers those foundations.</p>
+
+<h2>A first model in Python with scikit-learn</h2>
+<p>Here is a small but complete regression example. Imagine a CSV file of flat sales with area, bedrooms, age and price. The code trains a linear regression model and measures how far its predictions are from the real prices.</p>
+<pre><code>import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error
+
+df = pd.read_csv("flat_prices.csv")
+
+X = df[["area_sqft", "bedrooms", "age_years"]]   # features
+y = df["price"]                                  # target
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+predictions = model.predict(X_test)
+print("Average error:", mean_absolute_error(y_test, predictions))</code></pre>
+<p>What each part does:</p>
+<ul>
+<li><code>train_test_split</code> keeps 20% of the rows aside for testing. <code>random_state=42</code> makes the split repeatable, so you get the same result each time you run it.</li>
+<li><code>model.fit</code> is the learning step: the model finds the weights for area, bedrooms and age that best match the training prices.</li>
+<li><code>model.predict</code> estimates prices for the test rows, which the model has not seen.</li>
+<li><code>mean_absolute_error</code> gives the average size of the error, in the same unit as the price. Lower is better.</li>
+</ul>
+<p>For a classification problem, the pattern is almost identical: swap in a model such as <code>LogisticRegression</code> and a metric such as accuracy, precision or recall.</p>
+
+<h2>Common mistakes beginners make</h2>
+<ul>
+<li><b>Testing on the training data.</b> A model can memorise the rows it trained on. Always judge it on data it has not seen.</li>
+<li><b>Overfitting.</b> A very complex model may score brilliantly on training data and poorly on new data. If training and test scores are far apart, simplify the model or get more data.</li>
+<li><b>Data leakage.</b> Including a column that would not be known at prediction time (for example, "cancellation date" when predicting cancellations) gives unrealistically good results.</li>
+<li><b>Trusting accuracy alone.</b> If only 5 out of 100 customers leave, a model that always says "stays" is 95% accurate and completely useless. Look at precision and recall too.</li>
+<li><b>Skipping the basics.</b> Jumping to deep learning before understanding statistics, cleaning and evaluation usually leads to confusion.</li>
+</ul>
+
+<h2>Learning machine learning at MARS</h2>
+<p>The MARS <a href="/course/machine-learning-ml">Machine Learning (ML)</a> course teaches machine learning with Python, from the maths behind it to training, evaluating and using models. It covers statistics, probability and linear algebra for ML; EDA, feature engineering and handling missing values; NumPy, Pandas, Scikit-learn and Seaborn; supervised learning (regression and classification); unsupervised learning (clustering and PCA); model evaluation and tuning; and an introduction to deep learning, NLP and computer vision.</p>
+<p>The course runs for 2.5 months (20 hours) and is available online or in the classroom in Kolkata. If you are new to Python, the <a href="/course/python-with-ai">Python with AI</a> course is a good place to start first.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Do I need to be good at maths to learn machine learning?</h3>
+<p>You need comfort with basic statistics, probability and a little linear algebra, but you do not need to be a mathematician. Libraries such as scikit-learn handle the calculations; your job is to understand what the results mean and when a method is suitable.</p>
+<h3>Should I learn Python before machine learning?</h3>
+<p>Yes. You should be able to write simple Python, work with lists and dictionaries, and load and clean data with Pandas. With those basics in place, machine learning concepts are much easier to follow.</p>
+<h3>Is machine learning the same as AI?</h3>
+<p>Not exactly. Artificial intelligence is the broad field of making computers perform tasks that need human-like intelligence. Machine learning is one major approach within AI, and deep learning is a part of machine learning. Most of today's AI tools are built on machine learning.</p>`
+  },
+  {
     slug: 'ms-office-skills-checklist-for-jobs',
     title: 'MS Office skills for office jobs: a practical checklist',
     cat: 'Office & Productivity',
