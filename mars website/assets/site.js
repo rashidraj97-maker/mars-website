@@ -886,12 +886,8 @@ function feeLine(d) {
   if (!d || !d.fee) return '';
   return d.price < d.fee ? `${rupee(d.price)} (${d.off ? d.off + ', ' : 'offer, '}regular ${rupee(d.fee)})` : rupee(d.fee);
 }
-/* Installments in shared course details (amounts + EMI charge). Preview: ?preview=shareemi (kept while browsing, ?preview=off
-   turns it off); SHARE_EMI_LIVE = true for everyone. Same switch as share-course.js. */
-const SHARE_EMI_LIVE = false;
-const SHARE_EMI = SHARE_EMI_LIVE || (() => { const q = location.search;
-  try { if (/[?&]preview=shareemi\b/.test(q)) sessionStorage.setItem('mars_pv_shareemi', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_shareemi'); return sessionStorage.getItem('mars_pv_shareemi') === '1'; }
-  catch (e) { return /[?&]preview=shareemi\b/.test(q); } })();
+/* Installments in shared course details: amounts + EMI charge, offers never apply to them (live 19 Dec 2026) */
+const SHARE_EMI = true;
 /* Short message: the key facts, then the course link, which opens the full details on the website */
 function shareText(c, bold) {
   const B = t => bold ? '*' + t + '*' : t, d = catOf(c.title), L = [];

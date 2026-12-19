@@ -6,11 +6,8 @@
 (function () {
   if (window.__marsShare) return; window.__marsShare = true;
   const PREVIEW = !!window.MARS_SHARE_PREVIEW;
-  /* Installments with their amounts and EMI charge (from the EMI Plans tab); offers never apply to installments.
-     Preview: ?preview=shareemi (kept while browsing, ?preview=off turns it off); EMI_LIVE = true for every share. */
-  const EMI_LIVE = false, EMI_ON = EMI_LIVE || (() => { const q = location.search;
-    try { if (/[?&]preview=shareemi\b/.test(q)) sessionStorage.setItem('mars_pv_shareemi', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_shareemi'); return sessionStorage.getItem('mars_pv_shareemi') === '1'; }
-    catch (e) { return /[?&]preview=shareemi\b/.test(q); } })();
+  /* Installments with their amounts and EMI charge (from the EMI Plans tab) in every share; offers never apply to installments (live 19 Dec 2026). */
+  const EMI_ON = true;
   // one EMI plan -> { n, total, extra, amounts } (amounts worked out like the server does when only the first payment is known)
   const toPlan = p => { if (!p || !(p.n > 1) || !(p.total > 0)) return null;
     let a = Array.isArray(p.amounts) && p.amounts.length === p.n ? p.amounts.map(Number) : null;
@@ -167,7 +164,7 @@
       };
       const API = (window.APP_CONFIG && window.APP_CONFIG.API_URL) || (typeof SITE !== 'undefined' && SITE.api) || '';
       if (!API) return done(null, 'no server');
-      fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'shareCourse', emiDetail: EMI_ON ? 1 : 0, course: title, name, email, wa: wa.startsWith('91') && wa.length === 12 ? wa.slice(2) : wa }) })
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'shareCourse', course: title, name, email, wa: wa.startsWith('91') && wa.length === 12 ? wa.slice(2) : wa }) })
         .then(r => r.json()).then(r => done(r, r.ok ? '' : r.error)).catch(() => done(null, 'network error, please try again'));
       }
     };
