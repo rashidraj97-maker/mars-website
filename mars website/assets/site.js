@@ -47,6 +47,12 @@ const REFUND_LINK = (() => { let on = REFUND_LIVE; const q = location.search;
   try { if (/[?&]preview=refund\b/.test(q)) sessionStorage.setItem('mars_pv_refund', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_refund'); if (sessionStorage.getItem('mars_pv_refund') === '1') on = true; }
   catch (e) { if (/[?&]preview=refund\b/.test(q)) on = true; }
   return on || document.body && document.body.dataset.page === 'refund'; })();
+/* Jobs page: Placement Gallery sits closer to the page header (less empty space above it).
+   Preview: ?preview=plcup (kept while browsing, ?preview=off turns it off); PLCUP_LIVE = true for everyone. */
+(() => { const PLCUP_LIVE = false; let on = PLCUP_LIVE; const q = location.search;
+  try { if (/[?&]preview=plcup\b/.test(q)) sessionStorage.setItem('mars_pv_plcup', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_plcup'); if (sessionStorage.getItem('mars_pv_plcup') === '1') on = true; }
+  catch (e) { if (/[?&]preview=plcup\b/.test(q)) on = true; }
+  if (on) document.documentElement.classList.add('plc-up'); })();
 const PV_DEMOS = true; /* several demos per course + every demo on the home page (was preview-only: ?preview=demos) */
 /* Microsoft Dynamics 365 Business Central: photo cover + "D365" tile. Preview: ?preview=d365 (kept while browsing, ?preview=off turns it off);
    D365_LIVE = true shows it to everyone. */

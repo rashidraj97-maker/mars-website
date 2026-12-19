@@ -1904,3 +1904,7 @@ html.pv-obar #count:empty{min-width:131px;min-height:50px;visibility:hidden}
 .cp-acts{display:flex;gap:10px;flex-wrap:wrap}
 @media(max-width:900px){.cp-grid,.cp-rev{grid-template-columns:1fr}.cp-box{position:static}}
 @media(max-width:560px){.cp{padding:40px 0 56px}.cp h2{margin-top:48px}.cp-facts{grid-template-columns:1fr}.cp-proj,.cp-tr,.cp-tools,.cp-roles{grid-template-columns:1fr}.cp-trc{flex-direction:column}.cp-end{padding:24px}.cp-acts .btn{flex:1 1 100%}}
+
+/* Jobs page: Placement Gallery closer to the page header (html.plc-up) */
+html.plc-up body[data-page="jobs"] .plc{padding-top:38px}
+@media (max-width:900px){html.plc-up body[data-page="jobs"] .plc{padding-top:26px}}
