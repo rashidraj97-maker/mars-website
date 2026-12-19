@@ -534,8 +534,17 @@ html{scroll-padding-top:96px}
 @media(max-width:900px){.join{grid-template-columns:1fr}.jform{order:-1}}
 @media(max-width:560px){.jform,.jdone{padding:22px}.jform .row2{grid-template-columns:1fr}}
 /* Jobs page: "Are You Hiring?" employer form */
-.hire-link{display:inline-block;margin-top:18px;color:var(--gold);font-weight:700;text-decoration:underline;text-decoration-color:rgba(255,194,60,.45);text-underline-offset:5px}
-.hire-link:hover{text-decoration-color:currentColor}
+.hire-tab{display:inline-flex;align-items:center;gap:14px;margin-top:22px;padding:10px 12px 10px 10px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,194,60,.55);color:#fff;text-decoration:none;box-shadow:0 12px 30px -18px rgba(0,0,0,.8);transition:background .2s,transform .2s,border-color .2s}
+.hire-tab:hover{background:rgba(255,194,60,.13);border-color:var(--gold);transform:translateY(-2px)}
+.hire-tab .ht-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--gold);color:var(--ink);flex:none}
+.hire-tab .ht-ic svg{width:22px;height:22px}
+.hire-tab .ht-tx{display:grid;gap:1px;line-height:1.25}
+.hire-tab small{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.hire-tab b{font-size:1rem;font-weight:700;color:#fff}
+.hire-tab .ht-go{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:var(--gold);flex:none;margin-left:6px;transition:background .2s,color .2s}
+.hire-tab:hover .ht-go{background:var(--gold);color:var(--ink)}
+.hire-tab .ht-go svg{width:18px;height:18px}
+@media(max-width:560px){.hire-tab{display:flex;gap:12px}.hire-tab b{font-size:.95rem}}
 .sec.hire{background:linear-gradient(180deg,#EEF5FF 0%,#F8FBFF 100%);border-top:1px solid #DCE8F7;scroll-margin-top:80px}
 .hire .sh{max-width:780px;margin:0 auto 44px;text-align:center}
 .hire .why li{background:#fff}
