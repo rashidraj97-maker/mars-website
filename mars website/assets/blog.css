@@ -8,12 +8,6 @@
 .bl-card h3{font:800 1.18rem/1.3 "Plus Jakarta Sans",sans-serif;color:var(--ink);letter-spacing:-.01em}
 .bl-card p{font-size:.95rem;line-height:1.6;color:var(--muted);flex:1}
 .bl-more{font-weight:700;color:var(--brand);font-size:.92rem}
-.bl-art{display:grid;place-items:center;height:150px;border-radius:14px;margin-bottom:6px;color:#fff;background:linear-gradient(135deg,#2A6EB5,#7B61FF)}
-.bl-art svg{width:54px;height:54px;opacity:.95}
-.bl-art.bl-excel{background:linear-gradient(135deg,#1D6F42,#2FA36B)}
-.bl-art.bl-powerbi{background:linear-gradient(135deg,#B8860B,#F2C811)}
-.bl-art.bl-genai{background:linear-gradient(135deg,#5B3FD6,#2A6EB5)}
-.bl-art.bl-career{background:linear-gradient(135deg,#0B1E3F,#2A6EB5)}
 .bl-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:.82rem;color:var(--muted)}
 .bl-cat{display:inline-block;padding:3px 10px;border-radius:999px;background:#EAF2FF;color:var(--brand);font-weight:700}
 .bl-empty{color:var(--muted)}
@@ -40,24 +34,14 @@
 .bl-next-h{font:800 1.3rem "Plus Jakarta Sans",sans-serif;color:var(--ink);margin:40px 0 16px}
 .bl-read .bl-grid{grid-template-columns:repeat(2,1fr)}
 @media(max-width:900px){.bl-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.bl-grid,.bl-read .bl-grid{grid-template-columns:1fr}.bl-art{height:120px}.bl-share{margin-left:0}.bl-body{font-size:1rem}}
+@media(max-width:600px){.bl-grid,.bl-read .bl-grid{grid-template-columns:1fr}.bl-share{margin-left:0}.bl-body{font-size:1rem}}
 .bl-crumbs{display:flex;flex-wrap:wrap;gap:8px;font-size:.88rem;color:var(--muted);margin-bottom:14px}
 .bl-crumbs a{color:var(--brand);font-weight:600;text-decoration:none}
 .bl-read .bl-back{margin:26px 0 0}
 .bl-card[hidden]{display:none}
-/* card pictures for the course categories */
-.bl-art.bl-officeproductivity{background:linear-gradient(135deg,#1E5BB8,#4C8DF0)}
-.bl-art.bl-dataanalytics{background:linear-gradient(135deg,#1D6F42,#2FA36B)}
-.bl-art.bl-aiprogramming{background:linear-gradient(135deg,#5B3FD6,#2A6EB5)}
-.bl-art.bl-automationgoogle{background:linear-gradient(135deg,#C2410C,#F59E0B)}
-.bl-art.bl-erpaccounting{background:linear-gradient(135deg,#0F766E,#14B8A6)}
-.bl-art.bl-careerskills{background:linear-gradient(135deg,#0B1E3F,#2A6EB5)}
 /* Cover pictures (drawn by tools/blog-covers.js): 16:9 on every card and at the top of every article */
 .bl-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#EEF3FA}
 .bl-card>.bl-img{width:calc(100% + 44px);max-width:none;margin:-22px -22px 6px;border-radius:19px 19px 0 0;border-bottom:1px solid var(--line)}
 .bl-hero{margin:0 0 28px}
 .bl-hero .bl-img{border-radius:18px;border:1px solid var(--line)}
 @media(max-width:600px){.bl-hero{margin:0 -4px 22px}.bl-hero .bl-img{border-radius:14px}}
-/* preview (?preview=blogimg) until the pictures go live */
-html:not(.pv-blogimg) .bl-img,html:not(.pv-blogimg) .bl-hero{display:none}
-html.pv-blogimg .bl-art{display:none}
