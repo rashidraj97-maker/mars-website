@@ -6,6 +6,122 @@
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
   {
+    slug: 'google-apps-script-for-beginners',
+    title: 'Google Apps Script for beginners: automate your Google Sheets',
+    cat: 'Automation & Google',
+    course: 'Google Sheets with App script (AUTOMATION)',
+    date: '2026-12-20',
+    read: 7,
+    excerpt: 'Learn Google Apps Script from scratch: open the editor, add an automatic timestamp, send a daily email summary from Google Sheets and avoid beginner mistakes.',
+    body: `<p>Many teams run their daily work on Google Sheets: leads, orders, attendance, follow-ups. But someone still has to type the date when a status changes, copy pending rows into an email every morning and remind people when a task is overdue. These small manual jobs take time and are easy to forget.</p>
+<p>Google Apps Script lets you hand those jobs to the sheet itself. In this beginner's guide you will learn what Apps Script is, how to open the editor, and how to build two practical automations step by step: an automatic timestamp and a daily email summary. We finish with the mistakes beginners make most often.</p>
+
+<h2>What is Google Apps Script?</h2>
+<p>Google Apps Script is Google's built-in scripting platform for Google Workspace. It uses JavaScript, runs on Google's servers (not on your computer) and can work with Sheets, Docs, Gmail, Drive, Calendar and Forms. You only need a Google account to start; there is nothing to install.</p>
+<p>Typical things people automate with Apps Script in Google Sheets:</p>
+<ul>
+<li>Adding a timestamp or an ID number when a row is filled in</li>
+<li>Sending an email alert when a value changes, or a daily summary report</li>
+<li>Adding a custom menu with buttons for repeated tasks</li>
+<li>Moving or copying rows between sheets based on a status</li>
+<li>Creating custom functions you can use in a cell, like any built-in formula</li>
+</ul>
+<p>If you have used Excel macros, the idea is similar. Our guide to <a href="/blog/excel-vba-macros-for-beginners">Excel VBA macros for beginners</a> covers the Microsoft side; Apps Script is the equivalent for Google Sheets.</p>
+
+<h2>Open the Apps Script editor and run your first script</h2>
+<p>A script that belongs to one spreadsheet is called a bound script. This is the easiest place to begin.</p>
+<ol>
+<li>Open your Google Sheet and click <b>Extensions</b> &gt; <b>Apps Script</b>. The editor opens in a new tab with a file called <code>Code.gs</code>.</li>
+<li>Delete the sample code and paste a small function (see below).</li>
+<li>Click the <b>Save</b> icon, choose the function name in the toolbar and click <b>Run</b>.</li>
+<li>The first time, Google asks you to review and allow the permissions the script needs. Read them, then allow access with your own account.</li>
+<li>Go back to the sheet to see the result. You can see messages from <code>Logger.log</code> in the execution log at the bottom of the editor.</li>
+</ol>
+<pre><code>function helloSheet() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  sheet.getRange('A1').setValue('Hello from Apps Script');
+  Logger.log('Done');
+}</code></pre>
+<p>Three objects appear in almost every Sheets script: the spreadsheet (<code>SpreadsheetApp.getActiveSpreadsheet()</code>), a sheet inside it (<code>getSheetByName('Leads')</code>) and a range of cells (<code>getRange('A1')</code>). Once you understand these three, most scripts become easy to read.</p>
+
+<h2>Example 1: add a timestamp automatically when a status changes</h2>
+<p>Imagine a sheet named <b>Leads</b> with these columns: A = ID, B = Name, C = Phone, D = Status, E = Last updated. You want column E to show the date and time whenever someone changes the status in column D.</p>
+<p>Apps Script has a special function name, <code>onEdit</code>, that runs automatically every time a user edits the spreadsheet. It receives an event object (<code>e</code>) that tells you which cell was edited.</p>
+<pre><code>function onEdit(e) {
+  const sheet = e.range.getSheet();
+  if (sheet.getName() !== 'Leads') return;        // only this sheet
+  if (e.range.getColumn() !== 4) return;           // only column D (Status)
+  if (e.range.getRow() === 1) return;              // skip the header row
+  sheet.getRange(e.range.getRow(), 5).setValue(new Date());   // column E
+}</code></pre>
+<h3>How it works</h3>
+<ul>
+<li>The three <code>if</code> lines stop the script early unless the edit is in the Status column of the Leads sheet, below the header.</li>
+<li><code>e.range.getRow()</code> gives the edited row, so the timestamp goes into column E of that same row.</li>
+<li><code>new Date()</code> is the current date and time. Format column E as date-time in Sheets to display it the way you like.</li>
+</ul>
+<p>Save the script, then change a status in the sheet. You do not need to click Run: a simple trigger like <code>onEdit</code> fires on its own. Note that it reacts to edits made by people, not to changes made by other scripts or formulas.</p>
+
+<h2>Example 2: send a daily email of pending leads</h2>
+<p>Now a manager wants an email every morning listing the leads that are still <i>Pending</i>. This needs two parts: a function that builds and sends the email, and a time-driven trigger that runs it daily.</p>
+<pre><code>function sendPendingSummary() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Leads');
+  const rows = sheet.getDataRange().getValues();   // all data as a 2D array
+  const pending = [];
+  for (let i = 1; i &lt; rows.length; i++) {         // i = 1 skips the header
+    if (rows[i][3] === 'Pending') {                 // index 3 = column D
+      pending.push(rows[i][0] + ' - ' + rows[i][1]);
+    }
+  }
+  if (pending.length === 0) return;                 // nothing to send
+  MailApp.sendEmail('manager@yourcompany.com',
+    'Pending leads today: ' + pending.length,
+    pending.join('\\n'));
+}</code></pre>
+<p>Note that <code>getValues()</code> returns rows and columns counted from 0, so column A is index 0 and column D is index 3. Reading the whole range once and looping through it in the script is much faster than reading cells one by one.</p>
+<h3>Set the daily trigger</h3>
+<ol>
+<li>In the editor, click the <b>Triggers</b> icon (the clock) on the left.</li>
+<li>Click <b>Add Trigger</b> and choose the function <code>sendPendingSummary</code>.</li>
+<li>Select <b>Time-driven</b> as the event source, then <b>Day timer</b> and a time window, such as 9 am to 10 am.</li>
+<li>Save and allow the permissions. The email now goes out every day in that window.</li>
+</ol>
+<p>Why not use <code>onEdit</code> for emails too? Simple triggers cannot use services that need your permission, such as sending mail. For that you use an installable trigger, created from the Triggers page as shown above.</p>
+
+<h2>Bonus: add your own menu to the sheet</h2>
+<p>A custom menu lets anyone in the team run a script with one click, without opening the editor. The special function <code>onOpen</code> runs when the spreadsheet is opened:</p>
+<pre><code>function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu('My Tools')
+    .addItem('Send pending summary now', 'sendPendingSummary')
+    .addToUi();
+}</code></pre>
+<p>Reload the sheet and a <b>My Tools</b> menu appears next to Help.</p>
+
+<h2>Common mistakes beginners make</h2>
+<ul>
+<li><b>Wrong sheet name.</b> <code>getSheetByName('leads')</code> will not find a sheet called <i>Leads</i>. Names must match exactly.</li>
+<li><b>Mixing up row numbers and array indexes.</b> <code>getRange</code> counts from 1; arrays from <code>getValues()</code> count from 0.</li>
+<li><b>Clicking Run on <code>onEdit</code>.</b> Running it from the editor fails because there is no edit event. Test it by editing the sheet.</li>
+<li><b>Reading or writing one cell at a time in a loop.</b> Use <code>getValues()</code> and <code>setValues()</code> on whole ranges instead.</li>
+<li><b>Ignoring limits.</b> Google sets daily quotas, for example on emails sent and script run time. Keep automations focused and check the execution log when something stops.</li>
+<li><b>Hard-coding everything.</b> Keep email addresses or sheet names in a Settings sheet so non-technical colleagues can change them safely.</li>
+</ul>
+<p>Apps Script works best on clean, well-structured data. If your sheet also needs reporting, the <a href="/blog/google-sheets-query-function-guide">Google Sheets QUERY function guide</a> pairs well with what you learned here.</p>
+
+<h2>Learn Google Sheets automation with MARS</h2>
+<p>The MARS <a href="/course/google-sheets-with-app-script-automation">Google Sheets with App Script (Automation)</a> course is a job-oriented program that takes you from Google Sheets basics to complete business automation. It covers advanced Sheets (QUERY, FILTER, XLOOKUP, IMPORTRANGE), Google Forms with validation and auto-saved responses, Apps Script automation such as auto IDs, email alerts and status tracking, a simple web app built with Apps Script, interactive dashboards in Looker Studio and AI-assisted SOPs and documentation. It ends with a final project: a complete business automation system.</p>
+<p>The course runs for 3.5 months (45 to 50 hours) and is available online or in the classroom in Kolkata. You can see all options on the <a href="/courses">Courses page</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Do I need to know JavaScript before learning Google Apps Script?</h3>
+<p>No. Apps Script uses JavaScript, but you can start with a few basics: variables, if conditions and loops. Most beginners learn these alongside their first automations, because each script solves a real problem they can see in the sheet.</p>
+<h3>Is Google Apps Script free to use?</h3>
+<p>Yes, Apps Script is included with a Google account and with Google Workspace. Google applies daily usage quotas, which are higher for Workspace accounts, but small office automations usually stay well within them.</p>
+<h3>What is the difference between Apps Script and Excel VBA?</h3>
+<p>VBA runs inside desktop Microsoft Excel and other Office apps, while Apps Script runs in the cloud and works with Google Sheets, Gmail, Drive and other Google Workspace apps. The concepts (objects, ranges, loops, triggers) are similar, so learning one makes the other easier.</p>`
+  },
+  {
     slug: 'machine-learning-for-beginners-guide',
     title: 'Machine learning for beginners: how a model learns, step by step',
     cat: 'AI & Programming',
