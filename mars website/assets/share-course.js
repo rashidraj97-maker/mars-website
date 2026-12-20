@@ -13,13 +13,7 @@
     let a = Array.isArray(p.amounts) && p.amounts.length === p.n ? p.amounts.map(Number) : null;
     if (!a) { const first = Number(p.first) || Math.ceil(p.total / p.n), rest = p.total - first, each = Math.floor(rest / (p.n - 1)); a = [first]; for (let i = 1; i < p.n; i++) a.push(i === p.n - 1 ? rest - each * (p.n - 2) : each); }
     return { n: p.n, total: Number(p.total), extra: Number(p.extra) || 0, amounts: a }; };
-  /* Advanced Excel courses: "Basic Excel is included complimentary with this course." near the top of the WhatsApp message.
-   * Preview: ?preview=bxl (kept while browsing in this tab; ?preview=off ends it). BXL_LIVE = true: everyone. */
-  const BXL_LIVE = false;
-  const BXL = (() => { let on = BXL_LIVE; const q = location.search;
-    try { if (/[?&]preview=bxl\b/.test(q)) sessionStorage.setItem('mars_pv_bxl', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_bxl'); on = on || sessionStorage.getItem('mars_pv_bxl') === '1'; }
-    catch (e) { if (/[?&]preview=bxl\b/.test(q)) on = true; }
-    return on; })();
+  /* Advanced Excel courses: "Basic Excel is included complimentary with this course." near the top of the WhatsApp message (live 20 Dec 2026) */
   const BXL_LINE = 'Basic Excel is included complimentary with this course.';
   const ADDRESS = 'Ground Floor, P-74, Nani Gopal Roy Chowdhury Avenue, CIT Road, Kolkata – 700014';
   const FIRST_PHONE = '98702 59245';   // shown first in the share message, before the numbers from the sheet
@@ -89,7 +83,7 @@
   function message(x, name) {
     const L = [];
     L.push(`Hi ${name ? name.split(/\s+/)[0] : 'there'} 👋`, 'Greetings from *MARS Training & Solution*!', '', `Thank you for your interest in *${x.title}*. Here are the complete course details:`, '');
-    if (BXL && isAdvExcel(x.title)) L.push(`🎁 *${BXL_LINE}*`, '');
+    if (isAdvExcel(x.title)) L.push(`🎁 *${BXL_LINE}*`, '');
     if (x.fee) L.push(x.price < x.fee ? `💰 *Fee:* ${inr(x.price)} ~${inr(x.fee)}~ (${Math.round((1 - x.price / x.fee) * 100)}% off${x.offEnd ? ', offer till ' + day(x.offEnd) : ''})` : `💰 *Fee:* ${inr(x.fee)}`);
     else L.push('💰 *Fee:* please call us');
     if (x.dur) L.push(`⏳ *Duration:* ${x.dur}`);
