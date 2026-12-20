@@ -5,7 +5,10 @@
  *   sitemap.xml        all main pages + every article;  robots.txt points to it (and to /sitemap-courses.xml, made by worker.js)
  * Run after adding or editing an article:   node tools/build-blog.js
  */
-const fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const covers = require('./blog-covers.js');   // a drawn cover picture for every article (topic from its title, course or category)
+/* Cover pictures: BLOG_IMG_LIVE = false shows them only in the preview (?preview=blogimg, see site.js and blog.css). */
+const BLOG_IMG_LIVE = false;
 const SITE = 'https://marstraining.in', ROOT = path.join(__dirname, '..', 'mars website');
 const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), wr = (f, s) => { fs.mkdirSync(path.dirname(path.join(ROOT, f)), { recursive: true }); fs.writeFileSync(path.join(ROOT, f), s); };
 
@@ -30,9 +33,18 @@ posts.forEach(p => { if (!/^[a-z0-9-]+$/.test(p.slug)) throw new Error('Bad slug
 if (new Set(posts.map(p => p.slug)).size !== posts.length) throw new Error('Two articles have the same slug');
 const svg = c => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[c] || ICO.Excel}"/></svg>`;
 const catCls = c => 'bl-' + c.toLowerCase().replace(/[^a-z]+/g, '');
+/* ---- cover pictures: assets/blog-covers/<slug>.svg (+ fallback.svg, shown if a picture cannot load) ---- */
+const COVER_DIR = path.join(ROOT, 'assets', 'blog-covers'), coverV = {};
+fs.mkdirSync(COVER_DIR, { recursive: true });
+fs.readdirSync(COVER_DIR).filter(f => f.endsWith('.svg')).forEach(f => fs.unlinkSync(path.join(COVER_DIR, f)));
+const putCover = (name, svgText) => { fs.writeFileSync(path.join(COVER_DIR, name + '.svg'), svgText); coverV[name] = crypto.createHash('md5').update(svgText).digest('hex').slice(0, 8); };
+putCover('fallback', covers.svgFor('learn', ''));
+posts.forEach(p => { p.coverKey = covers.topicOf(p); putCover(p.slug, covers.svgFor(p.coverKey, p.cat)); });
+const coverImg = (p, eager) => `<img class="bl-img" src="/assets/blog-covers/${p.slug}.svg?v=${coverV[p.slug]}" alt="${esc(covers.altFor(p.coverKey))}" width="1200" height="675"` +
+  (eager ? ' fetchpriority="high"' : ' loading="lazy"') + ` decoding="async" onerror="this.onerror=null;this.src='/assets/blog-covers/fallback.svg?v=${coverV.fallback}'">`;
 const meta = p => `<span class="bl-cat">${esc(p.cat)}</span><time datetime="${p.date}">${fmt(p.date)}</time><span>${p.read} min read</span>`;
 const card = (p, art) => `<a class="bl-card" href="/blog/${p.slug}" data-cat="${esc(p.cat)}">` +
-  (art ? `<span class="bl-art ${catCls(p.cat)}">${svg(p.cat)}</span>` : '') +
+  (art && !BLOG_IMG_LIVE ? `<span class="bl-art ${catCls(p.cat)}">${svg(p.cat)}</span>` : '') + coverImg(p) +
   `<span class="bl-meta">${meta(p)}</span><h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p><span class="bl-more">Read article →</span></a>`;
 const ORG = { '@type': 'Organization', name: 'MARS Training & Solution', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/assets/logo.png' } };
 const AUTHOR = { '@type': 'Organization', name: 'MARS Training Team', url: SITE + '/' };
@@ -96,6 +108,7 @@ ${header}<main>
     <h1>${esc(p.title)}</h1>
     <div class="bl-by"><span class="bl-av" aria-hidden="true">M</span><span><b>MARS Training Team</b>MARS Training &amp; Solution, Kolkata</span>
       <a class="bl-share" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">Share on WhatsApp</a></div>
+    <figure class="bl-hero">${coverImg(p, true)}</figure>
     <article class="bl-body">${p.body.trim()}</article>
     <div class="bl-cta"><div><b>${p.course ? 'Learn ' + esc(p.course) + ' with MARS' : 'Want to learn this hands-on?'}</b><span>Live classes online or in Kolkata, with practice files, a certificate and placement support.</span></div>
       ${p.course ? `<a class="btn acc" href="/course/${slugOf(p.course)}">View the course</a>` : '<a class="btn acc" href="courses.html">See courses</a>'}<a class="btn glass" data-enquire href="index.html#contact">Enquire now</a></div>

@@ -30,6 +30,8 @@ const SEO = (() => { let on = SEO_LIVE; const q = location.search;
 /* the offer line on the Courses page is put in by worker.js: preview ?preview=obar, kept while browsing by a cookie (?preview=off ends it) */
 try { if (/[?&]preview=page2\b/.test(location.search)) document.cookie = 'mars_pv_page2=1; path=/; SameSite=Lax'; if (/[?&]preview=off\b/.test(location.search)) document.cookie = 'mars_pv_page2=; path=/; max-age=0; SameSite=Lax'; } catch (e) {}   // full course pages (worker.js, phase 2)
 try { if (/[?&]preview=obar\b/.test(location.search)) document.cookie = 'mars_pv_obar=1; path=/; SameSite=Lax'; if (/[?&]preview=off\b/.test(location.search)) document.cookie = 'mars_pv_obar=; path=/; max-age=0; SameSite=Lax'; } catch (e) {}
+/* Blog cover pictures: preview with ?preview=blogimg (kept while browsing; ?preview=off ends it) */
+try { const q = location.search; if (/[?&]preview=blogimg\b/.test(q)) sessionStorage.setItem('mars_pv_blogimg', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_blogimg'); if (sessionStorage.getItem('mars_pv_blogimg') === '1') document.documentElement.classList.add('pv-blogimg'); } catch (e) {}
 const SEO_RELATED = {   // same list as worker.js
   'data analytics': ['Business Analytics', 'Data Analytics with AI', 'Advanced Excel', 'SQL', 'Power BI', 'Python with AI'],
   'business analytics': ['Data Analytics', 'Business Analytics with Gen AI', 'Power BI', 'SQL', 'Machine Learning (ML)'],

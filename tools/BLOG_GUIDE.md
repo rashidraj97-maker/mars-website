@@ -67,14 +67,16 @@ Accuracy (most important):
    `cat` must be one of: Office & Productivity, Data & Analytics, AI & Programming, Automation & Google,
    ERP & Accounting, Career Skills. `course` must match a title on the Courses page exactly.
    Inside the template literal, do not use a backtick or `${`.
-2. Run `node tools/build-blog.js` from the repository root. It creates `mars website/blog/<slug>.html`, updates the
+2. Run `node tools/build-blog.js` from the repository root. It creates `mars website/blog/<slug>.html` and the article's
+   cover picture `mars website/assets/blog-covers/<slug>.svg` (drawn by `tools/blog-covers.js`, chosen from the title,
+   course and category: never add photos or outside images), updates the
    Blogs page, the RSS feed and `sitemap.xml`. It stops with an error if the category or slug is wrong: fix and re-run.
 3. Check before publishing:
    - `node -e "require('fs'); global.window={}; eval(require('fs').readFileSync('mars website/assets/blog-posts.js','utf8')); console.log(window.MARS_POSTS.length)"` works.
    - The new page exists and contains the title; `sitemap.xml` contains the new URL.
    - Re-read the article once for facts, spelling and anything from the "Do NOT include" list.
 4. Publish: commit only the blog files (`mars website/assets/blog-posts.js`, `mars website/blog/`,
-   `mars website/blog.html`, `mars website/sitemap.xml`) with a message like
+   `mars website/assets/blog-covers/`, `mars website/blog.html`, `mars website/sitemap.xml`) with a message like
    `Blog: <title>`, using `git -c user.name=Claude -c user.email=noreply@anthropic.com commit`, then
    `git pull --rebase` and `git push` to `main`. Another session may also push to this repo, so always rebase first.
 5. Wait until the deploy check `mars-website` for the new commit is `completed: success`

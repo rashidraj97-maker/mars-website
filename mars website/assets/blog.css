@@ -52,3 +52,12 @@
 .bl-art.bl-automationgoogle{background:linear-gradient(135deg,#C2410C,#F59E0B)}
 .bl-art.bl-erpaccounting{background:linear-gradient(135deg,#0F766E,#14B8A6)}
 .bl-art.bl-careerskills{background:linear-gradient(135deg,#0B1E3F,#2A6EB5)}
+/* Cover pictures (drawn by tools/blog-covers.js): 16:9 on every card and at the top of every article */
+.bl-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#EEF3FA}
+.bl-card>.bl-img{width:calc(100% + 44px);max-width:none;margin:-22px -22px 6px;border-radius:19px 19px 0 0;border-bottom:1px solid var(--line)}
+.bl-hero{margin:0 0 28px}
+.bl-hero .bl-img{border-radius:18px;border:1px solid var(--line)}
+@media(max-width:600px){.bl-hero{margin:0 -4px 22px}.bl-hero .bl-img{border-radius:14px}}
+/* preview (?preview=blogimg) until the pictures go live */
+html:not(.pv-blogimg) .bl-img,html:not(.pv-blogimg) .bl-hero{display:none}
+html.pv-blogimg .bl-art{display:none}
