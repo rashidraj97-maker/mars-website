@@ -5,7 +5,7 @@
  *   sitemap.xml        all main pages + every article;  robots.txt points to it (and to /sitemap-courses.xml, made by worker.js)
  * Run after adding or editing an article:   node tools/build-blog.js
  */
-const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const fs = require('fs'), path = require('path'), crypto = require('crypto'), { execFileSync } = require('child_process');
 const covers = require('./blog-covers.js');   // a drawn cover picture for every article (topic from its title, course or category)
 const SITE = 'https://marstraining.in', ROOT = path.join(__dirname, '..', 'mars website');
 const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), wr = (f, s) => { fs.mkdirSync(path.dirname(path.join(ROOT, f)), { recursive: true }); fs.writeFileSync(path.join(ROOT, f), s); };
@@ -28,6 +28,29 @@ fs.readdirSync(COVER_DIR).filter(f => f.endsWith('.svg')).forEach(f => fs.unlink
 const putCover = (name, svgText) => { fs.writeFileSync(path.join(COVER_DIR, name + '.svg'), svgText); coverV[name] = crypto.createHash('md5').update(svgText).digest('hex').slice(0, 8); };
 putCover('fallback', covers.svgFor('learn', ''));
 posts.forEach(p => { p.coverKey = covers.topicOf(p); putCover(p.slug, covers.svgFor(p.coverKey, p.cat)); });
+/* Share picture for WhatsApp, Facebook and LinkedIn link previews (they cannot show SVG): assets/blog-covers/share/<slug>-<v>.png, 1200x675.
+ * Made with rsvg-convert, or with sharp if that is missing. If neither works, that article keeps the MARS logo as its share picture.
+ * SHARE_IMG_LIVE = false: articles keep the logo; test pages /share-preview/<slug> show the new share picture (paste one into WhatsApp). */
+const SHARE_IMG_LIVE = false, SHARE_TEST = ['xlookup-vs-vlookup', 'power-bi-for-beginners'];
+const SHARE_DIR = path.join(COVER_DIR, 'share'), shareImg = {}, shareWant = new Set();
+fs.mkdirSync(SHARE_DIR, { recursive: true });
+const okPng = f => fs.existsSync(f) && fs.statSync(f).size > 5000;
+const toPng = (svgFile, pngFile) => {
+  try { execFileSync('rsvg-convert', ['-w', '1200', '-h', '675', svgFile, '-o', pngFile], { stdio: 'ignore' }); if (okPng(pngFile)) return true; } catch (e) {}
+  try { execFileSync(process.execPath, ['-e', "require('sharp')(process.argv[1]).resize(1200, 675).png({ compressionLevel: 9 }).toFile(process.argv[2]).catch(() => process.exit(1))", svgFile, pngFile], { stdio: 'ignore' }); if (okPng(pngFile)) return true; } catch (e) {}
+  try { fs.unlinkSync(pngFile); } catch (e) {}
+  return false;
+};
+posts.forEach(p => { const f = `${p.slug}-${coverV[p.slug]}.png`, full = path.join(SHARE_DIR, f); shareWant.add(f);
+  if (okPng(full) || toPng(path.join(COVER_DIR, p.slug + '.svg'), full)) shareImg[p.slug] = `${SITE}/assets/blog-covers/share/${f}`; });
+fs.readdirSync(SHARE_DIR).filter(f => !shareWant.has(f)).forEach(f => fs.unlinkSync(path.join(SHARE_DIR, f)));
+const shareTags = (p, live) => live && shareImg[p.slug] ? `<meta property="og:image" content="${shareImg[p.slug]}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="${esc(covers.altFor(p.coverKey))}">` : `<meta property="og:image" content="${SITE}/assets/logo.png">`;
+const twCard = (p, live) => live && shareImg[p.slug] ? `<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${shareImg[p.slug]}">` : `<meta name="twitter:card" content="summary">`;
 const coverImg = (p, eager) => `<img class="bl-img" src="/assets/blog-covers/${p.slug}.svg?v=${coverV[p.slug]}" alt="${esc(covers.altFor(p.coverKey))}" width="1200" height="675"` +
   (eager ? ' fetchpriority="high"' : ' loading="lazy"') + ` decoding="async" onerror="this.onerror=null;this.src='/assets/blog-covers/fallback.svg?v=${coverV.fallback}'">`;
 const meta = p => `<span class="bl-cat">${esc(p.cat)}</span><time datetime="${p.date}">${fmt(p.date)}</time><span>${p.read} min read</span>`;
@@ -51,7 +74,7 @@ posts.forEach((p, i) => {
   const share = encodeURIComponent(p.title + ' – ' + url(p));
   const graph = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'BlogPosting', '@id': url(p) + '#article', headline: p.title, description: p.excerpt, datePublished: p.date, dateModified: p.updated || p.date,
-      author: AUTHOR, publisher: ORG, image: SITE + '/assets/logo.png', mainEntityOfPage: url(p), url: url(p), articleSection: p.cat, inLanguage: 'en-IN',
+      author: AUTHOR, publisher: ORG, image: SHARE_IMG_LIVE && shareImg[p.slug] ? [shareImg[p.slug]] : SITE + '/assets/logo.png', mainEntityOfPage: url(p), url: url(p), articleSection: p.cat, inLanguage: 'en-IN',
       ...(p.course ? { about: { '@type': 'Course', name: p.course, url: SITE + '/course/' + slugOf(p.course), provider: ORG } } : {}),
       isPartOf: { '@type': 'Blog', '@id': SITE + '/blog#blog', name: 'MARS Blog' } },
     { '@type': 'BreadcrumbList', itemListElement: [
@@ -76,10 +99,10 @@ posts.forEach((p, i) => {
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.excerpt)}">
 <meta property="og:url" content="${url(p)}">
-<meta property="og:image" content="${SITE}/assets/logo.png">
+${shareTags(p, SHARE_IMG_LIVE)}
 <meta property="article:published_time" content="${p.date}">
 <meta property="article:section" content="${esc(p.cat)}">
-<meta name="twitter:card" content="summary">
+${twCard(p, SHARE_IMG_LIVE)}
 <meta name="twitter:title" content="${esc(p.title)}">
 <meta name="twitter:description" content="${esc(p.excerpt)}">
 ${headCommon.trim()}
@@ -162,4 +185,28 @@ Disallow: /api/
 Sitemap: ${SITE}/sitemap.xml
 Sitemap: ${SITE}/sitemap-courses.xml
 `);   // course pages: made by worker.js from the live course list
+/* ---- share-picture test pages (preview only): /share-preview/<slug> has the new share picture and sends visitors on to the article ---- */
+const TEST_DIR = path.join(ROOT, 'share-preview');
+fs.rmSync(TEST_DIR, { recursive: true, force: true });
+if (!SHARE_IMG_LIVE) posts.filter(p => SHARE_TEST.includes(p.slug) && shareImg[p.slug]).forEach(p => wr(`share-preview/${p.slug}.html`, `<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(p.title)} | MARS Blog</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="${esc(p.excerpt)}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MARS Training &amp; Solution">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="${esc(p.title)}">
+<meta property="og:description" content="${esc(p.excerpt)}">
+<meta property="og:url" content="${SITE}/share-preview/${p.slug}">
+${shareTags(p, true)}
+${twCard(p, true)}
+<script>location.replace('/blog/${p.slug}')</script>
+</head>
+<body><p>Opening <a href="/blog/${p.slug}">${esc(p.title)}</a>...</p></body>
+</html>
+`));
 console.log('Built', posts.length, 'articles:', posts.map(p => '/blog/' + p.slug).join(', '));
