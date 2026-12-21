@@ -6,6 +6,99 @@
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
   {
+    slug: 'dynamics-365-business-central-beginners-guide',
+    title: 'Dynamics 365 Business Central for beginners: a practical guide',
+    cat: 'ERP & Accounting',
+    course: 'Microsoft Dynamics 365 Business Central',
+    date: '2026-12-21',
+    read: 6,
+    excerpt: 'Dynamics 365 Business Central for beginners: Role Centers, posting groups, sales and purchase flows, a worked example and common mistakes.',
+    body: `<p>Many growing companies reach a point where spreadsheets and a basic accounting package are no longer enough. Sales, purchase, stock and accounts sit in different places, month-end takes days, and nobody is sure which numbers are final. That is usually when the word "ERP" comes up, and for many small and mid-size businesses the shortlist includes Microsoft Dynamics 365 Business Central.</p>
+<p>This beginner's guide explains what Dynamics 365 Business Central is, the core ideas you need before you open it, how a sale actually turns into accounting entries, and the mistakes new users make most often.</p>
+
+<h2>What is Dynamics 365 Business Central?</h2>
+<p>Business Central is Microsoft's ERP (enterprise resource planning) application for small and mid-size companies. It grew out of Microsoft Dynamics NAV, which many people still know by its older name, Navision. Today it is mainly used as a cloud service, and it can also be installed on a company's own servers.</p>
+<p>One system covers the main areas of a business:</p>
+<ul>
+<li><b>Finance:</b> chart of accounts, journals, receivables, payables, bank reconciliation and financial reports</li>
+<li><b>Sales:</b> quotes, orders, shipments, invoices, returns and credit memos</li>
+<li><b>Purchase:</b> quotes, orders, receipts, vendor invoices and returns</li>
+<li><b>Inventory:</b> items, locations, transfers and costing</li>
+</ul>
+<p>Because every department works in the same database, a sales invoice posted by the sales team immediately updates the customer balance, the stock and the general ledger. There is no separate "export to accounts" step.</p>
+
+<h2>Five ideas to understand before you start</h2>
+<h3>1. Role Centers</h3>
+<p>When you sign in, Business Central opens a Role Center: a home page designed for your job, such as an accountant, a sales order processor or a business manager. It shows the lists, tiles and actions that role uses most.</p>
+<h3>2. The "Tell Me" search</h3>
+<p>You do not need to memorise menus. The search icon (Tell Me, also opened with <b>Alt+Q</b>) finds pages, reports and actions by name. Type "chart of accounts" or "sales orders" and open it directly.</p>
+<h3>3. Cards, lists and documents</h3>
+<p>Master data such as a customer, vendor or item is stored on a <i>card</i>. Many cards together appear as a <i>list</i>. Transactions such as a sales order or purchase invoice are <i>documents</i>, with a header (who, when) and lines (what, how many, at what price).</p>
+<h3>4. Posting</h3>
+<p>Nothing affects the books until you <b>post</b>. Posting turns a document or journal into permanent ledger entries: G/L entries, customer or vendor ledger entries and item ledger entries. Posted entries cannot simply be edited or deleted; mistakes are corrected with a credit memo, a reversal or a correcting entry.</p>
+<h3>5. Dimensions</h3>
+<p>Dimensions are tags such as Department, Branch or Project that you attach to transactions. Instead of creating separate G/L accounts for every department, you keep one "Travel expenses" account and analyse it by the Department dimension. Two of them can be set as global dimensions, which makes them available for filtering on ledger entries throughout the system.</p>
+
+<h2>Posting groups: how a sale finds the right accounts</h2>
+<p>Posting groups confuse beginners more than anything else. Users never type G/L account numbers on a sales invoice. Instead, the customer card and the item card each carry posting groups, and setup tables translate those groups into accounts.</p>
+<p>A simplified example. A company sells 10 units of an item to a domestic customer at 500 each. Each unit cost 300.</p>
+<ul>
+<li>The <b>customer card</b> has Gen. Bus. Posting Group = DOMESTIC and Customer Posting Group = DOMESTIC.</li>
+<li>The <b>item card</b> has Gen. Prod. Posting Group = RETAIL and Inventory Posting Group = RESALE.</li>
+</ul>
+<p>When the invoice is posted, Business Central looks up:</p>
+<ol>
+<li><b>General Posting Setup</b> for the pair DOMESTIC + RETAIL, which gives the Sales Account and the COGS Account.</li>
+<li><b>Customer Posting Groups</b> for DOMESTIC, which gives the Receivables Account.</li>
+<li><b>Inventory Posting Setup</b> for RESALE at that location, which gives the Inventory Account.</li>
+</ol>
+<p>Ignoring tax for the moment, the result looks like this:</p>
+<pre><code>Account               Debit    Credit
+Receivables           5,000
+Sales                          5,000
+Cost of goods sold    3,000
+Inventory                      3,000</code></pre>
+<p>The cost lines reach the general ledger straight away if Automatic Cost Posting is switched on in Inventory Setup; otherwise they are posted later with the Post Inventory Cost to G/L batch job. In an Indian company, GST would add tax lines, which the India localisation calculates from the GST setup on the customer, item and company.</p>
+
+<h2>The everyday document flows</h2>
+<h3>Quote-to-cash (sales)</h3>
+<ol>
+<li>Create a <b>Sales Quote</b> and send it to the customer.</li>
+<li>Convert it into a <b>Sales Order</b> when the customer confirms.</li>
+<li>Post the order as <b>Ship</b>, <b>Invoice</b>, or <b>Ship and Invoice</b>. This creates a posted shipment and a posted sales invoice.</li>
+<li>Record the payment in the <b>Cash Receipt Journal</b> and apply it to the open invoice.</li>
+</ol>
+<h3>Purchase-to-pay</h3>
+<ol>
+<li>Create a <b>Purchase Order</b> for the vendor.</li>
+<li>Post it as <b>Receive</b> when goods arrive and <b>Invoice</b> when the vendor bill comes in (or both together).</li>
+<li>Pay through the <b>Payment Journal</b>, applying the payment to the vendor's open entries.</li>
+</ol>
+<p>Returns follow the same pattern with Sales Return Orders and Purchase Return Orders, which end in credit memos. If you have worked in other accounting software, compare this with how <a href="/blog/tallyprime-for-beginners-company-ledgers-vouchers">vouchers work in TallyPrime</a>: Tally records the voucher directly, while an ERP like Business Central moves through linked documents before the accounting entry is made.</p>
+
+<h2>Common beginner mistakes (and a quick checklist)</h2>
+<ul>
+<li><b>Missing posting group combinations.</b> A new item group without a matching line in General Posting Setup stops posting with an error. Add the combination; do not change the item to a "wrong but working" group.</li>
+<li><b>Editing instead of correcting.</b> Posted entries are final. Learn credit memos, reversals and the Correct or Cancel actions on posted invoices.</li>
+<li><b>Ignoring dimensions at the start.</b> Adding dimensions after a year of transactions leaves old data without them. Decide on them during setup.</li>
+<li><b>Choosing the costing method casually.</b> FIFO, Average, Standard and the other methods give different stock values. Changing an item's costing method after it has transactions is restricted, so decide it on the item card before the first one.</li>
+<li><b>Not applying payments.</b> A receipt posted without applying it to an invoice leaves both "open", and the ageing report looks wrong.</li>
+</ul>
+<p>Before posting any document, ask: Is the customer or vendor right? Are the dates and posting date right? Are the dimensions filled in? Does the preview of the posting (Preview Posting) show the accounts you expect?</p>
+
+<h2>Learning Business Central with MARS</h2>
+<p>MARS Training &amp; Solution offers a <a href="/course/microsoft-dynamics-365-business-central">Microsoft Dynamics 365 Business Central</a> course at beginner to intermediate level. It runs for about 3 months (25 to 36 hours) as live online classes, in 24 sessions of 1.5 hours, with practice on a demo company.</p>
+<p>It covers company setup, posting groups and dimensions, journals and bank reconciliation, GST, TDS and TCS with the India localisation, quote-to-cash and purchase-to-pay, inventory and costing, reporting with Excel, Power BI and Copilot, and year-end closing, ending with a complete business-cycle project. If you are comparing ERP options, our article on <a href="/blog/sap-fico-s4hana-changes-from-ecc">SAP FICO in S/4HANA</a> shows how a larger ERP approaches finance.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Do I need an accounting background to learn Business Central?</h3>
+<p>It helps but is not essential. If you understand debit and credit, receivables, payables and stock, you can follow the posting logic; otherwise, learn basic accounting alongside the software.</p>
+<h3>Is Business Central the same as Dynamics NAV?</h3>
+<p>Business Central is the successor to Dynamics NAV and keeps many of its ideas, such as posting groups, journals and ledger entries. The interface, the cloud delivery and many features are newer, so NAV experience transfers well but is not identical.</p>
+<h3>Who uses Business Central skills at work?</h3>
+<p>Accountants and finance executives, sales and purchase coordinators, inventory staff, MIS and reporting roles, and ERP functional consultants who implement and support the system for client companies.</p>`
+  },
+  {
     slug: 'google-apps-script-for-beginners',
     title: 'Google Apps Script for beginners: automate your Google Sheets',
     cat: 'Automation & Google',
