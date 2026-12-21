@@ -121,7 +121,7 @@ ${header}<main>
     <figure class="bl-hero">${coverImg(p, true)}</figure>
     <article class="bl-body">${p.body.trim()}</article>
     <div class="bl-cta"><div><b>${p.course ? 'Learn ' + esc(p.course) + ' with MARS' : 'Want to learn this hands-on?'}</b><span>Live classes online or in Kolkata, with practice files, a certificate and placement support.</span></div>
-      ${p.course ? `<a class="btn acc" href="/course/${slugOf(p.course)}">View the course</a>` : '<a class="btn acc" href="courses.html">See courses</a>'}<a class="btn glass" data-enquire href="index.html#contact">Enquire now</a></div>
+      ${p.course ? `<a class="btn acc" href="/course/${slugOf(p.course)}">View the ${esc(/\b(course|program|programme)$/i.test(p.course) ? p.course : p.course + ' course')}</a>` : '<a class="btn acc" href="courses.html">See courses</a>'}<a class="btn glass" data-enquire href="index.html#contact">Enquire now</a></div>
     ${others.length ? `<h2 class="bl-next-h">More articles</h2>\n    <div class="bl-grid">${others.map(card).join('')}</div>` : ''}
     <a class="bl-back" href="blog.html">← All articles</a>
   </div></section>
@@ -171,13 +171,24 @@ ${posts.map(p => `<item><title>${esc(p.title)}</title><link>${url(p)}</link><gui
 
 /* ---- sitemap + robots ---- */
 const today = new Date().toISOString().slice(0, 10);
+/* lastmod of the main pages: the day the page file last changed, not the build day (a date that changes every day teaches Google to
+   ignore it). tools/sitemap-dates.json keeps each page's fingerprint and date; commit it together with sitemap.xml. */
+const DATES_FILE = path.join(__dirname, 'sitemap-dates.json');
+let pageDates = {}; try { pageDates = JSON.parse(fs.readFileSync(DATES_FILE, 'utf8')); } catch (e) { pageDates = {}; }
+const lastmod = u => {
+  if (u === '/blog') return posts[0].date;
+  let h; try { h = crypto.createHash('sha1').update(rd(u === '/' ? 'index.html' : u.slice(1) + '.html')).digest('hex'); } catch (e) { return today; }
+  if (!pageDates[u] || pageDates[u].hash !== h) pageDates[u] = { hash: h, date: today };
+  return pageDates[u].date;
+};
 const pages = [['/', '1.0'], ['/courses', '0.9'], ['/blog', '0.8'], ['/reviews', '0.6'], ['/gallery', '0.6'], ['/jobs', '0.6'], ['/corporate-enquiry', '0.6'], ['/downloads', '0.5'], ['/certificate', '0.5'], ['/join', '0.4'], ['/refund-policy', '0.3']];
 wr('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map(([u, pr]) => `<url><loc>${SITE}${u}</loc><lastmod>${u === '/blog' ? posts[0].date : today}</lastmod><priority>${pr}</priority></url>`).join('\n')}
+${pages.map(([u, pr]) => `<url><loc>${SITE}${u}</loc><lastmod>${lastmod(u)}</lastmod><priority>${pr}</priority></url>`).join('\n')}
 ${posts.map(p => `<url><loc>${url(p)}</loc><lastmod>${p.updated || p.date}</lastmod><priority>0.7</priority></url>`).join('\n')}
 </urlset>
 `);
+fs.writeFileSync(DATES_FILE, JSON.stringify(pageDates, null, 1) + '\n');
 wr('robots.txt', `User-agent: *
 Allow: /
 Disallow: /api/

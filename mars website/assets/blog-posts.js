@@ -911,7 +911,7 @@ Transport    300</code></pre>
 <h3>Power Query</h3>
 <p>Power Query, built into Excel and Power BI, cleans and combines data with recorded steps: remove blank rows, fix data types, split columns, merge two tables or combine every file in a folder. Next time you only press Refresh and the same steps run again.</p>
 <h3>MIS with Power BI</h3>
-<p>When reports need to be interactive or shared with many people, Power BI takes over: a data model with relationships, DAX measures such as month-to-date sales, and dashboards that managers can filter themselves on the web or on their phone.</p>
+<p>When reports need to be interactive or shared with many people, <a href="/course/power-bi">Power BI</a> takes over: a data model with relationships, DAX measures such as month-to-date sales, and dashboards that managers can filter themselves on the web or on their phone.</p>
 <h3>Google Sheets</h3>
 <p>Many teams track work in shared Google Sheets. Functions such as QUERY, FILTER and IMPORTRANGE, plus Looker Studio for dashboards and Apps Script for automation, are useful additions for MIS roles in companies that use Google Workspace.</p>
 <h3>AI in MIS reporting</h3>
@@ -1339,7 +1339,7 @@ print(march.groupby("Region")["Amount"].sum().sort_values(ascending=False))</cod
 <h3>Do I need to know coding to start learning data analytics?</h3>
 <p>No. Most people start with Excel, which needs no coding at all. SQL and Python come later, and both can be learnt from the basics with regular practice.</p>
 <h3>Is Excel enough to work in data analytics?</h3>
-<p>Excel covers a lot of day-to-day reporting, and many analyst roles use it heavily. Adding SQL and a BI tool such as Power BI widens the work you can take on, especially with larger data.</p>
+<p>Excel covers a lot of day-to-day reporting, and many analyst roles use it heavily. Adding SQL and a BI tool such as <a href="/course/power-bi">Power BI</a> widens the work you can take on, especially with larger data.</p>
 <h3>Can I learn data analytics online?</h3>
 <p>Yes. Live online classes suit analytics well, because you practise on your own computer with the same kind of files and tools you will use at work.</p>
 `
@@ -1404,7 +1404,7 @@ print(march.groupby("Region")["Amount"].sum().sort_values(ascending=False))</cod
 <ol>
 <li><b>Excel:</b> formulas, lookups, data cleaning and pivot tables.</li>
 <li><b>SQL:</b> pulling and summarising data from databases.</li>
-<li><b>Power BI:</b> dashboards that refresh automatically.</li>
+<li><b><a href="/course/power-bi">Power BI</a>:</b> dashboards that refresh automatically.</li>
 <li><b>Statistics:</b> knowing when a difference is meaningful and when it is noise.</li>
 <li><b>Python:</b> automating and scaling your analysis.</li>
 </ol>
@@ -1577,7 +1577,7 @@ North Sales = CALCULATE([Total Sales], Customers[Region] = "North")</code></pre>
 <p>If you later want an official credential, Microsoft offers the Power BI Data Analyst certification (exam PL-300). A hands-on course is a good foundation for it.</p>
 
 <h2>How long does it take to learn Power BI?</h2>
-<p>With regular practice, most learners can build and publish useful dashboards within a few weeks. The MARS <b>Power BI</b> course runs for about 2.5 months (20 to 24 hours of live training), online or in the classroom in Kolkata, and covers every step above using practice files and real business examples.</p>
+<p>With regular practice, most learners can build and publish useful dashboards within a few weeks. The MARS <a href="/course/power-bi">Power BI course in Kolkata</a> runs for about 2.5 months (20 to 24 hours of live training), online or in the classroom in Kolkata, and covers every step above using practice files and real business examples.</p>
 
 <h2>Frequently asked questions</h2>
 <h3>Do I need coding knowledge to learn Power BI?</h3>

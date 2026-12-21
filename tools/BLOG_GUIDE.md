@@ -76,7 +76,7 @@ Accuracy (most important):
    - The new page exists and contains the title; `sitemap.xml` contains the new URL.
    - Re-read the article once for facts, spelling and anything from the "Do NOT include" list.
 4. Publish: commit only the blog files (`mars website/assets/blog-posts.js`, `mars website/blog/`,
-   `mars website/assets/blog-covers/`, `mars website/blog.html`, `mars website/sitemap.xml`) with a message like
+   `mars website/assets/blog-covers/`, `mars website/blog.html`, `mars website/sitemap.xml`, `tools/sitemap-dates.json`) with a message like
    `Blog: <title>`, using `git -c user.name=Claude -c user.email=noreply@anthropic.com commit`, then
    `git pull --rebase` and `git push` to `main`. Another session may also push to this repo, so always rebase first.
 5. Wait until the deploy check `mars-website` for the new commit is `completed: success`

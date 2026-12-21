@@ -222,7 +222,8 @@ const SEO_META = {   // Google's description line (about 155 characters)
   'data analytics': 'Learn Advanced Excel, VBA, Power BI, SQL and Python on real business data. Live online or classroom in Kolkata. ISO 9001:2015, 31 years.',
   'business analytics': 'Use Excel, Power BI, SQL, Python and machine learning to solve business problems. Classroom in Kolkata or live online. 1,000+ Google reviews.',
   'data analytics with ai': 'Data Analytics with AI: Excel, VBA, Power BI, SQL and Python plus ChatGPT and Copilot for faster analysis. Live online or classroom in Kolkata.',
-  'business analytics with gen ai': 'Business Analytics with Gen AI: Excel, Power BI, SQL, Python, machine learning and AI tools. Live online or classroom in Kolkata. ISO 9001:2015.'
+  'business analytics with gen ai': 'Business Analytics with Gen AI: Excel, Power BI, SQL, Python, machine learning and AI tools. Live online or classroom in Kolkata. ISO 9001:2015.',
+  'power bi': 'Power BI course in Kolkata or live online: Power Query, data modelling, DAX, interactive dashboards and Row-Level Security. ISO 9001:2015, 31 years.'
 };
 const RELATED = {   // course -> related courses (links on its page and in its course window)
   'data analytics': ['Business Analytics', 'Data Analytics with AI', 'Advanced Excel', 'SQL', 'Power BI', 'Python with AI'],
@@ -402,7 +403,7 @@ function cpSettings(title, rows) {
   const by = sec => r.filter(x => String(x.section).toLowerCase() === sec).sort((a, b) => (a.order || 999) - (b.order || 999));
   const one = sec => (by(sec)[0] || {}).text || '';
   if (!base && !one('intro')) return null;
-  const P = Object.assign({ kw: k, who: '', level: '', load: '', tools: [], projects: [], roles: [], outline: false }, base || {});
+  const P = Object.assign({ kw: String(title || '').trim() || k, who: '', level: '', load: '', tools: [], projects: [], roles: [], outline: false }, base || {});   // course name as written ("Power BI", not "power bi")
   if (one('intro')) P.who = one('intro');
   if (one('level')) P.level = one('level');
   if (one('classes')) P.load = one('classes');
