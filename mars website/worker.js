@@ -830,16 +830,24 @@ const SPAM = [
   /^\/(?=[^/]*[A-Z])[A-Z0-9-]{6,}\/?$/,          // /LK21-17-2758 (capitals, digits and dashes only)
   /^\/(products|items|hg|e|reserve|shop\/pg)(\/|$)/,
   /^\/cate-/,
+  /^\/ctg\//,                                    // /ctg/search/similarImageSearchResultView/?ctgItemCd=…
   /^\/zxc[a-z]*\.xml$/i,                         // the hacker's sitemaps
   /^\/(sitemap_index|wp-sitemap|post-sitemap|page-sitemap|product-sitemap)[^/]*\.xml$/i,
   /^\/(wp-login\.php|wp-admin|wp-json|wp-includes|xmlrpc\.php)/i,
 ];
+/* Old WordPress addresses on the home page: /?p=526, /?page_id=1183, /?product=…, /?s=… The new site never uses these
+   parameters (it uses ?utm_…, ?fbclid and friends, which still open the home page), but they used to show the home page,
+   so Google kept them as duplicates. 410 Gone tells it to drop them. In Search Console they had 1 click in 16 months (Dec 2026).
+   wrangler.jsonc sends "/" to this worker first (run_worker_first) so these rules see the home page at all. */
+const WP_QUERY = /^(p|page_id|attachment_id|cat|tag|author|m|s|post_type|feed|replytocom|preview_id|product|product_cat|product_tag|add-to-cart|post|page)$/;
+const gone = () => new Response('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Page removed</title><p style="font:16px system-ui;margin:40px">This page no longer exists. <a href="/">Go to MARS Training &amp; Solution</a></p>',
+  { status: 410, headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': 'public, max-age=86400' } });
 function legacy(url) {
   const p = url.pathname;
+  if ((p === '/' || p === '/index.php') && [...url.searchParams.keys()].some(k => WP_QUERY.test(k))) return gone();
   if (p === '/' || p.startsWith('/api/') || p.startsWith('/assets/') || p.startsWith('/blog/')) return null;
   for (const [re, to] of OLD_PAGES) if (re.test(p)) return Response.redirect(/^https?:/.test(to) ? to : url.origin + to, 301);
-  if (SPAM.some(re => re.test(p))) return new Response('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Page removed</title><p style="font:16px system-ui;margin:40px">This page no longer exists. <a href="/">Go to MARS Training &amp; Solution</a></p>',
-    { status: 410, headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': 'public, max-age=86400' } });
+  if (SPAM.some(re => re.test(p))) return gone();
   return null;
 }
 

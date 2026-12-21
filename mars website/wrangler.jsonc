@@ -3,7 +3,7 @@
   "name": "mars-website",
   "main": "worker.js",
   "compatibility_date": "2026-10-23",
-  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/courses"] },   // /courses: offer line put in the page by worker.js
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/courses", "/"] },   // /courses: offer line put in the page by worker.js; "/": old WordPress ?p= / ?page_id= addresses get 410 (worker.js legacy)
   "ai": { "binding": "AI" },
   "observability": { "enabled": true }
 }
