@@ -17,6 +17,48 @@
   const BXL_LINE = 'Basic Excel is included complimentary with this course.';
   /* WhatsApp number: a hint line under the box, too long to fit inside it as placeholder text (live 22 Dec 2026) */
   const WA_HINT = '10-digit mobile number; country code mandatory for international numbers';
+  /* Country code picker in front of the WhatsApp number (India +91 by default; any country can be chosen).
+   * Preview: ?preview=cc (kept while browsing, ?preview=off turns it off); CC_LIVE = true shows it to everyone. */
+  const CC_LIVE = false;
+  const CC_ON = (() => { let on = CC_LIVE; const q = location.search;
+    try { if (/[?&]preview=cc\b/.test(q)) sessionStorage.setItem('mars_pv_cc', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_cc'); if (sessionStorage.getItem('mars_pv_cc') === '1') on = true; }
+    catch (e) { if (/[?&]preview=cc\b/.test(q)) on = true; }
+    return on; })();
+  // [ISO code, country, dialling code]; the first group is shown at the top of the list
+  const CC_TOP = 'IN AE SA QA OM KW BH BD NP LK US GB CA AU SG'.split(' ');
+  const CC_ALL = ('AF Afghanistan 93|AL Albania 355|DZ Algeria 213|AD Andorra 376|AO Angola 244|AG Antigua and Barbuda 1|AR Argentina 54|AM Armenia 374|' +
+    'AU Australia 61|AT Austria 43|AZ Azerbaijan 994|BS Bahamas 1|BH Bahrain 973|BD Bangladesh 880|BB Barbados 1|BY Belarus 375|BE Belgium 32|BZ Belize 501|' +
+    'BJ Benin 229|BT Bhutan 975|BO Bolivia 591|BA Bosnia and Herzegovina 387|BW Botswana 267|BR Brazil 55|BN Brunei 673|BG Bulgaria 359|BF Burkina Faso 226|' +
+    'BI Burundi 257|KH Cambodia 855|CM Cameroon 237|CA Canada 1|CV Cape Verde 238|CF Central African Republic 236|TD Chad 235|CL Chile 56|CN China 86|' +
+    'CO Colombia 57|KM Comoros 269|CG Congo 242|CD Congo (DRC) 243|CR Costa Rica 506|CI Côte d\u2019Ivoire 225|HR Croatia 385|CU Cuba 53|CY Cyprus 357|' +
+    'CZ Czechia 420|DK Denmark 45|DJ Djibouti 253|DM Dominica 1|DO Dominican Republic 1|EC Ecuador 593|EG Egypt 20|SV El Salvador 503|GQ Equatorial Guinea 240|' +
+    'ER Eritrea 291|EE Estonia 372|SZ Eswatini 268|ET Ethiopia 251|FJ Fiji 679|FI Finland 358|FR France 33|GA Gabon 241|GM Gambia 220|GE Georgia 995|' +
+    'DE Germany 49|GH Ghana 233|GR Greece 30|GD Grenada 1|GT Guatemala 502|GN Guinea 224|GW Guinea-Bissau 245|GY Guyana 592|HT Haiti 509|HN Honduras 504|' +
+    'HK Hong Kong 852|HU Hungary 36|IS Iceland 354|IN India 91|ID Indonesia 62|IR Iran 98|IQ Iraq 964|IE Ireland 353|IL Israel 972|IT Italy 39|JM Jamaica 1|' +
+    'JP Japan 81|JO Jordan 962|KZ Kazakhstan 7|KE Kenya 254|KI Kiribati 686|XK Kosovo 383|KW Kuwait 965|KG Kyrgyzstan 996|LA Laos 856|LV Latvia 371|' +
+    'LB Lebanon 961|LS Lesotho 266|LR Liberia 231|LY Libya 218|LI Liechtenstein 423|LT Lithuania 370|LU Luxembourg 352|MO Macao 853|MG Madagascar 261|' +
+    'MW Malawi 265|MY Malaysia 60|MV Maldives 960|ML Mali 223|MT Malta 356|MH Marshall Islands 692|MR Mauritania 222|MU Mauritius 230|MX Mexico 52|' +
+    'FM Micronesia 691|MD Moldova 373|MC Monaco 377|MN Mongolia 976|ME Montenegro 382|MA Morocco 212|MZ Mozambique 258|MM Myanmar 95|NA Namibia 264|NR Nauru 674|' +
+    'NP Nepal 977|NL Netherlands 31|NZ New Zealand 64|NI Nicaragua 505|NE Niger 227|NG Nigeria 234|MK North Macedonia 389|NO Norway 47|OM Oman 968|' +
+    'PK Pakistan 92|PW Palau 680|PS Palestine 970|PA Panama 507|PG Papua New Guinea 675|PY Paraguay 595|PE Peru 51|PH Philippines 63|PL Poland 48|' +
+    'PT Portugal 351|PR Puerto Rico 1|QA Qatar 974|RO Romania 40|RU Russia 7|RW Rwanda 250|KN Saint Kitts and Nevis 1|LC Saint Lucia 1|' +
+    'VC Saint Vincent and the Grenadines 1|WS Samoa 685|SM San Marino 378|ST São Tomé and Príncipe 239|SA Saudi Arabia 966|SN Senegal 221|RS Serbia 381|' +
+    'SC Seychelles 248|SL Sierra Leone 232|SG Singapore 65|SK Slovakia 421|SI Slovenia 386|SB Solomon Islands 677|SO Somalia 252|ZA South Africa 27|' +
+    'KR South Korea 82|SS South Sudan 211|ES Spain 34|LK Sri Lanka 94|SD Sudan 249|SR Suriname 597|SE Sweden 46|CH Switzerland 41|SY Syria 963|TW Taiwan 886|' +
+    'TJ Tajikistan 992|TZ Tanzania 255|TH Thailand 66|TL Timor-Leste 670|TG Togo 228|TO Tonga 676|TT Trinidad and Tobago 1|TN Tunisia 216|TR Türkiye 90|' +
+    'TM Turkmenistan 993|TV Tuvalu 688|UG Uganda 256|UA Ukraine 380|AE United Arab Emirates 971|GB United Kingdom 44|US United States 1|UY Uruguay 598|' +
+    'UZ Uzbekistan 998|VU Vanuatu 678|VE Venezuela 58|VN Vietnam 84|YE Yemen 967|ZM Zambia 260|ZW Zimbabwe 263').split('|').map(x => { const m = x.match(/^(\w\w) (.+) (\d+)$/); return [m[1], m[2], m[3]]; });
+  const CC_BY = Object.fromEntries(CC_ALL.map(c => [c[0], c]));
+  const ccOpt = (c, sel) => `<option value="${c[0]}"${sel ? ' selected' : ''}>${c[1]} (+${c[2]})</option>`;
+  const ccSelect = () => `<select name="cc" aria-label="Country code"><optgroup label="Common">${CC_TOP.map((k, i) => ccOpt(CC_BY[k], i === 0)).join('')}</optgroup>` +
+    `<optgroup label="All countries">${CC_ALL.map(c => ccOpt(c)).join('')}</optgroup></select>`;
+  const ccShow = k => { const c = CC_BY[k] || CC_BY.IN; return `<small>${c[0]}</small> +${c[2]}`; };
+  // number typed after the chosen country code -> full number for wa.me ('' = not valid). A number typed with + or 00 in front keeps its own code.
+  const waNumCC = (k, v) => { const raw = String(v || '').trim(), d = raw.replace(/\D/g, ''), cc = (CC_BY[k] || CC_BY.IN)[2];
+    if (!d) return '';
+    if (/^\+|^00/.test(raw) || cc === '91') return waNum(raw);   // India: 10-digit mobile, as before
+    let n = d.replace(/^0+/, ''); if (n.startsWith(cc) && (cc + n).length > 15) n = n.slice(cc.length);   // country code typed twice
+    return /^[1-9]\d{7,14}$/.test(cc + n) ? cc + n : ''; };
   const ADDRESS = 'Ground Floor, P-74, Nani Gopal Roy Chowdhury Avenue, CIT Road, Kolkata – 700014';
   const FIRST_PHONE = '98702 59245';   // shown first in the share message, before the numbers from the sheet
   const SITE_URL = 'https://marstraining.in', APP_URL = 'https://app.marstraining.in/?install=1';
@@ -119,6 +161,12 @@
 #shp input{font:15px Inter,sans-serif;padding:11px 13px;border:1px solid #D5DEEA;border-radius:12px;outline:none}
 #shp input:focus{border-color:#2A6EB5;box-shadow:0 0 0 3px rgba(42,110,181,.15)}
 #shp .sc-hint{font-size:12px;font-weight:500;line-height:1.4;color:#5E6E86}
+#shp .sc-fld{display:grid;gap:5px}#shp .sc-ph{display:flex;gap:8px}#shp .sc-ph input{flex:1;min-width:0}
+#shp .sc-cc{position:relative;flex:none;display:flex;align-items:center;gap:8px;padding:0 12px 0 13px;border:1px solid #D5DEEA;border-radius:12px;background:#F7F9FC;color:#0B1630;font:600 15px Inter,sans-serif}
+#shp .sc-cc small{font-size:11px;font-weight:700;color:#5E6E86;letter-spacing:.02em}
+#shp .sc-cc::after{content:'';width:6px;height:6px;border-right:2px solid #5E6E86;border-bottom:2px solid #5E6E86;transform:translateY(-2px) rotate(45deg)}
+#shp .sc-cc select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;border:0}
+#shp .sc-cc:focus-within{border-color:#2A6EB5;box-shadow:0 0 0 3px rgba(42,110,181,.15)}
 #shp .sc-note{font-size:12.5px;color:#5E6E86;background:#F4F7FC;border-radius:10px;padding:8px 11px}
 #shp .sc-err{color:#B91C1C;font-size:13px;font-weight:600}
 #shp .sc-go{border:0;border-radius:14px;padding:13px;font:700 15px Inter,sans-serif;color:#fff;background:linear-gradient(100deg,#2A6EB5,#7B61FF);cursor:pointer}
@@ -145,18 +193,25 @@
       <p>We'll send the outline, fee, duration, office address, timings and contact numbers.</p></div>
       <form novalidate><label><span>Person name <i>(optional)</i></span><input name="name" autocomplete="name" placeholder="e.g. Rahul Sharma"></label>
       <label><span>Email ID</span><input name="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
-      <label><span>WhatsApp number</span><input name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile number" aria-describedby="shp-wah"><small class="sc-hint" id="shp-wah">${WA_HINT}</small></label>
+      ${CC_ON ? `<div class="sc-fld"><label for="shp-wa">WhatsApp number</label><div class="sc-ph"><span class="sc-cc"><b class="sc-ccv">${ccShow('IN')}</b>${ccSelect()}</span>` +
+        `<input id="shp-wa" name="wa" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Mobile number" aria-describedby="shp-wah"></div><small class="sc-hint" id="shp-wah">${WA_HINT}</small></div>`
+      : `<label><span>WhatsApp number</span><input name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile number" aria-describedby="shp-wah"><small class="sc-hint" id="shp-wah">${WA_HINT}</small></label>`}
       <div class="sc-note">Fill in the email, the WhatsApp number or both. We send to whatever you fill.</div>
       <div class="sc-err" hidden></div><button class="sc-go" type="submit">Send course details</button></form></div>`;
     const f = root.querySelector('form'), er = root.querySelector('.sc-err');
+    if (CC_ON) f.cc.onchange = () => { root.querySelector('.sc-ccv').innerHTML = ccShow(f.cc.value); f.wa.focus(); };   // show the chosen code, then go to the number
     root.onclick = e => { if (e.target.closest('[data-x]')) close(); };
     f.onsubmit = e => {
       e.preventDefault();
-      const name = f.name.value.trim(), email = f.email.value.trim(), waIn = f.wa.value.trim(), wa = waNum(waIn);
+      const name = f.name.value.trim(), email = f.email.value.trim(), waIn = f.wa.value.trim(), wa = CC_ON ? waNumCC(f.cc.value, waIn) : waNum(waIn);
       const fail = m => { er.textContent = m; er.hidden = false; };
+      const waErr = () => fail(!CC_ON ? 'Please enter a 10-digit Indian mobile number, or an international number with its country code (e.g. +971 50 123 4567).'
+        : f.cc.value === 'IN' ? 'Please enter a 10-digit mobile number, or choose the country code for a number outside India.'
+        : `Please check the WhatsApp number for ${CC_BY[f.cc.value][1]} (+${CC_BY[f.cc.value][2]}).`);
+      if (CC_ON && waIn && !wa) return waErr();   // a mistyped number: say so, even when no email was given
       if (!email && !wa) return fail('Please fill in an email ID or a WhatsApp number (or both).');
       if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail('Please check the email ID.');
-      if (waIn && !wa) return fail('Please enter a 10-digit Indian mobile number, or an international number with its country code (e.g. +971 50 123 4567).');
+      if (waIn && !wa) return waErr();
       const btn = f.querySelector('.sc-go'); btn.disabled = true; btn.textContent = 'Sending…';
       if (details(title, card).outline && D) send(); else ready().then(send);   // outline list or course data (fees, EMI) still loading: wait for it
       function send() {
