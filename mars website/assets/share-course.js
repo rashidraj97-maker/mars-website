@@ -15,13 +15,8 @@
     return { n: p.n, total: Number(p.total), extra: Number(p.extra) || 0, amounts: a }; };
   /* Advanced Excel courses: "Basic Excel is included complimentary with this course." near the top of the WhatsApp message (live 20 Dec 2026) */
   const BXL_LINE = 'Basic Excel is included complimentary with this course.';
-  /* WhatsApp number: a hint line under the box (too long to fit inside it as placeholder text).
-   * Preview: ?preview=wahint (kept while browsing, ?preview=off turns it off); WAHINT_LIVE = true shows it to everyone. */
-  const WAHINT_LIVE = false, WA_HINT = '10-digit mobile number; country code mandatory for international numbers';
-  const WAHINT = (() => { let on = WAHINT_LIVE; const q = location.search;
-    try { if (/[?&]preview=wahint\b/.test(q)) sessionStorage.setItem('mars_pv_wahint', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_wahint'); if (sessionStorage.getItem('mars_pv_wahint') === '1') on = true; }
-    catch (e) { if (/[?&]preview=wahint\b/.test(q)) on = true; }
-    return on; })();
+  /* WhatsApp number: a hint line under the box, too long to fit inside it as placeholder text (live 22 Dec 2026) */
+  const WA_HINT = '10-digit mobile number; country code mandatory for international numbers';
   const ADDRESS = 'Ground Floor, P-74, Nani Gopal Roy Chowdhury Avenue, CIT Road, Kolkata – 700014';
   const FIRST_PHONE = '98702 59245';   // shown first in the share message, before the numbers from the sheet
   const SITE_URL = 'https://marstraining.in', APP_URL = 'https://app.marstraining.in/?install=1';
@@ -150,7 +145,7 @@
       <p>We'll send the outline, fee, duration, office address, timings and contact numbers.</p></div>
       <form novalidate><label><span>Person name <i>(optional)</i></span><input name="name" autocomplete="name" placeholder="e.g. Rahul Sharma"></label>
       <label><span>Email ID</span><input name="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
-      <label><span>WhatsApp number</span><input name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="${WAHINT ? 'Mobile number' : '10-digit mobile, or +country code for outside India'}"${WAHINT ? ' aria-describedby="shp-wah"' : ''}>${WAHINT ? `<small class="sc-hint" id="shp-wah">${WA_HINT}</small>` : ''}</label>
+      <label><span>WhatsApp number</span><input name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile number" aria-describedby="shp-wah"><small class="sc-hint" id="shp-wah">${WA_HINT}</small></label>
       <div class="sc-note">Fill in the email, the WhatsApp number or both. We send to whatever you fill.</div>
       <div class="sc-err" hidden></div><button class="sc-go" type="submit">Send course details</button></form></div>`;
     const f = root.querySelector('form'), er = root.querySelector('.sc-err');
