@@ -1434,6 +1434,15 @@ function fitFounder(card) {
   }, { passive: false });
   addEventListener('resize', stop);
 })();
+/* Preview of a new trainer card (Sourav Ghosh); remove once his row is added to the Trainers sheet */
+const PV_SOURAV = (() => { const q = location.search;
+  try { if (/[?&]preview=sourav\b/.test(q)) sessionStorage.setItem('mars_pv_sourav', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_sourav'); return sessionStorage.getItem('mars_pv_sourav') === '1'; }
+  catch (e) { return /[?&]preview=sourav\b/.test(q); } })();
+const SOURAV = { show: 'Yes', order: '10.7', type: 'Full', name: 'Sourav Ghosh', photo: 'https://marstraining.in/assets/trainers/sourav.jpg',
+  role: 'Tally, SAP FICO & SAP MM Trainer', exp: '3+ yrs training · 3+ yrs in audit',
+  field: 'Teaches Tally Prime and SAP S/4HANA FICO & MM through real business cycles, from Procure-to-Pay and invoice verification to GST, TDS and FICO–MM integration, drawing on 3+ years of internal audit work.',
+  skills: 'Tally Prime, SAP FICO, SAP MM, GST & TDS, Payroll, Procure-to-Pay, FICO–MM Integration, Advanced Excel',
+  footer: 'Qualifications: B.Com (Financial Accounting), CA Intermediate (appearing)', filters: 'ERP' };
 function trainersSection() {
   const list = $('#trlist'), bar = $('.tr-filters'); if (!list) return;
   const applyFilter = f => { $$('.tr-lead,.trc', list).forEach(e => { e.hidden = !(f === 'all' || (e.dataset.cat || '').split(' ').includes(f)); });
@@ -1468,6 +1477,13 @@ function trainersSection() {
   fetch(SITE.api + '?action=trainers', { cache: 'no-store' }).then(r => r.json()).then(d => {
     const rows = ((d && d.trainers) || []).filter(t => t && t.name);
     if (MDZ) rows.forEach(t => { if (isMdz(t.name)) t.photo = ''; });
+    /* Sourav Ghosh (Tally, SAP FICO & SAP MM trainer): preview ?preview=sourav (kept while browsing, ?preview=off turns it off) until his row is in the Trainers sheet */
+    if (PV_SOURAV && !rows.some(t => /^sourav ghosh$/i.test(String(t.name).trim()))) {
+      const nOrd = t => parseFloat(t.order), hasOrd = rows.some(t => !isNaN(nOrd(t)));
+      let k = hasOrd ? rows.findIndex(t => nOrd(t) > nOrd(SOURAV)) : rows.findIndex(t => /^shumail\b/i.test(String(t.name).trim())) + 1;
+      if (k <= 0) k = rows.length;
+      rows.splice(k, 0, SOURAV);
+    }
     if (!rows.length) return;
     const feat = rows.filter(t => /^feat/i.test(t.type)), full = rows.filter(t => !/^(feat|name)/i.test(t.type)), names = rows.filter(t => /^name/i.test(t.type));
     const lead = t => {
