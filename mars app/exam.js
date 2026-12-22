@@ -37,7 +37,8 @@
   /* ---------- candidate screens ---------- */
   function vLogin() {
     const st = ui.st, list = ui.courses;
-    const opts = list ? list.map(c => `<option${c === st.c ? ' selected' : ''}>${esc(c)}</option>`).join('') : '';
+    const nk = v => String(v || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    const opts = list ? list.map(c => `<option${nk(c) === nk(st.c) ? ' selected' : ''}>${esc(c)}</option>`).join('') : '';
     return `<h2 class="t">Online exam</h2><p class="sub">Sign in with your Participant ID (the Enrollment ID on your payment receipt), the mobile number you enrolled with, and your course.</p>
     <form class="card" id="exLf" novalidate>
       <label>Participant ID<input id="exPid" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MARS-2611-0123" value="${esc(st.id)}"></label>
@@ -211,13 +212,13 @@
   function candStatus(c) {
     const passed = c.exam === 'Passed', due = c.balance > 0 || (c.fees && c.fees !== 'Paid'), done = c.status === 'Completed' && c.done;
     const inWin = done && c.last && today() <= c.last, needFee = !inWin || c.free >= c.freeAll;
-    return passed ? ['ok', 'Passed'] : due ? ['no', 'Fee due'] : !done ? ['mut', 'Course running'] : !c.examOpen ? ['mut', 'Exam not open'] : needFee && !c.credit ? ['warn', 'Needs exam fee'] : ['ok', 'Can take exam'];
+    return passed ? ['ok', 'Passed'] : due ? ['no', 'Fee due'] : !done ? ['mut', 'Course running'] : !c.access ? ['warn', 'Not ticked yet'] : !c.examOpen ? ['mut', 'Exam not open'] : needFee && !c.credit ? ['warn', 'Needs exam fee'] : ['ok', 'Can take exam'];
   }
   function vCand() {
     const a = ui.ad;
-    return `<p class="x-lead">Everyone in your Students &amp; Exams tab. Fee status, course status and completion date come from there; the checks run automatically when a candidate signs in.</p>
+    return `<p class="x-lead">Everyone in your Students &amp; Exams tab. Fee status, course status and the Exam Access tick come from there. "Not ticked yet" means fees are paid and the course is completed: tick Exam Access in the sheet to show that participant the exam link.</p>
     <div class="x-tools"><input id="exCq" type="search" placeholder="Search ID, name, phone or course" aria-label="Search candidates" value="${esc(a.cq)}">
-      <select id="exCf" aria-label="Status"><option value="">Everyone</option>${['Can take exam', 'Needs exam fee', 'Passed', 'Fee due', 'Course running', 'Exam not open'].map(s => `<option${s === a.cf ? ' selected' : ''}>${s}</option>`).join('')}</select></div>
+      <select id="exCf" aria-label="Status"><option value="">Everyone</option>${['Can take exam', 'Not ticked yet', 'Needs exam fee', 'Passed', 'Fee due', 'Course running', 'Exam not open'].map(s => `<option${s === a.cf ? ' selected' : ''}>${s}</option>`).join('')}</select></div>
     <p class="hint" id="exCcount" role="status"></p><div id="exCl"></div>`;
   }
   function cList() {
@@ -228,8 +229,8 @@
       const win = !c.done || !c.last ? '-' : today() <= c.last ? `Until ${fmtDay(c.last)} (${dayDiff(today(), c.last)} days left)` : `Ended ${fmtDay(c.last)}`;
       return `<div class="x-item"><div class="x-top"><b>${esc(c.name)}</b><span class="x-pill ${k}">${esc(t)}</span></div>
       <small>${esc(c.id)}, ${esc(c.course)}${c.phone ? `, mobile ${esc(c.phone)}` : ''}</small>
-      <dl class="x-kv">${[['Course fee', c.balance > 0 ? `${inr(c.balance)} due` : c.fees || '-'], ['Course', c.done ? `${c.status} on ${fmtDay(c.done)}` : (c.status || '-')], ['Exam window', win], ['Attempts', `${c.free} of ${c.freeAll} free used${c.paid ? `, ${c.paid} paid or given` : ''}${c.credit ? `, ${c.credit} ready to use` : ''}`], ...(c.certNo ? [['Certificate', c.certNo]] : [])].map(([x, y]) => `<div><dt>${x}</dt><dd>${esc(y)}</dd></div>`).join('')}</dl>
-      ${c.exam !== 'Passed' && c.examOpen ? `<div><button class="x-lnk" data-ex="extra" data-a="${esc(c.id)}">Give 1 extra attempt (no fee)</button></div>` : ''}</div>`; }).join('')}</div>` : '<p class="x-empty">No candidates match.</p>';
+      <dl class="x-kv">${[['Course fee', c.balance > 0 ? `${inr(c.balance)} due` : c.fees || '-'], ['Course', c.done ? `${c.status} on ${fmtDay(c.done)}` : (c.status || '-')], ['Exam Access', c.access ? 'Ticked' : 'Not ticked'], ['Exam window', win], ['Attempts', `${c.free} of ${c.freeAll} free used${c.paid ? `, ${c.paid} paid or given` : ''}${c.credit ? `, ${c.credit} ready to use` : ''}`], ...(c.certNo ? [['Certificate', c.certNo]] : [])].map(([x, y]) => `<div><dt>${x}</dt><dd>${esc(y)}</dd></div>`).join('')}</dl>
+      ${c.exam !== 'Passed' && c.examOpen && c.access ? `<div><button class="x-lnk" data-ex="extra" data-a="${esc(c.id)}">Give 1 extra attempt (no fee)</button></div>` : ''}</div>`; }).join('')}</div>` : '<p class="x-empty">No candidates match.</p>';
   }
   function vRes() {
     const a = ui.ad;
@@ -496,6 +497,15 @@
     if (document.querySelector('.x-mod')) shut();
     else if (ui.st.confirm && !ui.busy) { ui.st.confirm = false; render(); }
   });
+
+  /* ---------- opened from My courses (Take your exam): details filled in, checked at once ---------- */
+  window.marsExam = {
+    open({ id, phone, course }) {
+      if (sess) return render();
+      ui.mode = 'S'; Object.assign(ui.st, { step: 'login', err: '', id: String(id || '').toUpperCase(), ph: String(phone || ''), c: String(course || ''), passed: null, done: null });
+      if (ui.st.id && ui.st.ph.length === 10 && ui.st.c) check(); else { render(); setTimeout(() => fv('exPh')?.focus(), 50); }
+    }
+  };
 
   /* ---------- start ---------- */
   if (sess && !(sess.attemptId && sess.token && Array.isArray(sess.questions) && sess.questions.length)) { sess = null; store(SKEY, null); }

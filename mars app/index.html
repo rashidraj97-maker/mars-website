@@ -887,7 +887,7 @@ const TABS = ['courses', 'about', 'faqs', 'enquire', 'enroll', 'learn', 'policy'
 if (EXAM_PV) {
   document.querySelector('.tabs [data-tab="enroll"]').insertAdjacentHTML('beforebegin', '<button data-tab="exam"><span class="ti"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h3v15H5V6h3z"/><path d="M9 12l2 2 4-4"/></svg></span><span id="tl_exam">Exam</span></button>');
   document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="exam.css?v=3">');
-  const xs = document.createElement('script'); xs.src = 'exam.js?v=4'; xs.defer = true; document.body.append(xs);
+  const xs = document.createElement('script'); xs.src = 'exam.js?v=5'; xs.defer = true; document.body.append(xs);
 }
 const TODAY = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 
@@ -1851,6 +1851,10 @@ function trackHtml(x, i, all) {
   // exam
   if (g.exam === 'Passed') steps.push(stepHtml('done', 'Exam passed', ''));
   else if (due) steps.push(stepHtml('lock', 'Final exam', 'Clear your pending fees to sit the exam.'));
+  else if (EXAM_PV && g.examLink === 'open' && g.course === 'Completed') steps.push(stepHtml('now', g.exam === 'Failed' ? 'Exam not cleared' : 'Final exam',
+    g.exam === 'Failed' ? 'You can take the exam again online.' : 'Your online exam is open. Take it any time before your exam window ends.',
+    `<button class="btn sm pri" data-takeexam="${esc(x.id)}" data-course="${esc(x.course)}">Take your exam</button>`));
+  else if (EXAM_PV && g.examLink) steps.push(stepHtml('now', 'Final exam', g.course === 'Completed' ? 'Your online exam opens soon. The link will appear here.' : 'Your exam link will appear here once your course is marked completed.'));
   else if (g.exam === 'Failed') steps.push(stepHtml('bad', 'Exam not cleared', 'Contact us to book a re-exam.'));
   else if (x.examDate) steps.push(stepHtml('now', 'Final exam', (x.examDate >= TODAY ? 'Exam on ' : 'Exam taken on ') + esc(nice(x.examDate)) + (x.examDate < TODAY ? '. Result will be updated soon.' : '.')));
   else if (g.course === 'Completed') steps.push(stepHtml('now', 'Final exam', 'You can now take the exam. Our team will share the date.'));
@@ -1866,6 +1870,12 @@ function trackHtml(x, i, all) {
   if (!fold) return `<article class="trk"><header>${head}<span class="chip ${chip[1]}">${chip[0]}</span></header><ol class="steps">${steps.join('')}</ol>${sched}</article>`;
   return `<article class="trk fold" data-fold><header>${head}<div class="hd"><span class="chip ${chip[1]}">${chip[0]}</span><button type="button" class="tg" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><span>See details</span></button></div></header><div class="body"><ol class="steps">${steps.join('')}</ol>${sched}</div></article>`;
 }
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-takeexam]'); if (!t || !EXAM_PV) return;
+  const id = t.dataset.takeexam, me = store('mars_me') || {}, ph = ((authById[id] && authById[id].phone) || me.calling || '').replace(/\D/g, '').slice(-10);
+  if (window.marsExam) window.marsExam.open({ id, phone: ph, course: t.dataset.course });
+  show('exam');
+});
 document.addEventListener('click', e => {
   const h = e.target.closest('.trk.fold header');
   if (!h || e.target.closest('a,[data-payinst]')) return;
