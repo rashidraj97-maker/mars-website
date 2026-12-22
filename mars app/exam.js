@@ -139,7 +139,7 @@
   function vPin() {
     return `<h2 class="t">Admin Panel</h2><p class="sub">Exam rules, question banks, candidates and results.</p>
     <form class="card" id="exPinF" novalidate>
-      <label>Admin PIN<input id="exPin" type="password" inputmode="numeric" autocomplete="off" maxlength="12"></label>
+      <label>Admin PIN<input id="exPin" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40"></label>
       <p class="err" role="alert">${esc(ui.ad.err || '')}</p>
       <button class="btn pri block"${ui.busy ? ' disabled' : ''}>${ui.busy ? 'Checking…' : 'Open Admin Panel'}</button>
     </form>

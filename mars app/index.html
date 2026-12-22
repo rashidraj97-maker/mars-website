@@ -887,7 +887,7 @@ const TABS = ['courses', 'about', 'faqs', 'enquire', 'enroll', 'learn', 'policy'
 if (EXAM_PV) {
   document.querySelector('.tabs [data-tab="enroll"]').insertAdjacentHTML('beforebegin', '<button data-tab="exam"><span class="ti"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h3v15H5V6h3z"/><path d="M9 12l2 2 4-4"/></svg></span><span id="tl_exam">Exam</span></button>');
   document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="exam.css?v=3">');
-  const xs = document.createElement('script'); xs.src = 'exam.js?v=3'; xs.defer = true; document.body.append(xs);
+  const xs = document.createElement('script'); xs.src = 'exam.js?v=4'; xs.defer = true; document.body.append(xs);
 }
 const TODAY = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 
