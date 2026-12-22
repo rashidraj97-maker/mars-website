@@ -15,15 +15,7 @@
     return { n: p.n, total: Number(p.total), extra: Number(p.extra) || 0, amounts: a }; };
   /* Advanced Excel courses: "Basic Excel is included complimentary with this course." near the top of the WhatsApp message (live 20 Dec 2026) */
   const BXL_LINE = 'Basic Excel is included complimentary with this course.';
-  /* WhatsApp number: a hint line under the box, too long to fit inside it as placeholder text (live 22 Dec 2026) */
-  const WA_HINT = '10-digit mobile number; country code mandatory for international numbers';
-  /* Country code picker in front of the WhatsApp number (India +91 by default; any country can be chosen).
-   * Preview: ?preview=cc (kept while browsing, ?preview=off turns it off); CC_LIVE = true shows it to everyone. */
-  const CC_LIVE = false;
-  const CC_ON = (() => { let on = CC_LIVE; const q = location.search;
-    try { if (/[?&]preview=cc\b/.test(q)) sessionStorage.setItem('mars_pv_cc', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_cc'); if (sessionStorage.getItem('mars_pv_cc') === '1') on = true; }
-    catch (e) { if (/[?&]preview=cc\b/.test(q)) on = true; }
-    return on; })();
+  /* Country code picker with flags in front of the WhatsApp number: India +91 by default, any country can be chosen (live 22 Dec 2026) */
   // [ISO code, country, dialling code]; the first group is shown at the top of the list
   const CC_TOP = 'IN AE SA QA OM KW BH BD NP LK US GB CA AU SG'.split(' ');
   const CC_ALL = ('AF Afghanistan 93|AL Albania 355|DZ Algeria 213|AD Andorra 376|AO Angola 244|AG Antigua and Barbuda 1|AR Argentina 54|AM Armenia 374|' +
@@ -163,7 +155,6 @@
 #shp label i{font-style:normal;font-weight:500;color:#8A97AB}
 #shp input{font:15px Inter,sans-serif;padding:11px 13px;border:1px solid #D5DEEA;border-radius:12px;outline:none}
 #shp input:focus{border-color:#2A6EB5;box-shadow:0 0 0 3px rgba(42,110,181,.15)}
-#shp .sc-hint{font-size:12px;font-weight:500;line-height:1.4;color:#5E6E86}
 #shp .sc-fld{display:grid;gap:5px}#shp .sc-ph{display:flex;gap:8px}#shp .sc-ph input{flex:1;min-width:0}
 #shp .sc-cc{flex:none;display:flex;align-items:center;gap:8px;padding:0 12px 0 12px;border:1px solid #D5DEEA;border-radius:12px;background:#F7F9FC;color:#0B1630;font:600 15px Inter,sans-serif;cursor:pointer}
 #shp .sc-cc::after{content:'';width:6px;height:6px;border-right:2px solid #5E6E86;border-bottom:2px solid #5E6E86;transform:translateY(-2px) rotate(45deg)}
@@ -207,28 +198,24 @@
       <p>We'll send the outline, fee, duration, office address, timings and contact numbers.</p></div>
       <form novalidate><label><span>Person name <i>(optional)</i></span><input name="name" autocomplete="name" placeholder="e.g. Rahul Sharma"></label>
       <label><span>Email ID</span><input name="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
-      ${CC_ON ? `<div class="sc-fld"><label for="shp-wa">WhatsApp number</label><div class="sc-ph">` +
-        `<button type="button" class="sc-cc" aria-haspopup="listbox" aria-expanded="false" aria-label="Country code: India +91"><img src="${FLAG('IN')}" alt="" width="20" height="15"><b class="sc-ccv">+91</b></button><input type="hidden" name="cc" value="IN">` +
-        `<input id="shp-wa" name="wa" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Mobile number" aria-describedby="shp-wah"></div>` +
-        `<div class="sc-ccp" hidden><input class="sc-ccs" type="search" placeholder="Search country or code" aria-label="Search country or code" autocomplete="off" role="combobox" aria-controls="shp-ccl" aria-expanded="true"><ul class="sc-ccl" id="shp-ccl" role="listbox" aria-label="Country code"></ul></div>` +
-        `<small class="sc-hint" id="shp-wah">${WA_HINT}</small></div>`
-      : `<label><span>WhatsApp number</span><input name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile number" aria-describedby="shp-wah"><small class="sc-hint" id="shp-wah">${WA_HINT}</small></label>`}
+      <div class="sc-fld"><label for="shp-wa">WhatsApp number</label><div class="sc-ph">
+        <button type="button" class="sc-cc" aria-haspopup="listbox" aria-expanded="false" aria-label="Country code: India +91"><img src="${FLAG('IN')}" alt="" width="20" height="15"><b class="sc-ccv">+91</b></button><input type="hidden" name="cc" value="IN">
+        <input id="shp-wa" name="wa" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Mobile number"></div>
+        <div class="sc-ccp" hidden><input class="sc-ccs" type="search" placeholder="Search country or code" aria-label="Search country or code" autocomplete="off" role="combobox" aria-controls="shp-ccl" aria-expanded="true"><ul class="sc-ccl" id="shp-ccl" role="listbox" aria-label="Country code"></ul></div></div>
       <div class="sc-note">Fill in the email, the WhatsApp number or both. We send to whatever you fill.</div>
       <div class="sc-err" hidden></div><button class="sc-go" type="submit">Send course details</button></form></div>`;
     const f = root.querySelector('form'), er = root.querySelector('.sc-err');
-    if (CC_ON) ccPicker(f);
+    ccPicker(f);
     root.onclick = e => { if (e.target.closest('[data-x]')) close(); };
     f.onsubmit = e => {
       e.preventDefault();
-      const name = f.name.value.trim(), email = f.email.value.trim(), waIn = f.wa.value.trim(), wa = CC_ON ? waNumCC(f.cc.value, waIn) : waNum(waIn);
+      const name = f.name.value.trim(), email = f.email.value.trim(), waIn = f.wa.value.trim(), wa = waNumCC(f.cc.value, waIn);
       const fail = m => { er.textContent = m; er.hidden = false; };
-      const waErr = () => fail(!CC_ON ? 'Please enter a 10-digit Indian mobile number, or an international number with its country code (e.g. +971 50 123 4567).'
-        : f.cc.value === 'IN' ? 'Please enter a 10-digit mobile number, or choose the country code for a number outside India.'
+      const waErr = () => fail(f.cc.value === 'IN' ? 'Please enter a 10-digit mobile number, or choose the country code for a number outside India.'
         : `Please check the WhatsApp number for ${CC_BY[f.cc.value][1]} (+${CC_BY[f.cc.value][2]}).`);
-      if (CC_ON && waIn && !wa) return waErr();   // a mistyped number: say so, even when no email was given
+      if (waIn && !wa) return waErr();   // a mistyped number: say so, even when no email was given
       if (!email && !wa) return fail('Please fill in an email ID or a WhatsApp number (or both).');
       if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail('Please check the email ID.');
-      if (waIn && !wa) return waErr();
       const btn = f.querySelector('.sc-go'); btn.disabled = true; btn.textContent = 'Sending…';
       if (details(title, card).outline && D) send(); else ready().then(send);   // outline list or course data (fees, EMI) still loading: wait for it
       function send() {
