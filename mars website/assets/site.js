@@ -30,17 +30,6 @@ const SEO = (() => { let on = SEO_LIVE; const q = location.search;
 /* the offer line on the Courses page is put in by worker.js: preview ?preview=obar, kept while browsing by a cookie (?preview=off ends it) */
 try { if (/[?&]preview=page2\b/.test(location.search)) document.cookie = 'mars_pv_page2=1; path=/; SameSite=Lax'; if (/[?&]preview=off\b/.test(location.search)) document.cookie = 'mars_pv_page2=; path=/; max-age=0; SameSite=Lax'; } catch (e) {}   // full course pages (worker.js, phase 2)
 try { if (/[?&]preview=obar\b/.test(location.search)) document.cookie = 'mars_pv_obar=1; path=/; SameSite=Lax'; if (/[?&]preview=off\b/.test(location.search)) document.cookie = 'mars_pv_obar=; path=/; max-age=0; SameSite=Lax'; } catch (e) {}
-/* "Online exam" links to the app's Exam tab (footer Learn column, mobile menu, home page "Exam & certificate" step): preview only.
- * ?preview=exam turns them on while browsing; ?preview=off turns them off. The top strip is left as it is: it is full at laptop widths. */
-try {
-  const q = location.search; if (/[?&]preview=exam\b/.test(q)) sessionStorage.setItem('mars_pv_examlink', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_examlink');
-  if (sessionStorage.getItem('mars_pv_examlink') === '1') {
-    const EXAM_URL = 'https://app.marstraining.in/?preview=exam#exam';
-    document.querySelectorAll('a.mob[href="certificate.html"]').forEach(a => a.insertAdjacentHTML('afterend', `<a class="mob" href="${EXAM_URL}">Online exam</a>`));
-    document.querySelectorAll('footer a[href="certificate.html"]').forEach(a => a.insertAdjacentHTML('beforebegin', `<a href="${EXAM_URL}">Online exam</a>`));
-    document.querySelectorAll('a.steplink[href="certificate.html"]').forEach(a => a.insertAdjacentHTML('beforebegin', `<a class="steplink" href="${EXAM_URL}">Take your online exam →</a><br>`));
-  }
-} catch (e) {}
 const SEO_RELATED = {   // same list as worker.js
   'data analytics': ['Business Analytics', 'Data Analytics with AI', 'Advanced Excel', 'SQL', 'Power BI', 'Python with AI'],
   'business analytics': ['Data Analytics', 'Business Analytics with Gen AI', 'Power BI', 'SQL', 'Machine Learning (ML)'],
@@ -124,6 +113,19 @@ const DOWNLOADS_LIVE = true;
     if (m.querySelector('a[href$="blog.html"]') || m.querySelector('a[href$="downloads.html"]')) return;
     const a = document.createElement('a'); a.href = 'blog.html'; a.innerHTML = '<span>Blogs<small>Tips, guides and news</small></span>'; m.appendChild(a);
   });
+})();
+
+/* Online exam page (exam.html): "Exam" under Services ▾ (below Downloads), plus the footer Learn column and the home page
+ * "Exam & certificate" step. Preview: ?preview=exam (kept while browsing, ?preview=off turns it off); EXAM_LIVE = true shows it to everyone. */
+const EXAM_LIVE = false;
+(function examLinks() {
+  let on = EXAM_LIVE; const q = location.search;
+  try { if (/[?&]preview=exam\b/.test(q)) sessionStorage.setItem('mars_pv_examlink', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_examlink'); if (sessionStorage.getItem('mars_pv_examlink') === '1') on = true; }
+  catch (e) { if (/[?&]preview=exam\b/.test(q)) on = true; }
+  if (!on) return;
+  document.querySelectorAll('.dd .ddm a[href$="downloads.html"]').forEach(d => { if (!d.parentElement.querySelector('a[href$="exam.html"]')) d.insertAdjacentHTML('afterend', '<a href="exam.html"><span>Exam<small>Check eligibility, take the exam, get your certificate</small></span></a>'); });
+  document.querySelectorAll('footer a[href="certificate.html"]').forEach(a => a.insertAdjacentHTML('beforebegin', '<a href="exam.html">Online exam</a>'));
+  document.querySelectorAll('a.steplink[href="certificate.html"]').forEach(a => a.insertAdjacentHTML('beforebegin', '<a class="steplink" href="exam.html">Take your online exam →</a><br>'));
 })();
 
 /* ===== Settings you may change ===== */
