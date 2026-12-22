@@ -6,6 +6,89 @@
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
   {
+    slug: 'body-language-tips-for-job-interviews',
+    title: 'Body language in job interviews: a practical guide for freshers',
+    cat: 'Career Skills',
+    course: 'Career Communication & Interview Skills Program',
+    date: '2026-12-22',
+    read: 6,
+    excerpt: 'Body language tips for job interviews: posture, eye contact, handshake, hands and video calls, plus a simple practice plan to look calm and confident.',
+    body: `
+<p>You have prepared your answers, checked the company website and ironed your shirt. Then you walk into the interview room, and your hands start fidgeting, your eyes drop to the table and your voice speeds up. The interviewer hears your words, but they also notice everything else.</p>
+<p>Body language will not get you a job on its own, but poor body language can hide good answers. This guide covers what interviewers notice, how to handle each stage of an interview, what changes in a video interview, the habits to avoid, and a simple plan to practise at home.</p>
+
+<h2>Why body language matters in an interview</h2>
+<p>An interview is a short meeting with a stranger who has to decide whether they can trust you with work. Within that time, the interviewer is judging not only what you know but how you are likely to behave with colleagues, managers and customers.</p>
+<p>Your posture, face and gestures send signals about confidence, interest and honesty. When those signals match your words, your answers sound more believable. When they do not match, for example saying "I am very excited about this role" while slumping in the chair, the interviewer tends to believe the body rather than the words.</p>
+
+<h2>Before the interview starts</h2>
+<p>The interview begins the moment you arrive, not when the first question is asked. Receptionists, security staff and people in the lift may all be part of the impression you leave.</p>
+<ul>
+<li><b>Arrive a little early</b> so you are not rushing or out of breath when you are called in.</li>
+<li><b>Sit upright in the waiting area</b> and keep your phone away. Scrolling with your head down is the posture you want to avoid later.</li>
+<li><b>Greet everyone politely</b>, including the person at the front desk.</li>
+<li><b>Keep your hands free.</b> Hold your file or folder in your left hand so your right hand is ready for a handshake or a namaste.</li>
+</ul>
+
+<h2>During the interview: posture, eyes, face and hands</h2>
+<h3>1. Entering and greeting</h3>
+<p>Knock or wait to be invited in, walk in at a normal pace and greet the panel with a smile. If the interviewer offers a hand, give a firm (not crushing) handshake for a second or two. If they greet you with a namaste or a nod instead, simply return the same greeting. Wait until you are asked to sit, or until the interviewer sits, and say "thank you".</p>
+<h3>2. Sitting posture</h3>
+<p>Sit with your back against or close to the back of the chair, shoulders relaxed and both feet on the floor. Lean forward very slightly when the interviewer is speaking; it shows interest. Avoid sitting on the edge of the chair, which looks nervous, or leaning far back, which looks too casual.</p>
+<h3>3. Eye contact</h3>
+<p>Look at the interviewer while they talk and for most of the time while you answer. You do not need to stare. It is normal to glance away briefly while you think, then return. With a panel, look mainly at the person who asked the question, but turn to include the others as you finish your answer.</p>
+<h3>4. Facial expression</h3>
+<p>A relaxed face with an occasional natural smile works better than a fixed grin. Interview body language is a skill, not a personality trait, and even a naturally quiet person can learn it. Nod gently to show you are following a question. When a question is difficult, take a breath and pause for a moment rather than frowning or looking up at the ceiling for a long time.</p>
+<h3>5. Hands and gestures</h3>
+<p>Rest your hands loosely on your lap or on the table. Open, calm gestures while you explain something are fine and make you look engaged. Keep them at chest level and below, and avoid pointing at the interviewer.</p>
+<h3>6. Voice</h3>
+<p>Your voice is part of your body language. Speak a little slower than you do with friends, finish your sentences clearly instead of letting them fade, and pause briefly between points. A steady pace sounds more confident than a fast one.</p>
+
+<h2>Video interviews: what changes</h2>
+<p>Many first-round interviews now happen on Google Meet, Microsoft Teams or Zoom. The same principles apply, but the camera changes a few details.</p>
+<ul>
+<li><b>Camera at eye level.</b> Place your laptop on a few books so the camera is level with your eyes, not looking up at your chin.</li>
+<li><b>Look at the camera when you speak.</b> Looking at the interviewer's face on screen feels natural, but to them it looks as if you are looking down. Look at the camera for key points, such as your introduction and closing.</li>
+<li><b>Frame yourself from mid-chest up</b>, so your hands are visible when you gesture.</li>
+<li><b>Light in front of you</b>, not behind you. A window behind you turns your face into a shadow.</li>
+<li><b>Plain, tidy background</b> and notifications switched off, so you are not glancing at pop-ups.</li>
+<li><b>Nod a little more</b> than you would in person. Small reactions are harder to see on video, and silent nodding shows you are listening without interrupting.</li>
+</ul>
+<p>Do a test call with a friend the day before. Ask them honestly where your eyes seem to be looking and whether your voice is clear.</p>
+
+<h2>Common body language mistakes to avoid</h2>
+<ul>
+<li>Crossing your arms tightly for long periods, which can look defensive.</li>
+<li>Shaking your leg, tapping or clicking a pen, or playing with a ring or hair.</li>
+<li>Touching your face, nose or neck repeatedly while answering.</li>
+<li>Looking only at the most senior person on a panel and ignoring the others.</li>
+<li>Copying "power poses" you have seen online so obviously that you look stiff and unnatural.</li>
+</ul>
+
+<h2>A simple practice plan</h2>
+<p>You can improve noticeably with a few short practice sessions in the week before your interview.</p>
+<ol>
+<li><b>Record yourself.</b> Use your phone to video yourself answering three common questions, such as the ones in our guide to <a href="/blog/tell-me-about-yourself-interview-answer">answering "Tell me about yourself"</a>.</li>
+<li><b>Watch it once with the sound off.</b> This shows your posture, eyes and hands without the distraction of your words. Note one thing to improve.</li>
+<li><b>Watch it once with the sound on.</b> Check your pace, filler words like "basically" and "actually", and whether you finish sentences clearly.</li>
+<li><b>Repeat with one change.</b> Record again, focusing only on that one change.</li>
+<li><b>Do a mock interview with a person.</b> A friend, family member or trainer can ask unexpected questions, which is closer to the real thing.</li>
+</ol>
+<p>The same skills help in group rounds too; see our <a href="/blog/group-discussion-tips-gd-round">group discussion tips</a> for how to stay composed while others are talking.</p>
+
+<h2>Learn it with guided practice at MARS</h2>
+<p>The <a href="/course/career-communication-interview-skills-program">Career Communication &amp; Interview Skills Program</a> at MARS Training &amp; Solution is a 3-month programme (36 to 40 hours) that builds spoken English, confidence and interview skills for the workplace. It covers grammar, vocabulary and fluency, pronunciation and listening, self-introduction and personal branding, interview questions with mock interviews, group discussions and presentations, and body language, grooming and etiquette. You can join online or in the classroom in Kolkata.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Can good body language make up for weak answers?</h3>
+<p>No. Interviewers still need to hear relevant skills and clear examples. Good body language helps your answers come across well; it does not replace preparation.</p>
+<h3>What should I do if I get very nervous?</h3>
+<p>Some nervousness is normal and interviewers expect it. Breathe slowly before you go in, sit in a stable posture and keep your hands resting. If you lose your thought, it is fine to say "Let me think for a moment" and pause.</p>
+<h3>Is a handshake still expected in Indian interviews?</h3>
+<p>It depends on the company and the interviewer. Let the interviewer lead: if they offer a hand, shake it; if they greet you with a namaste or a nod, respond the same way. Being polite and attentive matters more than the exact greeting.</p>
+`
+  },
+  {
     slug: 'dynamics-365-business-central-beginners-guide',
     title: 'Dynamics 365 Business Central for beginners: a practical guide',
     cat: 'ERP & Accounting',
