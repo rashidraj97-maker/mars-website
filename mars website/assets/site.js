@@ -116,8 +116,8 @@ const DOWNLOADS_LIVE = true;
 })();
 
 /* Online exam page (exam.html): "Exam" under Services ▾ (below Downloads), plus the footer Learn column and the home page
- * "Exam & certificate" step. Preview: ?preview=exam (kept while browsing, ?preview=off turns it off); EXAM_LIVE = true shows it to everyone. */
-const EXAM_LIVE = false;
+ * "Exam & certificate" step. EXAM_LIVE = true shows it to everyone (false: only with ?preview=exam). */
+const EXAM_LIVE = true;
 (function examLinks() {
   let on = EXAM_LIVE; const q = location.search;
   try { if (/[?&]preview=exam\b/.test(q)) sessionStorage.setItem('mars_pv_examlink', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_examlink'); if (sessionStorage.getItem('mars_pv_examlink') === '1') on = true; }

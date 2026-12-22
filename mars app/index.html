@@ -878,11 +878,8 @@ const UTM = (() => {
 
 let D = null, S = {}, cat = 'All', shown = false, expanded = false, selPlan = 1, planKey = '', lastAuth = null, authById = {};
 const picked = new Set();
-/* Online exam: My courses > Final exam links to the exam page on the website (marstraining.in/exam). Preview only:
-   ?preview=exam turns it on for this visit, ?preview=off turns it off. The exam itself, the fee and the certificate are on that page. */
-const EXAM_PV = (() => { const q = location.search;
-  try { if (/[?&]preview=exam\b/.test(q)) sessionStorage.setItem('mars_pv_exam', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_exam'); return sessionStorage.getItem('mars_pv_exam') === '1'; }
-  catch (e) { return /[?&]preview=exam\b/.test(q); } })();
+/* Online exam: My courses > Final exam links to the exam page on the website (marstraining.in/exam) for participants ticked in
+   Exam Access (Students & Exams). The exam itself, the exam fee and the certificate are on that page. */
 const EXAM_PAGE = 'https://marstraining.in/exam';
 const TABS = ['courses', 'about', 'faqs', 'enquire', 'enroll', 'learn', 'policy'];
 const TODAY = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
@@ -1847,10 +1844,10 @@ function trackHtml(x, i, all) {
   // exam
   if (g.exam === 'Passed') steps.push(stepHtml('done', 'Exam passed', ''));
   else if (due) steps.push(stepHtml('lock', 'Final exam', 'Clear your pending fees to sit the exam.'));
-  else if (EXAM_PV && g.examLink === 'open' && g.course === 'Completed') steps.push(stepHtml('now', g.exam === 'Failed' ? 'Exam not cleared' : 'Final exam',
+  else if (g.examLink === 'open' && g.course === 'Completed') steps.push(stepHtml('now', g.exam === 'Failed' ? 'Exam not cleared' : 'Final exam',
     g.exam === 'Failed' ? 'You can take the exam again online.' : 'Your online exam is open. Take it any time before your exam window ends.',
     `<a class="btn sm pri" href="${EXAM_PAGE}?id=${encodeURIComponent(x.id)}" target="_blank" rel="noopener">Take your exam</a>`));
-  else if (EXAM_PV && g.examLink) steps.push(stepHtml('now', 'Final exam', g.course === 'Completed' ? 'Your online exam opens soon. The link will appear here.' : 'Your exam link will appear here once your course is marked completed.'));
+  else if (g.examLink) steps.push(stepHtml('now', 'Final exam', g.course === 'Completed' ? 'Your online exam opens soon. The link will appear here.' : 'Your exam link will appear here once your course is marked completed.'));
   else if (g.exam === 'Failed') steps.push(stepHtml('bad', 'Exam not cleared', 'Contact us to book a re-exam.'));
   else if (x.examDate) steps.push(stepHtml('now', 'Final exam', (x.examDate >= TODAY ? 'Exam on ' : 'Exam taken on ') + esc(nice(x.examDate)) + (x.examDate < TODAY ? '. Result will be updated soon.' : '.')));
   else if (g.course === 'Completed') steps.push(stepHtml('now', 'Final exam', 'You can now take the exam. Our team will share the date.'));
