@@ -779,6 +779,8 @@ try { var sp = JSON.parse(localStorage.getItem('mars_splash') || 'null'), td = n
       </details>
     </section>
 
+    <section class="tab" id="exam" hidden><div id="examApp" class="exm"></div></section>
+
     <section class="tab" id="policy" hidden>
       <h2 class="t">Policies</h2>
       <div id="policyList"></div>
@@ -877,7 +879,16 @@ const UTM = (() => {
 
 let D = null, S = {}, cat = 'All', shown = false, expanded = false, selPlan = 1, planKey = '', lastAuth = null, authById = {};
 const picked = new Set();
-const TABS = ['courses', 'about', 'faqs', 'enquire', 'enroll', 'learn', 'policy'];
+/* Online Exam tab (6th tab, before Enroll): preview only. ?preview=exam turns it on for this visit, ?preview=off turns it off. */
+const EXAM_PV = (() => { const q = location.search;
+  try { if (/[?&]preview=exam\b/.test(q)) sessionStorage.setItem('mars_pv_exam', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_exam'); return sessionStorage.getItem('mars_pv_exam') === '1'; }
+  catch (e) { return /[?&]preview=exam\b/.test(q); } })();
+const TABS = ['courses', 'about', 'faqs', 'enquire', 'enroll', 'learn', 'policy', ...(EXAM_PV ? ['exam'] : [])];
+if (EXAM_PV) {
+  document.querySelector('.tabs [data-tab="enroll"]').insertAdjacentHTML('beforebegin', '<button data-tab="exam"><span class="ti"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h3v15H5V6h3z"/><path d="M9 12l2 2 4-4"/></svg></span><span id="tl_exam">Exam</span></button>');
+  document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="exam.css?v=1">');
+  const xs = document.createElement('script'); xs.src = 'exam.js?v=1'; xs.defer = true; document.body.append(xs);
+}
 const TODAY = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 
 /* ---------- Festival designs (Festivals tab: Theme column, or picked from the festival name) ---------- */

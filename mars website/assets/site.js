@@ -30,6 +30,17 @@ const SEO = (() => { let on = SEO_LIVE; const q = location.search;
 /* the offer line on the Courses page is put in by worker.js: preview ?preview=obar, kept while browsing by a cookie (?preview=off ends it) */
 try { if (/[?&]preview=page2\b/.test(location.search)) document.cookie = 'mars_pv_page2=1; path=/; SameSite=Lax'; if (/[?&]preview=off\b/.test(location.search)) document.cookie = 'mars_pv_page2=; path=/; max-age=0; SameSite=Lax'; } catch (e) {}   // full course pages (worker.js, phase 2)
 try { if (/[?&]preview=obar\b/.test(location.search)) document.cookie = 'mars_pv_obar=1; path=/; SameSite=Lax'; if (/[?&]preview=off\b/.test(location.search)) document.cookie = 'mars_pv_obar=; path=/; max-age=0; SameSite=Lax'; } catch (e) {}
+/* "Online exam" links to the app's Exam tab (footer Learn column, mobile menu, home page "Exam & certificate" step): preview only.
+ * ?preview=exam turns them on while browsing; ?preview=off turns them off. The top strip is left as it is: it is full at laptop widths. */
+try {
+  const q = location.search; if (/[?&]preview=exam\b/.test(q)) sessionStorage.setItem('mars_pv_examlink', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_examlink');
+  if (sessionStorage.getItem('mars_pv_examlink') === '1') {
+    const EXAM_URL = 'https://app.marstraining.in/?preview=exam#exam';
+    document.querySelectorAll('a.mob[href="certificate.html"]').forEach(a => a.insertAdjacentHTML('afterend', `<a class="mob" href="${EXAM_URL}">Online exam</a>`));
+    document.querySelectorAll('footer a[href="certificate.html"]').forEach(a => a.insertAdjacentHTML('beforebegin', `<a href="${EXAM_URL}">Online exam</a>`));
+    document.querySelectorAll('a.steplink[href="certificate.html"]').forEach(a => a.insertAdjacentHTML('beforebegin', `<a class="steplink" href="${EXAM_URL}">Take your online exam →</a><br>`));
+  }
+} catch (e) {}
 const SEO_RELATED = {   // same list as worker.js
   'data analytics': ['Business Analytics', 'Data Analytics with AI', 'Advanced Excel', 'SQL', 'Power BI', 'Python with AI'],
   'business analytics': ['Data Analytics', 'Business Analytics with Gen AI', 'Power BI', 'SQL', 'Machine Learning (ML)'],
