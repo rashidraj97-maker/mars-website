@@ -49,10 +49,13 @@
     'TM Turkmenistan 993|TV Tuvalu 688|UG Uganda 256|UA Ukraine 380|AE United Arab Emirates 971|GB United Kingdom 44|US United States 1|UY Uruguay 598|' +
     'UZ Uzbekistan 998|VU Vanuatu 678|VE Venezuela 58|VN Vietnam 84|YE Yemen 967|ZM Zambia 260|ZW Zimbabwe 263').split('|').map(x => { const m = x.match(/^(\w\w) (.+) (\d+)$/); return [m[1], m[2], m[3]]; });
   const CC_BY = Object.fromEntries(CC_ALL.map(c => [c[0], c]));
-  const ccOpt = (c, sel) => `<option value="${c[0]}"${sel ? ' selected' : ''}>${c[1]} (+${c[2]})</option>`;
-  const ccSelect = () => `<select name="cc" aria-label="Country code"><optgroup label="Common">${CC_TOP.map((k, i) => ccOpt(CC_BY[k], i === 0)).join('')}</optgroup>` +
-    `<optgroup label="All countries">${CC_ALL.map(c => ccOpt(c)).join('')}</optgroup></select>`;
-  const ccShow = k => { const c = CC_BY[k] || CC_BY.IN; return `<small>${c[0]}</small> +${c[2]}`; };
+  // flag pictures: open-source flag-icons set (MIT licence, assets/flags/LICENSE.txt); full address so the app can show them too
+  const FLAG = k => `${SITE_URL}/assets/flags/${k.toLowerCase()}.png`;
+  const ccRow = (c, cur) => `<li role="option" id="shp-cc-${c[0]}" data-cc="${c[0]}" aria-selected="${c[0] === cur}"><img src="${FLAG(c[0])}" alt="" width="20" height="15" loading="lazy"><span>${esc(c[1])}</span><em>+${c[2]}</em></li>`;
+  const ccList = (cur, q) => { q = String(q || '').trim().toLowerCase().replace(/^\+/, '');
+    if (!q) return `<li class="sc-ccg" role="presentation">Common countries</li>${CC_TOP.map(k => ccRow(CC_BY[k], cur)).join('')}<li class="sc-ccg" role="presentation">All countries</li>${CC_ALL.map(c => ccRow(c, cur)).join('')}`;
+    const hit = CC_ALL.filter(c => /^\d+$/.test(q) ? c[2].startsWith(q) : c[1].toLowerCase().split(/[\s(-]+/).some(w => w.startsWith(q)) || c[1].toLowerCase().startsWith(q) || c[0].toLowerCase() === q);
+    return hit.length ? hit.map(c => ccRow(c, cur)).join('') : '<li class="sc-ccn" role="presentation">No country found</li>'; };
   // number typed after the chosen country code -> full number for wa.me ('' = not valid). A number typed with + or 00 in front keeps its own code.
   const waNumCC = (k, v) => { const raw = String(v || '').trim(), d = raw.replace(/\D/g, ''), cc = (CC_BY[k] || CC_BY.IN)[2];
     if (!d) return '';
@@ -162,11 +165,22 @@
 #shp input:focus{border-color:#2A6EB5;box-shadow:0 0 0 3px rgba(42,110,181,.15)}
 #shp .sc-hint{font-size:12px;font-weight:500;line-height:1.4;color:#5E6E86}
 #shp .sc-fld{display:grid;gap:5px}#shp .sc-ph{display:flex;gap:8px}#shp .sc-ph input{flex:1;min-width:0}
-#shp .sc-cc{position:relative;flex:none;display:flex;align-items:center;gap:8px;padding:0 12px 0 13px;border:1px solid #D5DEEA;border-radius:12px;background:#F7F9FC;color:#0B1630;font:600 15px Inter,sans-serif}
-#shp .sc-cc small{font-size:11px;font-weight:700;color:#5E6E86;letter-spacing:.02em}
+#shp .sc-cc{flex:none;display:flex;align-items:center;gap:8px;padding:0 12px 0 12px;border:1px solid #D5DEEA;border-radius:12px;background:#F7F9FC;color:#0B1630;font:600 15px Inter,sans-serif;cursor:pointer}
 #shp .sc-cc::after{content:'';width:6px;height:6px;border-right:2px solid #5E6E86;border-bottom:2px solid #5E6E86;transform:translateY(-2px) rotate(45deg)}
-#shp .sc-cc select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;border:0}
-#shp .sc-cc:focus-within{border-color:#2A6EB5;box-shadow:0 0 0 3px rgba(42,110,181,.15)}
+#shp .sc-cc[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+#shp .sc-cc:focus-visible,#shp .sc-cc[aria-expanded=true]{outline:none;border-color:#2A6EB5;box-shadow:0 0 0 3px rgba(42,110,181,.15)}
+#shp .sc-cc img,#shp .sc-ccl img{flex:none;border-radius:3px;box-shadow:0 0 0 1px rgba(11,22,48,.14)}
+#shp .sc-ccp{border:1px solid #D5DEEA;border-radius:14px;background:#fff;box-shadow:0 16px 36px -18px rgba(6,14,32,.4);overflow:hidden}
+#shp .sc-ccp[hidden]{display:none}
+#shp input.sc-ccs{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid #E6ECF4;border-radius:0;padding:11px 13px}
+#shp input.sc-ccs:focus{box-shadow:none}
+#shp .sc-ccl{list-style:none;margin:0;padding:4px 0 6px;max-height:236px;overflow:auto;overscroll-behavior:contain}
+#shp .sc-ccl li[role=option]{display:flex;align-items:center;gap:10px;padding:8px 13px;font-size:14px;cursor:pointer}
+#shp .sc-ccl li[role=option]:hover,#shp .sc-ccl li.on{background:#EEF4FC}
+#shp .sc-ccl li[aria-selected=true]{font-weight:700}
+#shp .sc-ccl em{margin-left:auto;font-style:normal;font-weight:600;color:#5E6E86}
+#shp .sc-ccg{padding:9px 13px 3px;font-size:12px;font-weight:600;color:#8A97AB}
+#shp .sc-ccn{padding:12px 13px;font-size:13.5px;color:#5E6E86}
 #shp .sc-note{font-size:12.5px;color:#5E6E86;background:#F4F7FC;border-radius:10px;padding:8px 11px}
 #shp .sc-err{color:#B91C1C;font-size:13px;font-weight:600}
 #shp .sc-go{border:0;border-radius:14px;padding:13px;font:700 15px Inter,sans-serif;color:#fff;background:linear-gradient(100deg,#2A6EB5,#7B61FF);cursor:pointer}
@@ -193,13 +207,16 @@
       <p>We'll send the outline, fee, duration, office address, timings and contact numbers.</p></div>
       <form novalidate><label><span>Person name <i>(optional)</i></span><input name="name" autocomplete="name" placeholder="e.g. Rahul Sharma"></label>
       <label><span>Email ID</span><input name="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
-      ${CC_ON ? `<div class="sc-fld"><label for="shp-wa">WhatsApp number</label><div class="sc-ph"><span class="sc-cc"><b class="sc-ccv">${ccShow('IN')}</b>${ccSelect()}</span>` +
-        `<input id="shp-wa" name="wa" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Mobile number" aria-describedby="shp-wah"></div><small class="sc-hint" id="shp-wah">${WA_HINT}</small></div>`
+      ${CC_ON ? `<div class="sc-fld"><label for="shp-wa">WhatsApp number</label><div class="sc-ph">` +
+        `<button type="button" class="sc-cc" aria-haspopup="listbox" aria-expanded="false" aria-label="Country code: India +91"><img src="${FLAG('IN')}" alt="" width="20" height="15"><b class="sc-ccv">+91</b></button><input type="hidden" name="cc" value="IN">` +
+        `<input id="shp-wa" name="wa" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Mobile number" aria-describedby="shp-wah"></div>` +
+        `<div class="sc-ccp" hidden><input class="sc-ccs" type="search" placeholder="Search country or code" aria-label="Search country or code" autocomplete="off" role="combobox" aria-controls="shp-ccl" aria-expanded="true"><ul class="sc-ccl" id="shp-ccl" role="listbox" aria-label="Country code"></ul></div>` +
+        `<small class="sc-hint" id="shp-wah">${WA_HINT}</small></div>`
       : `<label><span>WhatsApp number</span><input name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile number" aria-describedby="shp-wah"><small class="sc-hint" id="shp-wah">${WA_HINT}</small></label>`}
       <div class="sc-note">Fill in the email, the WhatsApp number or both. We send to whatever you fill.</div>
       <div class="sc-err" hidden></div><button class="sc-go" type="submit">Send course details</button></form></div>`;
     const f = root.querySelector('form'), er = root.querySelector('.sc-err');
-    if (CC_ON) f.cc.onchange = () => { root.querySelector('.sc-ccv').innerHTML = ccShow(f.cc.value); f.wa.focus(); };   // show the chosen code, then go to the number
+    if (CC_ON) ccPicker(f);
     root.onclick = e => { if (e.target.closest('[data-x]')) close(); };
     f.onsubmit = e => {
       e.preventDefault();
@@ -231,6 +248,26 @@
       }
     };
     setTimeout(() => f.name.focus(), 50);
+  }
+  // country code list: opens under the number, search by country name or code, arrow keys + Enter, Esc closes the list only
+  function ccPicker(f) {
+    const btn = f.querySelector('.sc-cc'), pan = f.querySelector('.sc-ccp'), q = pan.querySelector('.sc-ccs'), ul = pan.querySelector('.sc-ccl');
+    let act = -1;
+    const opts = () => [...ul.querySelectorAll('[role=option]')];
+    const mark = i => { const o = opts(); o.forEach(x => x.classList.remove('on')); act = Math.max(0, Math.min(i, o.length - 1));
+      if (o[act]) { o[act].classList.add('on'); o[act].scrollIntoView({ block: 'nearest' }); q.setAttribute('aria-activedescendant', o[act].id); } };
+    const draw = () => { ul.innerHTML = ccList(f.cc.value, q.value); act = -1; q.removeAttribute('aria-activedescendant'); if (q.value.trim()) mark(0); };
+    const shut = back => { pan.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (back) btn.focus(); };
+    const pick = k => { const c = CC_BY[k]; if (!c) return; f.cc.value = k; btn.querySelector('img').src = FLAG(k); btn.querySelector('.sc-ccv').textContent = '+' + c[2];
+      btn.setAttribute('aria-label', `Country code: ${c[1]} +${c[2]}`); shut(); f.wa.focus(); };
+    btn.onclick = () => { if (!pan.hidden) return shut(); q.value = ''; draw(); pan.hidden = false; btn.setAttribute('aria-expanded', 'true');
+      const sel = ul.querySelector('[aria-selected="true"]'); if (sel) sel.scrollIntoView({ block: 'nearest' }); q.focus(); };
+    q.oninput = draw;
+    q.onkeydown = e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); mark(act + (e.key === 'ArrowDown' ? 1 : -1)); }
+      else if (e.key === 'Enter') { e.preventDefault(); const o = opts()[act]; if (o) pick(o.dataset.cc); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); shut(true); } };
+    ul.onclick = e => { const o = e.target.closest('[role=option]'); if (o) pick(o.dataset.cc); };
+    f.closest('.sc-win').addEventListener('click', e => { if (!pan.hidden && !e.target.closest('.sc-ccp, .sc-cc')) shut(); });
   }
   function close() { root.hidden = true; root.innerHTML = ''; document.body.style.overflow = ''; }
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && root && !root.hidden) close(); });
