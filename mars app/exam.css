@@ -90,3 +90,18 @@ html[data-ui][data-scheme="night"] .exm input[type=checkbox].x-tg:not(:checked){
 .x-qor{display:flex;gap:8px;align-items:center}.x-qor input:not([type=radio]){margin:0;min-height:46px}.x-qor input[type=radio]{accent-color:var(--good)}
 .x-dlg code{display:block;font-size:.8rem;background:var(--soft);padding:8px 10px;border-radius:10px;margin-top:6px;overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){.exm *{transition:none!important}}
+/* qualification workflow: eligibility, exam fee, certificate */
+.x-pill.warn{background:#FFF1CC;color:#7A5200}
+html[data-ui][data-scheme="night"] .exm .x-pill.warn{background:#4a3a10;color:#FFD772}
+.x-h3{margin:18px 0 10px;font-size:1.02rem}
+.x-checks{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;font-size:.9rem;font-weight:600;color:var(--good)}.x-checks i{font-style:normal;margin-right:4px}
+.x-okbox{margin:12px 0;padding:12px 14px;border-radius:14px;background:var(--goodbg);color:var(--good);font-weight:600}.x-okbox b{color:inherit}
+.x-next{margin:12px 0;padding:12px 14px;border-radius:14px;background:var(--soft);font-weight:600}
+.x-pay p{margin:0 0 12px}
+.x-amt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--soft);margin:0 0 12px}.x-amt b{font-size:1.5rem}
+.x-certc{border-radius:22px;padding:22px 18px;background:var(--deep);color:#fff;display:grid;gap:4px;text-align:center;margin-bottom:12px}
+.x-certc .x-badge{justify-self:center;background:var(--accent);color:#0F1B2D;font-weight:800;border-radius:999px;padding:4px 14px;font-size:.85rem}
+.x-certc>b{font-size:1.5rem;margin-top:8px}.x-certc>span{color:#D6E4F5}
+.x-certc dl{margin:12px 0 0;display:grid;gap:6px;text-align:start;background:rgba(255,255,255,.08);border-radius:14px;padding:10px 14px}
+.x-certc dl div{display:flex;justify-content:space-between;gap:10px}.x-certc dt{color:#D6E4F5}.x-certc dd{margin:0;font-weight:700}
+.x-kv{margin:6px 0 0;display:grid;gap:3px;font-size:.86rem}.x-kv div{display:grid;grid-template-columns:7.5em 1fr;gap:8px}.x-kv dt{color:var(--muted)}.x-kv dd{margin:0}

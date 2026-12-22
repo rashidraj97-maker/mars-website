@@ -1,21 +1,30 @@
 /* MARS app: Online Exam tab (preview with sample data, saved only on this device).
- * Student side: sign in with Participant ID (= Enrollment ID) + course, rules, timed random MCQs, automatic marking, result.
- * Admin Panel (PIN): exam settings per course, question bank, candidates, results.
- * Loaded only when the preview is on (?preview=exam); the real version will keep questions, answers and results in the MARS ENQUIRY sheet. */
+ * Workflow: sign in with Participant ID (= Enrollment ID) + registered mobile + course; checks that the course fee is fully paid and the
+ * course is marked completed; 2 free attempts within 60 days of batch completion, after that every attempt needs the Rs 500 exam fee
+ * (simulated payment here, Razorpay in the real app); pass mark 45%; a pass sends the candidate to their certificate.
+ * Admin Panel (PIN): settings per course (pass %, fee, free attempts, exam window, timer, marks...), question bank, candidates, results.
+ * Loaded only when the preview is on (?preview=exam). In the real app every check, the payment and the marking run on the server. */
 (() => {
   const root = document.getElementById('examApp'); if (!root) return;
   const $ = (s, r = document) => r.querySelector(s);
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const KEY = 'mars_exam_pv_v1', L = ['A', 'B', 'C', 'D'], PIN = '1234';
+  const KEY = 'mars_exam_pv_v2', L = ['A', 'B', 'C', 'D'], PIN = '1234';
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const pad = n => String(n).padStart(2, '0');
   const num = v => Math.round(v * 100) / 100;
+  const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+  const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const today = () => ymd(new Date());
+  const agoDay = n => { const d = new Date(); d.setDate(d.getDate() - n); return ymd(d); };
+  const addDays = (s, n) => { const [y, m, d] = s.split('-').map(Number); return ymd(new Date(y, m - 1, d + n)); };
+  const dayDiff = (a, b) => { const t = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); }; return Math.round((t(b) - t(a)) / 864e5); };
   const fmtD = ts => { const d = new Date(ts); return `${pad(d.getDate())}-${MON[d.getMonth()]}-${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
-  const fmtDay = s => { const [y, m, d] = s.split('-').map(Number); return `${pad(d)}-${MON[m - 1]}-${y}`; };
+  const fmtDay = s => { if (!s) return '-'; const [y, m, d] = s.split('-').map(Number); return `${pad(d)}-${MON[m - 1]}-${y}`; };
   const fmtDur = s => `${Math.floor(s / 60)}m ${pad(s % 60)}s`;
   const clock = s => `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
-  const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  const digits = v => String(v || '').replace(/\D/g, '').slice(-10);
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const rid = p => p + Math.random().toString(36).slice(2, 10).toUpperCase();
 
   /* sample question banks: [course, question, [A, B, C, D], correct (0-3), topic] */
   const RAW = [
@@ -61,64 +70,125 @@
     ['Tally Prime', 'Which report shows the profit or loss for a period?', ['Balance Sheet', 'Trial Balance', 'Profit & Loss A/c', 'Day Book'], 2, 'Reports']
   ];
 
-  function grade(d, cd, s, items, start, end) {
+  /* marking: +marks for a correct answer, minus the negative marks for a wrong one, 0 for unanswered; total never below 0 */
+  function grade(d, cd, s, items, start, end, kind, pid) {
     let ok = 0, bad = 0, skip = 0;
     const sheet = items.map(it => {
       const q = d.qs.find(x => x.id === it.id), r = it.pick == null ? 'skip' : q && it.pick === q.a ? 'ok' : 'bad';
       if (r === 'ok') ok++; else if (r === 'bad') bad++; else skip++;
       return { t: q ? q.t : 'Question removed', o: q ? q.o.slice() : [], a: q ? q.a : -1, pick: it.pick, r };
     });
-    const total = num(items.length * s.mk), score = Math.max(0, num(ok * s.mk - bad * s.neg)), pct = total ? num(score / total * 100) : 0;
-    return { rid: 'r' + ++d.nr, id: cd.id, name: cd.name, c: cd.c, at: end, secs: Math.max(1, Math.round((end - start) / 1000)), ok, bad, skip, score, total, pct, pass: pct >= s.pass, pm: s.pass, mk: s.mk, neg: s.neg, show: s.ans, sheet };
+    const total = num(items.length * s.mk), score = Math.max(0, num(ok * s.mk - bad * s.neg)), pct = total ? num(score / total * 100) : 0, pass = pct >= s.pass;
+    const r = { rid: 'r' + ++d.nr, id: cd.id, name: cd.name, c: cd.c, at: end, secs: Math.max(1, Math.round((end - start) / 1000)), ok, bad, skip, score, total, pct, pass, pm: s.pass, mk: s.mk, neg: s.neg, show: s.ans, kind, pid: pid || '', sheet };
+    if (pass) { r.cert = `MARS-${new Date(end).getFullYear()}-CL-${1600 + d.nr}`; cd.cert = r.cert; }
+    return r;
   }
   function seed() {
     let n = 0;
     const qs = RAW.map(([c, t, o, a, tp]) => ({ id: 'q' + ++n, c, t, o, a, tp }));
-    const S = (on, dur, cnt, mk, neg, pass, att, ans) => ({ on, dur, cnt, mk, neg, pass, att, shuf: true, ans, from: '', to: '' });
-    const set = { 'Advanced Excel': S(true, 15, 10, 1, 0.25, 50, 2, true), 'Power BI': S(true, 15, 8, 1, 0, 60, 1, true), 'SAP FICO': S(true, 10, 6, 2, 0.5, 50, 2, false), 'Tally Prime': S(true, 10, 6, 1, 0, 50, 3, true), 'Basic Excel': S(false, 10, 5, 1, 0, 50, 2, true) };
-    const cand = [['MARS-2612-0101', 'Aarav Sen', 'Advanced Excel'], ['MARS-2612-0102', 'Priya Das', 'Power BI'], ['MARS-2612-0103', 'Rahul Gupta', 'SAP FICO'], ['MARS-2612-0104', 'Sneha Roy', 'Tally Prime'], ['MARS-2612-0105', 'Imran Ali', 'Advanced Excel']].map(([id, name, c]) => ({ id, name, c, extra: 0 }));
-    const d = { v: 1, nid: n, nr: 0, set, qs, cand, res: [] }, now = Date.now(), day = 864e5;
-    [['MARS-2612-0105', 9, 1, 2, 723], ['MARS-2612-0104', 2, 3, 3, 432], ['MARS-2612-0102', 4, 2, 4, 580]].forEach(([id, ok, bad, ago, secs]) => {
+    const S = (on, dur, cnt, mk, neg, ans) => ({ on, dur, cnt, mk, neg, pass: 45, free: 2, fee: 500, days: 60, shuf: true, ans, from: '', to: '' });
+    const set = { 'Advanced Excel': S(true, 15, 10, 1, 0.25, true), 'Power BI': S(true, 15, 8, 1, 0, true), 'SAP FICO': S(true, 10, 6, 2, 0.5, false), 'Tally Prime': S(true, 10, 6, 1, 0, true), 'Basic Excel': S(false, 10, 5, 1, 0, true) };
+    // [Participant ID, name, mobile, course, balance due, completed days ago (null = course still running)]
+    const cand = [['MARS-2612-0101', 'Aarav Sen', '9000000101', 'Advanced Excel', 0, 10], ['MARS-2612-0102', 'Priya Das', '9000000102', 'Power BI', 0, 20],
+      ['MARS-2612-0103', 'Rahul Gupta', '9000000103', 'SAP FICO', 8100, 12], ['MARS-2612-0104', 'Sneha Roy', '9000000104', 'Tally Prime', 0, null],
+      ['MARS-2612-0105', 'Imran Ali', '9000000105', 'Advanced Excel', 0, 30], ['MARS-2612-0106', 'Neha Paul', '9000000106', 'Power BI', 0, 75]]
+      .map(([id, name, ph, c, bal, ago]) => ({ id, name, ph, c, bal, done: ago == null ? '' : agoDay(ago), extra: 0, pays: [] }));
+    const d = { v: 2, nid: n, nr: 0, set, qs, cand, res: [] }, now = Date.now(), day = 864e5;
+    // sample attempts: [id, correct, wrong, days ago, seconds]
+    [['MARS-2612-0102', 3, 3, 15, 610], ['MARS-2612-0102', 2, 4, 8, 540], ['MARS-2612-0105', 9, 1, 25, 723]].forEach(([id, ok, bad, ago, secs]) => {
       const cd = cand.find(x => x.id === id), s = set[cd.c], bank = qs.filter(q => q.c === cd.c).slice(0, s.cnt);
       const items = bank.map((q, i) => ({ id: q.id, pick: i < ok ? q.a : i < ok + bad ? (q.a + 1) % 4 : null }));
-      d.res.push(grade(d, cd, s, items, now - ago * day - secs * 1000, now - ago * day));
+      d.res.unshift(grade(d, cd, s, items, now - ago * day - secs * 1000, now - ago * day, 'free'));
     });
     return d;
   }
 
   let db, ui;
-  const UI0 = () => ({ mode: 'S', open: false, at: 'set', sel: 'Advanced Excel', bc: 'Advanced Excel', bq: '', rc: '', rr: '', rq: '', st: { step: 'login', id: '', c: '' } });
+  const UI0 = () => ({ mode: 'S', open: false, at: 'set', sel: 'Advanced Excel', bc: 'Advanced Excel', bq: '', rc: '', rr: '', rq: '', st: { step: 'login', id: '', ph: '', c: '' } });
   const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} };
   const persistUI = () => { try { localStorage.setItem(KEY + '_ui', JSON.stringify(ui)); } catch (e) {} };
   const courses = () => Object.keys(db.set);
   const bankOf = c => db.qs.filter(q => q.c === c);
   const used = cd => db.res.filter(r => r.id === cd.id && r.c === cd.c);
-  const allowed = cd => db.set[cd.c].att + (cd.extra || 0);
-  const passed = cd => used(cd).find(r => r.pass);
   const candOf = () => db.cand.find(x => x.id === ui.st.id && x.c === ui.st.c);
   const initials = n => n.split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
-  const PV = '<p class="x-pv">Preview with sample courses, questions and candidates, saved only on this device.</p>';
+  const PV = '<p class="x-pv">Preview with sample candidates and questions, saved only on this device. Payments here are simulated: no money is charged.</p>';
+
+  /* everything the checks need for one candidate */
+  function info(cd) {
+    const s = db.set[cd.c], rs = used(cd), freeUsed = rs.filter(r => r.kind === 'free').length, freeAll = s.free + (cd.extra || 0);
+    const freeLeft = Math.max(0, freeAll - freeUsed), last = cd.done ? addDays(cd.done, s.days) : '', inWin = !!cd.done && today() <= last;
+    const credit = (cd.pays || []).find(p => p.st === 'ok' && !p.used), passed = rs.find(r => r.pass);
+    const why = !inWin ? `Your ${s.days}-day exam window ended on ${fmtDay(last)}.` : `You have used your ${freeAll} free attempt${freeAll === 1 ? '' : 's'}.`;
+    return { s, rs, freeUsed, freeAll, freeLeft, last, inWin, credit, passed, needFee: !inWin || freeLeft <= 0, why, paidUsed: rs.filter(r => r.kind === 'paid').length };
+  }
+  /* the server-side checks, in order; returns an error message, or '' when the candidate may go on */
+  function check(id, ph, c) {
+    const cd = db.cand.find(x => x.id === id), mine = db.cand.find(x => x.id === id && x.c === c), s = db.set[c];
+    if (!id) return 'Please enter your Participant ID.';
+    if (digits(ph).length !== 10) return 'Please enter the 10-digit mobile number you enrolled with.';
+    if (!c) return 'Please choose your course.';
+    if (!cd) return 'We could not find this Participant ID. It is the Enrollment ID on your payment receipt, for example MARS-2612-0101.';
+    if (digits(cd.ph) !== digits(ph)) return 'This mobile number does not match our records for this Participant ID. Please use the number you enrolled with.';
+    if (!mine) return `This Participant ID is not enrolled in ${c}. Please choose the course you enrolled in.`;
+    if (!s || !s.on) return 'This exam is not open yet.';
+    if (mine.bal > 0) return `Your course fee is not fully paid yet (${inr(mine.bal)} due). Please clear the balance to take the exam.`;
+    if (!mine.done) return 'Your course is not marked as completed yet. The exam opens once your batch is marked completed.';
+    if (s.from && today() < s.from) return `This exam opens on ${fmtDay(s.from)}.`;
+    if (s.to && today() > s.to) return `This exam closed on ${fmtDay(s.to)}.`;
+    if (bankOf(c).length < s.cnt) return 'This exam is not ready yet. Please contact MARS.';
+    return '';
+  }
 
   /* ---------- student ---------- */
   function vLogin() {
     const st = ui.st, open = courses().filter(c => db.set[c].on);
-    return `${PV}<h2 class="t">Online exam</h2><p class="sub">Sign in with your Participant ID, which is the Enrollment ID on your payment receipt, and choose your course.</p>
+    return `${PV}<h2 class="t">Online exam</h2><p class="sub">Sign in with your Participant ID (the Enrollment ID on your payment receipt), the mobile number you enrolled with, and your course.</p>
     <form class="card" id="exLf" novalidate>
       <label>Participant ID<input id="exPid" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MARS-2612-0101" value="${esc(st.id)}"></label>
+      <label>Registered mobile number<input id="exPh" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number" value="${esc(st.ph)}"></label>
       <label>Course<select id="exPc"><option value="">Choose your course</option>${open.map(c => `<option${c === st.c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
       <p class="err" role="alert">${esc(st.err || '')}</p>
+      ${st.certBtn ? `<button type="button" class="btn block" data-ex="tocert" style="margin-bottom:10px">See my certificate</button>` : ''}
       <button class="btn pri block">Continue</button>
     </form>
-    <div class="x-try"><b>Sample Participant IDs to try</b><ul>${db.cand.map(cd => `<li><button type="button" class="x-lnk" data-ex="try" data-a="${esc(cd.id)}" data-b="${esc(cd.c)}">${esc(cd.id)}</button><span>${esc(cd.c)}</span></li>`).join('')}</ul></div>
+    <div class="x-try"><b>Sample candidates to try</b><ul>${db.cand.map(cd => `<li><button type="button" class="x-lnk" data-ex="try" data-a="${esc(cd.id)}">${esc(cd.id)}</button><span>${esc(tryNote(cd))}</span></li>`).join('')}</ul></div>
     <div class="x-adm-link"><button class="x-lnk" data-ex="admin">Admin Panel</button></div>`;
   }
-  function vRules() {
-    const cd = candOf(), s = db.set[cd.c], tot = num(s.cnt * s.mk), n = used(cd).length + 1;
-    const rows = [['Questions', `${s.cnt}, picked at random`], ['Time', `${s.dur} minutes`], ['Marks', `${s.mk} per correct answer, ${tot} in total`], ['Wrong answer', s.neg ? `minus ${s.neg} mark${s.neg === 1 ? '' : 's'}` : 'No negative marking'], ['Pass mark', `${s.pass}% (${num(tot * s.pass / 100)} marks)`], ['This attempt', `${n} of ${allowed(cd)}`]];
-    return `${PV}<h2 class="t">Before you start</h2>
+  function tryNote(cd) {
+    const f = info(cd);
+    return `${cd.c}: ${cd.bal > 0 ? 'fee not cleared' : !cd.done ? 'course not completed' : f.passed ? 'already passed' : !f.inWin ? 'window over, needs fee' : f.freeLeft <= 0 ? 'free attempts used' : 'ready'}`;
+  }
+  function vPay() {
+    const cd = candOf(), f = info(cd), st = ui.st;
+    return `${PV}<h2 class="t">Exam fee</h2>
     <div class="x-cand"><div class="x-av">${esc(initials(cd.name))}</div><div><b>${esc(cd.name)}</b><span>${esc(cd.id)}</span><span>${esc(cd.c)}</span></div></div>
+    <div class="card x-pay"><p>${esc(f.why)} To take the exam again, please pay the exam fee.</p>
+      <div class="x-amt"><span>Exam fee for one attempt</span><b>${inr(f.s.fee)}</b></div>
+      ${st.payMsg ? `<p class="err" role="alert">${esc(st.payMsg)}</p>` : ''}
+      <button class="btn pri block" data-ex="pay">Pay ${inr(f.s.fee)}</button>
+      <p class="hint">The exam opens only after the payment is confirmed. A failed or pending payment does not open the exam.</p></div>
+    <div class="x-adm-link"><button class="x-lnk" data-ex="back">Back</button></div>`;
+  }
+  function vGateway() {
+    const cd = candOf(), f = info(cd);
+    return `<div class="x-ov exm" id="exGw"><div class="x-sheet" role="dialog" aria-modal="true" aria-labelledby="exGwh"><h3 id="exGwh">Payment gateway (simulated)</h3>
+      <p class="hint" style="margin:0">In the real app this is Razorpay, the same checkout as course enrollment. Pick an outcome to see what the candidate gets.</p>
+      <div class="x-amt"><span>MARS exam fee, ${esc(cd.c)}</span><b>${inr(f.s.fee)}</b></div>
+      <button class="btn pri block" data-ex="gw" data-a="ok">Payment succeeds</button>
+      <div class="x-row2" style="margin:0"><button class="btn x-gh" data-ex="gw" data-a="fail">Payment fails</button><button class="btn x-gh" data-ex="gw" data-a="pend">Payment pending</button></div>
+      <button class="x-lnk" data-ex="gw" data-a="close">Close without paying</button></div></div>`;
+  }
+  function vRules() {
+    const cd = candOf(), f = info(cd), s = f.s, tot = num(s.cnt * s.mk), kind = f.needFee ? 'paid' : 'free';
+    const rows = [['Questions', `${s.cnt}, picked at random`], ['Time', `${s.dur} minutes`], ['Marks', `${s.mk} per correct answer, ${tot} in total`], ['Wrong answer', s.neg ? `minus ${s.neg} mark${s.neg === 1 ? '' : 's'}` : 'No negative marking'], ['Pass mark', `${s.pass}% (${num(tot * s.pass / 100)} marks)`],
+      ['This attempt', kind === 'free' ? `Free attempt ${f.freeUsed + 1} of ${f.freeAll}` : `Paid attempt (${inr(f.credit?.amt || s.fee)} received)`], ['Exam window', f.inWin ? `Until ${fmtDay(f.last)} (${dayDiff(today(), f.last)} days left)` : `Ended ${fmtDay(f.last)}`]];
+    return `${PV}<h2 class="t">Before you start</h2>
+    ${ui.st.paidOk ? `<p class="x-okbox" role="status">Payment confirmed (${esc(ui.st.paidOk)}). Your exam is ready.</p>` : ''}
+    <div class="x-cand"><div class="x-av">${esc(initials(cd.name))}</div><div><b>${esc(cd.name)}</b><span>${esc(cd.id)}</span><span>${esc(cd.c)}</span></div></div>
+    <div class="x-checks">${[['Course fee', 'Fully paid'], ['Course', `Completed on ${fmtDay(cd.done)}`]].map(([k, v]) => `<span><i aria-hidden="true">✓</i>${k}: ${esc(v)}</span>`).join('')}</div>
     <dl class="x-rules">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-    <ul class="x-notes"><li>The timer starts when you tap Start exam and keeps running if you leave the app.</li><li>You can move between questions and mark any for review.</li><li>The exam submits itself when the time runs out. Unanswered questions get zero.</li></ul>
+    <ul class="x-notes"><li>The timer starts when you tap Start exam and keeps running if you leave the app. Starting uses this attempt.</li><li>You can move between questions and mark any for review.</li><li>The exam submits itself when the time runs out. Unanswered questions get zero.</li></ul>
     <label class="x-agree"><input type="checkbox" id="exAgree"${ui.st.ok ? ' checked' : ''}>I have read the instructions</label>
     <div class="x-row2"><button class="btn x-gh" data-ex="back">Back</button><button class="btn pri" data-ex="begin" id="exBegin"${ui.st.ok ? '' : ' disabled'}>Start exam</button></div>`;
   }
@@ -140,7 +210,7 @@
   }
   function vConfirm() {
     const se = ui.st.sess, n = se.qs.length, a = Object.keys(se.ans).length, m = Object.keys(se.mark).length;
-    return `<div class="x-ov" id="exOv"><div class="x-sheet exm" role="dialog" aria-modal="true" aria-labelledby="exCf"><h3 id="exCf">Submit your exam?</h3>
+    return `<div class="x-ov exm" id="exOv"><div class="x-sheet" role="dialog" aria-modal="true" aria-labelledby="exCf"><h3 id="exCf">Submit your exam?</h3>
     <div class="x-brl"><span><b>${a}</b> answered</span><span><b>${n - a}</b> not answered</span><span><b>${m}</b> marked for review</span></div>
     <p class="hint" style="margin:0">You can't change your answers after submitting.</p>
     <div class="x-row2" style="margin:0"><button class="btn x-gh" data-ex="stay">Back to exam</button><button class="btn pri" data-ex="final">Submit now</button></div></div></div>`;
@@ -149,21 +219,35 @@
     <p>Your answer: <b>${x.pick == null ? 'Not answered' : esc(x.o[x.pick] ?? '-')}</b></p>${x.r !== 'ok' && x.a >= 0 ? `<p>Correct answer: <b>${esc(x.o[x.a])}</b></p>` : ''}
     <span class="x-pill ${x.r === 'ok' ? 'ok' : x.r === 'bad' ? 'no' : 'mut'}">${x.r === 'ok' ? 'Correct' : x.r === 'bad' ? 'Wrong' : 'Not answered'}</span></article>`).join('');
   function vDone() {
-    const r = db.res.find(x => x.rid === ui.st.rid);
-    if (!r) { ui.st = { step: 'login', id: '', c: '' }; return vLogin(); }
-    const n = r.ok + r.bad + r.skip;
+    const r = db.res.find(x => x.rid === ui.st.rid), cd = candOf();
+    if (!r || !cd) { ui.st = { step: 'login', id: '', ph: '', c: '' }; return vLogin(); }
+    const n = r.ok + r.bad + r.skip, f = info(cd), left = ui.st.redirAt ? Math.max(0, Math.ceil((ui.st.redirAt - Date.now()) / 1000)) : 0;
+    const next = r.pass ? `<div class="x-okbox" role="status"><b>Your certificate is being created.</b> Taking you to it in <span id="exRd">${left}</span> seconds.</div><button class="btn block" data-ex="tocert">Go to my certificate now</button>`
+      : `<p class="x-next">${f.needFee ? `${esc(f.why)} Your next attempt needs the ${inr(f.s.fee)} exam fee.` : `You have ${f.freeLeft} free attempt${f.freeLeft === 1 ? '' : 's'} left, until ${fmtDay(f.last)}.`}</p>`;
     return `${PV}<div class="x-res ${r.pass ? 'ok' : 'no'}"><span class="x-badge">${r.pass ? 'Passed' : 'Not passed'}</span><div class="x-big">${r.score}<small> / ${r.total}</small></div><p>${r.pct}% scored, ${r.pm}% needed to pass</p></div>
     ${r.auto ? '<p class="hint">Time ran out, so the exam was submitted automatically.</p>' : ''}
+    ${next}
     <div class="x-brk" aria-hidden="true"><i class="g" style="width:${r.ok / n * 100}%"></i><i class="r" style="width:${r.bad / n * 100}%"></i></div>
     <div class="x-brl"><span><b>${r.ok}</b> correct</span><span><b>${r.bad}</b> wrong${r.neg && r.bad ? ` (minus ${num(r.bad * r.neg)})` : ''}</span><span><b>${r.skip}</b> not answered</span></div>
-    <dl class="x-rules" style="margin-top:16px">${[['Name', r.name], ['Participant ID', r.id], ['Course', r.c], ['Submitted', fmtD(r.at)], ['Time taken', fmtDur(r.secs)]].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-    <div class="x-row2">${r.show ? `<button class="btn x-gh" data-ex="review">${ui.st.review ? 'Hide answers' : 'See answers'}</button>` : '<span></span>'}<button class="btn pri" data-ex="out">Finish</button></div>
+    <dl class="x-rules" style="margin-top:16px">${[['Name', r.name], ['Participant ID', r.id], ['Course', r.c], ['Attempt', r.kind === 'paid' ? `Paid (${r.pid})` : 'Free'], ['Submitted', fmtD(r.at)], ['Time taken', fmtDur(r.secs)]].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+    <div class="x-row2">${r.show ? `<button class="btn x-gh" data-ex="review">${ui.st.review ? 'Hide answers' : 'See answers'}</button>` : '<span></span>'}<button class="btn pri" data-ex="out">${r.pass ? 'Close' : 'Finish'}</button></div>
     ${r.show && ui.st.review ? `<div class="x-rev">${sheetHtml(r)}</div>` : ''}`;
+  }
+  function vCert() {
+    const cd = candOf(), r = cd && used(cd).find(x => x.pass);
+    if (!cd || !r) { ui.st = { step: 'login', id: '', ph: '', c: '' }; return vLogin(); }
+    const url = `https://marstraining.in/certificate.html?id=${encodeURIComponent(cd.id)}`;
+    return `${PV}<h2 class="t">Your certificate is ready</h2>
+    <div class="x-certc"><span class="x-badge">Course completion certificate</span><b>${esc(cd.name)}</b><span>${esc(cd.c)}</span>
+      <dl>${[['Certificate ID', r.cert], ['Issued on', fmtD(r.at).slice(0, 11)], ['Exam score', `${r.pct}%`]].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>
+    <p class="hint">Created from the details you enrolled with. In the live app this step opens your certificate page with your Enrollment ID filled in, where the PDF is ready to download and anyone can verify it.</p>
+    <a class="btn pri block" href="${url}" target="_blank" rel="noopener">Open the certificate page</a>
+    <div class="x-adm-link"><button class="x-lnk" data-ex="out">Back to the exam screen</button></div>`;
   }
 
   /* ---------- admin ---------- */
   function vPin() {
-    return `${PV}<h2 class="t">Admin Panel</h2><p class="sub">Exam settings, question banks, candidates and results.</p>
+    return `${PV}<h2 class="t">Admin Panel</h2><p class="sub">Exam rules, question banks, candidates and results.</p>
     <form class="card" id="exPinF" novalidate>
       <label>Admin PIN<input id="exPin" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label>
       <p class="err" role="alert">${esc(ui.pinErr || '')}</p>
@@ -182,19 +266,25 @@
     const c = ui.sel, s = db.set[c], b = bankOf(c).length;
     const tog = (id, on, t, h) => `<div class="x-rt"><div><b>${t}</b><span class="x-help">${h}</span></div><input type="checkbox" class="x-tg" id="${id}"${on ? ' checked' : ''} aria-label="${t}"></div>`;
     const inp = (id, t, v, a, h = '') => `<label>${t}<input id="${id}" ${a} value="${esc(v)}">${h ? `<span class="x-help">${h}</span>` : ''}</label>`;
-    return `<p class="x-lead">Pick a course, then set how its exam works.</p>
+    return `<p class="x-lead">Pick a course, then set its exam rules.</p>
     <div class="x-cl" role="list">${courses().map(k => `<button role="listitem" data-ex="sel" data-a="${esc(k)}" aria-current="${k === c}"><b>${esc(k)}</b><span>${bankOf(k).length} questions, ${db.set[k].on ? 'open' : 'off'}</span></button>`).join('')}</div>
     <form id="exSf" novalidate>
       ${tog('exS_on', s.on, `Exam open for ${esc(c)}`, 'When off, this course is not in the student\'s course list.')}
+      <h3 class="x-h3">Qualification, attempts and fee</h3>
+      <div class="x-g2">
+        ${inp('exS_pass', 'Passing percentage', s.pass, 'type="number" min="1" max="100" inputmode="numeric"', 'A pass creates the certificate automatically.')}
+        ${inp('exS_free', 'Free attempts', s.free, 'type="number" min="0" max="10" inputmode="numeric"', 'After these, each attempt needs the exam fee.')}
+        ${inp('exS_fee', 'Exam fee per paid attempt (₹)', s.fee, 'type="number" min="1" step="1" inputmode="numeric"')}
+        ${inp('exS_days', 'Exam window (days after batch completion)', s.days, 'type="number" min="1" max="730" inputmode="numeric"', 'After the window, every attempt needs the exam fee.')}
+      </div>
+      <h3 class="x-h3">Exam paper</h3>
       <div class="x-g2">
         ${inp('exS_dur', 'Duration (minutes)', s.dur, 'type="number" min="1" max="300" inputmode="numeric"')}
         ${inp('exS_cnt', 'Questions per exam', s.cnt, 'type="number" min="1" inputmode="numeric"', `The bank has ${b}. Each candidate gets a different random set.`)}
         ${inp('exS_mk', 'Marks per correct answer', s.mk, 'type="number" min="0.25" step="0.25" inputmode="decimal"')}
         ${inp('exS_neg', 'Marks taken off per wrong answer', s.neg, 'type="number" min="0" step="0.25" inputmode="decimal"', '0 means no negative marking. Unanswered questions never lose marks.')}
-        ${inp('exS_pass', 'Passing percentage', s.pass, 'type="number" min="1" max="100" inputmode="numeric"')}
-        ${inp('exS_att', 'Attempts allowed', s.att, 'type="number" min="1" max="10" inputmode="numeric"', 'You can give one candidate an extra attempt under Candidates.')}
-        ${inp('exS_from', 'Opens on (optional)', s.from, 'type="date"')}
-        ${inp('exS_to', 'Closes on (optional)', s.to, 'type="date"')}
+        ${inp('exS_from', 'Exam opens on (optional)', s.from, 'type="date"')}
+        ${inp('exS_to', 'Exam closes on (optional)', s.to, 'type="date"')}
       </div>
       ${tog('exS_shuf', s.shuf, 'Shuffle answer options', 'A, B, C and D appear in a different order for each candidate.')}
       ${tog('exS_ans', s.ans, 'Show correct answers after submitting', 'Candidates can review each question once they finish.')}
@@ -204,20 +294,22 @@
     </form>`;
   }
   const fv = id => document.getElementById(id);
-  const readSet = () => ({ on: fv('exS_on').checked, dur: +fv('exS_dur').value, cnt: +fv('exS_cnt').value, mk: +fv('exS_mk').value, neg: +fv('exS_neg').value, pass: +fv('exS_pass').value, att: +fv('exS_att').value, shuf: fv('exS_shuf').checked, ans: fv('exS_ans').checked, from: fv('exS_from').value, to: fv('exS_to').value });
+  const readSet = () => ({ on: fv('exS_on').checked, pass: +fv('exS_pass').value, free: +fv('exS_free').value, fee: +fv('exS_fee').value, days: +fv('exS_days').value, dur: +fv('exS_dur').value, cnt: +fv('exS_cnt').value, mk: +fv('exS_mk').value, neg: +fv('exS_neg').value, shuf: fv('exS_shuf').checked, ans: fv('exS_ans').checked, from: fv('exS_from').value, to: fv('exS_to').value });
   function sumUpd() {
     const el = fv('exSsum'); if (!el) return; const s = readSet(), tot = num(s.cnt * s.mk);
-    el.innerHTML = [['Total marks', tot || '-'], ['Pass mark', tot && s.pass ? `${num(tot * s.pass / 100)} (${s.pass}%)` : '-'], ['Wrong answer', s.neg ? `minus ${s.neg}` : 'no penalty'], ['Time', `${s.dur || '-'} min`]].map(([k, v]) => `<span>${k}: <b>${esc(v)}</b></span>`).join('');
+    el.innerHTML = [['Pass mark', tot && s.pass ? `${num(tot * s.pass / 100)} of ${tot} (${s.pass}%)` : '-'], ['Free attempts', `${s.free} within ${s.days || '-'} days`], ['Then', `${inr(s.fee || 0)} per attempt`], ['Wrong answer', s.neg ? `minus ${s.neg}` : 'no penalty'], ['Time', `${s.dur || '-'} min`]].map(([k, v]) => `<span>${k}: <b>${esc(v)}</b></span>`).join('');
   }
   function saveSet() {
-    const c = ui.sel, s = readSet(), b = bankOf(c).length; let e = '';
-    if (!(s.dur >= 1)) e = 'Duration must be at least 1 minute.';
-    else if (!(s.cnt >= 1) || s.cnt % 1) e = 'Questions per exam must be a whole number of at least 1.';
+    const c = ui.sel, s = readSet(), b = bankOf(c).length, whole = v => v >= 0 && v % 1 === 0; let e = '';
+    if (!(s.pass >= 1 && s.pass <= 100)) e = 'Passing percentage must be between 1 and 100.';
+    else if (!whole(s.free) || s.free > 10) e = 'Free attempts must be a whole number from 0 to 10.';
+    else if (!(s.fee >= 1) || !whole(s.fee)) e = 'The exam fee must be a whole number of rupees, at least ₹1.';
+    else if (!(s.days >= 1) || !whole(s.days)) e = 'The exam window must be a whole number of days, at least 1.';
+    else if (!(s.dur >= 1)) e = 'Duration must be at least 1 minute.';
+    else if (!(s.cnt >= 1) || !whole(s.cnt)) e = 'Questions per exam must be a whole number of at least 1.';
     else if (s.on && s.cnt > b) e = `The question bank has only ${b} question${b === 1 ? '' : 's'}. Add more questions or lower "Questions per exam" to ${b}.`;
     else if (!(s.mk > 0)) e = 'Marks per correct answer must be more than 0.';
     else if (!(s.neg >= 0)) e = 'Negative marks cannot be below 0.';
-    else if (!(s.pass >= 1 && s.pass <= 100)) e = 'Passing percentage must be between 1 and 100.';
-    else if (!(s.att >= 1) || s.att % 1) e = 'Attempts allowed must be a whole number of at least 1.';
     else if (s.from && s.to && s.from > s.to) e = 'The closing date is before the opening date.';
     fv('exSerr').textContent = e; fv('exSok').textContent = '';
     if (e) return;
@@ -238,14 +330,20 @@
       <div><button class="x-lnk" data-ex="edit" data-a="${x.id}">Edit</button> <button class="x-lnk bad" data-ex="del" data-a="${x.id}">Delete</button></div></li>`).join('')}</ol>`
       : `<p class="x-empty">${q ? 'No questions match your search.' : 'No questions yet. Use Add question or Import to start this bank.'}</p>`;
   }
+  function candStatus(cd, f) {
+    return f.passed ? ['ok', 'Passed'] : cd.bal > 0 ? ['no', 'Fee due'] : !cd.done ? ['mut', 'Course running'] : f.needFee && !f.credit ? ['warn', `Needs ${inr(f.s.fee)} fee`] : ['ok', 'Can take exam'];
+  }
   function vCand() {
-    return `<p class="x-lead">Candidates come from your Students &amp; Exams tab. Everyone enrolled in a course can sign in to its exam with their Enrollment ID as the Participant ID.</p>
-    <div class="x-list">${db.cand.map(cd => { const u = used(cd).length, a = allowed(cd), p = passed(cd);
-      const st = p ? '<span class="x-pill ok">Passed</span>' : u >= a ? '<span class="x-pill no">No attempts left</span>' : u ? '<span class="x-pill no">Not passed yet</span>' : '<span class="x-pill mut">Not taken</span>';
-      return `<div class="x-item"><div class="x-top"><b>${esc(cd.name)}</b>${st}</div><small>${esc(cd.id)}, ${esc(cd.c)}</small><small>Attempts used: ${u} of ${a}</small>${!p && u >= a ? `<div><button class="x-lnk" data-ex="extra" data-a="${esc(cd.id)}">Allow 1 more attempt</button></div>` : ''}</div>`; }).join('')}</div>`;
+    return `<p class="x-lead">Candidates, fee status, course status and completion date come from your Students &amp; Exams tab. The checks below run automatically when a candidate signs in.</p>
+    <div class="x-list">${db.cand.map(cd => { const f = info(cd), [k, t] = candStatus(cd, f);
+      const pays = (cd.pays || []).map(p => `${inr(p.amt)} ${p.st === 'ok' ? 'paid' : p.st === 'fail' ? 'failed' : 'pending'} (${p.pid}), ${fmtD(p.at)}${p.used ? ', used' : p.st === 'ok' ? ', not used yet' : ''}`);
+      return `<div class="x-item"><div class="x-top"><b>${esc(cd.name)}</b><span class="x-pill ${k}">${esc(t)}</span></div>
+      <small>${esc(cd.id)}, ${esc(cd.c)}, mobile ${esc(cd.ph)}</small>
+      <dl class="x-kv">${[['Course fee', cd.bal > 0 ? `${inr(cd.bal)} due` : 'Fully paid'], ['Course', cd.done ? `Completed ${fmtDay(cd.done)}` : 'Not completed yet'], ['Exam window', !cd.done ? '-' : f.inWin ? `Until ${fmtDay(f.last)} (${dayDiff(today(), f.last)} days left)` : `Ended ${fmtDay(f.last)}`], ['Attempts', `${f.freeUsed} of ${f.freeAll} free used${f.paidUsed ? `, ${f.paidUsed} paid` : ''}`], ...(pays.length ? [['Exam fee', pays.join('; ')]] : []), ...(cd.cert ? [['Certificate', cd.cert]] : [])].map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+      ${!f.passed ? `<div><button class="x-lnk" data-ex="extra" data-a="${esc(cd.id)}">Give 1 more free attempt</button></div>` : ''}</div>`; }).join('')}</div>`;
   }
   function vRes() {
-    return `<p class="x-lead">Every submitted exam, marked automatically. Open one to see the answer sheet.</p>
+    return `<p class="x-lead">Every submitted exam, marked automatically. A pass writes Exam, Exam Date and Marks to Students &amp; Exams and creates the certificate.</p>
     <div class="x-tools"><select id="exRc" aria-label="Course"><option value="">All courses</option>${courses().map(k => `<option${k === ui.rc ? ' selected' : ''}>${esc(k)}</option>`).join('')}</select>
       <select id="exRr" aria-label="Result"><option value="">All results</option><option value="p"${ui.rr === 'p' ? ' selected' : ''}>Passed</option><option value="f"${ui.rr === 'f' ? ' selected' : ''}>Not passed</option></select></div>
     <div class="x-tools"><input id="exRq" type="search" placeholder="Search ID or name" aria-label="Search ID or name" value="${esc(ui.rq)}"><button class="btn x-gh" data-ex="copyr">Copy as table</button></div>
@@ -256,7 +354,7 @@
     const list = resRows(), p = list.filter(r => r.pass).length, avg = list.length ? num(list.reduce((a, r) => a + r.pct, 0) / list.length) : 0;
     fv('exRt').innerHTML = `<div class="x-stats"><div><b>${list.length}</b><span>Exams taken</span></div><div><b>${p}</b><span>Passed${list.length ? ` (${Math.round(p / list.length * 100)}%)` : ''}</span></div><div><b>${list.length ? avg + '%' : '-'}</b><span>Average score</span></div></div>
     ${list.length ? `<div class="x-list">${list.map(r => `<div class="x-item"><div class="x-top"><b>${esc(r.name)}</b><span class="x-pill ${r.pass ? 'ok' : 'no'}">${r.pass ? 'Pass' : 'Fail'}</span></div>
-      <small>${esc(r.id)}, ${esc(r.c)}</small><span><b>${r.score} / ${r.total}</b> marks, ${r.pct}%</span><small>${fmtD(r.at)}, ${fmtDur(r.secs)}${r.auto ? ', time ran out' : ''}</small>
+      <small>${esc(r.id)}, ${esc(r.c)}</small><span><b>${r.score} / ${r.total}</b> marks, ${r.pct}% (pass mark ${r.pm}%)</span><small>${fmtD(r.at)}, ${fmtDur(r.secs)}${r.auto ? ', time ran out' : ''}, ${r.kind === 'paid' ? `paid attempt (${esc(r.pid)})` : 'free attempt'}${r.cert ? `, certificate ${esc(r.cert)}` : ''}</small>
       <div><button class="x-lnk" data-ex="view" data-a="${r.rid}">Answer sheet</button></div></div>`).join('')}</div>` : '<p class="x-empty">No results match.</p>'}`;
   }
 
@@ -264,7 +362,7 @@
   let back = null;
   function modal(html, onSubmit) {
     back = document.activeElement;
-    const ov = document.createElement('div'); ov.className = 'x-ov exm'; ov.style.alignItems = 'center';
+    const ov = document.createElement('div'); ov.className = 'x-ov exm x-mod'; ov.style.alignItems = 'center';
     ov.innerHTML = `<div class="x-dlg" role="dialog" aria-modal="true">${html}</div>`;
     document.body.append(ov);
     const f = ov.querySelector('form');
@@ -273,7 +371,7 @@
     (ov.querySelector('input:not([type=radio]),textarea,select,button') || ov).focus();
     return ov;
   }
-  function shut() { document.querySelector('.x-ov.exm:not(#exOv)')?.remove(); back?.focus?.(); }
+  function shut() { document.querySelector('.x-mod')?.remove(); back?.focus?.(); }
   function editQ(id) {
     const x = id ? db.qs.find(q => q.id === id) : { c: ui.bc, t: '', o: ['', '', '', ''], a: 0, tp: '' };
     modal(`<h3>${id ? 'Edit question' : 'Add a question'}</h3><form novalidate>
@@ -323,8 +421,8 @@
       ov.querySelector('#exIms').innerHTML = `${ok.length} question${ok.length === 1 ? '' : 's'} ready to import.${bad.length ? `<br>${bad.slice(0, 4).map(esc).join('<br>')}${bad.length > 4 ? `<br>and ${bad.length - 4} more lines to fix.` : ''}` : ''}`;
       ov.querySelector('#exImb').disabled = !ok.length; });
   }
-  function viewR(rid) {
-    const r = db.res.find(x => x.rid === rid); if (!r) return;
+  function viewR(id) {
+    const r = db.res.find(x => x.rid === id); if (!r) return;
     modal(`<h3>Answer sheet</h3><p style="margin:0"><b>${esc(r.name)}</b> (${esc(r.id)}), ${esc(r.c)}<br>${r.score} / ${r.total} marks, ${r.pct}% <span class="x-pill ${r.pass ? 'ok' : 'no'}">${r.pass ? 'Pass' : 'Fail'}</span><br><span class="hint">${fmtD(r.at)}, ${fmtDur(r.secs)}${r.auto ? ', submitted when time ran out' : ''}</span></p>
       <div class="x-rev" style="margin:0">${sheetHtml(r)}</div><form><div class="x-dla"><button class="btn pri">Close</button></div></form>`, () => true);
   }
@@ -336,61 +434,76 @@
   const tsv = rows => rows.map(r => r.map(v => String(v).replace(/[\t\n]/g, ' ')).join('\t')).join('\n');
 
   /* ---------- render + student actions ---------- */
+  const STEPS = { login: () => vLogin(), pay: () => vPay(), rules: () => vRules(), exam: () => vExam(), done: () => vDone(), cert: () => vCert() };
   function render() {
     const st = ui.st;
-    if (st.step === 'rules' && !candOf()) st.step = 'login';
-    if (st.step === 'exam' && (!st.sess || !candOf())) st.step = 'login';
-    root.innerHTML = ui.mode === 'A' ? (ui.open ? vAdmin() : vPin()) : st.step === 'rules' ? vRules() : st.step === 'exam' ? vExam() : st.step === 'done' ? vDone() : vLogin();
-    document.getElementById('exOv')?.remove();
+    if (['pay', 'rules', 'exam', 'done', 'cert'].includes(st.step) && !candOf()) st.step = 'login';
+    if (st.step === 'exam' && !st.sess) st.step = 'login';
+    root.innerHTML = ui.mode === 'A' ? (ui.open ? vAdmin() : vPin()) : (STEPS[st.step] || STEPS.login)();
+    document.getElementById('exOv')?.remove(); document.getElementById('exGw')?.remove();
     if (ui.mode === 'S' && st.step === 'exam' && st.confirm) { document.body.insertAdjacentHTML('beforeend', vConfirm()); $('#exOv .btn')?.focus(); }
+    if (ui.mode === 'S' && st.step === 'pay' && st.gw) { document.body.insertAdjacentHTML('beforeend', vGateway()); $('#exGw .btn')?.focus(); }
     floatTimer();
     if (ui.mode === 'A' && ui.open) { if (ui.at === 'set') sumUpd(); if (ui.at === 'bank') qList(); if (ui.at === 'res') rTable(); }
     persistUI();
   }
   const top = () => scrollTo({ top: 0, behavior: 'instant' });
-  // floating timer: shown while the exam's own timer bar is scrolled out of view
   let io = null;
-  function floatTimer() {
+  function floatTimer() {   // floating timer while the exam's own timer bar is scrolled out of view
     io?.disconnect(); io = null;
     const bar = root.querySelector('.x-bar'), fl = fv('exFl'); if (!bar || !fl || !('IntersectionObserver' in window)) return;
     io = new IntersectionObserver(([en]) => { fl.hidden = en.isIntersecting || document.getElementById('exam')?.hidden; });
     io.observe(bar);
   }
-  function login(id, c) {
-    const st = ui.st; id = id.trim().toUpperCase(); st.id = id; st.c = c; st.err = '';
-    const cd = db.cand.find(x => x.id === id), mine = db.cand.find(x => x.id === id && x.c === c), s = db.set[c];
-    if (!id) st.err = 'Please enter your Participant ID.';
-    else if (!c) st.err = 'Please choose your course.';
-    else if (!cd) st.err = 'We could not find this Participant ID. It is the Enrollment ID on your payment receipt, for example MARS-2612-0101.';
-    else if (!mine) st.err = `This Participant ID is not enrolled in ${c}. Please choose the course you enrolled in.`;
-    else if (!s || !s.on) st.err = 'This exam is not open yet.';
-    else if (s.from && today() < s.from) st.err = `This exam opens on ${fmtDay(s.from)}.`;
-    else if (s.to && today() > s.to) st.err = `This exam closed on ${fmtDay(s.to)}.`;
-    else if (bankOf(c).length < s.cnt) st.err = 'This exam is not ready yet. Please contact MARS.';
-    else if (passed(mine)) st.err = `You have already passed this exam (on ${fmtD(passed(mine).at).slice(0, 11)}).`;
-    else if (used(mine).length >= allowed(mine)) st.err = `${allowed(mine) > 1 ? `You have used all ${allowed(mine)} attempts` : 'You have used your one attempt'} for this exam. Please contact MARS to allow another attempt.`;
-    if (!st.err) { st.step = 'rules'; st.ok = false; top(); }
-    render(); if (st.err) fv('exPid')?.focus();
+  function login(id, ph, c) {
+    const st = ui.st; id = id.trim().toUpperCase(); Object.assign(st, { id, ph: ph.trim(), c, err: '', certBtn: false, payMsg: '', paidOk: '' });
+    st.err = check(id, ph, c);
+    const cd = candOf();
+    if (!st.err && cd) {
+      const f = info(cd);
+      if (f.passed) { st.err = `You have already passed this exam (on ${fmtD(f.passed.at).slice(0, 11)}). Your certificate is ready.`; st.certBtn = true; }
+      else if (f.needFee && !f.credit) { st.step = 'pay'; top(); }
+      else { st.step = 'rules'; st.ok = false; if (f.credit) st.paidOk = f.credit.pid; top(); }
+    }
+    render(); if (st.err && !st.certBtn) fv('exPid')?.focus();
+  }
+  function payResult(kind) {
+    const st = ui.st, cd = candOf(), f = info(cd);
+    if (kind === 'close') { st.gw = false; st.payMsg = 'No payment was made. The exam stays locked until the fee is paid.'; return render(); }
+    const p = { pid: rid('pay_PV'), amt: f.s.fee, at: Date.now(), st: kind, used: false };
+    (cd.pays = cd.pays || []).push(p); st.gw = false; persist();
+    if (kind === 'ok') { st.step = 'rules'; st.ok = false; st.paidOk = p.pid; st.payMsg = ''; top(); }
+    else st.payMsg = kind === 'fail' ? 'Payment failed. The exam has not been opened and nothing was charged. Please try again.' : 'Your payment is still pending. The exam opens only once the payment is confirmed. Please check again in a few minutes.';
+    render();
   }
   function begin() {
-    const cd = candOf(), s = db.set[cd.c], now = Date.now();
-    const qs = shuffle(bankOf(cd.c)).slice(0, s.cnt).map(q => ({ id: q.id, o: s.shuf ? shuffle([0, 1, 2, 3]) : [0, 1, 2, 3] }));
-    ui.st.sess = { qs, ans: {}, mark: {}, i: 0, start: now, end: now + s.dur * 60000 };
-    ui.st.step = 'exam'; ui.st.confirm = false; render(); top();
+    const cd = candOf(); if (!cd) return; const f = info(cd), s = f.s;
+    if (check(cd.id, cd.ph, cd.c) || f.passed) { ui.st.step = 'login'; return render(); }   // checked again at the start: nothing can be skipped
+    let kind = 'free', pid = '';
+    if (f.needFee) { if (!f.credit) { ui.st.step = 'pay'; return render(); } kind = 'paid'; pid = f.credit.pid; f.credit.used = true; persist(); }
+    const now = Date.now(), qs = shuffle(bankOf(cd.c)).slice(0, s.cnt).map(q => ({ id: q.id, o: s.shuf ? shuffle([0, 1, 2, 3]) : [0, 1, 2, 3] }));
+    ui.st.sess = { qs, ans: {}, mark: {}, i: 0, start: now, end: now + s.dur * 60000, kind, pid };
+    Object.assign(ui.st, { step: 'exam', confirm: false, paidOk: '' }); render(); top();
   }
   function finish(auto) {
     const st = ui.st, se = st.sess, cd = candOf(); if (!se || !cd) return;
     const items = se.qs.map((it, k) => ({ id: it.id, pick: se.ans[k] != null ? it.o[se.ans[k]] : null }));
-    const r = grade(db, cd, db.set[cd.c], items, se.start, Math.min(Date.now(), se.end)); r.auto = !!auto;
-    db.res.unshift(r); delete st.sess; Object.assign(st, { step: 'done', rid: r.rid, confirm: false, review: false });
+    const r = grade(db, cd, db.set[cd.c], items, se.start, Math.min(Date.now(), se.end), se.kind, se.pid); r.auto = !!auto;
+    db.res.unshift(r); delete st.sess; Object.assign(st, { step: 'done', rid: r.rid, confirm: false, review: false, redirAt: r.pass ? Date.now() + 6000 : 0 });
     persist(); render(); top();
   }
   function tick() {
-    const st = ui.st; if (!st || st.step !== 'exam' || !st.sess) return;
+    const st = ui.st; if (!st) return;
+    if (st.step === 'done' && st.redirAt && ui.mode === 'S') {
+      const left = Math.ceil((st.redirAt - Date.now()) / 1000);
+      if (left <= 0) { st.redirAt = 0; st.step = 'cert'; render(); return top(); }
+      const el = fv('exRd'); if (el) el.textContent = left; return;
+    }
+    if (st.step !== 'exam' || !st.sess) return;
     const left = Math.round((st.sess.end - Date.now()) / 1000);
     if (left <= 0) return finish(true);
     const t = fv('exTm'); if (t) { t.textContent = clock(left); t.classList.toggle('low', left < 60); }
-    const f = fv('exTm2'); if (f) { f.textContent = clock(left); fv('exFl').classList.toggle('low', left < 60); }
+    const f2 = fv('exTm2'); if (f2) { f2.textContent = clock(left); fv('exFl').classList.toggle('low', left < 60); }
   }
 
   /* ---------- events (data-ex only, so the app's own data-go / data-tab buttons are untouched) ---------- */
@@ -398,11 +511,14 @@
     const t = e.target.closest('[data-ex]'); if (!t || !(root.contains(t) || t.closest('.exm'))) return;
     const a = t.dataset.a, st = ui.st, se = st.sess;
     switch (t.dataset.ex) {
-      case 'try': st.id = a; st.c = t.dataset.b; st.err = ''; return render();
-      case 'back': st.step = 'login'; render(); return top();
+      case 'try': { const cd = db.cand.find(x => x.id === a); if (cd) Object.assign(st, { id: cd.id, ph: cd.ph, c: cd.c, err: '', certBtn: false }); return render(); }
+      case 'back': st.step = 'login'; st.payMsg = ''; render(); return top();
+      case 'pay': st.gw = true; st.payMsg = ''; return render();
+      case 'gw': return payResult(a);
       case 'begin': return begin();
       case 'review': st.review = !st.review; return render();
-      case 'out': ui.st = { step: 'login', id: '', c: '' }; render(); return top();
+      case 'tocert': st.redirAt = 0; st.step = 'cert'; st.err = ''; render(); return top();
+      case 'out': ui.st = { step: 'login', id: '', ph: '', c: '' }; render(); return top();
       case 'opt': if (se) { const p = +a; if (se.ans[se.i] === p) delete se.ans[se.i]; else se.ans[se.i] = p; render(); } return;
       case 'jump': if (se) { se.i = +a; render(); top(); } return;
       case 'prev': if (se) { se.i = Math.max(0, se.i - 1); render(); top(); } return;
@@ -420,7 +536,7 @@
       case 'addq': return editQ(null);
       case 'imp': return importQ();
       case 'copyq': return copy(tsv([['Question', 'Option A', 'Option B', 'Option C', 'Option D', 'Correct', 'Topic'], ...bankOf(ui.bc).map(q => [q.t, ...q.o, L[q.a], q.tp])]), t);
-      case 'copyr': return copy(tsv([['Submitted', 'Participant ID', 'Name', 'Course', 'Marks', 'Out of', 'Score %', 'Result', 'Correct', 'Wrong', 'Not answered', 'Time taken'], ...resRows().map(r => [fmtD(r.at), r.id, r.name, r.c, r.score, r.total, r.pct, r.pass ? 'Pass' : 'Fail', r.ok, r.bad, r.skip, fmtDur(r.secs)])]), t);
+      case 'copyr': return copy(tsv([['Submitted', 'Participant ID', 'Name', 'Course', 'Marks', 'Out of', 'Score %', 'Pass mark %', 'Result', 'Attempt', 'Payment ID', 'Certificate', 'Correct', 'Wrong', 'Not answered', 'Time taken'], ...resRows().map(r => [fmtD(r.at), r.id, r.name, r.c, r.score, r.total, r.pct, r.pm, r.pass ? 'Pass' : 'Fail', r.kind === 'paid' ? 'Paid' : 'Free', r.pid, r.cert || '', r.ok, r.bad, r.skip, fmtDur(r.secs)])]), t);
       case 'edit': return editQ(a);
       case 'del': return delQ(a);
       case 'view': return viewR(a);
@@ -429,7 +545,7 @@
   });
   root.addEventListener('submit', e => {
     e.preventDefault();
-    if (e.target.id === 'exLf') login(fv('exPid').value, fv('exPc').value);
+    if (e.target.id === 'exLf') login(fv('exPid').value, fv('exPh').value, fv('exPc').value);
     else if (e.target.id === 'exPinF') { if (fv('exPin').value === PIN) { ui.open = true; ui.pinErr = ''; render(); top(); } else { ui.pinErr = 'That PIN is not right. Please try again.'; render(); fv('exPin').focus(); } }
     else if (e.target.id === 'exSf') saveSet();
   });
@@ -449,14 +565,15 @@
   });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    if (document.querySelector('.x-ov.exm:not(#exOv)')) shut();
+    if (document.querySelector('.x-mod')) shut();
     else if (ui.st.confirm) { ui.st.confirm = false; render(); }
+    else if (ui.st.gw) payResult('close');
   });
 
   try { db = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-  if (!db || db.v !== 1 || !db.set || !db.qs) { db = seed(); persist(); }
+  if (!db || db.v !== 2 || !db.set || !db.qs) { db = seed(); persist(); }
   try { ui = JSON.parse(localStorage.getItem(KEY + '_ui')); } catch (e) {}
   if (!ui || !ui.st) ui = UI0();
-  ui.open = false; if (ui.mode === 'A') ui.mode = 'S';   // the Admin Panel always asks for the PIN again after a reload
+  ui.open = false; if (ui.mode === 'A') ui.mode = 'S'; ui.st.gw = false;   // the Admin Panel always asks for the PIN again after a reload
   render(); setInterval(tick, 1000);
 })();
