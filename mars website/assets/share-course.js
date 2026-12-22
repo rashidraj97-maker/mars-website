@@ -15,6 +15,13 @@
     return { n: p.n, total: Number(p.total), extra: Number(p.extra) || 0, amounts: a }; };
   /* Advanced Excel courses: "Basic Excel is included complimentary with this course." near the top of the WhatsApp message (live 20 Dec 2026) */
   const BXL_LINE = 'Basic Excel is included complimentary with this course.';
+  /* WhatsApp number: a hint line under the box (too long to fit inside it as placeholder text).
+   * Preview: ?preview=wahint (kept while browsing, ?preview=off turns it off); WAHINT_LIVE = true shows it to everyone. */
+  const WAHINT_LIVE = false, WA_HINT = '10-digit mobile number; country code mandatory for international numbers';
+  const WAHINT = (() => { let on = WAHINT_LIVE; const q = location.search;
+    try { if (/[?&]preview=wahint\b/.test(q)) sessionStorage.setItem('mars_pv_wahint', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_wahint'); if (sessionStorage.getItem('mars_pv_wahint') === '1') on = true; }
+    catch (e) { if (/[?&]preview=wahint\b/.test(q)) on = true; }
+    return on; })();
   const ADDRESS = 'Ground Floor, P-74, Nani Gopal Roy Chowdhury Avenue, CIT Road, Kolkata – 700014';
   const FIRST_PHONE = '98702 59245';   // shown first in the share message, before the numbers from the sheet
   const SITE_URL = 'https://marstraining.in', APP_URL = 'https://app.marstraining.in/?install=1';
@@ -116,6 +123,7 @@
 #shp label i{font-style:normal;font-weight:500;color:#8A97AB}
 #shp input{font:15px Inter,sans-serif;padding:11px 13px;border:1px solid #D5DEEA;border-radius:12px;outline:none}
 #shp input:focus{border-color:#2A6EB5;box-shadow:0 0 0 3px rgba(42,110,181,.15)}
+#shp .sc-hint{font-size:12px;font-weight:500;line-height:1.4;color:#5E6E86}
 #shp .sc-note{font-size:12.5px;color:#5E6E86;background:#F4F7FC;border-radius:10px;padding:8px 11px}
 #shp .sc-err{color:#B91C1C;font-size:13px;font-weight:600}
 #shp .sc-go{border:0;border-radius:14px;padding:13px;font:700 15px Inter,sans-serif;color:#fff;background:linear-gradient(100deg,#2A6EB5,#7B61FF);cursor:pointer}
@@ -142,7 +150,7 @@
       <p>We'll send the outline, fee, duration, office address, timings and contact numbers.</p></div>
       <form novalidate><label><span>Person name <i>(optional)</i></span><input name="name" autocomplete="name" placeholder="e.g. Rahul Sharma"></label>
       <label><span>Email ID</span><input name="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
-      <label><span>WhatsApp number</span><input name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile, or +country code for outside India"></label>
+      <label><span>WhatsApp number</span><input name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="${WAHINT ? 'Mobile number' : '10-digit mobile, or +country code for outside India'}"${WAHINT ? ' aria-describedby="shp-wah"' : ''}>${WAHINT ? `<small class="sc-hint" id="shp-wah">${WA_HINT}</small>` : ''}</label>
       <div class="sc-note">Fill in the email, the WhatsApp number or both. We send to whatever you fill.</div>
       <div class="sc-err" hidden></div><button class="sc-go" type="submit">Send course details</button></form></div>`;
     const f = root.querySelector('form'), er = root.querySelector('.sc-err');
