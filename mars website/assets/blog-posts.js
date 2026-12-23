@@ -6,6 +6,95 @@
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
   {
+    slug: 'ms-office-gen-ai-check-ai-output',
+    title: 'MS Office with Gen AI: how to check AI output before you use it',
+    cat: 'Office & Productivity',
+    course: 'MS Office with Gen AI',
+    date: '2026-12-23',
+    read: 6,
+    excerpt: 'Using MS Office with Gen AI? Learn a simple routine to check AI formulas in Excel, drafts in Word and slides in PowerPoint, with a worked example.',
+    body: `
+<p>Gen AI tools can now write an Excel formula, draft a Word report or outline a PowerPoint deck in seconds. The problem is that they can be confidently wrong: a formula that works in the first row and breaks in the tenth, a report with a figure nobody supplied, a slide that says something your data does not.</p>
+<p>Using MS Office with Gen AI well is less about clever prompts and more about knowing how to check what comes back. This guide gives you a simple checking routine for Excel, Word and PowerPoint, a worked example of a formula that looks right but is not, and a short checklist you can keep next to your desk.</p>
+
+<h2>Why AI output needs checking</h2>
+<p>Gen AI tools such as ChatGPT, Gemini and Copilot predict a likely answer from your prompt. They do not see your whole workbook the way you do, they do not know your company's rules, and they may fill gaps with something that merely sounds plausible.</p>
+<p>So the person using them stays responsible for the result. Treat every AI answer like work from a fast, keen new colleague: you would read it before sending it to your manager.</p>
+<p>This is why Office skills still matter: without them, you cannot tell whether the AI got it right.</p>
+
+<h2>Checking AI formulas in Excel</h2>
+<p>Excel is where AI mistakes are easiest to miss, because a wrong number looks exactly like a right one. Run through these steps first.</p>
+<h3>Step 1: Ask for an explanation, not just the formula</h3>
+<p>Ask the AI to explain what each part of the formula does. If the explanation does not match what you wanted, the formula probably does not either.</p>
+<h3>Step 2: Test on a small sample you can work out by hand</h3>
+<p>Pick three to five rows and calculate the answer yourself, or select the cells and read the Sum shown in Excel's status bar. If the formula and your own answer disagree, stop and find out why.</p>
+<h3>Step 3: Check the ranges and references</h3>
+<p>Click into the formula and look at the coloured range borders Excel draws on the sheet. Make sure the ranges cover all your data and not the header row or a blank total row.</p>
+<h3>Step 4: Check that the function exists in your version</h3>
+<p>AI tools often suggest newer functions such as XLOOKUP or FILTER. These work in Microsoft 365 and Excel 2021, but not in Excel 2016 or 2019. If colleagues use older versions, ask for an alternative. Our guide to <a href="/blog/xlookup-vs-vlookup">XLOOKUP vs VLOOKUP</a> explains the difference.</p>
+
+<h2>A worked example: the formula that breaks when copied</h2>
+<p>Say you have sales by region in cells B2:C6 and you want each region's share of the total in column D.</p>
+<pre><code>     B        C       D
+1  Region   Amount   Share
+2  East     1200
+3  West      800
+4  North     900
+5  South     500
+6  Central   300</code></pre>
+<p>You ask an AI tool for a share formula and it gives you:</p>
+<pre><code>=C2/SUM(C2:C6)</code></pre>
+<p>In D2 this is correct: 1200 divided by 3700. But when you copy it down to D3, Excel adjusts both references and you get <code>=C3/SUM(C3:C7)</code>. The total now leaves out East and includes an empty cell, so every share below the first row is too high.</p>
+<p>The fix is to lock the total range with absolute references:</p>
+<pre><code>=C2/SUM($C$2:$C$6)</code></pre>
+<p>The quick check that catches this: add up column D. Shares must total 100 percent. With the first formula they add up to far more; with the corrected one, exactly 100 percent.</p>
+
+<h2>Checking AI drafts in Word</h2>
+<p>For documents, the risk is not usually spelling. It is content that is invented, out of date or wrong for your situation.</p>
+<ul>
+<li><b>Check every fact, name, date and number</b> against your own source. If you did not give the AI a figure, it should not appear in the draft.</li>
+<li><b>Check the context.</b> AI may assume another country's rules, currency or date format. In India, make sure dates, amounts and terms match how your organisation writes them.</li>
+<li><b>Read it aloud once.</b> Cut wordy, repetitive phrases and make sure the tone suits the reader.</li>
+<li><b>Apply your own formatting.</b> Paste as plain text, then use your Word styles for headings and body text so the document stays consistent and the navigation pane works.</li>
+<li><b>Run the Word checks</b> under the Review tab, including spelling and grammar (F7), before you send anything.</li>
+</ul>
+<p>The same applies to resumes written with AI help: every skill and achievement listed must be true, and you must be able to talk about it in an interview.</p>
+
+<h2>Checking AI content in PowerPoint</h2>
+<p>AI can draft a slide outline or speaker notes quickly. Before you present, check three things.</p>
+<ol>
+<li><b>Numbers match the source.</b> Every figure on a slide should match the Excel file or report it came from. Charts should be built from your real data, not from numbers the AI suggested.</li>
+<li><b>The story is yours.</b> Make sure the main message of each slide is a conclusion you agree with and can defend when someone asks a question.</li>
+<li><b>The design is consistent.</b> Move AI-generated text into your slide master layouts, keep fonts and colours consistent, and keep each slide to one clear idea.</li>
+</ol>
+
+<h2>Data safety: what not to paste into an AI tool</h2>
+<p>Checking the output is only half the job. Be careful about what you put in. Do not paste customer details, employee data, passwords, unreleased financial results or anything confidential into a public AI tool unless your company has approved that tool for that data. When in doubt, use sample values or describe the structure of your data instead. Our article on <a href="/blog/gen-ai-at-work-safely">using Gen AI at work safely</a> covers this in more detail.</p>
+
+<h2>A one-minute checklist for AI output</h2>
+<ul>
+<li>Do I understand what this formula, paragraph or slide is saying?</li>
+<li>Have I tested the formula on rows I can check by hand?</li>
+<li>Are all ranges, references and functions right for my file and version?</li>
+<li>Does every fact and number come from a source I trust?</li>
+<li>Does the formatting follow my styles, templates and slide masters?</li>
+<li>Did I keep confidential data out of the prompt?</li>
+</ul>
+
+<h2>Learning MS Office with Gen AI at MARS</h2>
+<p>The <a href="/course/ms-office-with-gen-ai">MS Office with Gen AI</a> course at MARS Training &amp; Solution is a 6-month program (67.5 hours) that builds the Office skills first and then adds AI on top. It covers Excel from basic to advanced, including formulas, lookups, Pivot Tables and MIS reports; PowerPoint with slide masters, SmartArt, charts and animations; and Word with styles, tables, long documents and mail merge.</p>
+<p>The Gen AI part then shows how to write Excel formulas in plain English, use AI for analysis and VBA macros, create presentations, images and voice-overs, and produce error-free documents and professional resumes in Word. Office sessions are 1.5 hours and Gen AI sessions are 2 hours, with a final 2-hour doubt-clearing session. You can join online or in the classroom in Kolkata.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Do I need to learn Excel if AI can write formulas for me?</h3>
+<p>Yes. AI can save you typing, but you still need to know whether a formula is right, how references behave when copied and which functions your version supports. Without that knowledge you cannot check the result.</p>
+<h3>Which AI tool should I use with MS Office?</h3>
+<p>Use the tool your organisation has approved. ChatGPT, Gemini and Copilot can all help with formulas, drafts and outlines. The checking routine in this article works the same way whichever tool you use.</p>
+<h3>How do I know if an AI formula is wrong?</h3>
+<p>Test it on a few rows you can calculate by hand, check that the ranges cover the right cells, and look for a simple sanity check, such as percentages adding up to 100 or a total matching the status bar Sum.</p>
+`,
+  },
+  {
     slug: 'body-language-tips-for-job-interviews',
     title: 'Body language in job interviews: a practical guide for freshers',
     cat: 'Career Skills',
