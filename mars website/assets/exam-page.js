@@ -61,7 +61,7 @@
     return `<div class="jform xp-smp" id="xpSmp"><h2>Try a sample exam</h2>
       <p>New to online exams? Take a free ${ui.smp.length > 1 ? '' : esc(x.course) + ' '}sample first. It works exactly like the real exam: timer, question list, Submit and instant marking. No sign-in needed, and nothing is recorded.</p>
       ${pick}<ul class="xp-facts"><li><b>${x.cnt}</b>questions</li><li><b>${x.dur}</b>minutes</li><li><b>${x.pass}%</b>to pass</li></ul>
-      <button type="button" class="btn line" data-xp="smp">Try the sample exam</button></div>`;
+      <button type="button" class="btn prime" data-xp="smp">Try the sample exam</button></div>`;
   }
   function vSmpIntro() {
     const x = smpOf();
