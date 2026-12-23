@@ -35,6 +35,11 @@
   const ui = { step: 'login', id: String(q.get('id') || me.id || '').trim().toUpperCase(), ph: me.ph || '', err: '', busy: false, st: null, agree: false, payMsg: '', paidOk: false, done: null, cert: null, review: false, confirm: false, note: '' };
   let sess = local(SKEY);   // the running exam: { attemptId, token, endsAt, offset, questions, answers, marks, i, kind, course, id }
   if (sess && !(sess.attemptId && sess.token && Array.isArray(sess.questions) && sess.questions.length)) { sess = null; local(SKEY, null); }
+  /* Sample exam: a free practice run of the real exam (any course with Sample Exam = Yes in Exam Settings). Nothing is recorded.
+   * Shown only in preview (?preview=sample) until it goes live. */
+  const SAMPLE_ON = (() => { try { if (q.get('preview') === 'sample') sessionStorage.setItem('mars_pv_sample', '1'); return sessionStorage.getItem('mars_pv_sample') === '1'; } catch (e) { return false; } })();
+  Object.assign(ui, { smp: null, smpC: '', sdone: null });
+  const smpOf = () => (ui.smp || []).find(x => x.course === ui.smpC) || (ui.smp || [])[0];
   const who = () => ({ id: ui.id, phone: ui.ph });
   const now = () => Date.now() + ((sess && sess.offset) || 0);
 
@@ -47,7 +52,41 @@
       ${ui.err ? `<p class="err" role="alert">${esc(ui.err)}</p>` : ''}
       <button class="btn prime" type="submit"${ui.busy ? ' disabled' : ''}>${ui.busy ? 'Checking…' : 'Check my exam'}</button>
       <p class="small">We check your Enrollment ID and mobile number, then show whether your exam is open and what to do next.</p>
-    </form>`;
+    </form>${smpCard()}`;
+  }
+  /* ---------- sample exam screens ---------- */
+  function smpCard() {
+    const x = smpOf(); if (!SAMPLE_ON || !x) return '';
+    const pick = ui.smp.length > 1 ? `<label>Course<select id="xpSmpC">${ui.smp.map(y => `<option${y.course === x.course ? ' selected' : ''}>${esc(y.course)}</option>`).join('')}</select></label>` : '';
+    return `<div class="jform xp-smp" id="xpSmp"><h2>Try a sample exam</h2>
+      <p>New to online exams? Take a free ${ui.smp.length > 1 ? '' : esc(x.course) + ' '}sample first. It works exactly like the real exam: timer, question list, Submit and instant marking. No sign-in needed, and nothing is recorded.</p>
+      ${pick}<ul class="xp-facts"><li><b>${x.cnt}</b>questions</li><li><b>${x.dur}</b>minutes</li><li><b>${x.pass}%</b>to pass</li></ul>
+      <button type="button" class="btn line" data-xp="smp">Try the sample exam</button></div>`;
+  }
+  function vSmpIntro() {
+    const x = smpOf();
+    const rows = [['Course', x.course], ['Questions', `${x.cnt}, on different topics, from easy to advanced`], ['Time', `${x.dur} minutes`], ['Marks', `${x.mk} per correct answer, ${x.total} in total`], ['Wrong answer', x.neg ? `minus ${x.neg} mark${x.neg === 1 ? '' : 's'}` : 'No negative marking'], ['Pass mark', `${x.pass}% (${x.passMarks} marks)`]];
+    return `<div class="jform xp-card"><h2>Sample exam</h2>
+      <div class="xp-box go"><b>Practise before your real exam</b>
+        <dl class="xp-rules">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+        <ul class="xp-notes"><li>This is a practice run with the same screen, timer and marking as the real exam.</li><li>Pick one answer for each question. Use the numbered list to jump between questions, and mark any for review.</li><li>The timer starts when you tap Start sample exam. The exam submits itself when the time runs out.</li><li>Your result is not recorded and no certificate is made.</li></ul>
+        ${ui.err ? `<p class="err" role="alert">${esc(ui.err)}</p>` : ''}
+        <button class="btn prime" data-xp="smpgo"${ui.busy ? ' disabled' : ''}>${ui.busy ? 'Starting…' : 'Start sample exam'}</button></div>
+      <button type="button" class="linkbtn" data-xp="out">Back</button></div>`;
+  }
+  function vSmpDone() {
+    const d = ui.sdone, r = d.result, n = r.ok + r.bad + r.skip || 1;
+    return `<div class="jform xp-card xp-done">
+      <div class="xp-res ${r.pass ? 'ok' : 'no'}"><span class="xp-tag">${r.pass ? 'Passed' : 'Not passed'}</span><div class="xp-big">${r.score}<small> / ${r.total}</small></div><p>${r.pct}% scored, ${r.passPct}% needed to pass</p></div>
+      ${r.auto ? '<p class="small">Time ran out, so your sample exam was submitted automatically.</p>' : ''}
+      <div class="xp-brk" aria-hidden="true"><i class="g" style="width:${r.ok / n * 100}%"></i><i class="r" style="width:${r.bad / n * 100}%"></i></div>
+      <p class="xp-brl"><span><b>${r.ok}</b> correct</span><span><b>${r.bad}</b> wrong${r.neg && r.bad ? ` (minus ${num(r.bad * r.neg)})` : ''}</span><span><b>${r.skip}</b> not answered</span></p>
+      <dl class="xp-rules">${[['Exam', `${d.course} sample exam`], ['Total marks', `${r.score} out of ${r.total}`], ['Percentage', `${r.pct}%`], ['Result', r.pass ? 'Pass' : 'Fail'], ['Submitted', fmtD(r.at)], ['Time taken', fmtDur(r.secs)]].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      ${d.review ? `<button type="button" class="linkbtn" data-xp="review">${ui.review ? 'Hide the answers' : 'See the correct answers'}</button>` : ''}
+      ${d.review && ui.review ? `<div class="xp-rev">${sheetHtml(d.review)}</div>` : ''}
+      <div class="xp-box info"><b>This was a sample exam.</b><span>Nothing was recorded. Your real exam works the same way. It opens once your course and fees are complete, and you take it here with your Enrollment ID.</span>
+        <div class="xp-btns"><button class="btn pri" data-xp="smpagain">Take the sample again</button><button class="btn line" data-xp="out">Check my real exam</button></div></div>
+    </div>`;
   }
   const who3 = (name, id, course) => `<div class="xp-who"><span class="xp-av" aria-hidden="true">${esc(initials(name))}</span><div><b>${esc(name)}</b><span>${esc(id)} · ${esc(course)}</span></div></div>`;
   const ck = (ok, label, val, hint) => `<li class="xp-ck ${ok ? 'ok' : 'no'}"><span class="xp-ic" aria-hidden="true">${ok ? '✓' : '✕'}</span><div><b>${label}</b><span>${val}</span>${hint ? `<small>${hint}</small>` : ''}</div></li>`;
@@ -119,7 +158,7 @@
   function vExam() {
     const s = sess, i = s.i, qn = s.questions[i], n = s.questions.length, left = Math.max(0, Math.round((s.endsAt - now()) / 1000)), done = Object.keys(s.answers).length;
     return `<div class="xp-exam">
-    <div class="xp-bar"><div><b>${esc(s.course)}</b><span>${done} of ${n} answered</span></div><span id="xpTm" class="xp-tm${left < 60 ? ' low' : ''}" role="timer" aria-label="Time left">${clock(left)}</span></div>
+    <div class="xp-bar"><div><b>${esc(s.course)}${s.sample ? '<span class="xp-stag">Sample</span>' : ''}</b><span>${done} of ${n} answered</span></div><span id="xpTm" class="xp-tm${left < 60 ? ' low' : ''}" role="timer" aria-label="Time left">${clock(left)}</span></div>
     <div class="xp-prog" aria-hidden="true"><i style="width:${done / n * 100}%"></i></div>
     ${ui.note ? `<p class="xp-note">${esc(ui.note)}</p>` : ''}
     <div class="xp-qcard">
@@ -166,8 +205,8 @@
     const examOn = !!sess, hd = document.querySelector('.head');
     if (hd) document.documentElement.style.setProperty('--xp-top', (hd.offsetHeight + 10) + 'px');   // the timer bar stays just below the sticky header
     document.body.classList.toggle('xp-on', examOn);
-    document.body.classList.toggle('xp-focus', !examOn && ui.step === 'done');   // the result: just the result, no banner or side notes
-    root.innerHTML = examOn ? vExam() : ui.step === 'done' ? vDone() : ui.step === 'status' && ui.st ? vStatus() : vLogin();
+    document.body.classList.toggle('xp-focus', !examOn && (ui.step === 'done' || ui.step === 'sdone'));   // the result: just the result, no banner or side notes
+    root.innerHTML = examOn ? vExam() : ui.step === 'done' ? vDone() : ui.step === 'sdone' && ui.sdone ? vSmpDone() : ui.step === 'sintro' && smpOf() ? vSmpIntro() : ui.step === 'status' && ui.st ? vStatus() : vLogin();
     document.getElementById('xpOv')?.remove();
     if (examOn && ui.confirm) { document.body.insertAdjacentHTML('beforeend', vConfirm()); document.querySelector('#xpOv .btn')?.focus(); }
   }
@@ -236,6 +275,20 @@
     rz.on('payment.failed', r => { ui.hcMsg = (r.error && r.error.description ? r.error.description + ' ' : '') + 'Payment failed. Your hard copy has not been ordered. Please try again.'; render(); });
     rz.open();
   }
+  async function smpLoad() {
+    const r = await api({ op: 'sampleList' });
+    if (!r.ok || !r.samples || !r.samples.length) return;
+    ui.smp = r.samples; if (!ui.smpC || !smpOf()) ui.smpC = r.samples[0].course;
+    const f = fv('xpLogin'); if (!sess && ui.step === 'login' && f && !fv('xpSmp')) f.insertAdjacentHTML('afterend', smpCard());   // no re-render: keeps what is typed in the form
+  }
+  async function smpStart() {
+    ui.err = ''; busy(true);
+    const p = await api({ op: 'sampleStart', course: (smpOf() || {}).course || '' }); ui.busy = false;
+    if (!p.ok) { ui.err = p.error; return render(); }
+    sess = { sample: true, attemptId: 'sample', token: p.token, endsAt: p.endsAt, offset: p.now - Date.now(), questions: p.questions, answers: {}, marks: {}, i: 0, kind: 'Sample', course: p.course };
+    local(SKEY, sess); Object.assign(ui, { confirm: false, note: '' });
+    render(); toTop();
+  }
   async function begin() {
     const resume = ui.st && ui.st.status === 'resume';
     ui.err = ''; busy(true);
@@ -250,13 +303,17 @@
   let saveT = null, submitting = false, retryAt = 0;
   function saveSoon() {   // answers go to the server a moment after each change
     local(SKEY, sess); clearTimeout(saveT);
+    if (sess.sample) return;   // a sample is marked only when submitted; nothing is saved on the server
     saveT = setTimeout(() => { if (sess) api({ op: 'save', attemptId: sess.attemptId, token: sess.token, answers: sess.answers }); }, 1200);
   }
   async function finish(auto) {
     if (!sess || submitting) return; submitting = true; clearTimeout(saveT);
     ui.busy = true; if (ui.confirm) render();
-    const r = await api({ op: 'submit', attemptId: sess.attemptId, token: sess.token, answers: sess.answers, auto: !!auto });
+    const sample = !!sess.sample;
+    const r = await api(sample ? { op: 'sampleSubmit', token: sess.token, answers: sess.answers, auto: !!auto } : { op: 'submit', attemptId: sess.attemptId, token: sess.token, answers: sess.answers, auto: !!auto });
     submitting = false; ui.busy = false;
+    if (sample && r.expired) { sess = null; local(SKEY, null); Object.assign(ui, { step: 'sintro', confirm: false, err: r.error, note: '' }); render(); return toTop(); }
+    if (sample && r.ok) { sess = null; local(SKEY, null); Object.assign(ui, { step: 'sdone', sdone: r, confirm: false, review: false, err: '', note: '' }); render(); return toTop(); }
     if (!r.ok) { ui.confirm = false; ui.err = r.error + ' Your answers are saved; please tap Submit exam again.'; if (auto) retryAt = Date.now() + 15000; return render(); }
     sess = null; local(SKEY, null);
     Object.assign(ui, { step: 'done', done: r, confirm: false, review: false, err: '', note: '', cert: null });
@@ -279,7 +336,10 @@
       case 'pay': return pay();
       case 'hc': return hcOrder();
       case 'begin': return begin();
-      case 'out': Object.assign(ui, { step: 'login', st: null, done: null, err: '', cert: null, hc: null, hcNew: false, hcMsg: '' }); render(); return fv('xpId')?.focus();
+      case 'smp': Object.assign(ui, { step: 'sintro', err: '' }); render(); return toTop();
+      case 'smpgo': return smpStart();
+      case 'smpagain': Object.assign(ui, { step: 'sintro', sdone: null, err: '', review: false }); render(); return toTop();
+      case 'out': Object.assign(ui, { step: 'login', st: null, done: null, sdone: null, err: '', cert: null, hc: null, hcNew: false, hcMsg: '' }); render(); return fv('xpId')?.focus();
       case 'recheck': return check();
       case 'review': ui.review = !ui.review; return render();
       case 'opt': if (s) { const p = +a; if (s.answers[s.i] === p) delete s.answers[s.i]; else s.answers[s.i] = p; saveSoon(); render(); } return;
@@ -300,7 +360,7 @@
     if (ui.ph.length !== 10) { ui.err = 'Please enter the 10-digit mobile number you enrolled with.'; render(); return fv('xpPh').focus(); }
     check();
   });
-  root.addEventListener('change', e => { if (e.target.id === 'xpAgree') { ui.agree = e.target.checked; const b = fv('xpBegin'); if (b) b.disabled = !ui.agree; } });
+  root.addEventListener('change', e => { if (e.target.id === 'xpSmpC') { ui.smpC = e.target.value; const c = fv('xpSmp'); if (c) c.outerHTML = smpCard(); return; } if (e.target.id === 'xpAgree') { ui.agree = e.target.checked; const b = fv('xpBegin'); if (b) b.disabled = !ui.agree; } });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.confirm && !ui.busy) { ui.confirm = false; render(); } });
   window.addEventListener('beforeunload', e => { if (sess && !submitting) { e.preventDefault(); e.returnValue = ''; } });
 
@@ -309,5 +369,6 @@
   if (sess) { const left = Math.round((sess.endsAt - now()) / 1000); if (left <= 0) finish(true); else ui.note = 'Welcome back. Your exam carries on where you left off. The timer did not stop.'; render(); }
   else if (ui.id && ui.ph.length === 10) check();
   else if (ui.id) setTimeout(() => fv('xpPh')?.focus(), 50);
+  if (SAMPLE_ON) smpLoad();
   setInterval(tick, 1000);
 })();

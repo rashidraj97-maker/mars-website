@@ -107,6 +107,15 @@ body.xp-on .xp-join,body.xp-focus .xp-join{grid-template-columns:1fr;max-width:8
 .xp-pill{justify-self:start;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:700;background:var(--paper);color:var(--muted)}
 .xp-pill.ok{background:#DCFCE7;color:#15803D}.xp-pill.no{background:#FEE2E2;color:#B91C1C}
 
+/* sample exam */
+.xp-smp{margin-top:20px;background:var(--paper);box-shadow:none;gap:14px}
+.xp-smp h2{margin-bottom:0;font-size:1.3rem}
+.xp-smp p{margin:0;color:var(--text);font-size:.95rem}
+.xp-facts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.xp-facts li{display:flex;align-items:baseline;gap:6px;padding:8px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.xp-facts b{color:var(--ink);font:800 1.15rem "Plus Jakarta Sans",Inter,sans-serif}
+.xp-stag{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:999px;background:var(--gold);color:var(--ink);font:800 .72rem Inter,sans-serif;vertical-align:3px}
+
 @media(max-width:560px){
   .xp-qcard{padding:18px}.xp-qt{font-size:1.12rem}
   .xp-act .btn{flex:1 1 auto}
