@@ -26,12 +26,8 @@
       .catch(() => ({ ok: false, error: 'Could not connect. Please check your internet and try again.' }));
   const certLookup = (id, phone) => fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'certLookup', id, phone, hardcopy: false }) })
     .then(r => r.json()).catch(() => ({ ok: false }));
-  /* Printed certificate (Rs 100, collected from the office): preview with ?preview=hardcopy (kept while browsing; ?preview=off ends it). HC_LIVE = true shows it to everyone. */
-  const HC_LIVE = false;
-  const HC_ON = (() => { let on = HC_LIVE; const s = location.search;
-    try { if (/[?&]preview=hardcopy\b/.test(s)) sessionStorage.setItem('mars_pv_hardcopy', '1'); if (/[?&]preview=off\b/.test(s)) sessionStorage.removeItem('mars_pv_hardcopy'); if (sessionStorage.getItem('mars_pv_hardcopy') === '1') on = true; }
-    catch (e) { if (/[?&]preview=hardcopy\b/.test(s)) on = true; }
-    return on; })();
+  /* Printed certificate (Rs 100, collected from the office), offered after passing. false hides the order box. */
+  const HC_ON = true;
   const toTop = () => { const hd = document.querySelector('.head'), y = root.getBoundingClientRect().top + scrollY - ((hd && hd.offsetHeight) || 0) - 12; scrollTo({ top: Math.max(0, y), behavior: 'instant' }); };
 
   /* ---------- state ---------- */

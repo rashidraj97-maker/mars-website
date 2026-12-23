@@ -128,19 +128,6 @@ const EXAM_LIVE = true;
   document.querySelectorAll('a.steplink[href="certificate.html"]').forEach(a => a.insertAdjacentHTML('beforebegin', '<a class="steplink" href="exam.html">Take your online exam →</a><br>'));
 })();
 
-/* Printed certificate: Rs 100 order on the Exam page (after passing) replaces the free hard-copy tick box on the certificate page.
- * HARDCOPY_LIVE = true shows this to everyone (false: only with ?preview=hardcopy; ?preview=off ends the preview). */
-const HARDCOPY_LIVE = false;
-(function hardCopyOrder() {
-  let on = HARDCOPY_LIVE; const q = location.search;
-  try { if (/[?&]preview=hardcopy\b/.test(q)) sessionStorage.setItem('mars_pv_hardcopy', '1'); if (/[?&]preview=off\b/.test(q)) sessionStorage.removeItem('mars_pv_hardcopy'); if (sessionStorage.getItem('mars_pv_hardcopy') === '1') on = true; }
-  catch (e) { if (/[?&]preview=hardcopy\b/.test(q)) on = true; }
-  const box = on && document.getElementById('chc'); if (!box) return;
-  box.checked = false; const lab = box.closest('label'); lab.style.display = 'none';
-  lab.insertAdjacentHTML('afterend', '<p class="small cf-hcnote">Want a printed certificate? After you pass, <a href="exam.html">order a hard copy for ₹100 on the Exam page</a> and collect it from our office 10 days later.</p>');
-  document.querySelectorAll('.why li').forEach(li => { const b = li.querySelector('b'); if (b && /printed copy/i.test(b.textContent)) li.innerHTML = '<b>Want a printed copy?</b><span>Order a hard copy for ₹100 on the <a href="exam.html">Exam page</a> after you pass, and collect it from our office 10 days later.</span>'; });
-})();
-
 /* ===== Settings you may change ===== */
 const SITE = {
   // Link to your enquiry / enroll app (hosted on Cloudflare at app.marstraining.in).

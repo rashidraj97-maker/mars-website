@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Certificate Download & Verification | MARS Training & Solution</title>
-<meta name="description" content="Download your MARS Training & Solution course completion certificate as a PDF, request a printed copy, or verify that a MARS certificate is genuine with its certificate ID.">
+<meta name="description" content="Download your MARS Training & Solution course completion certificate as a PDF, order a printed copy, or verify that a MARS certificate is genuine with its certificate ID.">
 <link rel="canonical" href="https://marstraining.in/certificate">
 <meta property="og:url" content="https://marstraining.in/certificate">
 <meta property="og:title" content="MARS Training & Solution">
@@ -61,7 +61,7 @@
         <li><b>Complete your course</b><span>Your trainer marks the course completed.</span></li>
         <li><b>Pass the exam</b><span>Your certificate is issued once you pass the exam and all fees are paid.</span></li>
         <li><b>Download any time</b><span>Get the PDF here or in the MARS app under My courses. We also email it to you.</span></li>
-        <li><b>Want a printed copy?</b><span>Tick the hard copy box and collect it from our office 10 days after your request.</span></li>
+        <li><b>Want a printed copy?</b><span>Order a hard copy for ₹100 on the <a href="exam.html">Exam page</a> after you pass, and collect it from our office 10 days later.</span></li>
       </ul>
       <p class="small">Can't find your Enrollment ID? It is on your payment receipt and in the MARS app. Or call <a href="tel:+919870259245">+91 98702 59245</a>.</p>
       <p class="small"><b>Got your certificate before November 2026?</b> Choose <b>Certificate ID</b> and enter the ID printed on your certificate with your name.</p>
@@ -76,7 +76,8 @@
       <label data-m="cert" hidden>Certificate ID *<input name="certNo" id="cno" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="As printed, e.g. MARS2023-CL-662"></label>
       <label data-m="cert" hidden>Your name *<input name="name" id="cname" autocomplete="name" placeholder="As printed on your certificate"></label>
       <label id="cphl"><span id="cphlt">Registered mobile number *</span><input name="phone" id="cph" required inputmode="numeric" autocomplete="tel" placeholder="The 10-digit number you enrolled with"></label>
-      <label class="cf-hc"><input type="checkbox" name="hardcopy" id="chc"><span><b>I also want a hard copy (printed certificate)</b><span>Collect it from our office 10 days after you submit this request. Please bring your <span class="cf-idw">Enrollment ID</span>.</span></span></label>
+      <input type="checkbox" name="hardcopy" id="chc" hidden>
+      <p class="small cf-hcnote">Want a printed certificate? After you pass, <a href="exam.html">order a hard copy for ₹100 on the Exam page</a> and collect it from our office 10 days later.</p>
       <p class="err" id="cerr" role="alert" hidden></p>
       <div class="cf-wait" id="cwait" role="status" hidden></div>
       <button class="btn prime" type="submit" id="cbtn">Get my certificate</button>
@@ -88,6 +89,7 @@
       <p id="cwho"></p>
       <div class="cf-btns"><a class="btn prime" id="cdl" href="#" rel="noopener">Download PDF</a><a class="btn line" id="cview" href="#" target="_blank" rel="noopener">View</a></div>
       <div class="cf-hcok" id="chcok" hidden></div>
+      <p class="small cf-hcnote">Want a printed copy? <a href="exam.html">Order a hard copy for ₹100 on the Exam page</a> with your Enrollment ID and mobile number. For certificates issued before November 2026, please <a href="index.html#contact">contact us</a>.</p>
       <button type="button" class="linkbtn" id="cagain">Check another certificate</button>
     </div>
   </div></section>
