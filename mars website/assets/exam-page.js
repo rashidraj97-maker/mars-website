@@ -36,8 +36,8 @@
   let sess = local(SKEY);   // the running exam: { attemptId, token, endsAt, offset, questions, answers, marks, i, kind, course, id }
   if (sess && !(sess.attemptId && sess.token && Array.isArray(sess.questions) && sess.questions.length)) { sess = null; local(SKEY, null); }
   /* Sample exam: a free practice run of the real exam (any course with Sample Exam = Yes in Exam Settings). Nothing is recorded.
-   * Shown only in preview (?preview=sample) until it goes live. */
-  const SAMPLE_ON = (() => { try { if (q.get('preview') === 'sample') sessionStorage.setItem('mars_pv_sample', '1'); return sessionStorage.getItem('mars_pv_sample') === '1'; } catch (e) { return false; } })();
+   * false hides the sample card. */
+  const SAMPLE_ON = true;
   Object.assign(ui, { smp: null, smpC: '', sdone: null });
   const smpOf = () => (ui.smp || []).find(x => x.course === ui.smpC) || (ui.smp || [])[0];
   const who = () => ({ id: ui.id, phone: ui.ph });
