@@ -26,6 +26,12 @@
       .catch(() => ({ ok: false, error: 'Could not connect. Please check your internet and try again.' }));
   const certLookup = (id, phone) => fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'certLookup', id, phone, hardcopy: false }) })
     .then(r => r.json()).catch(() => ({ ok: false }));
+  /* Printed certificate (Rs 100, collected from the office): preview with ?preview=hardcopy (kept while browsing; ?preview=off ends it). HC_LIVE = true shows it to everyone. */
+  const HC_LIVE = false;
+  const HC_ON = (() => { let on = HC_LIVE; const s = location.search;
+    try { if (/[?&]preview=hardcopy\b/.test(s)) sessionStorage.setItem('mars_pv_hardcopy', '1'); if (/[?&]preview=off\b/.test(s)) sessionStorage.removeItem('mars_pv_hardcopy'); if (sessionStorage.getItem('mars_pv_hardcopy') === '1') on = true; }
+    catch (e) { if (/[?&]preview=hardcopy\b/.test(s)) on = true; }
+    return on; })();
   const toTop = () => { const hd = document.querySelector('.head'), y = root.getBoundingClientRect().top + scrollY - ((hd && hd.offsetHeight) || 0) - 12; scrollTo({ top: Math.max(0, y), behavior: 'instant' }); };
 
   /* ---------- state ---------- */
@@ -85,17 +91,29 @@
     }
     return '';
   }
-  function certHtml(name, course, certNo) {
+  function certHtml(name, course, certNo, hc) {
     const c = ui.cert;
     const btns = !c ? '<p class="small">Getting your certificate…</p>'
       : c.ready ? `<div class="xp-btns"><a class="btn prime" href="${esc(c.download)}" rel="noopener">Download certificate (PDF)</a><a class="btn line" href="${esc(c.view)}" target="_blank" rel="noopener">View</a></div>`
       : `<p class="small">${esc(c.reason || 'Your certificate is being prepared. Please check again in a few minutes.')}</p><a class="btn line" href="certificate.html?id=${encodeURIComponent(ui.id)}">Open the certificate page</a>`;
-    return `<div class="xp-cert"><span class="xp-tag">Course completion certificate</span><b>${esc(name)}</b><span>${esc(course)}</span>${certNo ? `<small>Certificate ID: ${esc(certNo)}</small>` : ''}${btns}</div>`;
+    return `<div class="xp-cert"><span class="xp-tag">Course completion certificate</span><b>${esc(name)}</b><span>${esc(course)}</span>${certNo ? `<small>Certificate ID: ${esc(certNo)}</small>` : ''}${btns}</div>${hcHtml(hc)}`;
+  }
+  /* "Order Hard Copy of Certificate" (only after passing), or the order confirmation once paid */
+  function hcHtml(hc) {
+    if (!HC_ON) return '';
+    hc = ui.hc || hc || { ordered: false, fee: 100, days: 10 };
+    if (hc.ordered) return `<div class="xp-box go xp-hc">${ui.hcNew ? '<p class="xp-ok" role="status">Payment received. Your hard copy order is confirmed.</p>' : ''}<b>Hard copy ordered</b>
+      <dl class="xp-rules">${[['Order date', hc.date], ['Certificate ID', hc.certNo], ['Amount paid', inr(hc.amount)], ['Transaction ID', hc.txn], ['Order status', hc.status]].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      <span>Collect your printed certificate from the MARS office on or after <b>${esc(hc.collectFrom)}</b>. Please bring your Enrollment ID.</span></div>`;
+    return `<div class="xp-box pay xp-hc"><b>Want a printed certificate?</b><span>Order a hard copy for ${inr(hc.fee)}, paid online. Collect it from the MARS office ${hc.days} days after ordering. Your digital certificate stays available to download either way.</span>
+      ${ui.hcMsg ? `<p class="err" role="alert">${esc(ui.hcMsg)}</p>` : ''}
+      <button class="btn prime" data-xp="hc"${ui.busy ? ' disabled' : ''}>${ui.hcBusy ? 'Please wait…' : 'Order Hard Copy of Certificate'}</button>
+      <small>Pay securely with UPI, card or net banking (Razorpay). The order is confirmed only after the payment succeeds.</small></div>`;
   }
   function vStatus() {
     const r = ui.st;
     if (r.status === 'passed') return `<div class="jform xp-card"><h2>You have passed</h2>${who3(r.name, r.id, r.course)}
-      ${certHtml(r.name, r.course, r.certNo)}${r.passedOn ? `<p class="small">Passed on ${esc(r.passedOn)}. Your certificate was also emailed to you.</p>` : ''}
+      ${certHtml(r.name, r.course, r.certNo, r.hc)}${r.passedOn ? `<p class="small">Passed on ${esc(r.passedOn)}. Your certificate was also emailed to you.</p>` : ''}
       <button type="button" class="linkbtn" data-xp="out">Check another Enrollment ID</button></div>`;
     const h = { ready: 'You can take your exam', resume: 'Your exam is running', pay: 'Exam fee needed', fee_due: 'Course fee pending', not_completed: 'Course not completed yet', not_opened: 'Exam not opened yet', not_ready: 'Exam not open yet' }[r.status] || 'Your exam';
     return `<div class="jform xp-card"><h2>${h}</h2>${who3(r.name, r.id, r.course)}
@@ -133,7 +151,7 @@
     <span class="xp-pill ${x.r === 'ok' ? 'ok' : x.r === 'bad' ? 'no' : ''}">${x.r === 'ok' ? 'Correct' : x.r === 'bad' ? 'Wrong' : 'Not answered'}</span></article>`).join('');
   function vDone() {
     const d = ui.done, r = d.result, n = r.ok + r.bad + r.skip || 1, nx = d.next;
-    const next = r.pass ? certHtml(d.name, d.course, d.certNo)
+    const next = r.pass ? certHtml(d.name, d.course, d.certNo, d.hc)
       : `<div class="xp-box info"><b>Not passed this time.</b><span>${nx ? (nx.needFee ? `${esc(nx.why)} Your next attempt needs the ${inr(nx.fee)} exam fee.` : `You have ${nx.freeLeft} free attempt${nx.freeLeft === 1 ? '' : 's'} left, until ${fmtDay(nx.last)}.`) : 'Check your exam again to see your next step.'}</span><button class="btn pri" data-xp="recheck">Take the exam again</button></div>`;
     return `<div class="jform xp-card xp-done">
       <div class="xp-res ${r.pass ? 'ok' : 'no'}"><span class="xp-tag">${r.pass ? 'Passed' : 'Not passed'}</span><div class="xp-big">${r.score}<small> / ${r.total}</small></div><p>${r.pct}% scored, ${r.passPct}% needed to pass</p></div>
@@ -165,7 +183,7 @@
     const r = await api(Object.assign({ op: 'status' }, who())); ui.busy = false;
     if (!r.ok) { ui.step = 'login'; ui.err = r.error; render(); return fv('xpId')?.focus(); }
     tab(MKEY, { id: ui.id, ph: ui.ph });
-    ui.st = r; ui.step = 'status'; ui.cert = null; ui.agree = false; render(); toTop();
+    ui.st = r; ui.step = 'status'; ui.cert = null; ui.agree = false; ui.hc = null; ui.hcNew = false; ui.hcMsg = ''; render(); toTop();
     if (r.status === 'passed') loadCert();
   }
   async function loadCert() {
@@ -197,6 +215,29 @@
       }
     });
     rz.on('payment.failed', r => { ui.payMsg = (r.error && r.error.description ? r.error.description + ' ' : '') + 'Payment failed. The exam has not been opened. Please try again.'; render(); });
+    rz.open();
+  }
+  async function hcOrder() {
+    ui.hcMsg = ''; ui.hcBusy = true; busy(true);
+    const [o] = await Promise.all([api(Object.assign({ op: 'hcPay' }, who())), loadRzp().catch(() => null)]);
+    ui.busy = false; ui.hcBusy = false;
+    if (!o.ok) { if (o.hc && o.hc.ordered) ui.hc = o.hc; else ui.hcMsg = o.error; return render(); }
+    if (!window.Razorpay) { ui.hcMsg = 'Could not open the payment window. Please check your connection and try again.'; return render(); }
+    render();
+    let confirming = false;
+    const rz = new window.Razorpay({
+      key: o.keyId, order_id: o.orderId, amount: o.paise, currency: 'INR', name: o.org, description: `Hard copy of certificate ${o.certNo}`,
+      prefill: { name: o.name, email: o.email, contact: o.phone }, notes: { enrollment_id: ui.id, purpose: 'Certificate hard copy' }, theme: { color: '#2A6EB5' },
+      modal: { ondismiss: () => { if (!confirming) { ui.hcMsg = 'Payment not completed. Your hard copy has not been ordered.'; render(); } } },
+      handler: async resp => {
+        confirming = true; ui.hcBusy = true; busy(true);
+        const v = await api(Object.assign({ op: 'hcVerify' }, who(), resp));
+        ui.busy = false; ui.hcBusy = false;
+        if (!v.ok) { ui.hcMsg = v.error; return render(); }
+        ui.hc = v.hc; ui.hcNew = true; render();
+      }
+    });
+    rz.on('payment.failed', r => { ui.hcMsg = (r.error && r.error.description ? r.error.description + ' ' : '') + 'Payment failed. Your hard copy has not been ordered. Please try again.'; render(); });
     rz.open();
   }
   async function begin() {
@@ -240,8 +281,9 @@
     const a = t.dataset.a, s = sess;
     switch (t.dataset.xp) {
       case 'pay': return pay();
+      case 'hc': return hcOrder();
       case 'begin': return begin();
-      case 'out': Object.assign(ui, { step: 'login', st: null, done: null, err: '', cert: null }); render(); return fv('xpId')?.focus();
+      case 'out': Object.assign(ui, { step: 'login', st: null, done: null, err: '', cert: null, hc: null, hcNew: false, hcMsg: '' }); render(); return fv('xpId')?.focus();
       case 'recheck': return check();
       case 'review': ui.review = !ui.review; return render();
       case 'opt': if (s) { const p = +a; if (s.answers[s.i] === p) delete s.answers[s.i]; else s.answers[s.i] = p; saveSoon(); render(); } return;
