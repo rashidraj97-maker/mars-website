@@ -38,6 +38,9 @@
   /* Sample exam: a free practice run of the real exam (any course with Sample Exam = Yes in Exam Settings). Nothing is recorded.
    * false hides the sample card. */
   const SAMPLE_ON = true;
+  /* Preview (?preview=sample): also lists the samples set to Preview in Exam Settings, and shows the explanations after submitting. */
+  const SMP_PV = (() => { try { if (q.get('preview') === 'sample') sessionStorage.setItem('mars_pv_sample', '1'); return sessionStorage.getItem('mars_pv_sample') === '1'; } catch (e) { return false; } })();
+  const SMP_WHY = SMP_PV;   // explanations under each answer after a sample; true once they go live
   Object.assign(ui, { smp: null, smpC: '', sdone: null });
   const smpOf = () => (ui.smp || []).find(x => x.course === ui.smpC) || (ui.smp || [])[0];
   const who = () => ({ id: ui.id, phone: ui.ph });
@@ -57,9 +60,9 @@
   /* ---------- sample exam screens ---------- */
   function smpCard() {
     const x = smpOf(); if (!SAMPLE_ON || !x) return '';
-    const pick = ui.smp.length > 1 ? `<label>Course<select id="xpSmpC">${ui.smp.map(y => `<option${y.course === x.course ? ' selected' : ''}>${esc(y.course)}</option>`).join('')}</select></label>` : '';
+    const pick = ui.smp.length > 1 ? `<div class="xp-chips" role="group" aria-label="Choose a course">${ui.smp.map(y => `<button type="button" class="xp-chip${y.course === x.course ? ' on' : ''}" data-xp="smpc" data-c="${esc(y.course)}" aria-pressed="${y.course === x.course}">${esc(y.course)}</button>`).join('')}</div>` : '';
     return `<div class="jform xp-smp" id="xpSmp"><h2>Try a sample exam</h2>
-      <p>New to online exams? Take a free ${ui.smp.length > 1 ? '' : esc(x.course) + ' '}sample first. It works exactly like the real exam: timer, question list, Submit and instant marking. No sign-in needed, and nothing is recorded.</p>
+      <p>New to online exams? Take a free ${esc(x.course)} sample first. It works exactly like the real exam: timer, question list, Submit and instant marking. No sign-in needed, and nothing is recorded.</p>
       ${pick}<ul class="xp-facts"><li><b>${x.cnt}</b>questions</li><li><b>${x.dur}</b>minutes</li><li><b>${x.pass}%</b>to pass</li></ul>
       <button type="button" class="btn prime" data-xp="smp">Try the sample exam</button></div>`;
   }
@@ -82,8 +85,8 @@
       <div class="xp-brk" aria-hidden="true"><i class="g" style="width:${r.ok / n * 100}%"></i><i class="r" style="width:${r.bad / n * 100}%"></i></div>
       <p class="xp-brl"><span><b>${r.ok}</b> correct</span><span><b>${r.bad}</b> wrong${r.neg && r.bad ? ` (minus ${num(r.bad * r.neg)})` : ''}</span><span><b>${r.skip}</b> not answered</span></p>
       <dl class="xp-rules">${[['Exam', `${d.course} sample exam`], ['Total marks', `${r.score} out of ${r.total}`], ['Percentage', `${r.pct}%`], ['Result', r.pass ? 'Pass' : 'Fail'], ['Submitted', fmtD(r.at)], ['Time taken', fmtDur(r.secs)]].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-      ${d.review ? `<button type="button" class="linkbtn" data-xp="review">${ui.review ? 'Hide the answers' : 'See the correct answers'}</button>` : ''}
-      ${d.review && ui.review ? `<div class="xp-rev">${sheetHtml(d.review)}</div>` : ''}
+      ${d.review ? `<button type="button" class="linkbtn" data-xp="review">${ui.review ? 'Hide the answers' : SMP_WHY ? 'See the correct answers and explanations' : 'See the correct answers'}</button>` : ''}
+      ${d.review && ui.review ? `<div class="xp-rev">${sheetHtml(d.review, SMP_WHY)}</div>` : ''}
       <div class="xp-box info"><b>This was a sample exam.</b><span>Nothing was recorded. Your real exam works the same way. It opens once your course and fees are complete, and you take it here with your Enrollment ID.</span>
         <div class="xp-btns"><button class="btn pri" data-xp="smpagain">Take the sample again</button><button class="btn line" data-xp="out">Check my real exam</button></div></div>
     </div>`;
@@ -181,9 +184,9 @@
       <p class="small">You can't change your answers after submitting.</p>
       <div class="xp-btns"><button class="btn line" data-xp="stay"${ui.busy ? ' disabled' : ''}>Back to exam</button><button class="btn prime" data-xp="final"${ui.busy ? ' disabled' : ''}>${ui.busy ? 'Submitting…' : 'Submit now'}</button></div></div></div>`;
   }
-  const sheetHtml = list => (list || []).map((x, k) => `<article><h4>${k + 1}. ${esc(x.t)}</h4>
+  const sheetHtml = (list, why) => (list || []).map((x, k) => `<article><h4>${k + 1}. ${esc(x.t)}</h4>
     <p>Your answer: <b>${x.pick == null ? 'Not answered' : esc((x.o || [])[x.pick] ?? '-')}</b></p>${x.r !== 'ok' && x.a >= 0 ? `<p>Correct answer: <b>${esc(x.o[x.a])}</b></p>` : ''}
-    <span class="xp-pill ${x.r === 'ok' ? 'ok' : x.r === 'bad' ? 'no' : ''}">${x.r === 'ok' ? 'Correct' : x.r === 'bad' ? 'Wrong' : 'Not answered'}</span></article>`).join('');
+    <span class="xp-pill ${x.r === 'ok' ? 'ok' : x.r === 'bad' ? 'no' : ''}">${x.r === 'ok' ? 'Correct' : x.r === 'bad' ? 'Wrong' : 'Not answered'}</span>${why && x.x ? `<p class="xp-why"><b>Why:</b> ${esc(x.x)}</p>` : ''}</article>`).join('');
   function vDone() {
     const d = ui.done, r = d.result, n = r.ok + r.bad + r.skip || 1, nx = d.next;
     const next = r.pass ? certHtml(d.name, d.course, d.certNo, d.hc)
@@ -276,14 +279,14 @@
     rz.open();
   }
   async function smpLoad() {
-    const r = await api({ op: 'sampleList' });
+    const r = await api({ op: 'sampleList', preview: SMP_PV });
     if (!r.ok || !r.samples || !r.samples.length) return;
     ui.smp = r.samples; if (!ui.smpC || !smpOf()) ui.smpC = r.samples[0].course;
     const f = fv('xpLogin'); if (!sess && ui.step === 'login' && f && !fv('xpSmp')) f.insertAdjacentHTML('afterend', smpCard());   // no re-render: keeps what is typed in the form
   }
   async function smpStart() {
     ui.err = ''; busy(true);
-    const p = await api({ op: 'sampleStart', course: (smpOf() || {}).course || '' }); ui.busy = false;
+    const p = await api({ op: 'sampleStart', course: (smpOf() || {}).course || '', preview: SMP_PV }); ui.busy = false;
     if (!p.ok) { ui.err = p.error; return render(); }
     sess = { sample: true, attemptId: 'sample', token: p.token, endsAt: p.endsAt, offset: p.now - Date.now(), questions: p.questions, answers: {}, marks: {}, i: 0, kind: 'Sample', course: p.course };
     local(SKEY, sess); Object.assign(ui, { confirm: false, note: '' });
@@ -313,7 +316,7 @@
     const r = await api(sample ? { op: 'sampleSubmit', token: sess.token, answers: sess.answers, auto: !!auto } : { op: 'submit', attemptId: sess.attemptId, token: sess.token, answers: sess.answers, auto: !!auto });
     submitting = false; ui.busy = false;
     if (sample && r.expired) { sess = null; local(SKEY, null); Object.assign(ui, { step: 'sintro', confirm: false, err: r.error, note: '' }); render(); return toTop(); }
-    if (sample && r.ok) { sess = null; local(SKEY, null); Object.assign(ui, { step: 'sdone', sdone: r, confirm: false, review: false, err: '', note: '' }); render(); return toTop(); }
+    if (sample && r.ok) { sess = null; local(SKEY, null); Object.assign(ui, { step: 'sdone', sdone: r, confirm: false, review: SMP_WHY && !!r.review, err: '', note: '' }); render(); return toTop(); }
     if (!r.ok) { ui.confirm = false; ui.err = r.error + ' Your answers are saved; please tap Submit exam again.'; if (auto) retryAt = Date.now() + 15000; return render(); }
     sess = null; local(SKEY, null);
     Object.assign(ui, { step: 'done', done: r, confirm: false, review: false, err: '', note: '', cert: null });
@@ -339,6 +342,7 @@
       case 'smp': Object.assign(ui, { step: 'sintro', err: '' }); render(); return toTop();
       case 'smpgo': return smpStart();
       case 'smpagain': Object.assign(ui, { step: 'sintro', sdone: null, err: '', review: false }); render(); return toTop();
+      case 'smpc': { ui.smpC = t.dataset.c; const c = fv('xpSmp'); if (c) { c.outerHTML = smpCard(); fv('xpSmp')?.querySelector('.xp-chip.on')?.focus(); } return; }
       case 'out': Object.assign(ui, { step: 'login', st: null, done: null, sdone: null, err: '', cert: null, hc: null, hcNew: false, hcMsg: '' }); render(); return fv('xpId')?.focus();
       case 'recheck': return check();
       case 'review': ui.review = !ui.review; return render();
@@ -360,7 +364,7 @@
     if (ui.ph.length !== 10) { ui.err = 'Please enter the 10-digit mobile number you enrolled with.'; render(); return fv('xpPh').focus(); }
     check();
   });
-  root.addEventListener('change', e => { if (e.target.id === 'xpSmpC') { ui.smpC = e.target.value; const c = fv('xpSmp'); if (c) c.outerHTML = smpCard(); return; } if (e.target.id === 'xpAgree') { ui.agree = e.target.checked; const b = fv('xpBegin'); if (b) b.disabled = !ui.agree; } });
+  root.addEventListener('change', e => { if (e.target.id === 'xpAgree') { ui.agree = e.target.checked; const b = fv('xpBegin'); if (b) b.disabled = !ui.agree; } });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.confirm && !ui.busy) { ui.confirm = false; render(); } });
   window.addEventListener('beforeunload', e => { if (sess && !submitting) { e.preventDefault(); e.returnValue = ''; } });
 
