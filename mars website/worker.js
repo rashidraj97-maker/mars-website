@@ -285,9 +285,10 @@ const SAP_RELATED = {
 const SEO3_LIVE = true;   /* live 24 Dec 2026 */
 /* Course pages without trainer names: the trainer for each batch changes, so "Your trainers" describes the MARS faculty in
    general (with a link to the Trainers section) and Google's Course details carry no instructor names.
-   Preview: ?preview=notrainer (a mars_pv_notr cookie keeps it while browsing; ?preview=off ends it). NOTR_LIVE = true: everyone. */
+   Preview: ?preview=notrainer (a mars_pv_notr cookie keeps it while browsing; ?preview=names shows the current page with names and
+   ends it, ?preview=off too). NOTR_LIVE = true: everyone. */
 const NOTR_LIVE = false;
-const notrOn = req => { const q = new URL(req.url).searchParams; return q.get('preview') !== 'off' && (NOTR_LIVE || q.get('preview') === 'notrainer' || /(?:^|;\s*)mars_pv_notr=1(?:;|$)/.test(req.headers.get('Cookie') || '')); };
+const notrOn = req => { const q = new URL(req.url).searchParams; return q.get('preview') !== 'off' && q.get('preview') !== 'names' && (NOTR_LIVE || q.get('preview') === 'notrainer' || /(?:^|;\s*)mars_pv_notr=1(?:;|$)/.test(req.headers.get('Cookie') || '')); };
 const seo3On = req => { const q = new URL(req.url).searchParams; return q.get('preview') !== 'off' && (SEO3_LIVE || q.get('preview') === 'seo3' || /(?:^|;\s*)mars_pv_seo3=1(?:;|$)/.test(req.headers.get('Cookie') || '')); };
 const PAGE2_KEEP = new Set(['data analytics', 'business analytics', 'power bi', 'sap fico', 'sap fico with mm and sd integration', 'sap mm user level', 'sap mm consultant level', 'sap sd user level', 'sap sd consultant level']);
 const seoKey = t => normT(String(t || '').replace(/\+\+/g, 'pp'));   // "C++ Programming" -> "cpp programming" (normT alone would make it "c programming")
@@ -665,6 +666,7 @@ async function coursePage(req, env, ctx, slug) {
   const hd = new Headers({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': (pv && !SEO_LIVE) || (page2On(req) && !PAGE2_LIVE) || (s3on && !SEO3_LIVE) || (ntOn && !NOTR_LIVE) ? 'private, no-store' : 'public, max-age=300' });
   if (q.get('preview') === 'seo3') hd.append('Set-Cookie', 'mars_pv_seo3=1; Path=/; SameSite=Lax; Secure');
   else if (q.get('preview') === 'notrainer') hd.append('Set-Cookie', 'mars_pv_notr=1; Path=/; SameSite=Lax; Secure');
+  else if (q.get('preview') === 'names') hd.append('Set-Cookie', 'mars_pv_notr=; Path=/; Max-Age=0; SameSite=Lax; Secure');
   else if (q.get('preview') === 'off') { hd.append('Set-Cookie', 'mars_pv_seo3=; Path=/; Max-Age=0; SameSite=Lax; Secure'); hd.append('Set-Cookie', 'mars_pv_notr=; Path=/; Max-Age=0; SameSite=Lax; Secure'); }
   return new Response(html, { status: 200, headers: hd });
 }
