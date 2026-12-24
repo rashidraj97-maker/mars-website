@@ -41,7 +41,12 @@
   /* Preview (?preview=sample): also lists the samples set to Preview in Exam Settings, and shows the explanations after submitting. */
   const SMP_PV = (() => { try { if (q.get('preview') === 'sample') sessionStorage.setItem('mars_pv_sample', '1'); return sessionStorage.getItem('mars_pv_sample') === '1'; } catch (e) { return false; } })();
   const SMP_WHY = true;   // explanations under each answer after a sample (false hides them)
-  Object.assign(ui, { smp: null, smpC: '', sdone: null });
+  Object.assign(ui, { smp: null, smpC: '', sdone: null, smpCat: '', smpQ: '' });
+  /* Many samples (more than SMP_FLAT) are grouped into category tabs, using each course's Category from the Courses sheet
+   * (via /api/catalog). A course not in the catalog goes under "Other courses". With SMP_FLAT or fewer, one button per course. */
+  const SMP_FLAT = 6;
+  let smpCats = null;   // [{ name, list: [sample] }] or null for the flat layout
+  const ckey = t => String(t || '').toLowerCase().replace(/\s+/g, ' ').trim();
   const smpOf = () => (ui.smp || []).find(x => x.course === ui.smpC) || (ui.smp || [])[0];
   const who = () => ({ id: ui.id, phone: ui.ph });
   const now = () => Date.now() + ((sess && sess.offset) || 0);
@@ -65,12 +70,38 @@
     if (!many) return `<div class="jform xp-smp" id="xpSmp"><h2>Try a sample exam</h2>
       <p>New to online exams? Take a free ${esc(x.course)} sample first. It works exactly like the real exam: timer, question list, Submit and instant marking. No sign-in needed, and nothing is recorded.</p>
       ${facts}<button type="button" class="btn prime" data-xp="smp" data-c="${esc(x.course)}">Try the sample exam</button></div>`;
-    return `<div class="jform xp-smp" id="xpSmp"><h2>Try a sample exam</h2>
+    const head = `<div class="jform xp-smp" id="xpSmp"><h2>Try a sample exam</h2>
       <p>New to online exams? Take a free sample first. It works exactly like the real exam: timer, question list, Submit and instant marking. No sign-in needed, and nothing is recorded.</p>
-      ${facts ? facts.replace('<ul class="xp-facts">', '<ul class="xp-facts" aria-label="Each sample">') : ''}
-      <p class="xp-pickl">Choose your course</p>
+      ${facts ? facts.replace('<ul class="xp-facts">', '<ul class="xp-facts" aria-label="Each sample">') : ''}`;
+    if (!smpCats) return head + `<p class="xp-pickl">Choose your course</p>
       <div class="xp-subjs">${ui.smp.map(y => `<button type="button" class="btn prime" data-xp="smp" data-c="${esc(y.course)}"${same ? '' : ` title="${y.cnt} questions, ${y.dur} minutes, ${y.pass}% to pass"`}>${esc(y.course)}</button>`).join('')}</div></div>`;
+    if (!smpCats.some(c => c.name === ui.smpCat)) ui.smpCat = smpCats[0].name;
+    const searching = !!ui.smpQ.trim();
+    return head + `<div class="xp-cfind"><label for="xpSmpQ">Choose your course</label>
+        <input id="xpSmpQ" type="search" autocomplete="off" spellcheck="false" placeholder="Search ${ui.smp.length} courses" value="${esc(ui.smpQ)}" aria-controls="xpSmpList"></div>
+      <div class="xp-ctabs" role="tablist" aria-label="Course categories">${smpCats.map((c, i) => { const on = !searching && c.name === ui.smpCat;
+        return `<button type="button" role="tab" id="xpCt${i}" class="xp-ctab" aria-selected="${on}" aria-controls="xpSmpList" tabindex="${on || (searching && !i) ? 0 : -1}" data-xp="smpcat" data-c="${esc(c.name)}">${esc(c.name)}<span>${c.list.length}</span></button>`; }).join('')}</div>
+      <div class="xp-clist" id="xpSmpList" role="tabpanel"${searching ? '' : ` aria-labelledby="xpCt${smpCats.findIndex(c => c.name === ui.smpCat)}"`}>${smpList(same)}</div></div>`;
   }
+  function smpList(same) {   // the course buttons for the open tab, or every match when searching
+    const q = ckey(ui.smpQ), list = q ? ui.smp.filter(y => ckey(y.course).includes(q)) : (smpCats.find(c => c.name === ui.smpCat) || smpCats[0]).list;
+    if (same == null) { const x = ui.smp[0]; same = ui.smp.every(y => y.cnt === x.cnt && y.dur === x.dur && y.pass === x.pass); }
+    if (!list.length) return `<p class="xp-cnone">No course matches "${esc(ui.smpQ.trim())}". Try a shorter word, such as Excel, SAP or Python.</p>`;
+    return list.map(y => `<button type="button" class="xp-cbtn" data-xp="smp" data-c="${esc(y.course)}"${same ? '' : ` title="${y.cnt} questions, ${y.dur} minutes, ${y.pass}% to pass"`}>${esc(y.course)}</button>`).join('');
+  }
+  function smpGroup(cat) {   // category tabs, in the order the Courses sheet lists them; courses keep that order inside each tab
+    if (!ui.smp || ui.smp.length <= SMP_FLAT) return null;
+    const info = {}; (cat || []).forEach((c, i) => { const k = ckey(c.t); if (!(k in info)) info[k] = { cat: String(c.cat || '').trim(), i }; });
+    const out = [], by = {}, OTHER = 'Other courses';
+    ui.smp.map((y, j) => ({ y, j, m: info[ckey(y.course)] })).sort((a, b) => (a.m ? a.m.i : 1e6 + a.j) - (b.m ? b.m.i : 1e6 + b.j)).forEach(({ y, m }) => {
+      const n = (m && m.cat) || OTHER;
+      if (!by[n]) { by[n] = { name: n, list: [] }; if (n !== OTHER) out.push(by[n]); }
+      by[n].list.push(y);
+    });
+    if (by[OTHER]) out.push(by[OTHER]);
+    return out.length > 1 ? out : null;
+  }
+  const smpRedraw = () => { const c = fv('xpSmp'); if (c) c.outerHTML = smpCard(); };   // only the sample card, so the login form keeps what is typed
   function vSmpIntro() {
     const x = smpOf();
     const rows = [['Course', x.course], ['Questions', `${x.cnt}, on different topics, from easy to advanced`], ['Time', `${x.dur} minutes`], ['Marks', `${x.mk} per correct answer, ${x.total} in total`], ['Wrong answer', x.neg ? `minus ${x.neg} mark${x.neg === 1 ? '' : 's'}` : 'No negative marking'], ['Pass mark', `${x.pass}% (${x.passMarks} marks)`]];
@@ -284,9 +315,11 @@
     rz.open();
   }
   async function smpLoad() {
-    const r = await api({ op: 'sampleList', preview: SMP_PV });
+    const [r, cat] = await Promise.all([api({ op: 'sampleList', preview: SMP_PV }),
+      fetch('/api/catalog').then(x => x.ok ? x.json() : null).then(d => (d && Array.isArray(d.courses) ? d.courses : null)).catch(() => null)]);
     if (!r.ok || !r.samples || !r.samples.length) return;
     ui.smp = r.samples; if (!ui.smpC || !smpOf()) ui.smpC = r.samples[0].course;
+    smpCats = smpGroup(cat);
     const f = fv('xpLogin'); if (!sess && ui.step === 'login' && f && !fv('xpSmp')) f.insertAdjacentHTML('afterend', smpCard());   // no re-render: keeps what is typed in the form
   }
   async function smpStart() {
@@ -344,6 +377,7 @@
       case 'pay': return pay();
       case 'hc': return hcOrder();
       case 'begin': return begin();
+      case 'smpcat': ui.smpCat = t.dataset.c; ui.smpQ = ''; smpRedraw(); return fv('xpSmp')?.querySelector('.xp-ctab[aria-selected=true]')?.focus();
       case 'smp': if (t.dataset.c) ui.smpC = t.dataset.c; Object.assign(ui, { step: 'sintro', err: '' }); render(); return toTop();
       case 'smpgo': return smpStart();
       case 'smpagain': Object.assign(ui, { step: 'sintro', sdone: null, err: '', review: false }); render(); return toTop();
@@ -367,6 +401,19 @@
     if (!ui.id) { ui.err = 'Please enter your Enrollment ID.'; render(); return fv('xpId').focus(); }
     if (ui.ph.length !== 10) { ui.err = 'Please enter the 10-digit mobile number you enrolled with.'; render(); return fv('xpPh').focus(); }
     check();
+  });
+  root.addEventListener('input', e => {   // course search in the sample card: redraws only the list, so typing is not interrupted
+    if (e.target.id !== 'xpSmpQ' || !smpCats) return;
+    ui.smpQ = e.target.value; const l = fv('xpSmpList'); if (l) l.innerHTML = smpList();
+    const on = !ui.smpQ.trim();
+    document.querySelectorAll('#xpSmp .xp-ctab').forEach((b, i) => { const sel = on && b.dataset.c === ui.smpCat; b.setAttribute('aria-selected', sel); b.tabIndex = sel || (!on && !i) ? 0 : -1; });
+    if (l) { if (on) l.setAttribute('aria-labelledby', (document.querySelector('#xpSmp .xp-ctab[aria-selected=true]') || {}).id || ''); else l.removeAttribute('aria-labelledby'); }
+  });
+  root.addEventListener('keydown', e => {   // arrow keys move between the category tabs
+    const t = e.target.closest && e.target.closest('.xp-ctab'); if (!t || ['ArrowLeft', 'ArrowRight', 'Home', 'End'].indexOf(e.key) < 0) return;
+    const tabs = [...document.querySelectorAll('#xpSmp .xp-ctab')], i = tabs.indexOf(t);
+    const n = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+    e.preventDefault(); tabs[n].click();
   });
   root.addEventListener('change', e => { if (e.target.id === 'xpAgree') { ui.agree = e.target.checked; const b = fv('xpBegin'); if (b) b.disabled = !ui.agree; } });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.confirm && !ui.busy) { ui.confirm = false; render(); } });
