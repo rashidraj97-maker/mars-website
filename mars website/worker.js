@@ -10,6 +10,7 @@
  *   POST /api/chat     { messages: [{ role: 'user'|'assistant', content }] } -> { ok, reply, courses: [titles], callback, cert }
  * AI: Cloudflare Workers AI (free daily allowance). If it fails or the allowance is used up, the widget answers from its own rules.
  */
+import SEO3 from './course-seo.js';   // SEO plan phase 3: titles, descriptions and full-page content for every other course
 const DATA_URL = 'https://script.google.com/macros/s/AKfycbyXxbiBJtACn_OVfPzgAOb0vXe2xJJZUjW0ouAekolDCbmyvLh4OVPH4QVZKEcaXm72/exec?action=data';
 const MODEL = '@cf/meta/llama-4-scout-17b-16e-instruct';
 const ORIGINS = /^https:\/\/(www\.)?marstraining\.in$|^http:\/\/localhost(:\d+)?$/;
@@ -276,8 +277,19 @@ const SAP_RELATED = {
   'sap sd consultant level': ['SAP SD (User Level)', 'SAP FICO with MM and SD Integration', 'SAP MM (Consultant Level)']
 };
 /* related course titles for a course, matched to the course list by either spelling */
-const relTitles = t => SAP_RELATED[normT(sapName(t))] || RELATED[normT(t)] || [];
-const findCourse = (d, t) => d && d.courses.find(x => normT(x.t) === normT(t) || normT(sapName(x.t)) === normT(t));
+/* ---------- SEO plan phase 3: every remaining course gets its own full page (Dec 2026) ----------
+ * course-seo.js holds, per course: Google title and description, main heading, opening sentence, modules, projects, roles,
+ * trainers, FAQs, related courses and blog articles. The nine pages done earlier (Data Analytics, Business Analytics, Power BI
+ * and the six SAP pages) keep their titles and text; they only get blog links and fuller Course details for Google.
+ * Preview: ?preview=seo3 (a mars_pv_seo3 cookie keeps it while browsing; ?preview=off ends it). SEO3_LIVE = true: everyone. */
+const SEO3_LIVE = false;
+const seo3On = req => { const q = new URL(req.url).searchParams; return q.get('preview') !== 'off' && (SEO3_LIVE || q.get('preview') === 'seo3' || /(?:^|;\s*)mars_pv_seo3=1(?:;|$)/.test(req.headers.get('Cookie') || '')); };
+const PAGE2_KEEP = new Set(['data analytics', 'business analytics', 'power bi', 'sap fico', 'sap fico with mm and sd integration', 'sap mm user level', 'sap mm consultant level', 'sap sd user level', 'sap sd consultant level']);
+const seoKey = t => normT(String(t || '').replace(/\+\+/g, 'pp'));   // "C++ Programming" -> "cpp programming" (normT alone would make it "c programming")
+const seo3Of = (t, on) => on ? SEO3.courses[seoKey(sapName(t))] || SEO3.courses[seoKey(t)] || null : null;
+const cw = n => /\b(course|program|programme|training)$/i.test(n) ? n : n + ' course';   // "Tally course", but "Career ... Program"
+const relTitles = (t, on) => SAP_RELATED[normT(sapName(t))] || ((seo3Of(t, on) || {}).related) || RELATED[normT(t)] || [];   // phase 3 lists win in preview; the nine earlier pages keep theirs
+const findCourse = (d, t) => d && (d.courses.find(x => x.t === t) || d.courses.find(x => normT(x.t) === normT(t) || normT(sapName(x.t)) === normT(t)));   // exact name first (C and C++ look the same to normT)
 const SAP_LEVELS = {   // User Level vs Consultant Level, on the SAP MM and SD pages
   mm: { user: 'SAP MM (User Level)', cons: 'SAP MM (Consultant Level)', rows: [
     ['Best for', 'Purchase, stores and inventory staff who use SAP every day', 'Graduates, engineers and SAP users aiming for SAP MM consultant roles'],
@@ -398,8 +410,8 @@ function cpTrainers(rows, team) {
 /* The "Course Pages" tab of the MARS ENQUIRY sheet (Apps Script ?action=coursepages): one row per item, Section = Intro, Level,
    Classes, Outline, Tool, Project, Role, Trainer or FAQ. A course with an Intro row there gets a full page; anything the tab leaves
    out comes from the built-in text above (CP). {fee} and {duration} in an FAQ answer are filled in from the Courses tab. */
-function cpSettings(title, rows) {
-  const k = normT(title), k2 = normT(sapName(title)), base = CP[k] || null, r = (rows || []).filter(x => x && (normT(x.course) === k || normT(x.course) === k2));   // either spelling of a course name
+function cpSettings(title, rows, s3) {
+  const k = normT(title), k2 = normT(sapName(title)), base = CP[k] || (s3 && s3.who ? s3 : null), r = (rows || []).filter(x => x && (normT(x.course) === k || normT(x.course) === k2));   // either spelling of a course name
   const by = sec => r.filter(x => String(x.section).toLowerCase() === sec).sort((a, b) => (a.order || 999) - (b.order || 999));
   const one = sec => (by(sec)[0] || {}).text || '';
   if (!base && !one('intro')) return null;
@@ -413,11 +425,17 @@ function cpSettings(title, rows) {
   if (by('role').length) P.roles = by('role').map(x => [x.title, x.text]);
   if (by('trainer').length) P.team = by('trainer').map(x => x.title).filter(Boolean);
   if (by('faq').length) P.faq = by('faq').map(x => [x.title, x.text]);
+  if (s3 && s3.blogs) P.blogs = s3.blogs;   // phase 3: articles from the MARS blog (also on the nine earlier pages)
   return P;
 }
-function coursePage2(c, d, b, outlines, trainers, pages) {
-  const k = normT(c.t), P = cpSettings(c.t, pages); if (!P) return null;
-  const sap = isSap(c.t), nm = sap ? sapName(c.t) : c.t, kw = sap ? nm : P.kw;   // SAP pages: the course name as written, spelling fixed
+/* trainer names (as in the Trainers tab) for a course team, for the Course details Google reads */
+const teamNames = (rows, team) => (team || []).map(k => (rows || []).find(t => t && t.name && (normT(t.name).includes(normT(k)) || normT(k).includes(normT(t.name))))).filter(Boolean).map(t => String(t.name).trim());
+/* "4.5 hours", "45 minutes" -> PT4H30M / PT45M */
+const isoDur = s => { const m = String(s || '').match(/(\d+(?:\.\d+)?)\s*(hours?|hrs?|minutes?|mins?)\b/i); if (!m) return ''; const n = Number(m[1]); if (/^m/i.test(m[2])) return 'PT' + Math.round(n) + 'M'; const h = Math.floor(n), mm = Math.round((n - h) * 60); return 'PT' + (h ? h + 'H' : '') + (mm ? mm + 'M' : '') || ''; };
+const dispName = (t, on) => { const s3 = seo3Of(t, on); return isSap(t) ? sapName(t) : (s3 && s3.name) || t; };
+function coursePage2(c, d, b, outlines, trainers, pages, s3) {
+  const k = normT(c.t), P = cpSettings(c.t, pages, s3); if (!P) return null;
+  const sap = isSap(c.t), nm = sap ? sapName(c.t) : (s3 && s3.name) || c.t, kw = sap ? nm : P.kw;   // SAP pages: the course name as written, spelling fixed
   const da = d.courses.find(x => normT(x.t) === 'data analytics'), ba = d.courses.find(x => normT(x.t) === 'business analytics');
   const app = tab => 'https://app.marstraining.in/?course=' + encodeURIComponent(c.t) + '#' + tab;
   const out = P.outline ? (outlines || {})[c.t] || Object.entries(outlines || {}).find(([t]) => normT(t) === k)?.[1] || '' : '';
@@ -455,12 +473,13 @@ function coursePage2(c, d, b, outlines, trainers, pages) {
       <tr><th scope="row">Fee</th><td>${da.fee ? inr(da.fee) : 'On request'}</td><td>${ba.fee ? inr(ba.fee) : 'On request'}</td></tr>
       <tr><th scope="row">With AI</th><td><a href="/course/data-analytics-with-ai">Data Analytics with AI</a></td><td><a href="/course/business-analytics-with-gen-ai">Business Analytics with Gen AI</a></td></tr>
     </tbody></table></div>` : '';
-  const rel = relTitles(c.t).map(t => findCourse(d, t)).filter(Boolean);
+  const rel = relTitles(c.t, !!s3).map(t => findCourse(d, t)).filter(Boolean);
+  const blogs = (P.blogs || []).map(x => [x, (SEO3.blogs || {})[x]]).filter(x => x[1]);
   const html = `
 <section class="cp" id="course-page" aria-label="${attr(nm)} course details"><div class="wrap">
   <div class="cp-grid">
     <div class="cp-main">
-      <h2>${esc(nm)} course at a glance</h2>
+      <h2>${esc(cw(nm))} at a glance</h2>
       <p class="cp-lead">${esc(P.who)}</p>
       <dl class="cp-facts">
         <div><dt>Duration</dt><dd>${esc(c.dur || '')}</dd></div>
@@ -482,14 +501,14 @@ function coursePage2(c, d, b, outlines, trainers, pages) {
     </aside>
   </div>
 
-  ${P.tools.length ? `<h2>${sap ? 'Modules covered in the' : 'Tools you will learn in the'} ${esc(nm)} course</h2>
+  ${P.tools.length ? `<h2>${P.learnH ? `${esc(P.learnH)} ${esc(cw(nm))}` : `${sap ? 'Modules covered in the' : 'Tools you will learn in the'} ${esc(nm)} course`}</h2>
   <div class="cp-tools">${P.tools.map(([n, h, t]) => `<div class="cp-tool"><h3>${esc(n)}${h ? ` <span>${esc(h)}</span>` : ''}</h3><p>${esc(t)}</p></div>`).join('')}</div>` : ''}
 
   ${P.projects.length ? `<h2>Projects and case studies</h2>
-  <p class="cp-sub">${sap ? 'Every module includes hands-on practice in SAP on realistic business scenarios. These are the main exercises and projects you complete.' : `Every module ends with hands-on practice on realistic business data. These are the main projects you build${k === 'data analytics' ? ', ending with a capstone that joins all five tools' : ''}.`}</p>
+  <p class="cp-sub">${P.projSub ? esc(P.projSub) : sap ? 'Every module includes hands-on practice in SAP on realistic business scenarios. These are the main exercises and projects you complete.' : `Every module ends with hands-on practice on realistic business data. These are the main projects you build${k === 'data analytics' ? ', ending with a capstone that joins all five tools' : ''}.`}</p>
   <ol class="cp-proj">${P.projects.map(([n, tool, t]) => `<li><span class="cp-tag">${esc(tool)}</span><h3>${esc(n)}</h3><p>${esc(t)}</p></li>`).join('')}</ol>` : ''}
 
-  ${P.roles.length ? `<h2>Career roles this course prepares you for</h2>
+  ${P.roles.length ? `<h2>${esc(P.rolesH || 'Career roles this course prepares you for')}</h2>
   <ul class="cp-roles">${P.roles.map(([n, t]) => `<li>${ck}<div><b>${esc(n)}</b><span>${esc(t)}</span></div></li>`).join('')}</ul>` : ''}
 
   <h2>Why learn ${esc(kw)} at MARS Training</h2>
@@ -515,15 +534,16 @@ function coursePage2(c, d, b, outlines, trainers, pages) {
 
   ${cmp ? `<h2>Data Analytics or Business Analytics?</h2>${cmp}` : ''}${sap ? sapLevels(normT(c.t), d) : ''}
 
-${faqUse.length ? `<h2>${esc(nm)} course in Kolkata: frequently asked questions</h2>
+${faqUse.length ? `<h2>${esc(cw(nm))} in Kolkata: frequently asked questions</h2>
   <div class="cp-faq">${faqUse.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : ''}
 
-  ${rel.length ? `<h2>Related courses</h2><p class="cp-rel">${rel.map(x => { const n = sap ? sapName(x.t) : x.t; return `<a href="/course/${slugOf(x.t)}">${esc(/\b(course|program|programme)$/i.test(n) ? n : n + ' course')}</a>`; }).join('')}</p>` : ''}
+  ${rel.length ? `<h2>Related courses</h2><p class="cp-rel">${rel.map(x => { const n = sap ? sapName(x.t) : dispName(x.t, !!s3); return `<a href="/course/${slugOf(x.t)}">${esc(/\b(course|program|programme)$/i.test(n) ? n : n + ' course')}</a>`; }).join('')}</p>` : ''}
+  ${blogs.length ? `<h2>Related reading from the MARS blog</h2><ul class="cp-blog">${blogs.map(([u, t]) => `<li><a href="/blog/${attr(u)}">${esc(t)}<span>Read the article</span></a></li>`).join('')}</ul>` : ''}
   <div class="cp-end"><div><h2>Start your ${esc(kw)} journey</h2><p>Talk to a counsellor about batches, fees and whether this course fits your goals.</p></div>
     <div class="cp-acts"><a class="btn prime" href="${attr(app('enroll'))}" target="_blank" rel="noopener">Enroll now</a><a class="btn line" href="${attr(app('enquire'))}" target="_blank" rel="noopener">Free counselling</a><a class="btn line" href="/courses">Browse all courses</a></div></div>
 </div></section>`;
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqUse.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
-  return { html, faqLd: faqUse.length ? faqLd : null, app };
+  return { html, faqLd: faqUse.length ? faqLd : null, app, P, nm };
 }
 /* GET /courses (wrangler.jsonc sends it here first): the Courses page with the running offer line already at the top, so the page
    does not jump down when the website's script would add it. Preview: ?preview=obar (cookie mars_pv_obar keeps it); OBAR_LIVE = true: everyone. */
@@ -553,13 +573,14 @@ async function coursePage(req, env, ctx, slug) {
   try { const d = await catalog(ctx); known = true; c =d.courses.find(x => slugOf(x.t) === slug) || d.courses.find(x => slugOf(x.t) === SLUG_ALIAS[slug]) || d.courses.find(x => slugOf(x.t).startsWith(slug + '-')) || null; if (c) b = d.batches.find(x => normT(x.course) === normT(c.t)) || null; } catch (e) { /* preview falls back to the general one */ }
   if (known && !c && SLUG_MOVED[slug]) return Response.redirect(origin + '/course/' + SLUG_MOVED[slug] + new URL(req.url).search, 301);   // renamed course: old address moves for good
   const sapS = c ? sapSeo(c.t) : null;   // SAP courses: their own titles, headings and descriptions
-  const name = c ? sapName(c.t) : slug.split('-').map(w => w ? w[0].toUpperCase() + w.slice(1) : '').join(' ');
-  const cdesc = (sapS && sapS[3]) || (c && c.desc) || '';   // SAP preview: the page's own opening sentence   // the Courses sheet's description (the four analytics courses got their new text there on 15 Dec)
+  const s3on = seo3On(req), s3 = c ? seo3Of(c.t, s3on) : null;   // phase 3 (preview ?preview=seo3)
+  const name = c ? (s3 && s3.name) || sapName(c.t) : slug.split('-').map(w => w ? w[0].toUpperCase() + w.slice(1) : '').join(' ');
+  const cdesc = (sapS && sapS[3]) || (s3 && s3.lead) || (c && c.desc) || '';   // SAP preview: the page's own opening sentence   // the Courses sheet's description (the four analytics courses got their new text there on 15 Dec)
   const fee = c && c.fee ? (c.price < c.fee ? `${inr(c.price)} (offer, regular ${inr(c.fee)})` : inr(c.fee)) : '';
-  const desc = sapS ? sapS[2] : pv && c ? seoMeta(c, cdesc) : [fee && 'Fee ' + fee, c && c.dur, b && 'Next batch ' + niceDay(b.start), 'Live online or classroom in Kolkata', 'Certificate'].filter(Boolean).join(' · ')
+  const desc = sapS ? sapS[2] : s3 && s3.meta ? s3.meta : pv && c ? seoMeta(c, cdesc) : [fee && 'Fee ' + fee, c && c.dur, b && 'Next batch ' + niceDay(b.start), 'Live online or classroom in Kolkata', 'Certificate'].filter(Boolean).join(' · ')
     + (c && c.desc ? '. ' + c.desc : '');
   const title = `${name} | MARS Training & Solution`, img = origin + '/assets/logo.png', link = SITE + '/course/' + (c ? slugOf(c.t) : slug);
-  const pageTitle = c ? (sapS ? sapS[0] : pv ? seoTitle(name) : `${name} Course in Kolkata & Online | MARS Training & Solution`) : title;
+  const pageTitle = c ? (sapS ? sapS[0] : s3 && s3.title ? s3.title : pv ? seoTitle(name) : `${name} Course in Kolkata & Online | MARS Training & Solution`) : title;
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${attr(pageTitle)}</title>`)
     .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${attr(desc.slice(0, 300))}">`)
     .replace(/<meta property="og:[^>]*>\s*/g, '')
@@ -573,26 +594,28 @@ async function coursePage(req, env, ctx, slug) {
     let rel = '';
     if (pv) {
       const d = await catalog(ctx).catch(() => null);
-      const links = relTitles(c.t).map(t => findCourse(d, t)).filter(Boolean)
-        .map(x => { const n = sapName(x.t); return `<a href="/course/${slugOf(x.t)}" data-course="${attr(x.t)}">${esc(/\b(course|program|programme)$/i.test(n) ? n : n + ' course')}</a>`; });
+      const links = relTitles(c.t, s3on).map(t => findCourse(d, t)).filter(Boolean)
+        .map(x => { const n = dispName(x.t, s3on); return `<a href="/course/${slugOf(x.t)}" data-course="${attr(x.t)}">${esc(/\b(course|program|programme)$/i.test(n) ? n : n + ' course')}</a>`; });
       if (links.length) rel = `\n    <p class="crel" id="course-rel"><span>Related courses:</span> ${links.join('<i aria-hidden="true"> · </i>')}</p>`;
     }
     html = html.replace(/(<section class="page-hero">[\s\S]*?)(<h1>[\s\S]*?<\/h1>\s*<p>[\s\S]*?<\/p>)/, (m, pre, orig) =>
       `${pv && !/class="jrl"/.test(pre) ? pre.replace(/(<span class="pill">[\s\S]*?<\/span>)/, `$1<span class="jrl">${JR_ICON}<span>Every MARS course is <b>job-oriented</b> and built around <b>current industry demand and market requirements</b>.</span></span>`) : pre}`
-      + (pv ? `<h1 id="course-h1">${esc(sapS ? sapS[1] : courseWord(name))} <span class="grad">in Kolkata</span></h1>` : `<h1 id="course-h1">${esc(name)} <span class="grad">course.</span></h1>`)
+      + (pv ? `<h1 id="course-h1">${esc(s3 && s3.h1 ? s3.h1 : sapS ? sapS[1] : courseWord(name))} <span class="grad">in Kolkata</span></h1>` : `<h1 id="course-h1">${esc(name)} <span class="grad">course.</span></h1>`)
       + `\n    <p id="course-intro">${esc(intro)}</p>${rel}\n    <template id="hero-orig" data-title="Courses | MARS Training &amp; Solution">${orig}</template>`)
-      .replace('</head>', `${ld(courseLd(pv ? Object.assign({}, c, { desc: cdesc }) : c, link))}\n</head>`);
+      ;
   } else if (known) {
     html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');   // no such course (typo or removed course): keep it out of Google
   }
   let pages = null;
   if (c && page2On(req)) { try { pages = (JSON.parse((await sheetAction('coursepages', ctx)).body) || {}).rows || []; } catch (e) { pages = []; } }
-  if (c && page2On(req) && cpSettings(c.t, pages)) {
+  let p2x = null;   // phase 3: modules, level and trainers for the Course details
+  if (c && page2On(req) && (PAGE2_KEEP.has(normT(sapName(c.t))) || s3) && cpSettings(c.t, pages, s3)) {
     // full course page (phase 2): course content in the page, the catalogue behind "Browse all courses", no window opening by itself
     const d = await catalog(ctx).catch(() => null);
     let outlines = {}, trainers = []; try { outlines = (JSON.parse((await sheetAction('outlines', ctx)).body) || {}).outlines || {}; } catch (e) {}
     try { trainers = (JSON.parse((await sheetAction('trainers', ctx)).body) || {}).trainers || []; } catch (e) {}
-    const p2 = d && coursePage2(c, d, b, outlines, trainers, pages);
+    const p2 = d && coursePage2(c, d, b, outlines, trainers, pages, s3);
+    if (p2 && s3on) p2x = { name: p2.nm, level: p2.P.level, team: teamNames(trainers, p2.P.team || (CP[normT(c.t)] ? CP_TEAM : [])), teaches: p2.P.tools.map(t => t[0]).filter(Boolean), sections: p2.P.tools };
     if (p2) {
       html = html.replace(/<html([^>]*)>/, (m, a) => /class="/.test(a) ? m.replace('class="', 'class="cpage ') : `<html${a} class="cpage">`)
         .replace(/(<p class="crel" id="course-rel">[\s\S]*?<\/p>)/, `$1\n    <div class="cta"><a class="btn prime" href="${attr(p2.app('enroll'))}" target="_blank" rel="noopener">Enroll now</a><a class="btn ghost" href="${attr(p2.app('enquire'))}" target="_blank" rel="noopener">Free counselling</a></div>`)
@@ -601,6 +624,8 @@ async function coursePage(req, env, ctx, slug) {
       if (new URL(req.url).searchParams.get('preview') === 'page2' && !PAGE2_LIVE) html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
     }
   }
+  if (c) html = html.replace('</head>', `${ld(courseLd(pv ? Object.assign({}, c, { desc: cdesc }) : c, link, p2x || (s3 ? { name } : null)))}\n</head>`);
+  if (s3on && !SEO3_LIVE && q.get('preview') === 'seo3') html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
   if (pv) {
     // the trust banner space is kept from the start (style.css, html.pv-seo), the offer line is already in the page, preview copies stay out of Google
     html = html.replace(/<html([^>]*)>/, (m, a) => /\bpv-seo\b/.test(a) ? m : /class="/.test(a) ? m.replace('class="', 'class="pv-seo ') : `<html${a} class="pv-seo">`);
@@ -609,7 +634,10 @@ async function coursePage(req, env, ctx, slug) {
     if (q.get('preview') === 'seo' && !SEO_LIVE) html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
   }
   if (obarOn(req)) html = steadyClass(html);
-  return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': (pv && !SEO_LIVE) || (page2On(req) && !PAGE2_LIVE) ? 'private, no-store' : 'public, max-age=300' } });
+  const hd = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': (pv && !SEO_LIVE) || (page2On(req) && !PAGE2_LIVE) || (s3on && !SEO3_LIVE) ? 'private, no-store' : 'public, max-age=300' };
+  if (q.get('preview') === 'seo3') hd['Set-Cookie'] = 'mars_pv_seo3=1; Path=/; SameSite=Lax; Secure';
+  else if (q.get('preview') === 'off') hd['Set-Cookie'] = 'mars_pv_seo3=; Path=/; Max-Age=0; SameSite=Lax; Secure';
+  return new Response(html, { status: 200, headers: hd });
 }
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
@@ -617,11 +645,14 @@ const SITE = 'https://marstraining.in';
 const ADDRESS = { '@type': 'PostalAddress', streetAddress: 'Ground Floor, P-74 Nani Gopal Roy Chowdhury Avenue, CIT Road', addressLocality: 'Kolkata', addressRegion: 'West Bengal', postalCode: '700014', addressCountry: 'IN' };
 const PROVIDER = { '@type': 'EducationalOrganization', '@id': SITE + '/#org', name: 'MARS Training & Solution', url: SITE + '/', logo: SITE + '/assets/logo.png', address: ADDRESS };
 /* schema.org Course (Google "Course info"): name, description, provider, price, online + classroom instances with the course hours */
-function courseLd(c, link) {
+function courseLd(c, link, x) {
   const hrs = (String(c.dur).match(/(\d+(?:\.\d+)?)\s*(?:[–-]\s*\d+\s*)?hours/i) || [])[1];
-  const work = hrs ? { courseWorkload: 'PT' + Math.round(Number(hrs)) + 'H' } : {};
+  const work = Object.assign(hrs ? { courseWorkload: 'PT' + Math.round(Number(hrs)) + 'H' } : {},
+    x && x.team && x.team.length ? { instructor: x.team.map(n => ({ '@type': 'Person', name: n })) } : {});
+  const more = !x ? {} : Object.assign(x.level ? { educationalLevel: x.level } : {}, x.teaches && x.teaches.length ? { teaches: x.teaches } : {},
+    x.sections && x.sections.length ? { syllabusSections: x.sections.map(([n, h, t]) => Object.assign({ '@type': 'Syllabus', name: n, description: t }, isoDur(h) ? { timeRequired: isoDur(h) } : {})) } : {});
   return { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Course', '@id': link + '#course', name: c.t, description: (c.desc || `${c.t} course by MARS Training & Solution, Kolkata.`).slice(0, 300), url: link, inLanguage: 'en-IN',
+    { '@type': 'Course', '@id': link + '#course', name: (x && x.name) || c.t, ...more, description: (c.desc || `${c.t} course by MARS Training & Solution, Kolkata.`).slice(0, 300), url: link, inLanguage: 'en-IN',
       ...(c.cat ? { about: c.cat } : {}), provider: PROVIDER, educationalCredentialAwarded: 'MARS Course Completion Certificate',
       offers: [{ '@type': 'Offer', category: 'Paid', price: c.price || c.fee, priceCurrency: 'INR', url: link }],
       hasCourseInstance: [{ '@type': 'CourseInstance', courseMode: 'Online', ...work },
@@ -629,7 +660,7 @@ function courseLd(c, link) {
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
       { '@type': 'ListItem', position: 2, name: 'Courses', item: SITE + '/courses' },
-      { '@type': 'ListItem', position: 3, name: c.t, item: link }] }] };
+      { '@type': 'ListItem', position: 3, name: (x && x.name) || c.t, item: link }] }] };
 }
 /* /sitemap-courses.xml: one link per course on the website, made from the live course list (so new courses are added by themselves) */
 async function courseSitemap(ctx) {

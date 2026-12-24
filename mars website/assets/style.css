@@ -1900,6 +1900,10 @@ html.pv-obar #count:empty{min-width:131px;min-height:50px;visibility:hidden}
 .cp-rel{display:flex;flex-wrap:wrap;gap:10px;margin:0}
 .cp-rel a{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid #CFE0F5;background:#F4F8FD;color:#1B4F86;font-weight:700;text-decoration:none}
 .cp-rel a:hover{border-color:var(--brand)}
+.cp-blog{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.cp-blog a{display:block;height:100%;box-sizing:border-box;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);font-weight:700;line-height:1.45;text-decoration:none}
+.cp-blog a:hover{border-color:var(--brand)}
+.cp-blog span{display:block;margin-top:8px;font:600 .85rem Inter,sans-serif;color:var(--brand)}
 .cp-end{margin-top:64px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:32px;border-radius:24px;background:var(--paper);border:1px solid var(--line)}
 .cp-end h2{margin:0 0 6px}
 .cp-end p{margin:0;color:var(--muted)}
