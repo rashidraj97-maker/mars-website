@@ -287,8 +287,8 @@ const SEO3_LIVE = true;   /* live 24 Dec 2026 */
    general (with a link to the Trainers section) and Google's Course details carry no instructor names.
    Preview: ?preview=notrainer (a mars_pv_notr cookie keeps it while browsing; ?preview=names shows the current page with names and
    ends it, ?preview=off too). NOTR_LIVE = true: everyone. */
-const NOTR_LIVE = false;
-const notrOn = req => { const q = new URL(req.url).searchParams; return q.get('preview') !== 'off' && q.get('preview') !== 'names' && (NOTR_LIVE || q.get('preview') === 'notrainer' || /(?:^|;\s*)mars_pv_notr=1(?:;|$)/.test(req.headers.get('Cookie') || '')); };
+const NOTR_LIVE = true;   /* live 25 Dec 2026 */
+const notrOn = req => { if (NOTR_LIVE) return true; const q = new URL(req.url).searchParams; return q.get('preview') !== 'off' && q.get('preview') !== 'names' && (q.get('preview') === 'notrainer' || /(?:^|;\s*)mars_pv_notr=1(?:;|$)/.test(req.headers.get('Cookie') || '')); };
 const seo3On = req => { const q = new URL(req.url).searchParams; return q.get('preview') !== 'off' && (SEO3_LIVE || q.get('preview') === 'seo3' || /(?:^|;\s*)mars_pv_seo3=1(?:;|$)/.test(req.headers.get('Cookie') || '')); };
 const PAGE2_KEEP = new Set(['data analytics', 'business analytics', 'power bi', 'sap fico', 'sap fico with mm and sd integration', 'sap mm user level', 'sap mm consultant level', 'sap sd user level', 'sap sd consultant level']);
 const seoKey = t => normT(String(t || '').replace(/\+\+/g, 'pp'));   // "C++ Programming" -> "cpp programming" (normT alone would make it "c programming")
