@@ -4888,7 +4888,7 @@ export default {
    "who": "Built for government, PSU, school and office staff who use LibreOffice, organisations moving away from paid office licences, and Microsoft Office users switching to a free office suite.",
    "level": "Beginner to advanced",
    "load": "24 hours of practical classes",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -5003,7 +5003,7 @@ export default {
    "who": "Built for government, PSU, school and office staff who use LibreOffice, organisations moving away from paid office licences, and Microsoft Office users switching to a free office suite.",
    "level": "Beginner to advanced",
    "load": "12 hours of practical classes",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -5114,7 +5114,7 @@ export default {
    "who": "Built for government, PSU, school and office staff who use LibreOffice, organisations moving away from paid office licences, and Microsoft Office users switching to a free office suite.",
    "level": "Beginner to advanced",
    "load": "14 hours of practical classes",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -5225,7 +5225,7 @@ export default {
    "who": "Built for office, school and institution staff whose organisation uses Apache OpenOffice, and anyone who wants solid skills in a free office suite.",
    "level": "Beginner to advanced",
    "load": "24 hours of practical classes",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -5332,8 +5332,8 @@ export default {
    "kw": "OpenOffice Writer",
    "who": "Built for office, school and institution staff whose organisation uses Apache OpenOffice, and anyone who wants solid skills in a free office suite.",
    "level": "Beginner to advanced",
-   "load": "12–15 hours of practical classes",
-   "outline": false,
+   "load": "12 hours of practical classes",
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -5441,7 +5441,7 @@ export default {
    "who": "Built for office, school and institution staff whose organisation uses Apache OpenOffice, and anyone who wants solid skills in a free office suite.",
    "level": "Beginner to advanced",
    "load": "14 hours of practical classes",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -6230,7 +6230,7 @@ export default {
    "who": "Built for students who know basic programming or C, engineering and BCA/MCA students preparing for exams and interviews, and learners aiming for software, game or systems development.",
    "level": "Beginner to intermediate",
    "load": "35 hours of instructor-led training with lab practice",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
