@@ -967,7 +967,7 @@ function showCourse(c) {
     const hl = d && d.hl && d.hl.length ? d.hl : [];
     cd.setAttribute('aria-label', c.title);
     cd.innerHTML = `<div class="card"><button type="button" class="x" aria-label="Close">×</button>
-      <small>${esc(c.cat)}</small><h3>${esc(c.title)}</h3><p class="sub">${esc(c.desc)}</p>${JOBREADY ? `<p class="cdj">${JR_ICON}<span><b>Job-oriented course</b> · aligned with current industry demand</span></p>` : ''}
+      <small>${esc(c.cat)}</small><h3>${esc(c.title)}</h3><p class="sub">${esc(c.desc)}</p><p class="cdfull"><a href="/course/${slugOf(c.title)}">View full course page</a></p>${JOBREADY ? `<p class="cdj">${JR_ICON}<span><b>Job-oriented course</b> · aligned with current industry demand</span></p>` : ''}
       ${sapBox(c.title)}${perkBox(c.title)}${price}${REFUND_LINK && d && d.fee ? '<p class="cdn cdr"><a href="/refund-policy" target="_blank" rel="noopener">Fee refund &amp; cancellation policy</a></p>' : ''}
       <dl class="cdf">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
       ${batchBox(c, d)}

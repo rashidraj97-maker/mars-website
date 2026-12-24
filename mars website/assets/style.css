@@ -1820,6 +1820,9 @@ html.pv-seo{scrollbar-gutter:stable}
 html.pv-seo .head+main{margin-top:42px}
 @media(max-width:900px){html.pv-seo .head+main{margin-top:40px}}
 html.pv-seo .clist:empty{min-height:130vh}
+#cd .cdfull{margin:8px 0 14px}
+#cd .cdfull a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #2A6EB5;color:#1B4F86;font-size:.92rem;font-weight:700;text-decoration:none}
+#cd .cdfull a:hover,#cd .cdfull a:focus-visible{background:#2A6EB5;color:#fff}
 #cd .cdrel{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
 #cd .cdrel a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #CFE0F5;background:#F4F8FD;color:#1B4F86;font-size:.88rem;font-weight:600;text-decoration:none}
 #cd .cdrel a:hover{border-color:#2A6EB5;background:#EEF4FC}
