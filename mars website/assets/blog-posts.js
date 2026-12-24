@@ -6,6 +6,112 @@
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
   {
+    slug: 'python-pandas-for-beginners-clean-analyse',
+    title: 'Python Pandas for beginners: clean and analyse a sales file',
+    cat: 'AI & Programming',
+    course: 'Python with AI',
+    date: '2026-12-24',
+    read: 6,
+    excerpt: 'Learn Python Pandas step by step: load a CSV, clean text and numbers, remove duplicates, build totals and pivot tables, and export results to Excel.',
+    body: `
+<p>You have a sales export with a few thousand rows, extra spaces in the region names, amounts stored as text and the same order entered twice. Fixing it by hand in a spreadsheet takes an afternoon, and next month you have to do it all again.</p>
+<p>Python Pandas solves exactly this problem. In this beginner's guide you will learn what Pandas is, how to set it up, and how to load, clean, analyse and export a small sales dataset step by step. Every snippet is short enough to type yourself, and the worked example shows what each step actually changes.</p>
+
+<h2>What Python Pandas is and why analysts use it</h2>
+<p>Pandas is a free, open-source Python library for working with tables of data. Its main object is the <b>DataFrame</b>: rows and named columns, much like a worksheet. A single column is called a <b>Series</b>.</p>
+<p>Excel users usually find the ideas familiar. Filtering, sorting, removing duplicates, SUMIFS-style totals and pivot tables all have a Pandas equivalent. The difference is that every step is written as code, so you can re-run the whole process on next month's file in seconds and see exactly what was done to the data.</p>
+<p>Pandas is also the starting point for most data work in Python. Charting libraries such as Matplotlib and Seaborn, and machine learning libraries such as Scikit-learn, all accept DataFrames. If you are curious where that leads, read our <a href="/blog/machine-learning-for-beginners-guide">machine learning guide for beginners</a>.</p>
+
+<h2>Setting up Pandas</h2>
+<p>You need Python and two packages: Pandas itself, and openpyxl, which Pandas uses to write Excel files. On your own computer, install them from the command prompt:</p>
+<pre><code>pip install pandas openpyxl</code></pre>
+<p>Beginners often work in a Jupyter notebook, where you run code one cell at a time and see the result straight away. Google Colab, a free browser-based notebook, already has Pandas installed, so you can start there without installing anything.</p>
+<p>Every script then begins with the same line. The short name <i>pd</i> is a convention you will see everywhere:</p>
+<pre><code>import pandas as pd</code></pre>
+
+<h2>A worked example: cleaning a small sales file</h2>
+<p>Imagine a file called <i>sales.csv</i> with five rows. It is tiny on purpose, so you can follow every change:</p>
+<pre><code>Date,Region,Product,Amount
+01/12/2026,East,Pen,1200
+01/12/2026, east ,Pen,1200
+02/12/2026,West,Notebook,800
+03/12/2026,North,Pen,abc
+03/12/2026,West,Pen,500</code></pre>
+<p>Row 2 is really a duplicate of row 1, but the extra spaces and lower-case letters hide it. Row 4 has text where a number should be. Real files have the same problems, only thousands of times over.</p>
+
+<h3>Step 1: Load and inspect the data</h3>
+<pre><code>df = pd.read_csv("sales.csv")
+print(df.shape)        # (rows, columns)
+print(df.head())       # first five rows
+df.info()              # column names, data types, non-empty counts</code></pre>
+<p>Always look before you change anything. Here <i>info()</i> shows that Amount is stored as text (shown as <i>object</i> or <i>str</i>, depending on your Pandas version), not as numbers, because of the "abc" value. That single clue explains why a total would fail.</p>
+
+<h3>Step 2: Clean the text and the numbers</h3>
+<pre><code>df["Region"] = df["Region"].str.strip().str.title()
+df["Amount"] = pd.to_numeric(df["Amount"], errors="coerce")
+df["Date"] = pd.to_datetime(df["Date"], dayfirst=True)
+print(df.isna().sum())  # count of missing values per column</code></pre>
+<p><i>str.strip()</i> removes the spaces around " east " and <i>str.title()</i> turns it into "East". <i>to_numeric</i> with <i>errors="coerce"</i> converts valid amounts to numbers and turns "abc" into a missing value (NaN) instead of stopping with an error. <i>dayfirst=True</i> tells Pandas the dates are written day first, as they usually are in India, so 02/12/2026 means 2 December.</p>
+
+<h3>Step 3: Remove bad rows and duplicates</h3>
+<pre><code>df = df.dropna(subset=["Amount"])
+df = df.drop_duplicates()
+print(df)</code></pre>
+<p>The row with the missing amount is dropped, and now that both East rows match exactly, the duplicate goes too. Three clean rows remain: East 1200, West 800 and West 500.</p>
+<p>Notice the order. If you ran <i>drop_duplicates()</i> before cleaning the Region text, the two East rows would still look different and both would stay.</p>
+
+<h2>Analysing the data</h2>
+<h3>Totals by group</h3>
+<pre><code>region_total = df.groupby("Region")["Amount"].sum().sort_values(ascending=False)
+print(region_total)</code></pre>
+<p>This is the Pandas version of a SUMIFS for every region at once. On our example it returns West 1300 and East 1200, highest first.</p>
+
+<h3>Filtering rows</h3>
+<pre><code>pen_sales = df[df["Product"] == "Pen"]
+big_orders = df[df["Amount"] &gt;= 1000]</code></pre>
+<p>The condition inside the square brackets works like an AutoFilter: only rows where it is true are kept.</p>
+
+<h3>Monthly totals and pivot tables</h3>
+<pre><code>df["Month"] = df["Date"].dt.to_period("M")
+monthly = df.groupby("Month")["Amount"].sum()
+
+pivot = df.pivot_table(index="Region", columns="Product",
+                       values="Amount", aggfunc="sum", fill_value=0)</code></pre>
+<p><i>pivot_table</i> builds the same layout as an Excel pivot table, with regions as rows and products as columns. <i>fill_value=0</i> shows 0 instead of a blank where a region sold none of a product.</p>
+
+<h2>Exporting the results</h2>
+<pre><code>with pd.ExcelWriter("sales_summary.xlsx") as writer:
+    df.to_excel(writer, sheet_name="Clean data", index=False)
+    region_total.to_excel(writer, sheet_name="By region")
+    pivot.to_excel(writer, sheet_name="Pivot")</code></pre>
+<p>This writes one Excel file with three sheets, ready to share with colleagues who do not use Python. Next month, change the file name in <i>read_csv</i> and run the same script again.</p>
+
+<h2>Common beginner mistakes to avoid</h2>
+<ul>
+<li><b>Forgetting to assign the result.</b> Most Pandas methods return a new DataFrame. <i>df.drop_duplicates()</i> on its own changes nothing; write <i>df = df.drop_duplicates()</i>.</li>
+<li><b>Skipping the inspection step.</b> Run <i>info()</i> and <i>isna().sum()</i> before calculating, or text values and blanks will surprise you later.</li>
+<li><b>Misreading dates.</b> Check a few converted dates by eye, especially when the day is 12 or less and could be read as a month.</li>
+<li><b>Cleaning in the wrong order.</b> Standardise text before removing duplicates or grouping.</li>
+<li><b>Editing the original file.</b> Keep the raw export untouched and save cleaned results under a new name.</li>
+</ul>
+
+<h2>Writing Pandas code faster with AI</h2>
+<p>AI assistants such as ChatGPT, Gemini and Claude are good at suggesting Pandas code from a plain-English request, for example "group this DataFrame by region and month and sum Amount". They save time, especially when you cannot remember a method name.</p>
+<p>They can also be wrong in quiet ways: a column name that does not exist in your file, or a step that drops more rows than you expected. Run AI-written code on a small sample first, compare row counts before and after each step, and make sure you can explain every line. Our article on <a href="/blog/gen-ai-at-work-safely">using Gen AI at work safely</a> covers the same habits for other tasks.</p>
+
+<h2>Learning Python with AI at MARS</h2>
+<p>The MARS <a href="/course/python-with-ai">Python with AI</a> course takes you from programming basics to data analysis. It covers statistics and probability for analytics; Python variables, loops and functions; lists, tuples, dictionaries and sets; files, dates and error handling; NumPy and Pandas for data cleaning and analysis; Matplotlib and Seaborn visualisation; and AI-assisted coding and automation.</p>
+<p>The course runs for 3 months (26 hours) and is available online or in the classroom in Kolkata. You can compare it with our other programs on the <a href="/courses">courses page</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Do I need to know programming before learning Pandas?</h3>
+<p>You need basic Python first: variables, lists, functions and how to run a script or notebook cell. Many learners pick up these basics and Pandas together, starting with simple tasks like loading and filtering a file.</p>
+<h3>Is Pandas better than Excel?</h3>
+<p>They suit different jobs. Excel is quick for small, one-off work and for sharing with colleagues. Pandas is stronger for large files, repeated monthly cleaning and steps you want to automate. Many analysts use both, cleaning in Pandas and sharing results in Excel.</p>
+<h3>What should I learn after Pandas?</h3>
+<p>A natural next step is visualisation with Matplotlib or Seaborn, so you can chart what you have analysed. After that, statistics and machine learning with Scikit-learn build directly on the DataFrame skills you have practised here.</p>
+` },
+  {
     slug: 'ms-office-gen-ai-check-ai-output',
     title: 'MS Office with Gen AI: how to check AI output before you use it',
     cat: 'Office & Productivity',
