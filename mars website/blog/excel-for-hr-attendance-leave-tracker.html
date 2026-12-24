@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Excel for HR: build an attendance and leave tracker step by step | MARS Training &amp; Solution</title>
+<meta name="description" content="Build an Excel attendance and leave tracker for HR: monthly grid, drop-down codes, COUNTIF totals, NETWORKDAYS.INTL working days and leave balances.">
+<meta name="author" content="MARS Training Team">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://marstraining.in/blog/excel-for-hr-attendance-leave-tracker">
+<link rel="alternate" type="application/rss+xml" title="MARS Blog" href="https://marstraining.in/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MARS Training &amp; Solution">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Excel for HR: build an attendance and leave tracker step by step">
+<meta property="og:description" content="Build an Excel attendance and leave tracker for HR: monthly grid, drop-down codes, COUNTIF totals, NETWORKDAYS.INTL working days and leave balances.">
+<meta property="og:url" content="https://marstraining.in/blog/excel-for-hr-attendance-leave-tracker">
+<meta property="og:image" content="https://marstraining.in/assets/logo.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="Data &amp; Analytics">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Excel for HR: build an attendance and leave tracker step by step">
+<meta name="twitter:description" content="Build an Excel attendance and leave tracker for HR: monthly grid, drop-down codes, COUNTIF totals, NETWORKDAYS.INTL working days and leave balances.">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/mobile.css?v=2">
+<link rel="stylesheet" href="assets/blog.css?v=5">
+<script src="assets/mobile.js?v=3"></script>
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://marstraining.in/blog/excel-for-hr-attendance-leave-tracker#article","headline":"Excel for HR: build an attendance and leave tracker step by step","description":"Build an Excel attendance and leave tracker for HR: monthly grid, drop-down codes, COUNTIF totals, NETWORKDAYS.INTL working days and leave balances.","datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"MARS Training Team","url":"https://marstraining.in/"},"publisher":{"@type":"Organization","name":"MARS Training & Solution","url":"https://marstraining.in/","logo":{"@type":"ImageObject","url":"https://marstraining.in/assets/logo.png"}},"image":"https://marstraining.in/assets/logo.png","mainEntityOfPage":"https://marstraining.in/blog/excel-for-hr-attendance-leave-tracker","url":"https://marstraining.in/blog/excel-for-hr-attendance-leave-tracker","articleSection":"Data & Analytics","inLanguage":"en-IN","about":{"@type":"Course","name":"Advanced Excel for HR Professionals","url":"https://marstraining.in/course/advanced-excel-for-hr-professionals","provider":{"@type":"Organization","name":"MARS Training & Solution","url":"https://marstraining.in/","logo":{"@type":"ImageObject","url":"https://marstraining.in/assets/logo.png"}}},"isPartOf":{"@type":"Blog","@id":"https://marstraining.in/blog#blog","name":"MARS Blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://marstraining.in/"},{"@type":"ListItem","position":2,"name":"Blogs","item":"https://marstraining.in/blog"},{"@type":"ListItem","position":3,"name":"Excel for HR: build an attendance and leave tracker step by step","item":"https://marstraining.in/blog/excel-for-hr-attendance-leave-tracker"}]}]}</script>
+</head>
+<body data-page="blog">
+<script src="assets/intro.js?v=8" async></script>
+
+<div class="strip"><div class="wrap">
+  <div class="sl big"><a href="tel:+919870259245"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+91 98702 59245</a><a href="tel:+917439602303">+91 74396 02303</a><a href="mailto:contactus@marstraining.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>contactus@marstraining.in</a></div>
+  <div class="sl hide-s"><a class="join-link" href="join.html"><span class="hire">We're hiring</span>Become a MARS Trainer →</a><a class="cert-link" href="certificate.html" title="Download or verify a MARS certificate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.9 7 22l5-3 5 3-1.5-8.1"/></svg>Certificate</a></div><div class="soc sm"><a class="s-li" href="https://www.linkedin.com/company/mars-training-solution/" target="_blank" rel="noopener" aria-label="MARS on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a class="s-ig" href="https://www.instagram.com/marstrainingandsolution/" target="_blank" rel="noopener" aria-label="MARS on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></a><a class="s-fb" href="https://www.facebook.com/MARS.TrainingSolutions/" target="_blank" rel="noopener" aria-label="MARS on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.86v2.24h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a></div>
+</div></div>
+
+<header class="head"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="MARS Training & Solution home"><img src="assets/logo.png" alt="MARS Training & Solution, We enhance professionals" width="560" height="149"></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E1A2B" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="courses.html">Courses</a>
+    <a href="index.html#corporate">Corporate Training</a>
+    <div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true">Services<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm"><a href="index.html#services"><span>Services<small>Automation, add-ins and migration</small></span></a><a href="downloads.html"><span>Downloads<small>Cheat sheets and practice files</small></span></a></div></div>
+    <div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true">About<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm"><a href="index.html#about"><span>About us<small>Our story and trainers</small></span></a><a href="reviews.html"><span>Reviews<small>Client feedback and ratings</small></span></a><a href="blog.html"><span>Blogs<small>Tips, guides and news</small></span></a></div></div>
+    <a href="gallery.html">Gallery</a>
+    <a href="jobs.html">Jobs</a>
+    <a class="mob" href="certificate.html">Certificates</a>
+    <a href="index.html#contact">Contact</a>
+    <a class="btn line enq" data-enquire href="index.html#contact">Enquire</a>
+    <a class="btn pri app" data-enquire data-enroll href="index.html#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Enroll Now</a>
+    <a class="btn getapp" data-getapp href="https://app.marstraining.in/?install=1#courses" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Get the App</a>
+  </nav>
+</div></header>
+
+<main>
+  <section class="bl-read"><div class="wrap bl-wrap">
+    <nav class="bl-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><a href="blog.html">Blogs</a><span>›</span><span aria-current="page">Data &amp; Analytics</span></nav>
+    <div class="bl-meta"><span class="bl-cat">Data &amp; Analytics</span><time datetime="2026-12-24">24 Dec 2026</time><span>5 min read</span></div>
+    <h1>Excel for HR: build an attendance and leave tracker step by step</h1>
+    <div class="bl-by"><span class="bl-av" aria-hidden="true">M</span><span><b>MARS Training Team</b>MARS Training &amp; Solution, Kolkata</span>
+      <a class="bl-share" href="https://wa.me/?text=Excel%20for%20HR%3A%20build%20an%20attendance%20and%20leave%20tracker%20step%20by%20step%20%E2%80%93%20https%3A%2F%2Fmarstraining.in%2Fblog%2Fexcel-for-hr-attendance-leave-tracker" target="_blank" rel="noopener">Share on WhatsApp</a></div>
+    <figure class="bl-hero"><img class="bl-img" src="/assets/blog-covers/excel-for-hr-attendance-leave-tracker.svg?v=a6a95963" alt="Spreadsheet with a SUMIFS formula and a column chart" width="1200" height="675" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='/assets/blog-covers/fallback.svg?v=374714ea'"></figure>
+    <article class="bl-body"><p>At month end, many HR teams juggle separate attendance sheets for each department, count absences by hand and maintain leave balances that nobody fully trusts. Payroll waits for HR, and every mistake becomes a salary query.</p>
+<p>A well-built Excel tracker fixes most of this. In this guide you will build a monthly attendance grid with drop-down codes, count present days and leave automatically, calculate working days correctly and keep a running leave balance. Everything here works in Excel 2010 or later.</p>
+
+<h2>Plan the layout before you type</h2>
+<p>Good HR workbooks keep data and calculations separate. Start with three sheets:</p>
+<ul>
+<li><b>Employees</b>: one row per employee with Employee ID, Name, Department, Date of Joining and Opening Leave Balance.</li>
+<li><b>Attendance</b>: one row per employee and one column for each day of the month.</li>
+<li><b>Holidays</b>: a simple list of the company's holiday dates for the year, starting in A2.</li>
+</ul>
+<p>Always identify people by Employee ID, not by name. Two employees can share a name, and names get spelt in different ways; IDs do not change. To bring the name and department into other sheets by ID, use a lookup; our article on <a href="/blog/xlookup-vs-vlookup">XLOOKUP vs VLOOKUP</a> explains both functions.</p>
+
+<h2>Build the monthly attendance grid</h2>
+<h3>Date headers that update themselves</h3>
+<p>On the Attendance sheet, type Employee ID in A2 and Name in B2. In C2, enter the first date of the month, for example 1-Jan-2027. In D2 enter this formula and copy it across to AG2:</p>
+<pre><code>=IF(C2="","",IF(MONTH(C2+1)=MONTH($C$2),C2+1,""))</code></pre>
+<p>The dates stop automatically at the end of the month, so the same sheet works for months with 28, 30 or 31 days. Give row 2 the custom number format <code>dd</code>, and show the weekday above each date in row 1 with <code>=IF(C2="","",TEXT(C2,"ddd"))</code>, copied across.</p>
+<h3>Drop-down attendance codes</h3>
+<p>Agree on a short list of codes, for example P (present), A (absent), L (leave), H (holiday), WO (weekly off) and HD (half day). Employee data starts in row 3, so for a team of 250 select C3:AG252, go to Data &gt; Data Validation, choose List and type <code>P,A,L,H,WO,HD</code> in the Source box. Now nobody can type "Present" or "AB" by mistake, and every formula below can rely on clean codes.</p>
+<h3>Highlight absences</h3>
+<p>With the grid selected, choose Home &gt; Conditional Formatting &gt; Highlight Cells Rules &gt; Equal To, type A and pick a red fill. Add a second rule for L with a different colour. Patterns such as repeated Monday absences become visible at a glance.</p>
+
+<h2>Count attendance with COUNTIF</h2>
+<p>Add summary columns to the right of the grid, starting in AH. For the employee in row 3:</p>
+<pre><code>AH  Present days:   =COUNTIF(C3:AG3,"P")+0.5*COUNTIF(C3:AG3,"HD")
+AI  Absent days:    =COUNTIF(C3:AG3,"A")
+AJ  Leave taken:    =COUNTIF(C3:AG3,"L")
+AK  Holidays/offs:  =COUNTIF(C3:AG3,"H")+COUNTIF(C3:AG3,"WO")
+AL  Paid days:      =AH3+AJ3+AK3
+AM  Check:          =IF(COUNTA(C3:AG3)=COUNT($C$2:$AG$2),"OK","Incomplete")</code></pre>
+<p>Copy the row down for every employee. These formulas treat a half day as half present and approved leave as paid. If your policy is different, for example if you track leave without pay, give it its own code such as LWP and leave it out of paid days.</p>
+<p>The Check column is a simple safety net. It compares the number of filled cells with the number of days in the month and shows "Incomplete" if any day has been left blank, before the sheet goes to payroll.</p>
+
+<h2>Working days with NETWORKDAYS.INTL</h2>
+<p>Many payroll and leave rules depend on working days, not calendar days. NETWORKDAYS.INTL counts working days between two dates, skipping weekends and a list of holidays:</p>
+<pre><code>=NETWORKDAYS.INTL(C2, EOMONTH(C2,0), 11, Holidays!A2:A30)</code></pre>
+<p>Here C2 is the first day of the month and EOMONTH(C2,0) is the last. The third argument sets the weekend: 1 means Saturday and Sunday, and 11 means Sunday only, which suits a six-day working week. If your office closes on some Saturdays only, such as the second and fourth, keep code 11 and add those Saturdays to the holiday list. Giving the holiday range a name with Formulas &gt; Define Name makes the formula easier to read.</p>
+
+<h2>Keep a running leave balance</h2>
+<p>Create a Leave sheet with one row per employee and these columns:</p>
+<ul>
+<li><b>A</b>: Employee ID</li>
+<li><b>B</b>: Opening balance, brought from the Employees sheet with a lookup</li>
+<li><b>C</b>: Leave credited so far this year, as per your leave policy</li>
+<li><b>D</b>: Leave taken this year</li>
+<li><b>E</b>: Balance, with the formula <code>=B2+C2-D2</code></li>
+</ul>
+<p>If you keep one attendance sheet per month, named Jan, Feb and so on, column D can add up the Leave taken column from each month by Employee ID:</p>
+<pre><code>=SUMIF(Jan!$A:$A,A2,Jan!$AJ:$AJ)+SUMIF(Feb!$A:$A,A2,Feb!$AJ:$AJ)</code></pre>
+<p>Extend it as each new month is added. SUMIF returns 0 when an employee has no row in a month, for example a new joiner, so the formula does not break. Finally, add a conditional formatting rule that turns the Balance cell red when it is less than 0, so negative balances are caught before leave is approved.</p>
+<h3>Protect your formulas</h3>
+<p>Select the cells people should fill in, open Format Cells &gt; Protection and untick Locked. Then use Review &gt; Protect Sheet. Users can still mark attendance, but they cannot overwrite the formulas by accident.</p>
+
+<h2>Learn Excel for HR with MARS</h2>
+<p>The MARS <a href="/course/advanced-excel-for-hr-professionals">Advanced Excel for HR Professionals course</a> is built around this kind of work. Over 16 sessions of 1.5 hours (24 hours across 3 months), online or in the classroom in Kolkata, you work on data for a 250-employee company: an employee master database with validation and protection; text, date, logical and lookup formulas; dynamic arrays for HR reports; attendance and leave trackers; payroll support covering salary structure, PF, ESI, PT, payslips and final settlement; recruitment, appraisal, headcount and attrition analysis; interactive HR dashboards; and automating monthly HR work with Power Query and macros.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Do HR teams still need Excel if the company has HR software?</h3>
+<p>Yes. HR software handles day-to-day records, but HR teams still use Excel to check exports, reconcile attendance with payroll, build custom reports and analyse trends that the software does not show. Smaller organisations often run attendance and leave entirely in Excel.</p>
+<h3>Which Excel functions should an HR professional learn first?</h3>
+<p>Start with COUNTIF, COUNTIFS and SUMIFS for counting and totals; IF for rules; XLOOKUP or VLOOKUP to bring data together; and date functions such as EOMONTH, NETWORKDAYS.INTL and DATEDIF, which calculates completed years of service with <code>=DATEDIF(D2,TODAY(),"Y")</code>. Pivot tables come next, for headcount and attrition summaries.</p>
+<h3>How can I keep employee data safe in Excel?</h3>
+<p>Encrypt the workbook with File &gt; Info &gt; Protect Workbook &gt; Encrypt with Password, share it only with the people who need it, and avoid emailing the full employee master. Keep sensitive details, such as bank information, in a separate, restricted file.</p></article>
+    <div class="bl-cta"><div><b>Learn Advanced Excel for HR Professionals with MARS</b><span>Live classes online or in Kolkata, with practice files, a certificate and placement support.</span></div>
+      <a class="btn acc" href="/course/advanced-excel-for-hr-professionals">View the Advanced Excel for HR Professionals course</a><a class="btn glass" data-enquire href="index.html#contact">Enquire now</a></div>
+    <h2 class="bl-next-h">More articles</h2>
+    <div class="bl-grid"><a class="bl-card" href="/blog/sql-for-beginners-select-join-group-by" data-cat="Data &amp; Analytics"><img class="bl-img" src="/assets/blog-covers/sql-for-beginners-select-join-group-by.svg?v=ed86c47b" alt="SQL query totalling sales by region, next to a database" width="1200" height="675" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/blog-covers/fallback.svg?v=374714ea'"><span class="bl-meta"><span class="bl-cat">Data &amp; Analytics</span><time datetime="2026-12-24">24 Dec 2026</time><span>6 min read</span></span><h3>SQL for beginners: SELECT, JOIN and GROUP BY with examples</h3><p>Learn SQL step by step with SQL Server examples: SELECT, WHERE, ORDER BY, joins, GROUP BY and HAVING, using two small practice tables you build yourself.</p><span class="bl-more">Read article →</span></a><a class="bl-card" href="/blog/tableau-for-beginners-first-dashboard" data-cat="Data &amp; Analytics"><img class="bl-img" src="/assets/blog-covers/tableau-for-beginners-first-dashboard.svg?v=138070c4" alt="Business dashboard with sales figures, a bar chart and a donut chart" width="1200" height="675" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/blog-covers/fallback.svg?v=374714ea'"><span class="bl-meta"><span class="bl-cat">Data &amp; Analytics</span><time datetime="2026-12-24">24 Dec 2026</time><span>6 min read</span></span><h3>Tableau for beginners: build your first interactive dashboard</h3><p>A step-by-step Tableau guide for beginners: connect data, understand dimensions and measures, build three charts, add a calculated field and a dashboard.</p><span class="bl-more">Read article →</span></a></div>
+    <a class="bl-back" href="blog.html">← All articles</a>
+  </div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><span class="brand"><img src="assets/logo.png" alt="MARS Training & Solution"></span><p>IT corporate Training and solutions for teams and individuals.</p><a class="fiso" href="assets/iso-certificate.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1 3 1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1L2.7 15.5l1-3-1-3 2.8-1.6.9-3.1 3.2.3z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>ISO 9001:2015 Certified · Cert. No. QCCI/25Q/MRN/7721</a><span class="fgst">GSTIN: 19AENPR3824A1ZG</span><div class="soc"><a class="s-li" href="https://www.linkedin.com/company/mars-training-solution/" target="_blank" rel="noopener" aria-label="MARS on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a class="s-ig" href="https://www.instagram.com/marstrainingandsolution/" target="_blank" rel="noopener" aria-label="MARS on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></a><a class="s-fb" href="https://www.facebook.com/MARS.TrainingSolutions/" target="_blank" rel="noopener" aria-label="MARS on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.86v2.24h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a></div></div>
+    <div><h4>Learn</h4><a href="courses.html">All courses</a><a href="index.html#corporate">Corporate Training</a><a href="gallery.html">Gallery</a><a href="jobs.html">Job openings</a><a href="certificate.html">Download certificate</a><a href="certificate.html#verify">Verify a certificate</a></div>
+    <div><h4>Company</h4><a href="index.html#about">About</a><a href="index.html#services">Services</a><a href="downloads.html">Downloads</a><a href="index.html#clients">Clients</a><a href="gallery.html">Training gallery</a><a href="blog.html">Blogs</a><a href="join.html">Join as a Trainer</a></div>
+    <div><h4>Contact</h4><a class="fsoc addr" href="https://www.google.com/maps/search/?api=1&amp;query=MARS%20Training%20%26%20Solution&amp;query_place_id=ChIJA2Tq7_ax5zsRdXed0byIdqg" target="_blank" rel="noopener"><span class="fi s-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>Head office: Ground Floor, P-74 Nani Gopal Roy Chowdhury Avenue, CIT Road, Kolkata – 700014</span></a><a class="fsoc" href="tel:+919870259245"><span class="fi s-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>+91 98702 59245</a><a class="fsoc" href="tel:+917439602303"><span class="fi s-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>+91 74396 02303</a><a class="fsoc" href="tel:+917044470064"><span class="fi s-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>+91 70444 70064</a><a class="fsoc" href="mailto:contactus@marstraining.in"><span class="fi s-ml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span>contactus@marstraining.in</a><a class="fsoc" href="mailto:mars.admission@gmail.com"><span class="fi s-ml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span>mars.admission@gmail.com</a><a class="fsoc" href="https://www.linkedin.com/company/mars-training-solution/" target="_blank" rel="noopener"><span class="fi s-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span>LinkedIn</a><a class="fsoc" href="https://www.instagram.com/marstrainingandsolution/" target="_blank" rel="noopener"><span class="fi s-ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span>Instagram</a><a class="fsoc" href="https://www.facebook.com/MARS.TrainingSolutions/" target="_blank" rel="noopener"><span class="fi s-fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 .9-1h2.4V2.1L14 2c-3.7 0-4.5 2.7-4.5 4.5v2H7.3V12h2.2v10H14V12h3l.4-3.5H14z"/></svg></span>Facebook</a></div>
+  </div>
+  <div class="bottom"><span>© <span data-year>2026</span> MARS Training & Solution. All rights reserved.</span><span>We enhance professionals.</span></div>
+</div></footer>
+
+<a class="wa" data-wa href="#contact" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"/></svg></a>
+
+<script src="assets/site.js"></script>
+<script src="assets/back-top.js" defer></script>
+<script src="assets/ai-chat.js" defer></script>
+<script src="assets/offer-pop.js?v=5" defer></script>
+<script src="assets/promo-pop.js?v=6" defer></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Looker Studio with Google Sheets: build a live sales dashboard | MARS Training &amp; Solution</title>
+<meta name="description" content="Build a live Looker Studio dashboard from Google Sheets step by step: prepare the data, connect it, add scorecards, charts and filters, then share it safely.">
+<meta name="author" content="MARS Training Team">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://marstraining.in/blog/looker-studio-google-sheets-dashboard">
+<link rel="alternate" type="application/rss+xml" title="MARS Blog" href="https://marstraining.in/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MARS Training &amp; Solution">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Looker Studio with Google Sheets: build a live sales dashboard">
+<meta property="og:description" content="Build a live Looker Studio dashboard from Google Sheets step by step: prepare the data, connect it, add scorecards, charts and filters, then share it safely.">
+<meta property="og:url" content="https://marstraining.in/blog/looker-studio-google-sheets-dashboard">
+<meta property="og:image" content="https://marstraining.in/assets/logo.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="Automation &amp; Google">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Looker Studio with Google Sheets: build a live sales dashboard">
+<meta name="twitter:description" content="Build a live Looker Studio dashboard from Google Sheets step by step: prepare the data, connect it, add scorecards, charts and filters, then share it safely.">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/mobile.css?v=2">
+<link rel="stylesheet" href="assets/blog.css?v=5">
+<script src="assets/mobile.js?v=3"></script>
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://marstraining.in/blog/looker-studio-google-sheets-dashboard#article","headline":"Looker Studio with Google Sheets: build a live sales dashboard","description":"Build a live Looker Studio dashboard from Google Sheets step by step: prepare the data, connect it, add scorecards, charts and filters, then share it safely.","datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"MARS Training Team","url":"https://marstraining.in/"},"publisher":{"@type":"Organization","name":"MARS Training & Solution","url":"https://marstraining.in/","logo":{"@type":"ImageObject","url":"https://marstraining.in/assets/logo.png"}},"image":"https://marstraining.in/assets/logo.png","mainEntityOfPage":"https://marstraining.in/blog/looker-studio-google-sheets-dashboard","url":"https://marstraining.in/blog/looker-studio-google-sheets-dashboard","articleSection":"Automation & Google","inLanguage":"en-IN","about":{"@type":"Course","name":"Google sheets With Looker Studio","url":"https://marstraining.in/course/google-sheets-with-looker-studio","provider":{"@type":"Organization","name":"MARS Training & Solution","url":"https://marstraining.in/","logo":{"@type":"ImageObject","url":"https://marstraining.in/assets/logo.png"}}},"isPartOf":{"@type":"Blog","@id":"https://marstraining.in/blog#blog","name":"MARS Blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://marstraining.in/"},{"@type":"ListItem","position":2,"name":"Blogs","item":"https://marstraining.in/blog"},{"@type":"ListItem","position":3,"name":"Looker Studio with Google Sheets: build a live sales dashboard","item":"https://marstraining.in/blog/looker-studio-google-sheets-dashboard"}]}]}</script>
+</head>
+<body data-page="blog">
+<script src="assets/intro.js?v=8" async></script>
+
+<div class="strip"><div class="wrap">
+  <div class="sl big"><a href="tel:+919870259245"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+91 98702 59245</a><a href="tel:+917439602303">+91 74396 02303</a><a href="mailto:contactus@marstraining.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>contactus@marstraining.in</a></div>
+  <div class="sl hide-s"><a class="join-link" href="join.html"><span class="hire">We're hiring</span>Become a MARS Trainer →</a><a class="cert-link" href="certificate.html" title="Download or verify a MARS certificate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.9 7 22l5-3 5 3-1.5-8.1"/></svg>Certificate</a></div><div class="soc sm"><a class="s-li" href="https://www.linkedin.com/company/mars-training-solution/" target="_blank" rel="noopener" aria-label="MARS on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a class="s-ig" href="https://www.instagram.com/marstrainingandsolution/" target="_blank" rel="noopener" aria-label="MARS on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></a><a class="s-fb" href="https://www.facebook.com/MARS.TrainingSolutions/" target="_blank" rel="noopener" aria-label="MARS on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.86v2.24h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a></div>
+</div></div>
+
+<header class="head"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="MARS Training & Solution home"><img src="assets/logo.png" alt="MARS Training & Solution, We enhance professionals" width="560" height="149"></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E1A2B" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="courses.html">Courses</a>
+    <a href="index.html#corporate">Corporate Training</a>
+    <div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true">Services<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm"><a href="index.html#services"><span>Services<small>Automation, add-ins and migration</small></span></a><a href="downloads.html"><span>Downloads<small>Cheat sheets and practice files</small></span></a></div></div>
+    <div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true">About<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm"><a href="index.html#about"><span>About us<small>Our story and trainers</small></span></a><a href="reviews.html"><span>Reviews<small>Client feedback and ratings</small></span></a><a href="blog.html"><span>Blogs<small>Tips, guides and news</small></span></a></div></div>
+    <a href="gallery.html">Gallery</a>
+    <a href="jobs.html">Jobs</a>
+    <a class="mob" href="certificate.html">Certificates</a>
+    <a href="index.html#contact">Contact</a>
+    <a class="btn line enq" data-enquire href="index.html#contact">Enquire</a>
+    <a class="btn pri app" data-enquire data-enroll href="index.html#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Enroll Now</a>
+    <a class="btn getapp" data-getapp href="https://app.marstraining.in/?install=1#courses" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Get the App</a>
+  </nav>
+</div></header>
+
+<main>
+  <section class="bl-read"><div class="wrap bl-wrap">
+    <nav class="bl-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><a href="blog.html">Blogs</a><span>›</span><span aria-current="page">Automation &amp; Google</span></nav>
+    <div class="bl-meta"><span class="bl-cat">Automation &amp; Google</span><time datetime="2026-12-24">24 Dec 2026</time><span>5 min read</span></div>
+    <h1>Looker Studio with Google Sheets: build a live sales dashboard</h1>
+    <div class="bl-by"><span class="bl-av" aria-hidden="true">M</span><span><b>MARS Training Team</b>MARS Training &amp; Solution, Kolkata</span>
+      <a class="bl-share" href="https://wa.me/?text=Looker%20Studio%20with%20Google%20Sheets%3A%20build%20a%20live%20sales%20dashboard%20%E2%80%93%20https%3A%2F%2Fmarstraining.in%2Fblog%2Flooker-studio-google-sheets-dashboard" target="_blank" rel="noopener">Share on WhatsApp</a></div>
+    <figure class="bl-hero"><img class="bl-img" src="/assets/blog-covers/looker-studio-google-sheets-dashboard.svg?v=55af870f" alt="Business dashboard with sales figures, a bar chart and a donut chart" width="1200" height="675" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='/assets/blog-covers/fallback.svg?v=374714ea'"></figure>
+    <article class="bl-body"><p>Your sales data lives in Google Sheets and changes every day, but the weekly report is still a screenshot pasted into an email. By the time people read it, it is already out of date.</p>
+<p>Looker Studio, Google's dashboard tool, solves this by connecting directly to your sheet. In this guide you will prepare your data, connect it, build a one-page dashboard with scorecards, a trend chart, a table and filters, and share it so everyone sees the latest numbers.</p>
+
+<h2>Prepare your Google Sheet first</h2>
+<p>Most dashboard problems start in the sheet. Before you connect anything, check that your data follows these rules:</p>
+<ul>
+<li>One header row in row 1, with short, unique column names such as Date, Region, Product, Units and Sales.</li>
+<li>One row per record, for example one row per order, with no blank rows, subtotal rows or merged cells.</li>
+<li>Each column holds one type of value: real dates in the Date column and plain numbers in Sales, with no text such as "NA" mixed in.</li>
+<li>Raw data stays on its own tab. If you need cleaned or summarised data, build it on another tab with formulas and connect that tab instead.</li>
+</ul>
+<p>Our <a href="/blog/google-sheets-query-function-guide">Google Sheets QUERY function guide</a> shows how to build a clean summary tab like this with a single formula.</p>
+
+<h2>Connect the sheet to Looker Studio</h2>
+<ol>
+<li>Go to lookerstudio.google.com and sign in with a Google account that can open the sheet.</li>
+<li>Click Create &gt; Report. Looker Studio asks you to add data.</li>
+<li>Choose the <b>Google Sheets</b> connector, then pick your spreadsheet and the worksheet tab. Keep "Use first row as headers" ticked.</li>
+<li>Click Add, and confirm Add to report if asked. The data source is now attached to the report.</li>
+</ol>
+<p>Open Resource &gt; Manage added data sources and click Edit to check each field. Looker Studio shows <b>dimensions</b>, the things you group by such as Region, in green, and <b>metrics</b>, the numbers you total such as Sales, in blue. Make sure Date has a date type and Sales has a number or currency type with Sum as its aggregation.</p>
+
+<h2>Build the dashboard step by step</h2>
+<h3>Scorecards for headline numbers</h3>
+<p>Choose Add a chart &gt; Scorecard and set its metric to Sales. Add two more scorecards, for Units and for Record Count (a ready-made metric that counts rows). Place them across the top of the page so the headline numbers are seen first.</p>
+<h3>A trend over time</h3>
+<p>Add a Time series chart with Date as the dimension and Sales as the metric. In the chart's setup panel, change the Date dimension's granularity to Year Month, so you see one point per month rather than a jagged daily line.</p>
+<h3>A breakdown and a detail table</h3>
+<p>Add a Bar chart with Region as the dimension and Sales as the metric, sorted by Sales in descending order. Below it, add a Table with Product as the dimension and Units and Sales as metrics. In the table's Style tab, you can show a metric column as bars or as a heatmap to make it easier to scan.</p>
+<h3>Add a calculated field</h3>
+<p>For the average selling price per unit, click Add a field in the data source and enter:</p>
+<pre><code>SUM(Sales) / SUM(Units)</code></pre>
+<p>Set its type to Currency or Number and use it in a scorecard or the table. Like any ratio, total first and divide second, so the result stays correct at every level of the report.</p>
+
+<h2>Add filters and controls</h2>
+<ul>
+<li><b>Date range control</b>: Add a control &gt; Date range control. Viewers can choose a preset such as last 30 days or any custom period, and the charts update.</li>
+<li><b>Drop-down list</b>: Add a control &gt; Drop-down list, with Region as the control field. Viewers can pick one or more regions.</li>
+<li><b>Cross-filtering</b>: in a chart's setup panel, turn on cross-filtering under chart interactions. Clicking a bar, such as one region, then filters the other charts on the page.</li>
+</ul>
+<p>A control filters every chart on the page that uses the same data source. To limit a control to some charts only, select the control and those charts together and group them with Arrange &gt; Group.</p>
+
+<h2>Share it and keep it up to date</h2>
+<p>Click Share to invite people as viewers or editors, or to create a link, in the same way as a Google Doc. By default, a report built on Google Sheets shows data using the owner's credentials, so viewers can see the dashboard without having access to the sheet itself. Check this before sharing sensitive data; the data source's credentials setting lets you switch to viewer's credentials, so each person needs their own access to the sheet.</p>
+<p>To send the report automatically, open the arrow next to Share and choose Schedule delivery, for example every Monday morning, to a list of recipients.</p>
+<p>New rows added to the sheet flow into the dashboard by themselves. Looker Studio keeps a short-lived copy of the data so that reports load quickly, so very recent changes can take a few minutes to appear. In view mode, the Refresh data option in the More options menu fetches the latest data straight away.</p>
+
+<h2>Learn Google Sheets and Looker Studio with MARS</h2>
+<p>The MARS <a href="/course/google-sheets-with-looker-studio">Google Sheets with Looker Studio course</a> takes you from Google Sheets basics to live, shareable dashboards in 3.5 months (30 to 40 hours), online or in the classroom in Kolkata. It covers advanced functions such as QUERY, FILTER and XLOOKUP; pivot tables, charts and KPI reports; data cleaning and validation; connecting Sheets to Looker Studio; interactive dashboards with filters and controls; and sharing and scheduling dashboard reports.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Is Looker Studio the same as Google Data Studio?</h3>
+<p>Yes. Google renamed Data Studio to Looker Studio in 2022. Reports made in Data Studio carried over, and the way you build reports is the same.</p>
+<h3>Should I use Looker Studio or Power BI?</h3>
+<p>Looker Studio is a natural fit when your data lives in Google Sheets and other Google services, and it runs entirely in the browser. Power BI suits organisations built around Microsoft 365 and offers deeper data modelling. Our <a href="/blog/power-bi-for-beginners">Power BI for beginners guide</a> explains that side.</p>
+<h3>Can viewers change my data or my report?</h3>
+<p>No. Viewers can use the filters and controls you add, but they cannot edit the report or the underlying sheet unless you give them edit access.</p></article>
+    <div class="bl-cta"><div><b>Learn Google sheets With Looker Studio with MARS</b><span>Live classes online or in Kolkata, with practice files, a certificate and placement support.</span></div>
+      <a class="btn acc" href="/course/google-sheets-with-looker-studio">View the Google sheets With Looker Studio course</a><a class="btn glass" data-enquire href="index.html#contact">Enquire now</a></div>
+    <h2 class="bl-next-h">More articles</h2>
+    <div class="bl-grid"><a class="bl-card" href="/blog/sql-for-beginners-select-join-group-by" data-cat="Data &amp; Analytics"><img class="bl-img" src="/assets/blog-covers/sql-for-beginners-select-join-group-by.svg?v=ed86c47b" alt="SQL query totalling sales by region, next to a database" width="1200" height="675" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/blog-covers/fallback.svg?v=374714ea'"><span class="bl-meta"><span class="bl-cat">Data &amp; Analytics</span><time datetime="2026-12-24">24 Dec 2026</time><span>6 min read</span></span><h3>SQL for beginners: SELECT, JOIN and GROUP BY with examples</h3><p>Learn SQL step by step with SQL Server examples: SELECT, WHERE, ORDER BY, joins, GROUP BY and HAVING, using two small practice tables you build yourself.</p><span class="bl-more">Read article →</span></a><a class="bl-card" href="/blog/tableau-for-beginners-first-dashboard" data-cat="Data &amp; Analytics"><img class="bl-img" src="/assets/blog-covers/tableau-for-beginners-first-dashboard.svg?v=138070c4" alt="Business dashboard with sales figures, a bar chart and a donut chart" width="1200" height="675" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/blog-covers/fallback.svg?v=374714ea'"><span class="bl-meta"><span class="bl-cat">Data &amp; Analytics</span><time datetime="2026-12-24">24 Dec 2026</time><span>6 min read</span></span><h3>Tableau for beginners: build your first interactive dashboard</h3><p>A step-by-step Tableau guide for beginners: connect data, understand dimensions and measures, build three charts, add a calculated field and a dashboard.</p><span class="bl-more">Read article →</span></a></div>
+    <a class="bl-back" href="blog.html">← All articles</a>
+  </div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><span class="brand"><img src="assets/logo.png" alt="MARS Training & Solution"></span><p>IT corporate Training and solutions for teams and individuals.</p><a class="fiso" href="assets/iso-certificate.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1 3 1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1L2.7 15.5l1-3-1-3 2.8-1.6.9-3.1 3.2.3z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>ISO 9001:2015 Certified · Cert. No. QCCI/25Q/MRN/7721</a><span class="fgst">GSTIN: 19AENPR3824A1ZG</span><div class="soc"><a class="s-li" href="https://www.linkedin.com/company/mars-training-solution/" target="_blank" rel="noopener" aria-label="MARS on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a class="s-ig" href="https://www.instagram.com/marstrainingandsolution/" target="_blank" rel="noopener" aria-label="MARS on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></a><a class="s-fb" href="https://www.facebook.com/MARS.TrainingSolutions/" target="_blank" rel="noopener" aria-label="MARS on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.86v2.24h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a></div></div>
+    <div><h4>Learn</h4><a href="courses.html">All courses</a><a href="index.html#corporate">Corporate Training</a><a href="gallery.html">Gallery</a><a href="jobs.html">Job openings</a><a href="certificate.html">Download certificate</a><a href="certificate.html#verify">Verify a certificate</a></div>
+    <div><h4>Company</h4><a href="index.html#about">About</a><a href="index.html#services">Services</a><a href="downloads.html">Downloads</a><a href="index.html#clients">Clients</a><a href="gallery.html">Training gallery</a><a href="blog.html">Blogs</a><a href="join.html">Join as a Trainer</a></div>
+    <div><h4>Contact</h4><a class="fsoc addr" href="https://www.google.com/maps/search/?api=1&amp;query=MARS%20Training%20%26%20Solution&amp;query_place_id=ChIJA2Tq7_ax5zsRdXed0byIdqg" target="_blank" rel="noopener"><span class="fi s-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>Head office: Ground Floor, P-74 Nani Gopal Roy Chowdhury Avenue, CIT Road, Kolkata – 700014</span></a><a class="fsoc" href="tel:+919870259245"><span class="fi s-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>+91 98702 59245</a><a class="fsoc" href="tel:+917439602303"><span class="fi s-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>+91 74396 02303</a><a class="fsoc" href="tel:+917044470064"><span class="fi s-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>+91 70444 70064</a><a class="fsoc" href="mailto:contactus@marstraining.in"><span class="fi s-ml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span>contactus@marstraining.in</a><a class="fsoc" href="mailto:mars.admission@gmail.com"><span class="fi s-ml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span>mars.admission@gmail.com</a><a class="fsoc" href="https://www.linkedin.com/company/mars-training-solution/" target="_blank" rel="noopener"><span class="fi s-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span>LinkedIn</a><a class="fsoc" href="https://www.instagram.com/marstrainingandsolution/" target="_blank" rel="noopener"><span class="fi s-ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span>Instagram</a><a class="fsoc" href="https://www.facebook.com/MARS.TrainingSolutions/" target="_blank" rel="noopener"><span class="fi s-fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 .9-1h2.4V2.1L14 2c-3.7 0-4.5 2.7-4.5 4.5v2H7.3V12h2.2v10H14V12h3l.4-3.5H14z"/></svg></span>Facebook</a></div>
+  </div>
+  <div class="bottom"><span>© <span data-year>2026</span> MARS Training & Solution. All rights reserved.</span><span>We enhance professionals.</span></div>
+</div></footer>
+
+<a class="wa" data-wa href="#contact" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"/></svg></a>
+
+<script src="assets/site.js"></script>
+<script src="assets/back-top.js" defer></script>
+<script src="assets/ai-chat.js" defer></script>
+<script src="assets/offer-pop.js?v=5" defer></script>
+<script src="assets/promo-pop.js?v=6" defer></script>
+</body>
+</html>

@@ -6,6 +6,406 @@
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
   {
+    slug: 'sql-for-beginners-select-join-group-by',
+    title: 'SQL for beginners: SELECT, JOIN and GROUP BY with examples',
+    cat: 'Data & Analytics',
+    course: 'SQL',
+    date: '2026-12-24',
+    read: 6,
+    excerpt: 'Learn SQL step by step with SQL Server examples: SELECT, WHERE, ORDER BY, joins, GROUP BY and HAVING, using two small practice tables you build yourself.',
+    body: `
+<p>Your manager asks for "total sales by region for last month, only for active customers". The data sits in a database, not a spreadsheet, and someone has to write the query. If that someone is you, SQL is the skill you need.</p>
+<p>In this beginner's guide you will build two small practice tables and learn the six parts of SQL you will use every day: SELECT, WHERE, ORDER BY, JOIN, GROUP BY and HAVING. The examples use Microsoft SQL Server, but most of the syntax works the same way in other databases.</p>
+
+<h2>What SQL is and where it is used</h2>
+<p>SQL (Structured Query Language) is the standard language for asking questions of relational databases. A relational database stores data in tables made of rows and columns, and the tables are linked to each other through keys. Accounting systems, ERPs, CRMs, online stores and many company reporting systems keep their data this way.</p>
+<p>For an MIS executive or data analyst, SQL means you can pull exactly the rows you need instead of waiting for someone to send an export, and you can repeat the same report every month by running the same query. Power BI, Tableau and Excel's Power Query can all connect to a SQL database, so the skill carries across tools.</p>
+
+<h2>Set up two practice tables</h2>
+<p>Install SQL Server (the Express or Developer edition is enough for practice) and SQL Server Management Studio (SSMS). Open a new query window and run this script. It creates a Customers table and an Orders table linked by CustomerID.</p>
+<pre><code>CREATE TABLE Customers (
+  CustomerID   INT PRIMARY KEY,
+  CustomerName VARCHAR(50),
+  Region       VARCHAR(20),
+  IsActive     BIT
+);
+
+CREATE TABLE Orders (
+  OrderID    INT PRIMARY KEY,
+  CustomerID INT REFERENCES Customers(CustomerID),
+  OrderDate  DATE,
+  Amount     DECIMAL(10,2)
+);
+
+INSERT INTO Customers VALUES
+(1, 'Asha Traders',  'East',  1),
+(2, 'Bharat Stores', 'North', 1),
+(3, 'City Mart',     'East',  0),
+(4, 'Delta Retail',  'West',  1),
+(5, 'Eastern Foods', 'East',  1);
+
+INSERT INTO Orders VALUES
+(101, 1, '2026-11-03', 12000),
+(102, 2, '2026-11-05',  8500),
+(103, 1, '2026-11-18',  4300),
+(104, 3, '2026-11-20',  6100),
+(105, 4, '2026-12-02',  9900);</code></pre>
+<p>CustomerID is the <b>primary key</b> of Customers: every customer has a unique ID. In Orders, CustomerID is a <b>foreign key</b>: it must match a customer that already exists. This link is what makes joins possible. Notice that Eastern Foods has no orders yet; that will matter in a moment.</p>
+
+<h2>SELECT, WHERE and ORDER BY: read the rows you need</h2>
+<p>Every query starts with SELECT (which columns) and FROM (which table). WHERE filters the rows and ORDER BY sorts the result.</p>
+<pre><code>SELECT OrderID, CustomerID, Amount
+FROM Orders
+WHERE OrderDate &gt;= '2026-11-01' AND OrderDate &lt; '2026-12-01'
+ORDER BY Amount DESC;</code></pre>
+<p>This returns the four November orders, largest first. The date filter reads "on or after 1 November and before 1 December". Writing ranges this way is safer than BETWEEN when a column also stores times.</p>
+<p>A few more filters you will use often:</p>
+<ul>
+<li><code>SELECT TOP 3 ... ORDER BY Amount DESC</code> returns the three largest rows. SQL Server uses TOP; MySQL and PostgreSQL put LIMIT at the end of the query instead.</li>
+<li><code>WHERE Region IN ('East', 'West')</code> matches any value in a list.</li>
+<li><code>WHERE CustomerName LIKE 'B%'</code> finds names that start with B.</li>
+<li><code>WHERE IsActive = 1</code> keeps active customers only.</li>
+</ul>
+
+<h2>JOIN: combine customers and orders</h2>
+<p>The Orders table only stores a CustomerID. To show each customer's name and region next to their orders, join the two tables on the column they share.</p>
+<pre><code>SELECT o.OrderID, c.CustomerName, c.Region, o.Amount
+FROM Orders AS o
+INNER JOIN Customers AS c
+  ON o.CustomerID = c.CustomerID;</code></pre>
+<p>The short names o and c are <b>aliases</b>; they keep longer queries readable. The two joins you will use most are:</p>
+<ul>
+<li><b>INNER JOIN</b> returns only rows that match in both tables. Here that is all five orders, each with its customer's name.</li>
+<li><b>LEFT JOIN</b> returns every row from the left table, with NULL where there is no match. Write <code>FROM Customers AS c LEFT JOIN Orders AS o ON o.CustomerID = c.CustomerID</code> and Eastern Foods appears with empty order columns, because it has not ordered yet. This is how you find customers with no orders.</li>
+</ul>
+<p>A common beginner mistake is joining on the wrong column, which repeats rows and inflates totals. If a total suddenly looks too large after adding a join, check the ON condition first.</p>
+
+<h2>GROUP BY and HAVING: build summary reports</h2>
+<p>GROUP BY turns detail rows into totals, much like a pivot table in Excel. Use it with aggregate functions such as SUM, COUNT, AVG, MIN and MAX. This query answers the manager's question from the start of the article:</p>
+<pre><code>SELECT c.Region,
+       COUNT(o.OrderID) AS Orders,
+       SUM(o.Amount)    AS TotalSales
+FROM Orders AS o
+INNER JOIN Customers AS c ON o.CustomerID = c.CustomerID
+WHERE c.IsActive = 1
+  AND o.OrderDate &gt;= '2026-11-01' AND o.OrderDate &lt; '2026-12-01'
+GROUP BY c.Region
+ORDER BY TotalSales DESC;</code></pre>
+<p>The result has two rows: East with 2 orders worth 16,300 and North with 1 order worth 8,500. City Mart's order is left out because that customer is inactive, and Delta Retail's order falls in December.</p>
+<p>To filter groups after they are totalled, use <b>HAVING</b>. WHERE cannot do this, because it runs before the grouping.</p>
+<pre><code>SELECT CustomerID, SUM(Amount) AS TotalSales
+FROM Orders
+GROUP BY CustomerID
+HAVING SUM(Amount) &gt; 10000;</code></pre>
+<p>Only customer 1 is returned, the one customer whose orders add up to more than 10,000. One rule prevents a very common error: every column in SELECT must either appear in GROUP BY or sit inside an aggregate function.</p>
+<h3>The order in which SQL runs your query</h3>
+<p>You write SELECT first, but the database processes the clauses in this logical order:</p>
+<ol>
+<li>FROM and JOIN: choose and combine the tables</li>
+<li>WHERE: filter rows</li>
+<li>GROUP BY: form groups</li>
+<li>HAVING: filter groups</li>
+<li>SELECT: pick and calculate columns</li>
+<li>ORDER BY: sort the result</li>
+</ol>
+<p>This explains a puzzle that confuses many beginners: you cannot use a column alias from SELECT inside WHERE, but you can use it in ORDER BY.</p>
+
+<h2>Learn SQL step by step with MARS</h2>
+<p>Once these basics feel natural, the next steps are subqueries, common table expressions (CTEs) and window functions for rankings and running totals. If you are planning a wider analytics path, our <a href="/blog/data-analytics-for-beginners-roadmap">data analytics roadmap</a> shows where SQL fits alongside Excel and Power BI.</p>
+<p>The MARS <a href="/course/sql">SQL course</a> teaches Microsoft SQL Server from the basics to advanced analytics in 2.5 months (20 hours), online or in the classroom in Kolkata. It covers database design with tables, keys, relationships and constraints; SELECT, WHERE, joins, GROUP BY and HAVING; subqueries, CTEs and window functions; views, stored procedures, functions and triggers; indexing, execution plans and query tuning; SQL for MIS, sales and inventory analysis; and Python integration with AI-assisted query writing.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Is SQL hard to learn if I am not a programmer?</h3>
+<p>No. Basic SQL reads almost like English: select these columns, from this table, where this condition is true. Most learners can write useful queries after a few weeks of regular practice, especially if they already work with data in Excel.</p>
+<h3>Should I learn SQL Server, MySQL or PostgreSQL?</h3>
+<p>The core of SQL (SELECT, JOIN, GROUP BY) is nearly the same in all of them. The differences are in details such as TOP versus LIMIT and date functions. Learn one well and switching later is easy; SQL Server is a natural choice in companies that already use Microsoft tools.</p>
+<h3>Do I still need SQL if I know Excel well?</h3>
+<p>They do different jobs. Excel is ideal for data that fits on a sheet and for quick analysis. SQL works directly on large databases and makes reports repeatable. Many analysts pull data with SQL and then present it in Excel or Power BI.</p>
+`
+  },
+  {
+    slug: 'tableau-for-beginners-first-dashboard',
+    title: 'Tableau for beginners: build your first interactive dashboard',
+    cat: 'Data & Analytics',
+    course: 'Tableau',
+    date: '2026-12-24',
+    read: 6,
+    excerpt: 'A step-by-step Tableau guide for beginners: connect data, understand dimensions and measures, build three charts, add a calculated field and a dashboard.',
+    body: `
+<p>You have sales data in Excel and a review meeting on Monday. A static chart answers one question, but the first follow-up ("what about only the East region?") sends you back to your desk. An interactive dashboard lets people find those answers themselves, during the meeting.</p>
+<p>Tableau is built for exactly this. In this beginner's guide you will connect a data file, learn the few ideas that make Tableau click, build three charts and combine them into a dashboard with filters. The steps use the Sample - Superstore data that comes with Tableau Desktop, but any clean sales sheet works.</p>
+
+<h2>What Tableau is and who uses it</h2>
+<p>Tableau is a visual analytics tool. You drag fields onto a canvas and Tableau draws the chart, so you spend your time on questions rather than formatting. Analysts, MIS teams, sales managers and consultants use it to explore data and share dashboards with decision-makers.</p>
+<p>You will hear about a few products. <b>Tableau Desktop</b> is where you build workbooks. <b>Tableau Public</b> is a free version that saves your work to a public online profile, which makes it popular for practice and portfolios. <b>Tableau Server</b> and <b>Tableau Cloud</b> are where companies publish dashboards for their teams.</p>
+
+<h2>Connect your data</h2>
+<ol>
+<li>Open Tableau and, under Connect, choose your file type, for example Microsoft Excel, or Text file for a CSV.</li>
+<li>On the Data Source page, drag the sheet you need onto the canvas. If you need a second sheet, drag it next to the first and Tableau will suggest a relationship on a common field such as Order ID.</li>
+<li>Check the preview grid. Each column shows a data type icon: Abc for text, # for numbers and a calendar for dates. If a type is wrong, click the icon and change it.</li>
+<li>Choose <b>Live</b> or <b>Extract</b> at the top right. A live connection reads the source every time; an extract is a snapshot that Tableau stores for speed.</li>
+<li>Click the Sheet 1 tab at the bottom to start building.</li>
+</ol>
+
+<h2>Dimensions, measures and the colour code</h2>
+<p>Tableau sorts your fields into two groups in the Data pane:</p>
+<ul>
+<li><b>Dimensions</b> are what you group or slice by: Region, Category, Customer Name, Order Date.</li>
+<li><b>Measures</b> are numbers you add up or average: Sales, Profit, Quantity.</li>
+</ul>
+<p>Fields are also coloured. <b>Blue</b> means discrete: separate values that create headers, such as a list of regions. <b>Green</b> means continuous: a range of values that creates an axis, such as sales from zero upwards. When you drag Sales into the view, Tableau aggregates it automatically, usually as SUM(Sales). Understanding blue versus green explains most "why does my chart look like this?" moments.</p>
+
+<h2>Build three charts and a calculated field</h2>
+<h3>1. Sales by category (bar chart)</h3>
+<p>Drag Category to Rows and Sales to Columns. Tableau draws a horizontal bar chart. Use the sort descending button on the toolbar to order the bars from highest to lowest, then drag Profit to Color so lower-margin categories stand out. Double-click the sheet tab and rename it "Sales by category".</p>
+<h3>2. Monthly sales trend (line chart)</h3>
+<p>Drag Order Date to Columns. Tableau shows YEAR(Order Date) by default. Right-click the pill and choose the Month option in the lower group of the menu, the one that shows month and year together. This gives a single continuous timeline with one point per month. Drag Sales to Rows and rename the sheet "Monthly trend".</p>
+<h3>3. Sales by state (map)</h3>
+<p>Double-click the State field (in recent versions of Superstore it is called State/Province). Tableau recognises it as a geographic field and draws a map. Drag Sales to Color to shade each state by sales, and rename the sheet "Sales by state". Your own data works the same way, as long as state names are spelt consistently.</p>
+
+<h3>Add a calculated field: profit ratio</h3>
+<p>Raw totals rarely tell the full story. Profit ratio shows how much of each unit of sales is profit. Choose Analysis &gt; Create Calculated Field, name it Profit Ratio and enter:</p>
+<pre><code>SUM([Profit]) / SUM([Sales])</code></pre>
+<p>Click OK, then right-click the new field, choose Default Properties &gt; Number Format and pick Percentage. Drag it to Tooltip or Color on any chart.</p>
+<p>Notice the SUM inside the formula. Writing <code>[Profit] / [Sales]</code> calculates a ratio for every row, and Tableau then adds those ratios together, which gives a meaningless number. Totalling first and dividing second gives the true ratio at whatever level the chart shows.</p>
+
+<h2>Combine the charts into a dashboard</h2>
+<ol>
+<li>Click the New Dashboard icon at the bottom, next to the sheet tabs.</li>
+<li>Under Size on the left, choose Automatic or a fixed size that matches the screen your audience uses.</li>
+<li>Drag your three sheets from the Sheets list onto the canvas, for example the map and the trend at the top and the bar chart below.</li>
+<li>Select the map, and in its small toolbar click the funnel icon, <b>Use as Filter</b>. Clicking a state now filters the other two charts.</li>
+<li>For a drop-down filter, go back to one sheet, drag Region to the Filters shelf, right-click it and choose Show Filter. In the filter card's menu, choose Apply to Worksheets &gt; All Using This Data Source so it controls every chart.</li>
+<li>Give the dashboard a title that says what it answers, such as "Sales and profit by state and month".</li>
+</ol>
+<p>For more interactivity, Dashboard &gt; Actions lets you add highlight actions, links and navigation between sheets. To share your work, publish it to Tableau Public, Tableau Server or Tableau Cloud, or for people without access, export an image with Dashboard &gt; Export Image or a PDF with File &gt; Print to PDF.</p>
+
+<h2>Learn Tableau with MARS</h2>
+<p>The MARS <a href="/course/tableau">Tableau course</a> covers visual analytics in Tableau Desktop over 2.5 months (24 hours), online or in the classroom in Kolkata. You learn to connect, join and blend data sources with live and extract connections; build bar, line, scatter, heat map and histogram charts; create geographic and filled maps; work with groups, hierarchies, sets and date functions; write calculated fields and parameters; and design interactive dashboards with actions, then share your workbooks.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Is Tableau or Power BI better for beginners?</h3>
+<p>Both are good first tools. Power BI fits closely with Excel and Microsoft 365, while Tableau is known for flexible, visual exploration. The core skills, such as clean data, dimensions and measures, and choosing the right chart, carry over from one to the other. Our <a href="/blog/power-bi-for-beginners">Power BI for beginners guide</a> covers the Microsoft side.</p>
+<h3>Do I need coding skills to use Tableau?</h3>
+<p>No. Most work is drag and drop. Calculated fields use a formula language that feels familiar if you know Excel functions such as IF, SUM and DATEDIFF.</p>
+<h3>Can I practise Tableau without company data?</h3>
+<p>Yes. Use the Superstore sample or a dummy dataset you create yourself. If you use Tableau Public, remember that workbooks saved there are visible to anyone, so never publish real company or customer data.</p>
+`
+  },
+  {
+    slug: 'power-automate-for-beginners-first-flow',
+    title: 'Power Automate for beginners: build your first cloud flow',
+    cat: 'Automation & Google',
+    course: 'MS PowerAutomate',
+    date: '2026-12-24',
+    read: 6,
+    excerpt: 'Learn Microsoft Power Automate step by step: flow types, triggers and actions, and a Forms to Excel to email flow you can build in your first session.',
+    body: `
+<p>Every morning someone copies new form responses into an Excel sheet, then emails the team that a request has arrived. It takes ten minutes, it is easy to forget, and it is exactly the kind of work a computer should be doing.</p>
+<p>Microsoft Power Automate lets you build that kind of automation without writing code. In this beginner's guide you will learn how flows work, which type to choose, and how to build a complete flow that saves Microsoft Forms responses to Excel and sends an email.</p>
+
+<h2>What Power Automate is</h2>
+<p>Power Automate is Microsoft's workflow automation service and part of the Power Platform, alongside Power BI and Power Apps. You build <b>flows</b>: a chain of steps that runs on its own when something happens. Flows talk to other services through <b>connectors</b>, including Outlook, Excel, SharePoint, Teams, OneDrive and Microsoft Forms.</p>
+<p>If your organisation uses Microsoft 365, you can usually sign in at make.powerautomate.com with your work account. What you can use depends on your organisation's licences and IT policies, so check with your IT team if a connector is not available to you.</p>
+
+<h2>Triggers, actions and the three cloud flow types</h2>
+<p>Every flow has one <b>trigger</b>, the event that starts it, followed by one or more <b>actions</b>, the steps it performs. Information from earlier steps, such as a sender's email address or a form answer, is available in later steps as <b>dynamic content</b>.</p>
+<ul>
+<li><b>Automated cloud flow</b>: starts when an event happens, such as a new email, a new form response or a new file in a folder.</li>
+<li><b>Instant cloud flow</b>: starts when someone presses a button, for example in the Power Automate mobile app or on a selected item in SharePoint.</li>
+<li><b>Scheduled cloud flow</b>: runs at set times, such as every weekday at 9 am.</li>
+</ul>
+<p>There are also <b>desktop flows</b>, built in Power Automate for desktop, which automate clicks and typing in Windows applications. Beginners usually start with cloud flows.</p>
+
+<h2>Build your first flow: Forms to Excel to email</h2>
+<p>The example: staff raise IT requests through a Microsoft Form. You want every response saved to an Excel log and an email sent to the IT inbox.</p>
+<h3>Step 1: prepare the Excel file</h3>
+<p>Create a workbook in OneDrive for Business or SharePoint with columns such as Submitted On, Name, Department and Issue. Select the headings and press Ctrl+T to format the range as a <b>table</b>. Power Automate's Excel actions work with tables, not plain ranges, so do not skip this step.</p>
+<h3>Step 2: create the flow and choose the trigger</h3>
+<p>In Power Automate, choose Create &gt; Automated cloud flow, give the flow a clear name, and pick the Microsoft Forms trigger <b>When a new response is submitted</b>. Then select your form.</p>
+<h3>Step 3: get the response details</h3>
+<p>The trigger only tells the flow that a response has arrived. Add the Microsoft Forms action <b>Get response details</b>, select the same form, and for Response Id choose the matching dynamic content from the trigger.</p>
+<h3>Step 4: add a row to Excel</h3>
+<p>Add the Excel Online (Business) action <b>Add a row into a table</b>. Choose the location, document library, file and table. Power Automate shows one box per column; fill each with dynamic content from Get response details, such as Submission time, and the Name and Issue answers.</p>
+<h3>Step 5: send the email</h3>
+<p>Add the Office 365 Outlook action <b>Send an email (V2)</b>. Enter the IT inbox address, a subject such as "New IT request from" followed by the Name answer, and include the issue details in the body.</p>
+<h3>Step 6: save and test</h3>
+<p>Save the flow, choose Test, and submit a test response to the form. Check that the row appears in Excel and the email arrives. The flow's run history lists every run, with a green tick or a red mark on each step, so you can see exactly what happened.</p>
+
+<h2>Approval flows: a common next step</h2>
+<p>Many office processes need a yes or no from a manager: leave requests, purchase requests and expense claims. The Approvals connector handles this. A typical design looks like this:</p>
+<ol>
+<li>Trigger: a new form response or a new item in a SharePoint list.</li>
+<li>Action: <b>Start and wait for an approval</b>, assigned to the manager. The manager can approve or reject from email, Microsoft Teams or the Power Automate app.</li>
+<li>Condition: if the outcome is Approve, update the record and email the requester; otherwise send a rejection email that includes the manager's comments.</li>
+</ol>
+<p>This replaces long email chains with a clear, recorded decision for every request.</p>
+
+<h2>Tips and common mistakes</h2>
+<ul>
+<li><b>Name your steps.</b> Rename actions such as "Send an email (V2)" to "Email IT team" so long flows stay easy to read.</li>
+<li><b>Data not in a table.</b> If an Excel action cannot see your columns, the data is probably not formatted as a table.</li>
+<li><b>Moved files and personal accounts.</b> Flows use the connections and file paths you chose. If a file is renamed or moved, or the flow owner leaves the company, the flow can fail. Keep business files in shared team locations.</li>
+<li><b>Test unusual cases.</b> Try blank answers, very long text and unusual dates before you rely on a flow.</li>
+<li><b>Read the run history.</b> When a run fails, open it and look at the failed step; the error message usually tells you what is wrong.</li>
+</ul>
+
+<h2>Learn Power Automate with MARS</h2>
+<p>The MARS <a href="/course/ms-powerautomate">MS Power Automate course</a> runs for 2 months (20 to 24 hours), online or in the classroom in Kolkata. It covers automated, scheduled and instant (button) flows; templates and building flows from scratch; reading and writing Excel data; Outlook email triggers and notifications; Microsoft Forms to Excel with PDF and email; approval workflows; and running, troubleshooting and managing flows.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Do I need to know coding to use Power Automate?</h3>
+<p>No. Flows are built by choosing triggers and actions and filling in boxes. Simple expressions, such as formatDateTime for formatting a date, help later on, but you can build useful flows without them.</p>
+<h3>Should I use Power Automate or Excel VBA macros?</h3>
+<p>If the task lives entirely inside one Excel file on your computer, a macro may be simpler; our <a href="/blog/excel-vba-macros-for-beginners">Excel VBA macros guide</a> shows how to start. Power Automate suits work that moves between apps, people and the cloud, such as forms, emails, approvals and shared files.</p>
+<h3>Is Power Automate only for IT teams?</h3>
+<p>No. It is designed for business users. People in HR, accounts, admin, sales support and operations use it to automate routine tasks in the Microsoft 365 apps they already use every day.</p>
+`
+  },
+  {
+    slug: 'excel-for-hr-attendance-leave-tracker',
+    title: 'Excel for HR: build an attendance and leave tracker step by step',
+    cat: 'Data & Analytics',
+    course: 'Advanced Excel for HR Professionals',
+    date: '2026-12-24',
+    read: 5,
+    excerpt: 'Build an Excel attendance and leave tracker for HR: monthly grid, drop-down codes, COUNTIF totals, NETWORKDAYS.INTL working days and leave balances.',
+    body: `
+<p>At month end, many HR teams juggle separate attendance sheets for each department, count absences by hand and maintain leave balances that nobody fully trusts. Payroll waits for HR, and every mistake becomes a salary query.</p>
+<p>A well-built Excel tracker fixes most of this. In this guide you will build a monthly attendance grid with drop-down codes, count present days and leave automatically, calculate working days correctly and keep a running leave balance. Everything here works in Excel 2010 or later.</p>
+
+<h2>Plan the layout before you type</h2>
+<p>Good HR workbooks keep data and calculations separate. Start with three sheets:</p>
+<ul>
+<li><b>Employees</b>: one row per employee with Employee ID, Name, Department, Date of Joining and Opening Leave Balance.</li>
+<li><b>Attendance</b>: one row per employee and one column for each day of the month.</li>
+<li><b>Holidays</b>: a simple list of the company's holiday dates for the year, starting in A2.</li>
+</ul>
+<p>Always identify people by Employee ID, not by name. Two employees can share a name, and names get spelt in different ways; IDs do not change. To bring the name and department into other sheets by ID, use a lookup; our article on <a href="/blog/xlookup-vs-vlookup">XLOOKUP vs VLOOKUP</a> explains both functions.</p>
+
+<h2>Build the monthly attendance grid</h2>
+<h3>Date headers that update themselves</h3>
+<p>On the Attendance sheet, type Employee ID in A2 and Name in B2. In C2, enter the first date of the month, for example 1-Jan-2027. In D2 enter this formula and copy it across to AG2:</p>
+<pre><code>=IF(C2="","",IF(MONTH(C2+1)=MONTH($C$2),C2+1,""))</code></pre>
+<p>The dates stop automatically at the end of the month, so the same sheet works for months with 28, 30 or 31 days. Give row 2 the custom number format <code>dd</code>, and show the weekday above each date in row 1 with <code>=IF(C2="","",TEXT(C2,"ddd"))</code>, copied across.</p>
+<h3>Drop-down attendance codes</h3>
+<p>Agree on a short list of codes, for example P (present), A (absent), L (leave), H (holiday), WO (weekly off) and HD (half day). Employee data starts in row 3, so for a team of 250 select C3:AG252, go to Data &gt; Data Validation, choose List and type <code>P,A,L,H,WO,HD</code> in the Source box. Now nobody can type "Present" or "AB" by mistake, and every formula below can rely on clean codes.</p>
+<h3>Highlight absences</h3>
+<p>With the grid selected, choose Home &gt; Conditional Formatting &gt; Highlight Cells Rules &gt; Equal To, type A and pick a red fill. Add a second rule for L with a different colour. Patterns such as repeated Monday absences become visible at a glance.</p>
+
+<h2>Count attendance with COUNTIF</h2>
+<p>Add summary columns to the right of the grid, starting in AH. For the employee in row 3:</p>
+<pre><code>AH  Present days:   =COUNTIF(C3:AG3,"P")+0.5*COUNTIF(C3:AG3,"HD")
+AI  Absent days:    =COUNTIF(C3:AG3,"A")
+AJ  Leave taken:    =COUNTIF(C3:AG3,"L")
+AK  Holidays/offs:  =COUNTIF(C3:AG3,"H")+COUNTIF(C3:AG3,"WO")
+AL  Paid days:      =AH3+AJ3+AK3
+AM  Check:          =IF(COUNTA(C3:AG3)=COUNT($C$2:$AG$2),"OK","Incomplete")</code></pre>
+<p>Copy the row down for every employee. These formulas treat a half day as half present and approved leave as paid. If your policy is different, for example if you track leave without pay, give it its own code such as LWP and leave it out of paid days.</p>
+<p>The Check column is a simple safety net. It compares the number of filled cells with the number of days in the month and shows "Incomplete" if any day has been left blank, before the sheet goes to payroll.</p>
+
+<h2>Working days with NETWORKDAYS.INTL</h2>
+<p>Many payroll and leave rules depend on working days, not calendar days. NETWORKDAYS.INTL counts working days between two dates, skipping weekends and a list of holidays:</p>
+<pre><code>=NETWORKDAYS.INTL(C2, EOMONTH(C2,0), 11, Holidays!A2:A30)</code></pre>
+<p>Here C2 is the first day of the month and EOMONTH(C2,0) is the last. The third argument sets the weekend: 1 means Saturday and Sunday, and 11 means Sunday only, which suits a six-day working week. If your office closes on some Saturdays only, such as the second and fourth, keep code 11 and add those Saturdays to the holiday list. Giving the holiday range a name with Formulas &gt; Define Name makes the formula easier to read.</p>
+
+<h2>Keep a running leave balance</h2>
+<p>Create a Leave sheet with one row per employee and these columns:</p>
+<ul>
+<li><b>A</b>: Employee ID</li>
+<li><b>B</b>: Opening balance, brought from the Employees sheet with a lookup</li>
+<li><b>C</b>: Leave credited so far this year, as per your leave policy</li>
+<li><b>D</b>: Leave taken this year</li>
+<li><b>E</b>: Balance, with the formula <code>=B2+C2-D2</code></li>
+</ul>
+<p>If you keep one attendance sheet per month, named Jan, Feb and so on, column D can add up the Leave taken column from each month by Employee ID:</p>
+<pre><code>=SUMIF(Jan!$A:$A,A2,Jan!$AJ:$AJ)+SUMIF(Feb!$A:$A,A2,Feb!$AJ:$AJ)</code></pre>
+<p>Extend it as each new month is added. SUMIF returns 0 when an employee has no row in a month, for example a new joiner, so the formula does not break. Finally, add a conditional formatting rule that turns the Balance cell red when it is less than 0, so negative balances are caught before leave is approved.</p>
+<h3>Protect your formulas</h3>
+<p>Select the cells people should fill in, open Format Cells &gt; Protection and untick Locked. Then use Review &gt; Protect Sheet. Users can still mark attendance, but they cannot overwrite the formulas by accident.</p>
+
+<h2>Learn Excel for HR with MARS</h2>
+<p>The MARS <a href="/course/advanced-excel-for-hr-professionals">Advanced Excel for HR Professionals course</a> is built around this kind of work. Over 16 sessions of 1.5 hours (24 hours across 3 months), online or in the classroom in Kolkata, you work on data for a 250-employee company: an employee master database with validation and protection; text, date, logical and lookup formulas; dynamic arrays for HR reports; attendance and leave trackers; payroll support covering salary structure, PF, ESI, PT, payslips and final settlement; recruitment, appraisal, headcount and attrition analysis; interactive HR dashboards; and automating monthly HR work with Power Query and macros.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Do HR teams still need Excel if the company has HR software?</h3>
+<p>Yes. HR software handles day-to-day records, but HR teams still use Excel to check exports, reconcile attendance with payroll, build custom reports and analyse trends that the software does not show. Smaller organisations often run attendance and leave entirely in Excel.</p>
+<h3>Which Excel functions should an HR professional learn first?</h3>
+<p>Start with COUNTIF, COUNTIFS and SUMIFS for counting and totals; IF for rules; XLOOKUP or VLOOKUP to bring data together; and date functions such as EOMONTH, NETWORKDAYS.INTL and DATEDIF, which calculates completed years of service with <code>=DATEDIF(D2,TODAY(),"Y")</code>. Pivot tables come next, for headcount and attrition summaries.</p>
+<h3>How can I keep employee data safe in Excel?</h3>
+<p>Encrypt the workbook with File &gt; Info &gt; Protect Workbook &gt; Encrypt with Password, share it only with the people who need it, and avoid emailing the full employee master. Keep sensitive details, such as bank information, in a separate, restricted file.</p>
+`
+  },
+  {
+    slug: 'looker-studio-google-sheets-dashboard',
+    title: 'Looker Studio with Google Sheets: build a live sales dashboard',
+    cat: 'Automation & Google',
+    course: 'Google sheets With Looker Studio',
+    date: '2026-12-24',
+    read: 5,
+    excerpt: 'Build a live Looker Studio dashboard from Google Sheets step by step: prepare the data, connect it, add scorecards, charts and filters, then share it safely.',
+    body: `
+<p>Your sales data lives in Google Sheets and changes every day, but the weekly report is still a screenshot pasted into an email. By the time people read it, it is already out of date.</p>
+<p>Looker Studio, Google's dashboard tool, solves this by connecting directly to your sheet. In this guide you will prepare your data, connect it, build a one-page dashboard with scorecards, a trend chart, a table and filters, and share it so everyone sees the latest numbers.</p>
+
+<h2>Prepare your Google Sheet first</h2>
+<p>Most dashboard problems start in the sheet. Before you connect anything, check that your data follows these rules:</p>
+<ul>
+<li>One header row in row 1, with short, unique column names such as Date, Region, Product, Units and Sales.</li>
+<li>One row per record, for example one row per order, with no blank rows, subtotal rows or merged cells.</li>
+<li>Each column holds one type of value: real dates in the Date column and plain numbers in Sales, with no text such as "NA" mixed in.</li>
+<li>Raw data stays on its own tab. If you need cleaned or summarised data, build it on another tab with formulas and connect that tab instead.</li>
+</ul>
+<p>Our <a href="/blog/google-sheets-query-function-guide">Google Sheets QUERY function guide</a> shows how to build a clean summary tab like this with a single formula.</p>
+
+<h2>Connect the sheet to Looker Studio</h2>
+<ol>
+<li>Go to lookerstudio.google.com and sign in with a Google account that can open the sheet.</li>
+<li>Click Create &gt; Report. Looker Studio asks you to add data.</li>
+<li>Choose the <b>Google Sheets</b> connector, then pick your spreadsheet and the worksheet tab. Keep "Use first row as headers" ticked.</li>
+<li>Click Add, and confirm Add to report if asked. The data source is now attached to the report.</li>
+</ol>
+<p>Open Resource &gt; Manage added data sources and click Edit to check each field. Looker Studio shows <b>dimensions</b>, the things you group by such as Region, in green, and <b>metrics</b>, the numbers you total such as Sales, in blue. Make sure Date has a date type and Sales has a number or currency type with Sum as its aggregation.</p>
+
+<h2>Build the dashboard step by step</h2>
+<h3>Scorecards for headline numbers</h3>
+<p>Choose Add a chart &gt; Scorecard and set its metric to Sales. Add two more scorecards, for Units and for Record Count (a ready-made metric that counts rows). Place them across the top of the page so the headline numbers are seen first.</p>
+<h3>A trend over time</h3>
+<p>Add a Time series chart with Date as the dimension and Sales as the metric. In the chart's setup panel, change the Date dimension's granularity to Year Month, so you see one point per month rather than a jagged daily line.</p>
+<h3>A breakdown and a detail table</h3>
+<p>Add a Bar chart with Region as the dimension and Sales as the metric, sorted by Sales in descending order. Below it, add a Table with Product as the dimension and Units and Sales as metrics. In the table's Style tab, you can show a metric column as bars or as a heatmap to make it easier to scan.</p>
+<h3>Add a calculated field</h3>
+<p>For the average selling price per unit, click Add a field in the data source and enter:</p>
+<pre><code>SUM(Sales) / SUM(Units)</code></pre>
+<p>Set its type to Currency or Number and use it in a scorecard or the table. Like any ratio, total first and divide second, so the result stays correct at every level of the report.</p>
+
+<h2>Add filters and controls</h2>
+<ul>
+<li><b>Date range control</b>: Add a control &gt; Date range control. Viewers can choose a preset such as last 30 days or any custom period, and the charts update.</li>
+<li><b>Drop-down list</b>: Add a control &gt; Drop-down list, with Region as the control field. Viewers can pick one or more regions.</li>
+<li><b>Cross-filtering</b>: in a chart's setup panel, turn on cross-filtering under chart interactions. Clicking a bar, such as one region, then filters the other charts on the page.</li>
+</ul>
+<p>A control filters every chart on the page that uses the same data source. To limit a control to some charts only, select the control and those charts together and group them with Arrange &gt; Group.</p>
+
+<h2>Share it and keep it up to date</h2>
+<p>Click Share to invite people as viewers or editors, or to create a link, in the same way as a Google Doc. By default, a report built on Google Sheets shows data using the owner's credentials, so viewers can see the dashboard without having access to the sheet itself. Check this before sharing sensitive data; the data source's credentials setting lets you switch to viewer's credentials, so each person needs their own access to the sheet.</p>
+<p>To send the report automatically, open the arrow next to Share and choose Schedule delivery, for example every Monday morning, to a list of recipients.</p>
+<p>New rows added to the sheet flow into the dashboard by themselves. Looker Studio keeps a short-lived copy of the data so that reports load quickly, so very recent changes can take a few minutes to appear. In view mode, the Refresh data option in the More options menu fetches the latest data straight away.</p>
+
+<h2>Learn Google Sheets and Looker Studio with MARS</h2>
+<p>The MARS <a href="/course/google-sheets-with-looker-studio">Google Sheets with Looker Studio course</a> takes you from Google Sheets basics to live, shareable dashboards in 3.5 months (30 to 40 hours), online or in the classroom in Kolkata. It covers advanced functions such as QUERY, FILTER and XLOOKUP; pivot tables, charts and KPI reports; data cleaning and validation; connecting Sheets to Looker Studio; interactive dashboards with filters and controls; and sharing and scheduling dashboard reports.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Is Looker Studio the same as Google Data Studio?</h3>
+<p>Yes. Google renamed Data Studio to Looker Studio in 2022. Reports made in Data Studio carried over, and the way you build reports is the same.</p>
+<h3>Should I use Looker Studio or Power BI?</h3>
+<p>Looker Studio is a natural fit when your data lives in Google Sheets and other Google services, and it runs entirely in the browser. Power BI suits organisations built around Microsoft 365 and offers deeper data modelling. Our <a href="/blog/power-bi-for-beginners">Power BI for beginners guide</a> explains that side.</p>
+<h3>Can viewers change my data or my report?</h3>
+<p>No. Viewers can use the filters and controls you add, but they cannot edit the report or the underlying sheet unless you give them edit access.</p>
+`
+  },
+  {
     slug: 'python-pandas-for-beginners-clean-analyse',
     title: 'Python Pandas for beginners: clean and analyse a sales file',
     cat: 'AI & Programming',

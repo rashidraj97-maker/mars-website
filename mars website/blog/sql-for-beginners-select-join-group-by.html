@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>SQL for beginners: SELECT, JOIN and GROUP BY with examples | MARS Training &amp; Solution</title>
+<meta name="description" content="Learn SQL step by step with SQL Server examples: SELECT, WHERE, ORDER BY, joins, GROUP BY and HAVING, using two small practice tables you build yourself.">
+<meta name="author" content="MARS Training Team">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://marstraining.in/blog/sql-for-beginners-select-join-group-by">
+<link rel="alternate" type="application/rss+xml" title="MARS Blog" href="https://marstraining.in/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MARS Training &amp; Solution">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="SQL for beginners: SELECT, JOIN and GROUP BY with examples">
+<meta property="og:description" content="Learn SQL step by step with SQL Server examples: SELECT, WHERE, ORDER BY, joins, GROUP BY and HAVING, using two small practice tables you build yourself.">
+<meta property="og:url" content="https://marstraining.in/blog/sql-for-beginners-select-join-group-by">
+<meta property="og:image" content="https://marstraining.in/assets/logo.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="Data &amp; Analytics">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SQL for beginners: SELECT, JOIN and GROUP BY with examples">
+<meta name="twitter:description" content="Learn SQL step by step with SQL Server examples: SELECT, WHERE, ORDER BY, joins, GROUP BY and HAVING, using two small practice tables you build yourself.">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/mobile.css?v=2">
+<link rel="stylesheet" href="assets/blog.css?v=5">
+<script src="assets/mobile.js?v=3"></script>
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://marstraining.in/blog/sql-for-beginners-select-join-group-by#article","headline":"SQL for beginners: SELECT, JOIN and GROUP BY with examples","description":"Learn SQL step by step with SQL Server examples: SELECT, WHERE, ORDER BY, joins, GROUP BY and HAVING, using two small practice tables you build yourself.","datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"MARS Training Team","url":"https://marstraining.in/"},"publisher":{"@type":"Organization","name":"MARS Training & Solution","url":"https://marstraining.in/","logo":{"@type":"ImageObject","url":"https://marstraining.in/assets/logo.png"}},"image":"https://marstraining.in/assets/logo.png","mainEntityOfPage":"https://marstraining.in/blog/sql-for-beginners-select-join-group-by","url":"https://marstraining.in/blog/sql-for-beginners-select-join-group-by","articleSection":"Data & Analytics","inLanguage":"en-IN","about":{"@type":"Course","name":"SQL","url":"https://marstraining.in/course/sql","provider":{"@type":"Organization","name":"MARS Training & Solution","url":"https://marstraining.in/","logo":{"@type":"ImageObject","url":"https://marstraining.in/assets/logo.png"}}},"isPartOf":{"@type":"Blog","@id":"https://marstraining.in/blog#blog","name":"MARS Blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://marstraining.in/"},{"@type":"ListItem","position":2,"name":"Blogs","item":"https://marstraining.in/blog"},{"@type":"ListItem","position":3,"name":"SQL for beginners: SELECT, JOIN and GROUP BY with examples","item":"https://marstraining.in/blog/sql-for-beginners-select-join-group-by"}]}]}</script>
+</head>
+<body data-page="blog">
+<script src="assets/intro.js?v=8" async></script>
+
+<div class="strip"><div class="wrap">
+  <div class="sl big"><a href="tel:+919870259245"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+91 98702 59245</a><a href="tel:+917439602303">+91 74396 02303</a><a href="mailto:contactus@marstraining.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>contactus@marstraining.in</a></div>
+  <div class="sl hide-s"><a class="join-link" href="join.html"><span class="hire">We're hiring</span>Become a MARS Trainer →</a><a class="cert-link" href="certificate.html" title="Download or verify a MARS certificate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.9 7 22l5-3 5 3-1.5-8.1"/></svg>Certificate</a></div><div class="soc sm"><a class="s-li" href="https://www.linkedin.com/company/mars-training-solution/" target="_blank" rel="noopener" aria-label="MARS on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a class="s-ig" href="https://www.instagram.com/marstrainingandsolution/" target="_blank" rel="noopener" aria-label="MARS on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></a><a class="s-fb" href="https://www.facebook.com/MARS.TrainingSolutions/" target="_blank" rel="noopener" aria-label="MARS on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.86v2.24h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a></div>
+</div></div>
+
+<header class="head"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="MARS Training & Solution home"><img src="assets/logo.png" alt="MARS Training & Solution, We enhance professionals" width="560" height="149"></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E1A2B" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="courses.html">Courses</a>
+    <a href="index.html#corporate">Corporate Training</a>
+    <div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true">Services<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm"><a href="index.html#services"><span>Services<small>Automation, add-ins and migration</small></span></a><a href="downloads.html"><span>Downloads<small>Cheat sheets and practice files</small></span></a></div></div>
+    <div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true">About<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm"><a href="index.html#about"><span>About us<small>Our story and trainers</small></span></a><a href="reviews.html"><span>Reviews<small>Client feedback and ratings</small></span></a><a href="blog.html"><span>Blogs<small>Tips, guides and news</small></span></a></div></div>
+    <a href="gallery.html">Gallery</a>
+    <a href="jobs.html">Jobs</a>
+    <a class="mob" href="certificate.html">Certificates</a>
+    <a href="index.html#contact">Contact</a>
+    <a class="btn line enq" data-enquire href="index.html#contact">Enquire</a>
+    <a class="btn pri app" data-enquire data-enroll href="index.html#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Enroll Now</a>
+    <a class="btn getapp" data-getapp href="https://app.marstraining.in/?install=1#courses" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Get the App</a>
+  </nav>
+</div></header>
+
+<main>
+  <section class="bl-read"><div class="wrap bl-wrap">
+    <nav class="bl-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><a href="blog.html">Blogs</a><span>›</span><span aria-current="page">Data &amp; Analytics</span></nav>
+    <div class="bl-meta"><span class="bl-cat">Data &amp; Analytics</span><time datetime="2026-12-24">24 Dec 2026</time><span>6 min read</span></div>
+    <h1>SQL for beginners: SELECT, JOIN and GROUP BY with examples</h1>
+    <div class="bl-by"><span class="bl-av" aria-hidden="true">M</span><span><b>MARS Training Team</b>MARS Training &amp; Solution, Kolkata</span>
+      <a class="bl-share" href="https://wa.me/?text=SQL%20for%20beginners%3A%20SELECT%2C%20JOIN%20and%20GROUP%20BY%20with%20examples%20%E2%80%93%20https%3A%2F%2Fmarstraining.in%2Fblog%2Fsql-for-beginners-select-join-group-by" target="_blank" rel="noopener">Share on WhatsApp</a></div>
+    <figure class="bl-hero"><img class="bl-img" src="/assets/blog-covers/sql-for-beginners-select-join-group-by.svg?v=ed86c47b" alt="SQL query totalling sales by region, next to a database" width="1200" height="675" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='/assets/blog-covers/fallback.svg?v=374714ea'"></figure>
+    <article class="bl-body"><p>Your manager asks for "total sales by region for last month, only for active customers". The data sits in a database, not a spreadsheet, and someone has to write the query. If that someone is you, SQL is the skill you need.</p>
+<p>In this beginner's guide you will build two small practice tables and learn the six parts of SQL you will use every day: SELECT, WHERE, ORDER BY, JOIN, GROUP BY and HAVING. The examples use Microsoft SQL Server, but most of the syntax works the same way in other databases.</p>
+
+<h2>What SQL is and where it is used</h2>
+<p>SQL (Structured Query Language) is the standard language for asking questions of relational databases. A relational database stores data in tables made of rows and columns, and the tables are linked to each other through keys. Accounting systems, ERPs, CRMs, online stores and many company reporting systems keep their data this way.</p>
+<p>For an MIS executive or data analyst, SQL means you can pull exactly the rows you need instead of waiting for someone to send an export, and you can repeat the same report every month by running the same query. Power BI, Tableau and Excel's Power Query can all connect to a SQL database, so the skill carries across tools.</p>
+
+<h2>Set up two practice tables</h2>
+<p>Install SQL Server (the Express or Developer edition is enough for practice) and SQL Server Management Studio (SSMS). Open a new query window and run this script. It creates a Customers table and an Orders table linked by CustomerID.</p>
+<pre><code>CREATE TABLE Customers (
+  CustomerID   INT PRIMARY KEY,
+  CustomerName VARCHAR(50),
+  Region       VARCHAR(20),
+  IsActive     BIT
+);
+
+CREATE TABLE Orders (
+  OrderID    INT PRIMARY KEY,
+  CustomerID INT REFERENCES Customers(CustomerID),
+  OrderDate  DATE,
+  Amount     DECIMAL(10,2)
+);
+
+INSERT INTO Customers VALUES
+(1, 'Asha Traders',  'East',  1),
+(2, 'Bharat Stores', 'North', 1),
+(3, 'City Mart',     'East',  0),
+(4, 'Delta Retail',  'West',  1),
+(5, 'Eastern Foods', 'East',  1);
+
+INSERT INTO Orders VALUES
+(101, 1, '2026-11-03', 12000),
+(102, 2, '2026-11-05',  8500),
+(103, 1, '2026-11-18',  4300),
+(104, 3, '2026-11-20',  6100),
+(105, 4, '2026-12-02',  9900);</code></pre>
+<p>CustomerID is the <b>primary key</b> of Customers: every customer has a unique ID. In Orders, CustomerID is a <b>foreign key</b>: it must match a customer that already exists. This link is what makes joins possible. Notice that Eastern Foods has no orders yet; that will matter in a moment.</p>
+
+<h2>SELECT, WHERE and ORDER BY: read the rows you need</h2>
+<p>Every query starts with SELECT (which columns) and FROM (which table). WHERE filters the rows and ORDER BY sorts the result.</p>
+<pre><code>SELECT OrderID, CustomerID, Amount
+FROM Orders
+WHERE OrderDate &gt;= '2026-11-01' AND OrderDate &lt; '2026-12-01'
+ORDER BY Amount DESC;</code></pre>
+<p>This returns the four November orders, largest first. The date filter reads "on or after 1 November and before 1 December". Writing ranges this way is safer than BETWEEN when a column also stores times.</p>
+<p>A few more filters you will use often:</p>
+<ul>
+<li><code>SELECT TOP 3 ... ORDER BY Amount DESC</code> returns the three largest rows. SQL Server uses TOP; MySQL and PostgreSQL put LIMIT at the end of the query instead.</li>
+<li><code>WHERE Region IN ('East', 'West')</code> matches any value in a list.</li>
+<li><code>WHERE CustomerName LIKE 'B%'</code> finds names that start with B.</li>
+<li><code>WHERE IsActive = 1</code> keeps active customers only.</li>
+</ul>
+
+<h2>JOIN: combine customers and orders</h2>
+<p>The Orders table only stores a CustomerID. To show each customer's name and region next to their orders, join the two tables on the column they share.</p>
+<pre><code>SELECT o.OrderID, c.CustomerName, c.Region, o.Amount
+FROM Orders AS o
+INNER JOIN Customers AS c
+  ON o.CustomerID = c.CustomerID;</code></pre>
+<p>The short names o and c are <b>aliases</b>; they keep longer queries readable. The two joins you will use most are:</p>
+<ul>
+<li><b>INNER JOIN</b> returns only rows that match in both tables. Here that is all five orders, each with its customer's name.</li>
+<li><b>LEFT JOIN</b> returns every row from the left table, with NULL where there is no match. Write <code>FROM Customers AS c LEFT JOIN Orders AS o ON o.CustomerID = c.CustomerID</code> and Eastern Foods appears with empty order columns, because it has not ordered yet. This is how you find customers with no orders.</li>
+</ul>
+<p>A common beginner mistake is joining on the wrong column, which repeats rows and inflates totals. If a total suddenly looks too large after adding a join, check the ON condition first.</p>
+
+<h2>GROUP BY and HAVING: build summary reports</h2>
+<p>GROUP BY turns detail rows into totals, much like a pivot table in Excel. Use it with aggregate functions such as SUM, COUNT, AVG, MIN and MAX. This query answers the manager's question from the start of the article:</p>
+<pre><code>SELECT c.Region,
+       COUNT(o.OrderID) AS Orders,
+       SUM(o.Amount)    AS TotalSales
+FROM Orders AS o
+INNER JOIN Customers AS c ON o.CustomerID = c.CustomerID
+WHERE c.IsActive = 1
+  AND o.OrderDate &gt;= '2026-11-01' AND o.OrderDate &lt; '2026-12-01'
+GROUP BY c.Region
+ORDER BY TotalSales DESC;</code></pre>
+<p>The result has two rows: East with 2 orders worth 16,300 and North with 1 order worth 8,500. City Mart's order is left out because that customer is inactive, and Delta Retail's order falls in December.</p>
+<p>To filter groups after they are totalled, use <b>HAVING</b>. WHERE cannot do this, because it runs before the grouping.</p>
+<pre><code>SELECT CustomerID, SUM(Amount) AS TotalSales
+FROM Orders
+GROUP BY CustomerID
+HAVING SUM(Amount) &gt; 10000;</code></pre>
+<p>Only customer 1 is returned, the one customer whose orders add up to more than 10,000. One rule prevents a very common error: every column in SELECT must either appear in GROUP BY or sit inside an aggregate function.</p>
+<h3>The order in which SQL runs your query</h3>
+<p>You write SELECT first, but the database processes the clauses in this logical order:</p>
+<ol>
+<li>FROM and JOIN: choose and combine the tables</li>
+<li>WHERE: filter rows</li>
+<li>GROUP BY: form groups</li>
+<li>HAVING: filter groups</li>
+<li>SELECT: pick and calculate columns</li>
+<li>ORDER BY: sort the result</li>
+</ol>
+<p>This explains a puzzle that confuses many beginners: you cannot use a column alias from SELECT inside WHERE, but you can use it in ORDER BY.</p>
+
+<h2>Learn SQL step by step with MARS</h2>
+<p>Once these basics feel natural, the next steps are subqueries, common table expressions (CTEs) and window functions for rankings and running totals. If you are planning a wider analytics path, our <a href="/blog/data-analytics-for-beginners-roadmap">data analytics roadmap</a> shows where SQL fits alongside Excel and Power BI.</p>
+<p>The MARS <a href="/course/sql">SQL course</a> teaches Microsoft SQL Server from the basics to advanced analytics in 2.5 months (20 hours), online or in the classroom in Kolkata. It covers database design with tables, keys, relationships and constraints; SELECT, WHERE, joins, GROUP BY and HAVING; subqueries, CTEs and window functions; views, stored procedures, functions and triggers; indexing, execution plans and query tuning; SQL for MIS, sales and inventory analysis; and Python integration with AI-assisted query writing.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Is SQL hard to learn if I am not a programmer?</h3>
+<p>No. Basic SQL reads almost like English: select these columns, from this table, where this condition is true. Most learners can write useful queries after a few weeks of regular practice, especially if they already work with data in Excel.</p>
+<h3>Should I learn SQL Server, MySQL or PostgreSQL?</h3>
+<p>The core of SQL (SELECT, JOIN, GROUP BY) is nearly the same in all of them. The differences are in details such as TOP versus LIMIT and date functions. Learn one well and switching later is easy; SQL Server is a natural choice in companies that already use Microsoft tools.</p>
+<h3>Do I still need SQL if I know Excel well?</h3>
+<p>They do different jobs. Excel is ideal for data that fits on a sheet and for quick analysis. SQL works directly on large databases and makes reports repeatable. Many analysts pull data with SQL and then present it in Excel or Power BI.</p></article>
+    <div class="bl-cta"><div><b>Learn SQL with MARS</b><span>Live classes online or in Kolkata, with practice files, a certificate and placement support.</span></div>
+      <a class="btn acc" href="/course/sql">View the SQL course</a><a class="btn glass" data-enquire href="index.html#contact">Enquire now</a></div>
+    <h2 class="bl-next-h">More articles</h2>
+    <div class="bl-grid"><a class="bl-card" href="/blog/tableau-for-beginners-first-dashboard" data-cat="Data &amp; Analytics"><img class="bl-img" src="/assets/blog-covers/tableau-for-beginners-first-dashboard.svg?v=138070c4" alt="Business dashboard with sales figures, a bar chart and a donut chart" width="1200" height="675" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/blog-covers/fallback.svg?v=374714ea'"><span class="bl-meta"><span class="bl-cat">Data &amp; Analytics</span><time datetime="2026-12-24">24 Dec 2026</time><span>6 min read</span></span><h3>Tableau for beginners: build your first interactive dashboard</h3><p>A step-by-step Tableau guide for beginners: connect data, understand dimensions and measures, build three charts, add a calculated field and a dashboard.</p><span class="bl-more">Read article →</span></a><a class="bl-card" href="/blog/power-automate-for-beginners-first-flow" data-cat="Automation &amp; Google"><img class="bl-img" src="/assets/blog-covers/power-automate-for-beginners-first-flow.svg?v=6ad6dd6d" alt="Script editor with an onEdit function that adds a timestamp to a sheet" width="1200" height="675" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/blog-covers/fallback.svg?v=374714ea'"><span class="bl-meta"><span class="bl-cat">Automation &amp; Google</span><time datetime="2026-12-24">24 Dec 2026</time><span>6 min read</span></span><h3>Power Automate for beginners: build your first cloud flow</h3><p>Learn Microsoft Power Automate step by step: flow types, triggers and actions, and a Forms to Excel to email flow you can build in your first session.</p><span class="bl-more">Read article →</span></a></div>
+    <a class="bl-back" href="blog.html">← All articles</a>
+  </div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><span class="brand"><img src="assets/logo.png" alt="MARS Training & Solution"></span><p>IT corporate Training and solutions for teams and individuals.</p><a class="fiso" href="assets/iso-certificate.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1 3 1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1L2.7 15.5l1-3-1-3 2.8-1.6.9-3.1 3.2.3z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>ISO 9001:2015 Certified · Cert. No. QCCI/25Q/MRN/7721</a><span class="fgst">GSTIN: 19AENPR3824A1ZG</span><div class="soc"><a class="s-li" href="https://www.linkedin.com/company/mars-training-solution/" target="_blank" rel="noopener" aria-label="MARS on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a class="s-ig" href="https://www.instagram.com/marstrainingandsolution/" target="_blank" rel="noopener" aria-label="MARS on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></a><a class="s-fb" href="https://www.facebook.com/MARS.TrainingSolutions/" target="_blank" rel="noopener" aria-label="MARS on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.86v2.24h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a></div></div>
+    <div><h4>Learn</h4><a href="courses.html">All courses</a><a href="index.html#corporate">Corporate Training</a><a href="gallery.html">Gallery</a><a href="jobs.html">Job openings</a><a href="certificate.html">Download certificate</a><a href="certificate.html#verify">Verify a certificate</a></div>
+    <div><h4>Company</h4><a href="index.html#about">About</a><a href="index.html#services">Services</a><a href="downloads.html">Downloads</a><a href="index.html#clients">Clients</a><a href="gallery.html">Training gallery</a><a href="blog.html">Blogs</a><a href="join.html">Join as a Trainer</a></div>
+    <div><h4>Contact</h4><a class="fsoc addr" href="https://www.google.com/maps/search/?api=1&amp;query=MARS%20Training%20%26%20Solution&amp;query_place_id=ChIJA2Tq7_ax5zsRdXed0byIdqg" target="_blank" rel="noopener"><span class="fi s-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>Head office: Ground Floor, P-74 Nani Gopal Roy Chowdhury Avenue, CIT Road, Kolkata – 700014</span></a><a class="fsoc" href="tel:+919870259245"><span class="fi s-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>+91 98702 59245</a><a class="fsoc" href="tel:+917439602303"><span class="fi s-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>+91 74396 02303</a><a class="fsoc" href="tel:+917044470064"><span class="fi s-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>+91 70444 70064</a><a class="fsoc" href="mailto:contactus@marstraining.in"><span class="fi s-ml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span>contactus@marstraining.in</a><a class="fsoc" href="mailto:mars.admission@gmail.com"><span class="fi s-ml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span>mars.admission@gmail.com</a><a class="fsoc" href="https://www.linkedin.com/company/mars-training-solution/" target="_blank" rel="noopener"><span class="fi s-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span>LinkedIn</a><a class="fsoc" href="https://www.instagram.com/marstrainingandsolution/" target="_blank" rel="noopener"><span class="fi s-ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span>Instagram</a><a class="fsoc" href="https://www.facebook.com/MARS.TrainingSolutions/" target="_blank" rel="noopener"><span class="fi s-fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 .9-1h2.4V2.1L14 2c-3.7 0-4.5 2.7-4.5 4.5v2H7.3V12h2.2v10H14V12h3l.4-3.5H14z"/></svg></span>Facebook</a></div>
+  </div>
+  <div class="bottom"><span>© <span data-year>2026</span> MARS Training & Solution. All rights reserved.</span><span>We enhance professionals.</span></div>
+</div></footer>
+
+<a class="wa" data-wa href="#contact" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"/></svg></a>
+
+<script src="assets/site.js"></script>
+<script src="assets/back-top.js" defer></script>
+<script src="assets/ai-chat.js" defer></script>
+<script src="assets/offer-pop.js?v=5" defer></script>
+<script src="assets/promo-pop.js?v=6" defer></script>
+</body>
+</html>
