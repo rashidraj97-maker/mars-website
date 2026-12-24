@@ -60,11 +60,16 @@
   /* ---------- sample exam screens ---------- */
   function smpCard() {
     const x = smpOf(); if (!SAMPLE_ON || !x) return '';
-    const pick = ui.smp.length > 1 ? `<div class="xp-chips" role="group" aria-label="Choose a course">${ui.smp.map(y => `<button type="button" class="xp-chip${y.course === x.course ? ' on' : ''}" data-xp="smpc" data-c="${esc(y.course)}" aria-pressed="${y.course === x.course}">${esc(y.course)}</button>`).join('')}</div>` : '';
-    return `<div class="jform xp-smp" id="xpSmp"><h2>Try a sample exam</h2>
+    const many = ui.smp.length > 1, same = ui.smp.every(y => y.cnt === x.cnt && y.dur === x.dur && y.pass === x.pass);
+    const facts = same ? `<ul class="xp-facts"><li><b>${x.cnt}</b>questions</li><li><b>${x.dur}</b>minutes</li><li><b>${x.pass}%</b>to pass</li></ul>` : '';
+    if (!many) return `<div class="jform xp-smp" id="xpSmp"><h2>Try a sample exam</h2>
       <p>New to online exams? Take a free ${esc(x.course)} sample first. It works exactly like the real exam: timer, question list, Submit and instant marking. No sign-in needed, and nothing is recorded.</p>
-      ${pick}<ul class="xp-facts"><li><b>${x.cnt}</b>questions</li><li><b>${x.dur}</b>minutes</li><li><b>${x.pass}%</b>to pass</li></ul>
-      <button type="button" class="btn prime" data-xp="smp">Try the sample exam</button></div>`;
+      ${facts}<button type="button" class="btn prime" data-xp="smp" data-c="${esc(x.course)}">Try the sample exam</button></div>`;
+    return `<div class="jform xp-smp" id="xpSmp"><h2>Try a sample exam</h2>
+      <p>New to online exams? Take a free sample first. It works exactly like the real exam: timer, question list, Submit and instant marking. No sign-in needed, and nothing is recorded.</p>
+      ${facts ? facts.replace('<ul class="xp-facts">', '<ul class="xp-facts" aria-label="Each sample">') : ''}
+      <p class="xp-pickl">Choose your course</p>
+      <div class="xp-subjs">${ui.smp.map(y => `<button type="button" class="btn prime" data-xp="smp" data-c="${esc(y.course)}"${same ? '' : ` title="${y.cnt} questions, ${y.dur} minutes, ${y.pass}% to pass"`}>${esc(y.course)}</button>`).join('')}</div></div>`;
   }
   function vSmpIntro() {
     const x = smpOf();
@@ -339,10 +344,9 @@
       case 'pay': return pay();
       case 'hc': return hcOrder();
       case 'begin': return begin();
-      case 'smp': Object.assign(ui, { step: 'sintro', err: '' }); render(); return toTop();
+      case 'smp': if (t.dataset.c) ui.smpC = t.dataset.c; Object.assign(ui, { step: 'sintro', err: '' }); render(); return toTop();
       case 'smpgo': return smpStart();
       case 'smpagain': Object.assign(ui, { step: 'sintro', sdone: null, err: '', review: false }); render(); return toTop();
-      case 'smpc': { ui.smpC = t.dataset.c; const c = fv('xpSmp'); if (c) { c.outerHTML = smpCard(); fv('xpSmp')?.querySelector('.xp-chip.on')?.focus(); } return; }
       case 'out': Object.assign(ui, { step: 'login', st: null, done: null, sdone: null, err: '', cert: null, hc: null, hcNew: false, hcMsg: '' }); render(); return fv('xpId')?.focus();
       case 'recheck': return check();
       case 'review': ui.review = !ui.review; return render();
