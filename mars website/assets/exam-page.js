@@ -40,7 +40,7 @@
   const SAMPLE_ON = true;
   /* Preview (?preview=sample): also lists the samples set to Preview in Exam Settings, and shows the explanations after submitting. */
   const SMP_PV = (() => { try { if (q.get('preview') === 'sample') sessionStorage.setItem('mars_pv_sample', '1'); return sessionStorage.getItem('mars_pv_sample') === '1'; } catch (e) { return false; } })();
-  const SMP_WHY = SMP_PV;   // explanations under each answer after a sample; true once they go live
+  const SMP_WHY = true;   // explanations under each answer after a sample (false hides them)
   Object.assign(ui, { smp: null, smpC: '', sdone: null });
   const smpOf = () => (ui.smp || []).find(x => x.course === ui.smpC) || (ui.smp || [])[0];
   const who = () => ({ id: ui.id, phone: ui.ph });
