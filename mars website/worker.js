@@ -283,6 +283,11 @@ const SAP_RELATED = {
  * and the six SAP pages) keep their titles and text; they only get blog links and fuller Course details for Google.
  * Preview: ?preview=seo3 (a mars_pv_seo3 cookie keeps it while browsing; ?preview=off ends it). SEO3_LIVE = true: everyone. */
 const SEO3_LIVE = true;   /* live 24 Dec 2026 */
+/* Course pages without trainer names: the trainer for each batch changes, so "Your trainers" describes the MARS faculty in
+   general (with a link to the Trainers section) and Google's Course details carry no instructor names.
+   Preview: ?preview=notrainer (a mars_pv_notr cookie keeps it while browsing; ?preview=off ends it). NOTR_LIVE = true: everyone. */
+const NOTR_LIVE = false;
+const notrOn = req => { const q = new URL(req.url).searchParams; return q.get('preview') !== 'off' && (NOTR_LIVE || q.get('preview') === 'notrainer' || /(?:^|;\s*)mars_pv_notr=1(?:;|$)/.test(req.headers.get('Cookie') || '')); };
 const seo3On = req => { const q = new URL(req.url).searchParams; return q.get('preview') !== 'off' && (SEO3_LIVE || q.get('preview') === 'seo3' || /(?:^|;\s*)mars_pv_seo3=1(?:;|$)/.test(req.headers.get('Cookie') || '')); };
 const PAGE2_KEEP = new Set(['data analytics', 'business analytics', 'power bi', 'sap fico', 'sap fico with mm and sd integration', 'sap mm user level', 'sap mm consultant level', 'sap sd user level', 'sap sd consultant level']);
 const seoKey = t => normT(String(t || '').replace(/\+\+/g, 'pp'));   // "C++ Programming" -> "cpp programming" (normT alone would make it "c programming")
@@ -450,7 +455,7 @@ const teamNames = (rows, team) => (team || []).map(k => (rows || []).find(t => t
 /* "4.5 hours", "45 minutes" -> PT4H30M / PT45M */
 const isoDur = s => { const m = String(s || '').match(/(\d+(?:\.\d+)?)\s*(hours?|hrs?|minutes?|mins?)\b/i); if (!m) return ''; const n = Number(m[1]); if (/^m/i.test(m[2])) return 'PT' + Math.round(n) + 'M'; const h = Math.floor(n), mm = Math.round((n - h) * 60); return 'PT' + (h ? h + 'H' : '') + (mm ? mm + 'M' : '') || ''; };
 const dispName = (t, on) => { const s3 = seo3Of(t, on); return isSap(t) ? sapName(t) : (s3 && s3.name) || t; };
-function coursePage2(c, d, b, outlines, trainers, pages, s3, posts) {
+function coursePage2(c, d, b, outlines, trainers, pages, s3, posts, notr) {
   const k = normT(c.t), P = cpSettings(c.t, pages, s3); if (!P) return null;
   const sap = isSap(c.t), nm = sap ? sapName(c.t) : (s3 && s3.name) || c.t, kw = sap ? nm : P.kw;   // SAP pages: the course name as written, spelling fixed
   const da = d.courses.find(x => normT(x.t) === 'data analytics'), ba = d.courses.find(x => normT(x.t) === 'business analytics');
@@ -539,7 +544,9 @@ function coursePage2(c, d, b, outlines, trainers, pages, s3, posts) {
   </ul>
   <p class="cp-sub">Classes are practical and corporate-oriented: real-world assignments and case studies from sales, finance, HR, inventory and operations, with doubt-clearing sessions at the end of every module.</p>
 
-  ${(P.team || (CP[k] ? CP_TEAM : [])).length ? `<h2>Your trainers</h2>
+  ${notr ? `<h2>Your trainers</h2>
+  <p class="cp-sub">Your batch is taught by one of the experienced MARS corporate trainers, assigned according to the batch schedule and mode (online or classroom). <a href="/#trainers">Meet the MARS trainers</a>.</p>`
+  : (P.team || (CP[k] ? CP_TEAM : [])).length ? `<h2>Your trainers</h2>
   <div class="cp-tr">${cpTrainers(trainers, P.team || CP_TEAM)}</div>` : ''}
 
   <h2>What learners say</h2>
@@ -592,6 +599,7 @@ async function coursePage(req, env, ctx, slug) {
   if (known && !c && SLUG_MOVED[slug]) return Response.redirect(origin + '/course/' + SLUG_MOVED[slug] + new URL(req.url).search, 301);   // renamed course: old address moves for good
   const sapS = c ? sapSeo(c.t) : null;   // SAP courses: their own titles, headings and descriptions
   const s3on = seo3On(req), s3 = c ? seo3Of(c.t, s3on) : null;   // phase 3 (preview ?preview=seo3)
+  const ntOn = notrOn(req);   // no trainer names on course pages (preview ?preview=notrainer)
   const name = c ? (s3 && s3.name) || sapName(c.t) : slug.split('-').map(w => w ? w[0].toUpperCase() + w.slice(1) : '').join(' ');
   const cdesc = (sapS && sapS[3]) || (s3 && s3.lead) || (c && c.desc) || '';   // SAP preview: the page's own opening sentence   // the Courses sheet's description (the four analytics courses got their new text there on 15 Dec)
   const fee = c && c.fee ? (c.price < c.fee ? `${inr(c.price)} (offer, regular ${inr(c.fee)})` : inr(c.fee)) : '';
@@ -633,8 +641,8 @@ async function coursePage(req, env, ctx, slug) {
     let outlines = {}, trainers = []; try { outlines = (JSON.parse((await sheetAction('outlines', ctx)).body) || {}).outlines || {}; } catch (e) {}
     try { trainers = (JSON.parse((await sheetAction('trainers', ctx)).body) || {}).trainers || []; } catch (e) {}
     const posts = s3on ? await blogPosts(env, origin) : [];
-    const p2 = d && coursePage2(c, d, b, outlines, trainers, pages, s3, posts);
-    if (p2 && s3on) p2x = { name: p2.nm, level: p2.P.level, team: teamNames(trainers, p2.P.team || (CP[normT(c.t)] ? CP_TEAM : [])), teaches: p2.P.tools.map(t => t[0]).filter(Boolean), sections: p2.P.tools };
+    const p2 = d && coursePage2(c, d, b, outlines, trainers, pages, s3, posts, ntOn);
+    if (p2 && s3on) p2x = { name: p2.nm, level: p2.P.level, team: ntOn ? [] : teamNames(trainers, p2.P.team || (CP[normT(c.t)] ? CP_TEAM : [])), teaches: p2.P.tools.map(t => t[0]).filter(Boolean), sections: p2.P.tools };
     if (p2) {
       html = html.replace(/<html([^>]*)>/, (m, a) => /class="/.test(a) ? m.replace('class="', 'class="cpage ') : `<html${a} class="cpage">`)
         .replace(/(<p class="crel" id="course-rel">[\s\S]*?<\/p>)/, `$1\n    <div class="cta"><a class="btn prime" href="${attr(p2.app('enroll'))}" target="_blank" rel="noopener">Enroll now</a><a class="btn ghost" href="${attr(p2.app('enquire'))}" target="_blank" rel="noopener">Free counselling</a></div>`)
@@ -645,6 +653,7 @@ async function coursePage(req, env, ctx, slug) {
   }
   if (c) html = html.replace('</head>', `${ld(courseLd(pv ? Object.assign({}, c, { desc: cdesc }) : c, link, p2x || (s3 ? { name } : null)))}\n</head>`);
   if (s3on && !SEO3_LIVE && q.get('preview') === 'seo3') html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
+  if (ntOn && !NOTR_LIVE && q.get('preview') === 'notrainer') html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
   if (pv) {
     // the trust banner space is kept from the start (style.css, html.pv-seo), the offer line is already in the page, preview copies stay out of Google
     html = html.replace(/<html([^>]*)>/, (m, a) => /\bpv-seo\b/.test(a) ? m : /class="/.test(a) ? m.replace('class="', 'class="pv-seo ') : `<html${a} class="pv-seo">`);
@@ -653,9 +662,10 @@ async function coursePage(req, env, ctx, slug) {
     if (q.get('preview') === 'seo' && !SEO_LIVE) html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
   }
   if (obarOn(req)) html = steadyClass(html);
-  const hd = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': (pv && !SEO_LIVE) || (page2On(req) && !PAGE2_LIVE) || (s3on && !SEO3_LIVE) ? 'private, no-store' : 'public, max-age=300' };
-  if (q.get('preview') === 'seo3') hd['Set-Cookie'] = 'mars_pv_seo3=1; Path=/; SameSite=Lax; Secure';
-  else if (q.get('preview') === 'off') hd['Set-Cookie'] = 'mars_pv_seo3=; Path=/; Max-Age=0; SameSite=Lax; Secure';
+  const hd = new Headers({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': (pv && !SEO_LIVE) || (page2On(req) && !PAGE2_LIVE) || (s3on && !SEO3_LIVE) || (ntOn && !NOTR_LIVE) ? 'private, no-store' : 'public, max-age=300' });
+  if (q.get('preview') === 'seo3') hd.append('Set-Cookie', 'mars_pv_seo3=1; Path=/; SameSite=Lax; Secure');
+  else if (q.get('preview') === 'notrainer') hd.append('Set-Cookie', 'mars_pv_notr=1; Path=/; SameSite=Lax; Secure');
+  else if (q.get('preview') === 'off') { hd.append('Set-Cookie', 'mars_pv_seo3=; Path=/; Max-Age=0; SameSite=Lax; Secure'); hd.append('Set-Cookie', 'mars_pv_notr=; Path=/; Max-Age=0; SameSite=Lax; Secure'); }
   return new Response(html, { status: 200, headers: hd });
 }
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

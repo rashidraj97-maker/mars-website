@@ -3873,7 +3873,7 @@ export default {
    "kw": "MS Office Mastery",
    "who": "Built for students and freshers preparing for office jobs, executive and personal assistants, and office professionals who want the full Office suite and AI skills in one program.",
    "level": "Beginner to advanced",
-   "load": "50 practical sessions: 1.5-hour Office sessions and 2-hour AI sessions",
+   "load": "51 practical sessions (79 hours): 1.5-hour Office sessions and 2-hour AI sessions",
    "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
@@ -3901,6 +3901,11 @@ export default {
      "MS Outlook",
      "12 hours",
      "Email tools, rules, folders, automatic replies, calendar, meetings, contacts and tasks."
+    ],
+    [
+     "Revision and exam preparation",
+     "1.5 hours",
+     "A final doubt-clearing and revision session before the exam."
     ]
    ],
    "projSub": "Each application is practised by hand first and then with AI. These are typical pieces of work you produce.",
@@ -4431,7 +4436,7 @@ export default {
    "kw": "MS Project",
    "who": "Built for project managers and coordinators, engineers, planners and site teams, and anyone who creates and maintains project schedules and reports progress to management.",
    "level": "Beginner to advanced",
-   "load": "20–24 hours of practical classes",
+   "load": "16 hours of practical classes over two days of 8 hours",
    "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
@@ -6494,8 +6499,10 @@ export default {
  },
  "blogs": {
   "ms-office-gen-ai-check-ai-output": "MS Office with Gen AI: how to check AI output before you use it",
+  "tableau-for-beginners-first-dashboard": "Tableau for beginners: build your first interactive dashboard",
   "python-pandas-for-beginners-clean-analyse": "Python Pandas for beginners: clean and analyse a sales file",
   "excel-shortcuts-for-mis": "12 Excel shortcuts every MIS professional should know",
+  "excel-for-hr-attendance-leave-tracker": "Excel for HR: build an attendance and leave tracker step by step",
   "data-analytics-vs-data-analysis": "Data analytics vs data analysis: what is the difference?",
   "body-language-tips-for-job-interviews": "Body language in job interviews: a practical guide for freshers",
   "google-sheets-query-function-guide": "Google Sheets QUERY function: a practical guide with examples",
@@ -6510,7 +6517,10 @@ export default {
   "dynamics-365-business-central-beginners-guide": "Dynamics 365 Business Central for beginners: a practical guide",
   "data-analytics-for-beginners-roadmap": "Data analytics for beginners: a step-by-step learning roadmap",
   "tallyprime-for-beginners-company-ledgers-vouchers": "TallyPrime for beginners: company, ledgers and first vouchers",
+  "sql-for-beginners-select-join-group-by": "SQL for beginners: SELECT, JOIN and GROUP BY with examples",
+  "looker-studio-google-sheets-dashboard": "Looker Studio with Google Sheets: build a live sales dashboard",
   "group-discussion-tips-gd-round": "Group discussion tips: how to stand out in a GD round",
+  "power-automate-for-beginners-first-flow": "Power Automate for beginners: build your first cloud flow",
   "power-bi-for-beginners": "Power BI for beginners: what you learn in a Power BI course",
   "xlookup-vs-vlookup": "XLOOKUP vs VLOOKUP: which one should you use?",
   "google-apps-script-for-beginners": "Google Apps Script for beginners: automate your Google Sheets",
