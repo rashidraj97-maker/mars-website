@@ -282,7 +282,7 @@ const SAP_RELATED = {
  * trainers, FAQs, related courses and blog articles. The nine pages done earlier (Data Analytics, Business Analytics, Power BI
  * and the six SAP pages) keep their titles and text; they only get blog links and fuller Course details for Google.
  * Preview: ?preview=seo3 (a mars_pv_seo3 cookie keeps it while browsing; ?preview=off ends it). SEO3_LIVE = true: everyone. */
-const SEO3_LIVE = false;
+const SEO3_LIVE = true;   /* live 24 Dec 2026 */
 const seo3On = req => { const q = new URL(req.url).searchParams; return q.get('preview') !== 'off' && (SEO3_LIVE || q.get('preview') === 'seo3' || /(?:^|;\s*)mars_pv_seo3=1(?:;|$)/.test(req.headers.get('Cookie') || '')); };
 const PAGE2_KEEP = new Set(['data analytics', 'business analytics', 'power bi', 'sap fico', 'sap fico with mm and sd integration', 'sap mm user level', 'sap mm consultant level', 'sap sd user level', 'sap sd consultant level']);
 const seoKey = t => normT(String(t || '').replace(/\+\+/g, 'pp'));   // "C++ Programming" -> "cpp programming" (normT alone would make it "c programming")
