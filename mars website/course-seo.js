@@ -285,7 +285,7 @@ export default {
    "who": "Built for office executives, MIS and accounts staff, students and job seekers who want strong Excel skills and want to use AI tools such as ChatGPT and Copilot to finish Excel work faster and check it properly.",
    "level": "Beginner to advanced",
    "load": "35–40 hours in three parts: Excel Foundations, Advanced Excel and AI with Excel",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -812,7 +812,7 @@ export default {
    "who": "Built for graduates and freshers aiming for MIS executive jobs, accounts, sales, HR and operations staff who prepare reports every week, and MIS executives who want to automate their reports and move to dashboards.",
    "level": "Beginner to advanced",
    "load": "60–70 hours of live classes over 6 months, with weekday and weekend batches",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -946,7 +946,7 @@ export default {
    "who": "Built for graduates and freshers aiming for MIS jobs, working MIS and reporting staff who want to finish routine work faster with AI, and accounts, sales, HR and operations executives who prepare reports regularly.",
    "level": "Beginner to advanced",
    "load": "60–80 hours of live classes over 7 months, with weekday and weekend batches",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -1463,7 +1463,7 @@ export default {
    "who": "Built for MIS executives, accountants, analysts and Excel users who receive data from several files or systems every month and spend hours cleaning and combining it by hand.",
    "level": "Intermediate",
    "load": "10 hours of hands-on classes",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -1574,7 +1574,7 @@ export default {
    "who": "Built for MIS executives, analysts, finance professionals and advanced Excel users who work with large data, several related tables or reports that need year-on-year and running-total calculations.",
    "level": "Intermediate to advanced",
    "load": "10 hours of hands-on classes",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -2175,7 +2175,7 @@ export default {
    "who": "Built for learners who know Python basics and want to move into data science, data analysts who want to predict rather than only report, and engineering, statistics and MBA students exploring AI careers.",
    "level": "Intermediate",
    "load": "20 hours of live classes, ending with a hands-on ML project",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -2440,7 +2440,7 @@ export default {
    "who": "Built for working professionals, managers and team leads, MIS and reporting professionals moving into analytics, MBA students and graduates, and business owners who want to make decisions from data with the help of AI.",
    "level": "Intermediate to advanced",
    "load": "150–160 hours of live classes over 12 months, with weekday and weekend batches",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -2581,7 +2581,7 @@ export default {
    "who": "Built for office teams that work in Google Workspace, MIS and operations staff who share live reports, start-up and small-business teams, and Excel users moving to cloud spreadsheets.",
    "level": "Beginner to advanced",
    "load": "20–25 hours of live classes, ending with a practical project",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -2699,7 +2699,7 @@ export default {
    "who": "Built for HR, admin and operations teams that collect information from staff or customers, teachers and trainers who run feedback and tests, and anyone who wants clean, ready-to-analyse form data.",
    "level": "Beginner to intermediate",
    "load": "32–36 hours of live classes, with practical projects",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -2811,7 +2811,7 @@ export default {
    "who": "Built for MIS and operations staff who run processes in Google Sheets, start-up and small-business teams that want automation without buying software, and Excel or Sheets users ready to start coding.",
    "level": "Intermediate",
    "load": "45–50 hours of live classes in six modules, ending with a capstone project",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -2939,7 +2939,7 @@ export default {
    "who": "Built for MIS and reporting staff in Google Workspace offices, marketing and sales teams that share performance dashboards, and business owners who want live reports without paid BI software.",
    "level": "Beginner to advanced",
    "load": "30–40 hours of live classes, ending with a practical project",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -3993,7 +3993,7 @@ export default {
    "who": "Built for office and admin staff, executive assistants, HR and legal teams who prepare letters, reports and long documents, and students who want professional document skills.",
    "level": "Beginner to advanced",
    "load": "12–15 hours of practical classes in nine modules",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -4217,7 +4217,7 @@ export default {
    "who": "Built for busy professionals who handle a lot of email, executive and personal assistants who manage calendars, and teams that schedule meetings and follow up on tasks.",
    "level": "Beginner to intermediate",
    "load": "12 hours of practical classes in ten modules",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -4328,7 +4328,7 @@ export default {
    "who": "Built for corporate teams moving to Microsoft 365, managers who run online meetings, HR and training teams that run surveys and quizzes, and anyone who wants to use Teams well.",
    "level": "Beginner to intermediate",
    "load": "5 sessions of 1 hour, hands-on in Teams and Forms",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -4432,7 +4432,7 @@ export default {
    "who": "Built for project managers and coordinators, engineers, planners and site teams, and anyone who creates and maintains project schedules and reports progress to management.",
    "level": "Beginner to advanced",
    "load": "20–24 hours of practical classes",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -4765,7 +4765,7 @@ export default {
    "who": "Built for Microsoft 365 users who repeat the same email, Excel or form steps every day, MIS and operations teams, HR and admin staff who run approvals, and analysts moving into automation.",
    "level": "Beginner to intermediate",
    "load": "20–24 hours of hands-on classes in five parts",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -5544,7 +5544,7 @@ export default {
    "who": "Built for commerce students (12th, B.Com and M.Com) looking for accounts jobs, accountants and accounts assistants upgrading to TallyPrime, small business owners who want to manage their own books, and job seekers aiming for accounts and GST roles.",
    "level": "Beginner to intermediate",
    "load": "20–24 hours of practical classes in 13 topics",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -5769,7 +5769,7 @@ export default {
    "who": "Built for accounts, sales, purchase and stores staff in companies that run SAP B1, commerce graduates aiming for ERP jobs, and SAP B1 end users who want to understand the full business cycle.",
    "level": "Beginner to intermediate",
    "load": "20–22 hours of practical classes",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -5884,7 +5884,7 @@ export default {
    "who": "Built for finance and operations staff in companies using NetSuite, ERP end users and administrators, commerce and IT graduates aiming for NetSuite roles, and consultants adding NetSuite to their skills.",
    "level": "Beginner to intermediate",
    "load": "50 hours of practical classes in 15 modules",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -5995,7 +5995,7 @@ export default {
    "who": "Built for students and freshers who want a career in web development, IT and non-IT graduates switching into development, and entrepreneurs who want to build their own web product.",
    "level": "Beginner to intermediate",
    "load": "20–24 hours of live classes, ending with a capstone project",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
@@ -6336,7 +6336,7 @@ export default {
    "who": "Built for students, freshers and job seekers preparing for interviews, graduates who want to speak English with confidence, and working professionals who want clearer workplace communication.",
    "level": "Beginner to intermediate",
    "load": "36–40 hours of interactive classes with speaking practice in every session",
-   "outline": false,
+   "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [

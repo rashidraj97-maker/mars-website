@@ -395,7 +395,7 @@ const CP = {
       ['Analytics roles in finance, sales, HR and operations', 'Brings forecasting and testing into an existing function.'],
       ['Managers and team leads', 'Lead with numbers: set targets, test ideas and track results.']
     ],
-    outline: false   // the Business Analytics outline PDF has old phone numbers and outside links: link it again once it is updated
+    outline: true   // outline PDF checked 24 Dec 2026: current phone numbers, no outside links
   }
 };
 /* Trainer cards from the Trainers tab, in the order of CP_TEAM; Md Zeeshan shows "MD" instead of a photo (as on the Trainers section) */
@@ -428,12 +428,29 @@ function cpSettings(title, rows, s3) {
   if (s3 && s3.blogs) P.blogs = s3.blogs;   // phase 3: articles from the MARS blog (also on the nine earlier pages)
   return P;
 }
+/* MARS blog articles for a course, newest first, read from assets/blog-posts.js (the daily article list), so each new
+   article shows on its course page without editing course-seo.js. Kept in memory for 10 minutes. */
+let postsMemo = null;
+async function blogPosts(env, origin) {
+  if (postsMemo && Date.now() - postsMemo.at < 600e3) return postsMemo.list;
+  let list = [];
+  try {
+    const r = await env.ASSETS.fetch(new Request(origin + '/assets/blog-posts.js'));
+    const t = r.ok ? await r.text() : '';
+    const q = "'(?:[^'\\\\]|\\\\.)*'";
+    const rx = new RegExp(`slug:\\s*(${q}),\\s*title:\\s*(${q}),\\s*cat:\\s*${q},\\s*course:\\s*(${q})`, 'g');
+    const un = x => x.slice(1, -1).replace(/\\'/g, "'").replace(/\\\\/g, '\\');
+    for (const m of t.matchAll(rx)) list.push({ slug: un(m[1]), title: un(m[2]), course: un(m[3]) });
+  } catch (e) { list = []; }
+  postsMemo = { at: Date.now(), list };
+  return list;
+}
 /* trainer names (as in the Trainers tab) for a course team, for the Course details Google reads */
 const teamNames = (rows, team) => (team || []).map(k => (rows || []).find(t => t && t.name && (normT(t.name).includes(normT(k)) || normT(k).includes(normT(t.name))))).filter(Boolean).map(t => String(t.name).trim());
 /* "4.5 hours", "45 minutes" -> PT4H30M / PT45M */
 const isoDur = s => { const m = String(s || '').match(/(\d+(?:\.\d+)?)\s*(hours?|hrs?|minutes?|mins?)\b/i); if (!m) return ''; const n = Number(m[1]); if (/^m/i.test(m[2])) return 'PT' + Math.round(n) + 'M'; const h = Math.floor(n), mm = Math.round((n - h) * 60); return 'PT' + (h ? h + 'H' : '') + (mm ? mm + 'M' : '') || ''; };
 const dispName = (t, on) => { const s3 = seo3Of(t, on); return isSap(t) ? sapName(t) : (s3 && s3.name) || t; };
-function coursePage2(c, d, b, outlines, trainers, pages, s3) {
+function coursePage2(c, d, b, outlines, trainers, pages, s3, posts) {
   const k = normT(c.t), P = cpSettings(c.t, pages, s3); if (!P) return null;
   const sap = isSap(c.t), nm = sap ? sapName(c.t) : (s3 && s3.name) || c.t, kw = sap ? nm : P.kw;   // SAP pages: the course name as written, spelling fixed
   const da = d.courses.find(x => normT(x.t) === 'data analytics'), ba = d.courses.find(x => normT(x.t) === 'business analytics');
@@ -474,7 +491,8 @@ function coursePage2(c, d, b, outlines, trainers, pages, s3) {
       <tr><th scope="row">With AI</th><td><a href="/course/data-analytics-with-ai">Data Analytics with AI</a></td><td><a href="/course/business-analytics-with-gen-ai">Business Analytics with Gen AI</a></td></tr>
     </tbody></table></div>` : '';
   const rel = relTitles(c.t, !!s3).map(t => findCourse(d, t)).filter(Boolean);
-  const blogs = (P.blogs || []).map(x => [x, (SEO3.blogs || {})[x]]).filter(x => x[1]);
+  const own = s3 ? (posts || []).filter(x => x.course === c.t).map(x => [x.slug, x.title]) : [];   // newest articles about this course first
+  const blogs = [...own, ...(P.blogs || []).map(x => [x, (SEO3.blogs || {})[x]])].filter((x, i, a) => x[1] && a.findIndex(y => y[0] === x[0]) === i).slice(0, 3);
   const html = `
 <section class="cp" id="course-page" aria-label="${attr(nm)} course details"><div class="wrap">
   <div class="cp-grid">
@@ -614,7 +632,8 @@ async function coursePage(req, env, ctx, slug) {
     const d = await catalog(ctx).catch(() => null);
     let outlines = {}, trainers = []; try { outlines = (JSON.parse((await sheetAction('outlines', ctx)).body) || {}).outlines || {}; } catch (e) {}
     try { trainers = (JSON.parse((await sheetAction('trainers', ctx)).body) || {}).trainers || []; } catch (e) {}
-    const p2 = d && coursePage2(c, d, b, outlines, trainers, pages, s3);
+    const posts = s3on ? await blogPosts(env, origin) : [];
+    const p2 = d && coursePage2(c, d, b, outlines, trainers, pages, s3, posts);
     if (p2 && s3on) p2x = { name: p2.nm, level: p2.P.level, team: teamNames(trainers, p2.P.team || (CP[normT(c.t)] ? CP_TEAM : [])), teaches: p2.P.tools.map(t => t[0]).filter(Boolean), sections: p2.P.tools };
     if (p2) {
       html = html.replace(/<html([^>]*)>/, (m, a) => /class="/.test(a) ? m.replace('class="', 'class="cpage ') : `<html${a} class="cpage">`)
