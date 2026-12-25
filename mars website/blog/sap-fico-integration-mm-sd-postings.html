@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>SAP FICO integration with MM and SD: how postings flow | MARS Training &amp; Solution</title>
+<meta name="description" content="See how SAP FICO integration with MM and SD works: which transactions post to FI, the journal entries they create and where G/L accounts are set.">
+<meta name="author" content="MARS Training Team">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://marstraining.in/blog/sap-fico-integration-mm-sd-postings">
+<link rel="alternate" type="application/rss+xml" title="MARS Blog" href="https://marstraining.in/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MARS Training &amp; Solution">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="SAP FICO integration with MM and SD: how postings flow">
+<meta property="og:description" content="See how SAP FICO integration with MM and SD works: which transactions post to FI, the journal entries they create and where G/L accounts are set.">
+<meta property="og:url" content="https://marstraining.in/blog/sap-fico-integration-mm-sd-postings">
+<meta property="og:image" content="https://marstraining.in/assets/logo.png">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:section" content="ERP &amp; Accounting">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SAP FICO integration with MM and SD: how postings flow">
+<meta name="twitter:description" content="See how SAP FICO integration with MM and SD works: which transactions post to FI, the journal entries they create and where G/L accounts are set.">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/mobile.css?v=2">
+<link rel="stylesheet" href="assets/blog.css?v=5">
+<script src="assets/mobile.js?v=3"></script>
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://marstraining.in/blog/sap-fico-integration-mm-sd-postings#article","headline":"SAP FICO integration with MM and SD: how postings flow","description":"See how SAP FICO integration with MM and SD works: which transactions post to FI, the journal entries they create and where G/L accounts are set.","datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Organization","name":"MARS Training Team","url":"https://marstraining.in/"},"publisher":{"@type":"Organization","name":"MARS Training & Solution","url":"https://marstraining.in/","logo":{"@type":"ImageObject","url":"https://marstraining.in/assets/logo.png"}},"image":"https://marstraining.in/assets/logo.png","mainEntityOfPage":"https://marstraining.in/blog/sap-fico-integration-mm-sd-postings","url":"https://marstraining.in/blog/sap-fico-integration-mm-sd-postings","articleSection":"ERP & Accounting","inLanguage":"en-IN","about":{"@type":"Course","name":"SAP FICO with MM and SD Integration","url":"https://marstraining.in/course/sap-fico-with-mm-and-sd-integration","provider":{"@type":"Organization","name":"MARS Training & Solution","url":"https://marstraining.in/","logo":{"@type":"ImageObject","url":"https://marstraining.in/assets/logo.png"}}},"isPartOf":{"@type":"Blog","@id":"https://marstraining.in/blog#blog","name":"MARS Blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://marstraining.in/"},{"@type":"ListItem","position":2,"name":"Blogs","item":"https://marstraining.in/blog"},{"@type":"ListItem","position":3,"name":"SAP FICO integration with MM and SD: how postings flow","item":"https://marstraining.in/blog/sap-fico-integration-mm-sd-postings"}]}]}</script>
+</head>
+<body data-page="blog">
+<script src="assets/intro.js?v=8" async></script>
+
+<div class="strip"><div class="wrap">
+  <div class="sl big"><a href="tel:+919870259245"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+91 98702 59245</a><a href="tel:+917439602303">+91 74396 02303</a><a href="mailto:contactus@marstraining.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>contactus@marstraining.in</a></div>
+  <div class="sl hide-s"><a class="join-link" href="join.html"><span class="hire">We're hiring</span>Become a MARS Trainer →</a><a class="cert-link" href="certificate.html" title="Download or verify a MARS certificate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.9 7 22l5-3 5 3-1.5-8.1"/></svg>Certificate</a></div><div class="soc sm"><a class="s-li" href="https://www.linkedin.com/company/mars-training-solution/" target="_blank" rel="noopener" aria-label="MARS on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a class="s-ig" href="https://www.instagram.com/marstrainingandsolution/" target="_blank" rel="noopener" aria-label="MARS on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></a><a class="s-fb" href="https://www.facebook.com/MARS.TrainingSolutions/" target="_blank" rel="noopener" aria-label="MARS on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.86v2.24h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a></div>
+</div></div>
+
+<header class="head"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="MARS Training & Solution home"><img src="assets/logo.png" alt="MARS Training & Solution, We enhance professionals" width="560" height="149"></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E1A2B" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="courses.html">Courses</a>
+    <a href="index.html#corporate">Corporate Training</a>
+    <div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true">Services<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm"><a href="index.html#services"><span>Services<small>Automation, add-ins and migration</small></span></a><a href="downloads.html"><span>Downloads<small>Cheat sheets and practice files</small></span></a></div></div>
+    <div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true">About<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm"><a href="index.html#about"><span>About us<small>Our story and trainers</small></span></a><a href="reviews.html"><span>Reviews<small>Client feedback and ratings</small></span></a><a href="blog.html"><span>Blogs<small>Tips, guides and news</small></span></a></div></div>
+    <a href="gallery.html">Gallery</a>
+    <a href="jobs.html">Jobs</a>
+    <a class="mob" href="certificate.html">Certificates</a>
+    <a href="index.html#contact">Contact</a>
+    <a class="btn line enq" data-enquire href="index.html#contact">Enquire</a>
+    <a class="btn pri app" data-enquire data-enroll href="index.html#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Enroll Now</a>
+    <a class="btn getapp" data-getapp href="https://app.marstraining.in/?install=1#courses" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Get the App</a>
+  </nav>
+</div></header>
+
+<main>
+  <section class="bl-read"><div class="wrap bl-wrap">
+    <nav class="bl-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><a href="blog.html">Blogs</a><span>›</span><span aria-current="page">ERP &amp; Accounting</span></nav>
+    <div class="bl-meta"><span class="bl-cat">ERP &amp; Accounting</span><time datetime="2026-12-25">25 Dec 2026</time><span>6 min read</span></div>
+    <h1>SAP FICO integration with MM and SD: how postings flow</h1>
+    <div class="bl-by"><span class="bl-av" aria-hidden="true">M</span><span><b>MARS Training Team</b>MARS Training &amp; Solution, Kolkata</span>
+      <a class="bl-share" href="https://wa.me/?text=SAP%20FICO%20integration%20with%20MM%20and%20SD%3A%20how%20postings%20flow%20%E2%80%93%20https%3A%2F%2Fmarstraining.in%2Fblog%2Fsap-fico-integration-mm-sd-postings" target="_blank" rel="noopener">Share on WhatsApp</a></div>
+    <figure class="bl-hero"><img class="bl-img" src="/assets/blog-covers/sap-fico-integration-mm-sd-postings.svg?v=fa0692b1" alt="Procure-to-pay process: purchase order, goods receipt, invoice and payment" width="1200" height="675" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='/assets/blog-covers/fallback.svg?v=374714ea'"></figure>
+    <article class="bl-body"><p>You post a goods receipt in SAP and, without touching a single journal entry, the inventory and GR/IR accounts change in the general ledger. A sales invoice is created and the customer balance and revenue move at the same moment. For many finance learners this feels like magic, and when a posting goes to the wrong account it is hard to know where to look.</p>
+<p>This article explains SAP FICO integration with MM and SD in plain language. You will see which logistics transactions create accounting entries, what those entries look like, and where the G/L accounts are decided in configuration. A worked example follows one material from purchase to sale.</p>
+
+<h2>Why integration matters in SAP FICO</h2>
+<p>In SAP, Finance does not wait for someone to send a voucher. Materials Management (MM) and Sales and Distribution (SD) post to Financial Accounting automatically whenever a business event has a value impact. A goods receipt, an invoice from a vendor, a goods issue to a customer and a billing document all create accounting documents in real time.</p>
+<p>This is why FICO consultants and finance users are expected to understand logistics. If the stock account is wrong, the cause is usually in MM account determination, not in FI. If revenue lands in the wrong G/L account, you check SD revenue account determination. Knowing the flow saves hours of guesswork during month-end closing.</p>
+
+<h2>Procure-to-pay: how MM posts to FI</h2>
+<p>The procure-to-pay cycle starts in MM and ends in FI. Not every step posts to the ledger, so it helps to know which ones do.</p>
+<ol>
+<li><b>Purchase requisition and purchase order (ME51N, ME21N):</b> no accounting entry. These are commitments, not financial events.</li>
+<li><b>Goods receipt against the PO (MIGO, movement type 101):</b> for a stock material, inventory is debited and the GR/IR clearing account is credited.</li>
+<li><b>Invoice verification (MIRO):</b> the GR/IR clearing account is debited and the vendor account is credited. If the invoice price differs from the PO price, the difference is handled according to the material's price control.</li>
+<li><b>Outgoing payment (F-53 or the automatic payment program F110):</b> the vendor is debited and the bank account is credited.</li>
+</ol>
+<p>The GR/IR (goods receipt / invoice receipt) account is a clearing account. It holds the value of goods received but not yet invoiced, or invoiced but not yet received. A balance that never clears is a signal to investigate open purchase orders.</p>
+
+<h2>Order-to-cash: how SD posts to FI</h2>
+<p>The order-to-cash cycle mirrors procure-to-pay on the sales side.</p>
+<ol>
+<li><b>Sales order (VA01):</b> no accounting entry, although a credit check can run against the customer's credit limit.</li>
+<li><b>Outbound delivery and post goods issue (VL01N / VL02N, movement type 601):</b> cost of goods sold is debited and inventory is credited, at the material's cost.</li>
+<li><b>Billing (VF01):</b> the customer account is debited, and revenue and output tax are credited. In India the output tax is GST, set up with the India localisation.</li>
+<li><b>Incoming payment (F-28):</b> the bank is debited and the customer account is credited.</li>
+</ol>
+<p>Notice that goods issue and billing are separate postings. Goods issue records the cost side; billing records the revenue side. Together they give you the gross margin of the sale.</p>
+
+<h2>A worked example: one material from purchase to sale</h2>
+<p>Suppose a trading company buys 10 units of a stock material at 500 per unit and later sells 4 units at 800 per unit. The material uses moving average price, and tax is left out to keep the numbers simple.</p>
+<pre><code>1. Goods receipt (MIGO, 101)      Dr Inventory          5,000
+                                  Cr GR/IR clearing     5,000
+
+2. Vendor invoice (MIRO)          Dr GR/IR clearing     5,000
+                                  Cr Vendor             5,000
+
+3. Payment (F-53)                 Dr Vendor             5,000
+                                  Cr Bank               5,000
+
+4. Goods issue (VL02N, 601)       Dr Cost of goods sold 2,000
+                                  Cr Inventory          2,000
+
+5. Billing (VF01)                 Dr Customer           3,200
+                                  Cr Sales revenue      3,200
+
+6. Receipt (F-28)                 Dr Bank               3,200
+                                  Cr Customer           3,200</code></pre>
+<p>Check the result. Inventory holds 5,000 minus 2,000, which is 3,000 for the 6 units still in stock. GR/IR and the vendor and customer accounts are all cleared to zero. Revenue of 3,200 less cost of 2,000 gives a gross margin of 1,200. Only steps 3 and 6 were entered by finance; the other four came from MM and SD.</p>
+
+<h2>Where the G/L accounts are decided</h2>
+<h3>MM account determination (OBYC)</h3>
+<p>For inventory postings, SAP finds the G/L account from a combination of the chart of accounts, the valuation grouping code, the transaction key, the account modifier and the valuation class of the material. The valuation class, set in the material master's accounting view, is what lets raw materials and trading goods post to different stock accounts.</p>
+<p>The transaction keys you will meet most often are:</p>
+<ul>
+<li><b>BSX</b> – inventory posting (the stock account).</li>
+<li><b>WRX</b> – GR/IR clearing.</li>
+<li><b>GBB</b> – offsetting entry for inventory posting, used for example for cost of goods sold on goods issue, with an account modifier that identifies the type of movement.</li>
+<li><b>PRD</b> – price differences.</li>
+</ul>
+<h3>SD revenue account determination (VKOA)</h3>
+<p>For billing, SAP uses condition technique. The account key on each pricing condition (for example ERL for revenue) is combined with values such as the chart of accounts, sales organisation, customer account assignment group and material account assignment group to find the G/L account. This is how domestic and export sales, or products and services, can post to separate revenue accounts.</p>
+<p>In S/4HANA, all of these postings land in the Universal Journal, which brings FI and CO line items together. Our article on <a href="/blog/sap-fico-s4hana-changes-from-ecc">SAP FICO changes in S/4HANA</a> explains this in more detail.</p>
+
+<h2>Common integration mistakes and how to check them</h2>
+<ul>
+<li><b>Missing valuation class on the material:</b> the goods receipt fails or the wrong stock account is used. Check the accounting view of the material master.</li>
+<li><b>Account determination error on billing:</b> the billing document is saved but not released to accounting. Check VKOA entries and the account assignment groups on the customer and material.</li>
+<li><b>GR/IR balances that never clear:</b> often a goods receipt without an invoice, or the reverse. Review open items before closing the period.</li>
+<li><b>Posting period closed:</b> MM and FI periods are controlled separately. Make sure both are open for the date you are posting.</li>
+<li><b>Not reading the document flow:</b> from a billing document or a material document, open the accounting document to see exactly which accounts were hit.</li>
+</ul>
+
+<h2>Learning SAP FICO with MM and SD integration at MARS</h2>
+<p>The MARS course <b>SAP FICO with MM and SD Integration</b> covers Financial Accounting and Controlling in S/4HANA/ECC: configuration, transactions and management reporting, integrated with MM and SD. Topics include enterprise structure (company code, chart of accounts, fiscal year), general ledger postings and financial statements, accounts payable and the automatic payment program, accounts receivable and dunning, asset accounting, controlling with cost centres, profit centres and internal orders, and integration with SD, MM and PP.</p>
+<p>The course runs for 6.5 months (75 hours) and is available online or in the classroom in Kolkata. If you only need finance without logistics, the separate <a href="/course/sap-fico">SAP FICO course</a> is also on the <a href="/courses">Courses page</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Do I need to know MM and SD to work in SAP FICO?</h3>
+<p>You do not need to configure them, but you should understand the procure-to-pay and order-to-cash flows and the accounting entries they create. Most month-end questions in a FICO role involve postings that started in logistics.</p>
+<h3>Which transaction shows MM account determination?</h3>
+<p>Transaction OBYC is commonly used to maintain the automatic postings for MM, organised by transaction keys such as BSX, WRX, GBB and PRD.</p>
+<h3>Does a sales order or purchase order create an accounting entry?</h3>
+<p>No. Sales orders and purchase orders are not financial events. Accounting entries are created at goods receipt, invoice verification, goods issue, billing and payment.</p></article>
+    <div class="bl-cta"><div><b>Learn SAP FICO with MM and SD Integration with MARS</b><span>Live classes online or in Kolkata, with practice files, a certificate and placement support.</span></div>
+      <a class="btn acc" href="/course/sap-fico-with-mm-and-sd-integration">View the SAP FICO with MM and SD Integration course</a><a class="btn glass" data-enquire href="index.html#contact">Enquire now</a></div>
+    <h2 class="bl-next-h">More articles</h2>
+    <div class="bl-grid"><a class="bl-card" href="/blog/sql-for-beginners-select-join-group-by" data-cat="Data &amp; Analytics"><img class="bl-img" src="/assets/blog-covers/sql-for-beginners-select-join-group-by.svg?v=ed86c47b" alt="SQL query totalling sales by region, next to a database" width="1200" height="675" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/blog-covers/fallback.svg?v=374714ea'"><span class="bl-meta"><span class="bl-cat">Data &amp; Analytics</span><time datetime="2026-12-24">24 Dec 2026</time><span>6 min read</span></span><h3>SQL for beginners: SELECT, JOIN and GROUP BY with examples</h3><p>Learn SQL step by step with SQL Server examples: SELECT, WHERE, ORDER BY, joins, GROUP BY and HAVING, using two small practice tables you build yourself.</p><span class="bl-more">Read article →</span></a><a class="bl-card" href="/blog/tableau-for-beginners-first-dashboard" data-cat="Data &amp; Analytics"><img class="bl-img" src="/assets/blog-covers/tableau-for-beginners-first-dashboard.svg?v=138070c4" alt="Business dashboard with sales figures, a bar chart and a donut chart" width="1200" height="675" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/blog-covers/fallback.svg?v=374714ea'"><span class="bl-meta"><span class="bl-cat">Data &amp; Analytics</span><time datetime="2026-12-24">24 Dec 2026</time><span>6 min read</span></span><h3>Tableau for beginners: build your first interactive dashboard</h3><p>A step-by-step Tableau guide for beginners: connect data, understand dimensions and measures, build three charts, add a calculated field and a dashboard.</p><span class="bl-more">Read article →</span></a></div>
+    <a class="bl-back" href="blog.html">← All articles</a>
+  </div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><span class="brand"><img src="assets/logo.png" alt="MARS Training & Solution"></span><p>IT corporate Training and solutions for teams and individuals.</p><a class="fiso" href="assets/iso-certificate.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1 3 1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1L2.7 15.5l1-3-1-3 2.8-1.6.9-3.1 3.2.3z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>ISO 9001:2015 Certified · Cert. No. QCCI/25Q/MRN/7721</a><span class="fgst">GSTIN: 19AENPR3824A1ZG</span><div class="soc"><a class="s-li" href="https://www.linkedin.com/company/mars-training-solution/" target="_blank" rel="noopener" aria-label="MARS on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a class="s-ig" href="https://www.instagram.com/marstrainingandsolution/" target="_blank" rel="noopener" aria-label="MARS on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></a><a class="s-fb" href="https://www.facebook.com/MARS.TrainingSolutions/" target="_blank" rel="noopener" aria-label="MARS on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.86v2.24h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a></div></div>
+    <div><h4>Learn</h4><a href="courses.html">All courses</a><a href="index.html#corporate">Corporate Training</a><a href="gallery.html">Gallery</a><a href="jobs.html">Job openings</a><a href="certificate.html">Download certificate</a><a href="certificate.html#verify">Verify a certificate</a></div>
+    <div><h4>Company</h4><a href="index.html#about">About</a><a href="index.html#services">Services</a><a href="downloads.html">Downloads</a><a href="index.html#clients">Clients</a><a href="gallery.html">Training gallery</a><a href="blog.html">Blogs</a><a href="join.html">Join as a Trainer</a></div>
+    <div><h4>Contact</h4><a class="fsoc addr" href="https://www.google.com/maps/search/?api=1&amp;query=MARS%20Training%20%26%20Solution&amp;query_place_id=ChIJA2Tq7_ax5zsRdXed0byIdqg" target="_blank" rel="noopener"><span class="fi s-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>Head office: Ground Floor, P-74 Nani Gopal Roy Chowdhury Avenue, CIT Road, Kolkata – 700014</span></a><a class="fsoc" href="tel:+919870259245"><span class="fi s-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>+91 98702 59245</a><a class="fsoc" href="tel:+917439602303"><span class="fi s-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>+91 74396 02303</a><a class="fsoc" href="tel:+917044470064"><span class="fi s-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>+91 70444 70064</a><a class="fsoc" href="mailto:contactus@marstraining.in"><span class="fi s-ml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span>contactus@marstraining.in</a><a class="fsoc" href="mailto:mars.admission@gmail.com"><span class="fi s-ml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span>mars.admission@gmail.com</a><a class="fsoc" href="https://www.linkedin.com/company/mars-training-solution/" target="_blank" rel="noopener"><span class="fi s-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span>LinkedIn</a><a class="fsoc" href="https://www.instagram.com/marstrainingandsolution/" target="_blank" rel="noopener"><span class="fi s-ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span>Instagram</a><a class="fsoc" href="https://www.facebook.com/MARS.TrainingSolutions/" target="_blank" rel="noopener"><span class="fi s-fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 .9-1h2.4V2.1L14 2c-3.7 0-4.5 2.7-4.5 4.5v2H7.3V12h2.2v10H14V12h3l.4-3.5H14z"/></svg></span>Facebook</a></div>
+  </div>
+  <div class="bottom"><span>© <span data-year>2026</span> MARS Training & Solution. All rights reserved.</span><span>We enhance professionals.</span></div>
+</div></footer>
+
+<a class="wa" data-wa href="#contact" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"/></svg></a>
+
+<script src="assets/site.js"></script>
+<script src="assets/back-top.js" defer></script>
+<script src="assets/ai-chat.js" defer></script>
+<script src="assets/offer-pop.js?v=5" defer></script>
+<script src="assets/promo-pop.js?v=6" defer></script>
+</body>
+</html>

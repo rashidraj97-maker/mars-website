@@ -6,6 +6,98 @@
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
   {
+    slug: 'sap-fico-integration-mm-sd-postings',
+    title: 'SAP FICO integration with MM and SD: how postings flow',
+    cat: 'ERP & Accounting',
+    course: 'SAP FICO with MM and SD Integration',
+    date: '2026-12-25',
+    read: 6,
+    excerpt: 'See how SAP FICO integration with MM and SD works: which transactions post to FI, the journal entries they create and where G/L accounts are set.',
+    body: `
+<p>You post a goods receipt in SAP and, without touching a single journal entry, the inventory and GR/IR accounts change in the general ledger. A sales invoice is created and the customer balance and revenue move at the same moment. For many finance learners this feels like magic, and when a posting goes to the wrong account it is hard to know where to look.</p>
+<p>This article explains SAP FICO integration with MM and SD in plain language. You will see which logistics transactions create accounting entries, what those entries look like, and where the G/L accounts are decided in configuration. A worked example follows one material from purchase to sale.</p>
+
+<h2>Why integration matters in SAP FICO</h2>
+<p>In SAP, Finance does not wait for someone to send a voucher. Materials Management (MM) and Sales and Distribution (SD) post to Financial Accounting automatically whenever a business event has a value impact. A goods receipt, an invoice from a vendor, a goods issue to a customer and a billing document all create accounting documents in real time.</p>
+<p>This is why FICO consultants and finance users are expected to understand logistics. If the stock account is wrong, the cause is usually in MM account determination, not in FI. If revenue lands in the wrong G/L account, you check SD revenue account determination. Knowing the flow saves hours of guesswork during month-end closing.</p>
+
+<h2>Procure-to-pay: how MM posts to FI</h2>
+<p>The procure-to-pay cycle starts in MM and ends in FI. Not every step posts to the ledger, so it helps to know which ones do.</p>
+<ol>
+<li><b>Purchase requisition and purchase order (ME51N, ME21N):</b> no accounting entry. These are commitments, not financial events.</li>
+<li><b>Goods receipt against the PO (MIGO, movement type 101):</b> for a stock material, inventory is debited and the GR/IR clearing account is credited.</li>
+<li><b>Invoice verification (MIRO):</b> the GR/IR clearing account is debited and the vendor account is credited. If the invoice price differs from the PO price, the difference is handled according to the material's price control.</li>
+<li><b>Outgoing payment (F-53 or the automatic payment program F110):</b> the vendor is debited and the bank account is credited.</li>
+</ol>
+<p>The GR/IR (goods receipt / invoice receipt) account is a clearing account. It holds the value of goods received but not yet invoiced, or invoiced but not yet received. A balance that never clears is a signal to investigate open purchase orders.</p>
+
+<h2>Order-to-cash: how SD posts to FI</h2>
+<p>The order-to-cash cycle mirrors procure-to-pay on the sales side.</p>
+<ol>
+<li><b>Sales order (VA01):</b> no accounting entry, although a credit check can run against the customer's credit limit.</li>
+<li><b>Outbound delivery and post goods issue (VL01N / VL02N, movement type 601):</b> cost of goods sold is debited and inventory is credited, at the material's cost.</li>
+<li><b>Billing (VF01):</b> the customer account is debited, and revenue and output tax are credited. In India the output tax is GST, set up with the India localisation.</li>
+<li><b>Incoming payment (F-28):</b> the bank is debited and the customer account is credited.</li>
+</ol>
+<p>Notice that goods issue and billing are separate postings. Goods issue records the cost side; billing records the revenue side. Together they give you the gross margin of the sale.</p>
+
+<h2>A worked example: one material from purchase to sale</h2>
+<p>Suppose a trading company buys 10 units of a stock material at 500 per unit and later sells 4 units at 800 per unit. The material uses moving average price, and tax is left out to keep the numbers simple.</p>
+<pre><code>1. Goods receipt (MIGO, 101)      Dr Inventory          5,000
+                                  Cr GR/IR clearing     5,000
+
+2. Vendor invoice (MIRO)          Dr GR/IR clearing     5,000
+                                  Cr Vendor             5,000
+
+3. Payment (F-53)                 Dr Vendor             5,000
+                                  Cr Bank               5,000
+
+4. Goods issue (VL02N, 601)       Dr Cost of goods sold 2,000
+                                  Cr Inventory          2,000
+
+5. Billing (VF01)                 Dr Customer           3,200
+                                  Cr Sales revenue      3,200
+
+6. Receipt (F-28)                 Dr Bank               3,200
+                                  Cr Customer           3,200</code></pre>
+<p>Check the result. Inventory holds 5,000 minus 2,000, which is 3,000 for the 6 units still in stock. GR/IR and the vendor and customer accounts are all cleared to zero. Revenue of 3,200 less cost of 2,000 gives a gross margin of 1,200. Only steps 3 and 6 were entered by finance; the other four came from MM and SD.</p>
+
+<h2>Where the G/L accounts are decided</h2>
+<h3>MM account determination (OBYC)</h3>
+<p>For inventory postings, SAP finds the G/L account from a combination of the chart of accounts, the valuation grouping code, the transaction key, the account modifier and the valuation class of the material. The valuation class, set in the material master's accounting view, is what lets raw materials and trading goods post to different stock accounts.</p>
+<p>The transaction keys you will meet most often are:</p>
+<ul>
+<li><b>BSX</b> – inventory posting (the stock account).</li>
+<li><b>WRX</b> – GR/IR clearing.</li>
+<li><b>GBB</b> – offsetting entry for inventory posting, used for example for cost of goods sold on goods issue, with an account modifier that identifies the type of movement.</li>
+<li><b>PRD</b> – price differences.</li>
+</ul>
+<h3>SD revenue account determination (VKOA)</h3>
+<p>For billing, SAP uses condition technique. The account key on each pricing condition (for example ERL for revenue) is combined with values such as the chart of accounts, sales organisation, customer account assignment group and material account assignment group to find the G/L account. This is how domestic and export sales, or products and services, can post to separate revenue accounts.</p>
+<p>In S/4HANA, all of these postings land in the Universal Journal, which brings FI and CO line items together. Our article on <a href="/blog/sap-fico-s4hana-changes-from-ecc">SAP FICO changes in S/4HANA</a> explains this in more detail.</p>
+
+<h2>Common integration mistakes and how to check them</h2>
+<ul>
+<li><b>Missing valuation class on the material:</b> the goods receipt fails or the wrong stock account is used. Check the accounting view of the material master.</li>
+<li><b>Account determination error on billing:</b> the billing document is saved but not released to accounting. Check VKOA entries and the account assignment groups on the customer and material.</li>
+<li><b>GR/IR balances that never clear:</b> often a goods receipt without an invoice, or the reverse. Review open items before closing the period.</li>
+<li><b>Posting period closed:</b> MM and FI periods are controlled separately. Make sure both are open for the date you are posting.</li>
+<li><b>Not reading the document flow:</b> from a billing document or a material document, open the accounting document to see exactly which accounts were hit.</li>
+</ul>
+
+<h2>Learning SAP FICO with MM and SD integration at MARS</h2>
+<p>The MARS course <b>SAP FICO with MM and SD Integration</b> covers Financial Accounting and Controlling in S/4HANA/ECC: configuration, transactions and management reporting, integrated with MM and SD. Topics include enterprise structure (company code, chart of accounts, fiscal year), general ledger postings and financial statements, accounts payable and the automatic payment program, accounts receivable and dunning, asset accounting, controlling with cost centres, profit centres and internal orders, and integration with SD, MM and PP.</p>
+<p>The course runs for 6.5 months (75 hours) and is available online or in the classroom in Kolkata. If you only need finance without logistics, the separate <a href="/course/sap-fico">SAP FICO course</a> is also on the <a href="/courses">Courses page</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Do I need to know MM and SD to work in SAP FICO?</h3>
+<p>You do not need to configure them, but you should understand the procure-to-pay and order-to-cash flows and the accounting entries they create. Most month-end questions in a FICO role involve postings that started in logistics.</p>
+<h3>Which transaction shows MM account determination?</h3>
+<p>Transaction OBYC is commonly used to maintain the automatic postings for MM, organised by transaction keys such as BSX, WRX, GBB and PRD.</p>
+<h3>Does a sales order or purchase order create an accounting entry?</h3>
+<p>No. Sales orders and purchase orders are not financial events. Accounting entries are created at goods receipt, invoice verification, goods issue, billing and payment.</p>
+` },
+  {
     slug: 'sql-for-beginners-select-join-group-by',
     title: 'SQL for beginners: SELECT, JOIN and GROUP BY with examples',
     cat: 'Data & Analytics',
