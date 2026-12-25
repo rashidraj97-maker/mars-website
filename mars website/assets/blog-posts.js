@@ -974,7 +974,7 @@ Inventory                      3,000</code></pre>
 
 <h2>Learn Google Sheets automation with MARS</h2>
 <p>The MARS <a href="/course/google-sheets-with-app-script-automation">Google Sheets with App Script (Automation)</a> course is a job-oriented program that takes you from Google Sheets basics to complete business automation. It covers advanced Sheets (QUERY, FILTER, XLOOKUP, IMPORTRANGE), Google Forms with validation and auto-saved responses, Apps Script automation such as auto IDs, email alerts and status tracking, a simple web app built with Apps Script, interactive dashboards in Looker Studio and AI-assisted SOPs and documentation. It ends with a final project: a complete business automation system.</p>
-<p>The course runs for 3.5 months (45 to 50 hours) and is available online or in the classroom in Kolkata. You can see all options on the <a href="/courses">Courses page</a>.</p>
+<p>The course runs for 4 months (45 to 50 hours) and is available online or in the classroom in Kolkata. You can see all options on the <a href="/courses">Courses page</a>.</p>
 
 <h2>Frequently asked questions</h2>
 <h3>Do I need to know JavaScript before learning Google Apps Script?</h3>
@@ -1162,7 +1162,7 @@ West     Feb     400</code></pre>
 <p>If you want to speed up once the basics are solid, our list of <a href="/blog/excel-shortcuts-for-mis">Excel shortcuts every MIS professional should know</a> is a good next step.</p>
 
 <h2>Learning these skills with MARS</h2>
-<p>The <a href="/course/ms-office">MS Office course</a> at MARS Training &amp; Solution follows the same path as this checklist. It is a 57.5-hour program for professionals, run over about 6 months in 1.5-hour sessions. You start with basic Excel (interface, cell references, formulas, sorting and filtering), move to advanced Excel with logical, date, text and lookup functions including VLOOKUP and INDEX-MATCH, data validation, conditional formatting, protection and auditing, and then pivot tables, slicers, charts and MIS reports. The course then covers PowerPoint (slide masters, SmartArt, charts, multimedia and animations) and Word (styles, tables, long documents, templates and mail merge), and ends with a 2-hour doubt-clearing session. You can join online or in the classroom in Kolkata.</p>
+<p>The <a href="/course/ms-office">MS Office course</a> at MARS Training &amp; Solution follows the same path as this checklist. It is a 57.5-hour program for professionals, run over 5 months in 1.5-hour sessions. You start with basic Excel (interface, cell references, formulas, sorting and filtering), move to advanced Excel with logical, date, text and lookup functions including VLOOKUP and INDEX-MATCH, data validation, conditional formatting, protection and auditing, and then pivot tables, slicers, charts and MIS reports. The course then covers PowerPoint (slide masters, SmartArt, charts, multimedia and animations) and Word (styles, tables, long documents, templates and mail merge), and ends with a 2-hour doubt-clearing session. You can join online or in the classroom in Kolkata.</p>
 
 <h2>Frequently asked questions</h2>
 <h3>Which MS Office application should I learn first?</h3>
@@ -2181,7 +2181,7 @@ print(march.groupby("Region")["Amount"].sum().sort_values(ascending=False))</cod
 <p>For a fuller step-by-step plan with a worked example, read our <a href="/blog/data-analytics-for-beginners-roadmap">data analytics roadmap for beginners</a>.</p>
 
 <h2>How MARS teaches the full cycle</h2>
-<p>The MARS <a href="/course/data-analytics-with-ai">Data Analytics with AI</a> program covers both sides over 12 months (135 to 150 hours): Advanced Excel, VBA automation and dashboards, Power BI and SQL for analytics, Python for data analysis and visualisation, statistics and exploratory data analysis, and AI tools such as ChatGPT and Claude for formulas, code, insights and reports. It ends with a capstone project with AI-assisted reporting. The 10-month <a href="/course/data-analytics">Data Analytics course</a> covers the same core tools without the AI module. Both run live online or in our Kolkata classroom.</p>
+<p>The MARS <a href="/course/data-analytics-with-ai">Data Analytics with AI</a> program covers both sides over 12 months (120 hours): Advanced Excel, VBA automation and dashboards, Power BI and SQL for analytics, Python for data analysis and visualisation, statistics and exploratory data analysis, and AI tools such as ChatGPT and Claude for formulas, code, insights and reports. It ends with a capstone project with AI-assisted reporting. The 10-month <a href="/course/data-analytics">Data Analytics course</a> covers the same core tools without the AI module. Both run live online or in our Kolkata classroom.</p>
 
 <h2>Frequently asked questions</h2>
 <h3>Is data analysis the same as data analytics?</h3>

@@ -4550,7 +4550,7 @@ export default {
    "kw": "Visio",
    "who": "Built for process, quality and operations teams that document SOPs, HR teams that maintain org charts, IT and facilities teams, and business analysts who map processes.",
    "level": "Beginner to advanced-intermediate",
-   "load": "16–18 hours over two parts: Visio foundations and process mapping, then data-driven diagrams and sharing",
+   "load": "18 hours over two parts: Visio foundations and process mapping, then data-driven diagrams and sharing",
    "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
