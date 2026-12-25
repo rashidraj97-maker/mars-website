@@ -198,7 +198,7 @@ const COURSES = [
   ["ERP & Accounting", "SAP FICO", "SAP Financial Accounting and Controlling in S/4HANA/ECC: configuration, transactions and management reporting.", "", "3 months (30 hours)"],
   ["ERP & Accounting", "SAP Business One", "SAP Business One ERP for small and mid-size companies: sales, purchasing, inventory, finance and production. Practice software provided.", "", "2 months (20–22 hours)"],
   ["ERP & Accounting", "SAP MM (User Level)", "SAP S/4HANA Materials Management for end users: master data, the full procurement cycle and inventory.", "", "2 months (30 hours)"],
-  ["ERP & Accounting", "SAP MM (Consultant Level)", "SAP MM consultant training: configuration of enterprise structure, procure-to-pay, inventory, pricing and S/4HANA specifics.", "", "3.5 months (64 hours)"],
+  ["ERP & Accounting", "SAP MM (Consultant Level)", "SAP MM consultant training: configuration of enterprise structure, procure-to-pay, inventory, pricing and S/4HANA specifics.", "", "4 months (60 hours)"],
   ["ERP & Accounting", "SAP SD (User Level)", "SAP S/4HANA Sales & Distribution for end users: the complete order-to-cash process.", "", "2 months (18–20 hours)"],
   ["ERP & Accounting", "SAP SD (Consultant Level)", "SAP SD consultant training: O2C configuration, pricing, shipping, billing and integration with MM and FI.", "", "3.5 months"],
   ["ERP & Accounting", "NetSuite", "Oracle NetSuite cloud ERP: accounting, order-to-cash, procure-to-pay, inventory, CRM, reporting and dashboards.", "", "3 months (50 hours)"],
