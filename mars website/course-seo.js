@@ -284,38 +284,38 @@ export default {
    "kw": "Advanced Excel with AI",
    "who": "Built for office executives, MIS and accounts staff, students and job seekers who want strong Excel skills and want to use AI tools such as ChatGPT and Copilot to finish Excel work faster and check it properly.",
    "level": "Beginner to advanced",
-   "load": "35–40 hours in three parts: Excel Foundations, Advanced Excel and AI with Excel",
+   "load": "38 hours in three parts: Excel Foundations (8 hours), Advanced Excel (22 hours) and AI with Excel (8 hours)",
    "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
      "Excel foundations",
-     "8 hours",
+     "Part A",
      "Sheet management, large worksheets, cell references, basic formulas and print setup."
     ],
     [
      "Advanced formulas and lookups",
-     "8 hours",
+     "Part B",
      "Nested IF, IFS, SUMIFS, COUNTIFS, date and text functions, SUMPRODUCT, VLOOKUP, INDEX-MATCH and XLOOKUP."
     ],
     [
      "Data cleaning, tables and validation",
-     "6 hours",
+     "Part B",
      "Data cleaning tools, sorting and filtering, Excel Tables, range names, data validation and dynamic arrays."
     ],
     [
      "Reports and charts",
-     "10 hours",
+     "Part B",
      "Conditional formatting, protection and auditing, Pivot Table reports, slicers and Excel charts."
     ],
     [
      "AI with Excel",
-     "6 hours",
+     "Part C",
      "Ask AI for formulas in plain English, analyse data and build reports and charts with AI, and check every answer before you use it."
     ],
     [
      "Copilot and VBA with AI",
-     "2 hours",
+     "Part C",
      "Copilot in Excel for Microsoft 365, and recording or generating VBA macros with AI help."
     ]
    ],
@@ -3997,7 +3997,7 @@ export default {
    "kw": "MS Word",
    "who": "Built for office and admin staff, executive assistants, HR and legal teams who prepare letters, reports and long documents, and students who want professional document skills.",
    "level": "Beginner to advanced",
-   "load": "12–15 hours of practical classes in nine modules",
+   "load": "12 hours of practical classes in nine modules",
    "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
@@ -6509,6 +6509,7 @@ export default {
   "household-budget-in-excel-for-homemakers": "Household budget in Excel: a simple guide for homemakers",
   "gen-ai-at-work-safely": "5 practical ways to use Gen AI at work (and stay safe)",
   "basic-computer-skills-for-beginners": "Basic computer skills for beginners: where to start and why",
+  "sap-fico-integration-mm-sd-postings": "SAP FICO integration with MM and SD: how postings flow",
   "machine-learning-for-beginners-guide": "Machine learning for beginners: how a model learns, step by step",
   "sap-fico-s4hana-changes-from-ecc": "SAP FICO in S/4HANA: 7 key changes from ECC you should know",
   "ms-office-skills-checklist-for-jobs": "MS Office skills for office jobs: a practical checklist",

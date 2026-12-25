@@ -857,7 +857,7 @@ Inventory                      3,000</code></pre>
 <p>Before posting any document, ask: Is the customer or vendor right? Are the dates and posting date right? Are the dimensions filled in? Does the preview of the posting (Preview Posting) show the accounts you expect?</p>
 
 <h2>Learning Business Central with MARS</h2>
-<p>MARS Training &amp; Solution offers a <a href="/course/microsoft-dynamics-365-business-central">Microsoft Dynamics 365 Business Central</a> course at beginner to intermediate level. It runs for about 3 months (25 to 36 hours) as live online classes, in 24 sessions of 1.5 hours, with practice on a demo company.</p>
+<p>MARS Training &amp; Solution offers a <a href="/course/microsoft-dynamics-365-business-central">Microsoft Dynamics 365 Business Central</a> course at beginner to intermediate level. It runs for about 3 months (36 hours) as live online classes, in 24 sessions of 1.5 hours, with practice on a demo company.</p>
 <p>It covers company setup, posting groups and dimensions, journals and bank reconciliation, GST, TDS and TCS with the India localisation, quote-to-cash and purchase-to-pay, inventory and costing, reporting with Excel, Power BI and Copilot, and year-end closing, ending with a complete business-cycle project. If you are comparing ERP options, our article on <a href="/blog/sap-fico-s4hana-changes-from-ecc">SAP FICO in S/4HANA</a> shows how a larger ERP approaches finance.</p>
 
 <h2>Frequently asked questions</h2>
@@ -1628,7 +1628,7 @@ Transport    300</code></pre>
 
 <h2>Learn it step by step with MARS</h2>
 <p>If you are new to computers, the <a href="/course/basic-computers-for-homemakers">Basic Computers for Homemakers</a> course at MARS Training &amp; Solution is designed for you. It is a friendly, step-by-step course for housewives and homemakers with no computer knowledge. You start with the mouse, keyboard and typing (including Hindi and Bengali), files, folders and pen drives, then move on to Excel for grocery lists, household budgets and expense charts, Word for letters, applications and invitation cards, and a PowerPoint family photo album.</p>
-<p>The course also covers the internet, YouTube, Gmail, Google Drive and online bill payments, along with online safety: how to spot fake calls, messages and payment fraud. It runs for about 3 months (24 to 30 hours), online or in the classroom in Kolkata. If you are completely new, our guide to <a href="/blog/basic-computer-skills-for-beginners">basic computer skills for beginners</a> is a good place to start.</p>
+<p>The course also covers the internet, YouTube, Gmail, Google Drive and online bill payments, along with online safety: how to spot fake calls, messages and payment fraud. It runs for about 3 months (24 hours), online or in the classroom in Kolkata. If you are completely new, our guide to <a href="/blog/basic-computer-skills-for-beginners">basic computer skills for beginners</a> is a good place to start.</p>
 
 <h2>Frequently asked questions</h2>
 <h3>Do I need to know maths to make a budget in Excel?</h3>
@@ -2103,7 +2103,7 @@ print(march.groupby("Region")["Amount"].sum().sort_values(ascending=False))</cod
 </ul>
 
 <h2>Learning data analytics with MARS</h2>
-<p>The MARS <a href="/course/data-analytics">Data Analytics course</a> follows this roadmap over 10 months (125 to 150 hours): Advanced Excel with pivot tables and dashboards, Excel VBA and macro automation, Power BI data modelling, DAX and interactive reports, SQL queries, joins, views and transactions, statistics and probability for analytics, and Python with Pandas, NumPy, Matplotlib and Seaborn. It ends with an exploratory data analysis project. Classes run live online or in the classroom in Kolkata. If you also want AI tools for formulas, code and reports, the <a href="/course/data-analytics-with-ai">Data Analytics with AI</a> program adds them.</p>
+<p>The MARS <a href="/course/data-analytics">Data Analytics course</a> follows this roadmap over 10 months (112 hours): Advanced Excel with pivot tables and dashboards, Excel VBA and macro automation, Power BI data modelling, DAX and interactive reports, SQL queries, joins, views and transactions, statistics and probability for analytics, and Python with Pandas, NumPy, Matplotlib and Seaborn. It ends with an exploratory data analysis project. Classes run live online or in the classroom in Kolkata. If you also want AI tools for formulas, code and reports, the <a href="/course/data-analytics-with-ai">Data Analytics with AI</a> program adds them.</p>
 
 <h2>Frequently asked questions</h2>
 <h3>Do I need to know coding to start learning data analytics?</h3>
@@ -2347,7 +2347,7 @@ North Sales = CALCULATE([Total Sales], Customers[Region] = "North")</code></pre>
 <p>If you later want an official credential, Microsoft offers the Power BI Data Analyst certification (exam PL-300). A hands-on course is a good foundation for it.</p>
 
 <h2>How long does it take to learn Power BI?</h2>
-<p>With regular practice, most learners can build and publish useful dashboards within a few weeks. The MARS <a href="/course/power-bi">Power BI course in Kolkata</a> runs for about 2.5 months (20 to 24 hours of live training), online or in the classroom in Kolkata, and covers every step above using practice files and real business examples.</p>
+<p>With regular practice, most learners can build and publish useful dashboards within a few weeks. The MARS <a href="/course/power-bi">Power BI course in Kolkata</a> runs for about 2.5 months (22 hours of live training), online or in the classroom in Kolkata, and covers every step above using practice files and real business examples.</p>
 
 <h2>Frequently asked questions</h2>
 <h3>Do I need coding knowledge to learn Power BI?</h3>

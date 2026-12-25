@@ -148,7 +148,7 @@ const SITE = {
 /* ===== Course catalogue (shown on courses.html and the home page) ===== */
 const COURSES = [
   ["Office & Productivity", "Basics of Computer", "Computer fundamentals for beginners: Windows, files and folders, internet and email, plus basic Word and Excel.", "", "2.5 months (24 hours)"],
-  ["Office & Productivity", "Basic Computers for Homemakers", "A friendly, step-by-step course for housewives and homemakers with no computer knowledge: use a computer with confidence, manage household budgets in Excel, make cards and letters in Word, and use the internet, Gmail and online services safely.", "", "2.5 months (24 hours)"],
+  ["Office & Productivity", "Basic Computers for Homemakers", "A friendly, step-by-step course for housewives and homemakers with no computer knowledge: use a computer with confidence, manage household budgets in Excel, make cards and letters in Word, and use the internet, Gmail and online services safely.", "", "3 months (24 hours)"],
   ["Data & Analytics", "Basic Excel", "Build a strong Excel foundation: worksheets, cell references, everyday formulas, sorting, filtering and formatting.", "Popular", "1.5 months (12 hours)"],
   ["Data & Analytics", "Advanced Excel", "Master advanced Excel for analysis and MIS: complex formulas, lookups, dynamic arrays, data cleaning and professional reports and dashboards.", "Popular", "2.5 months (30 hours)"],
   ["Data & Analytics", "Advanced Excel with AI", "Excel from basics to professional MIS reporting, then AI inside Excel to write formulas, analyse data and build reports faster.", "New", "4 months (38 hours)"],
@@ -189,7 +189,7 @@ const COURSES = [
   ["Office & Productivity", "Open Office (Calc-Excel)", "Advanced spreadsheets in OpenOffice Calc: formulas, lookups, data cleaning, pivot tables and professional reports.", "", "2.5 months (24 hours)"],
   ["Office & Productivity", "Open Office (Writer-Word)", "Create professional documents in OpenOffice Writer: styles, tables, long documents, templates and mail merge.", "", "1.5 months (12 hours)"],
   ["Office & Productivity", "Open Office (Presentation-PPT)", "Build professional presentations in OpenOffice Impress with masters, charts, multimedia and animations.", "", "1.5 months (14 hours)"],
-  ["Data & Analytics", "Data Analytics", "A 10-month career program covering Advanced Excel, VBA, Power BI, SQL, statistics and Python for data analysis, with projects.", "", "10 months (125–150 hours)"],
+  ["Data & Analytics", "Data Analytics", "A 10-month career program covering Advanced Excel, VBA, Power BI, SQL, statistics and Python for data analysis, with projects.", "", "10 months (112 hours)"],
   ["Data & Analytics", "Data Analytics with AI", "The Data Analytics career program with AI tools added: Excel, VBA, Power BI, SQL and Python, plus AI for faster analysis and reporting (12 months).", "", "12 months (135–150 hours)"],
   ["Data & Analytics", "Business Analytics", "A 12-month program: Excel, VBA, Power BI, SQL, Python, statistics and machine learning applied to business decisions.", "", "12 months (145–160 hours)"],
   ["Data & Analytics", "Business Analytics with Gen AI", "Business Analytics with Generative AI: Excel, Power BI, SQL, Python and machine learning, supported by AI tools for faster insight.", "", "12 months (150–160 hours)"],
