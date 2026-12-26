@@ -166,6 +166,34 @@ window.MARS_DOWNLOADS = {
       "salt": "LTEFIpmBi3y2mVLIw4le6g==",
       "iv": "l39C2CO43y8E/nbE",
       "added": "2026-12-05"
+    },
+    {
+      "id": "8fd334943a3844ea",
+      "title": "List of built-in keywords in VBA",
+      "desc": "35 VBA keywords from As to WithEvents, each explained in a line or two. A 2-page quick reference for macro learners.",
+      "cat": "VBA Macros",
+      "type": "PDF",
+      "size": "127 KB",
+      "name": "VBA-Built-in-Keywords-List-MARS.pdf",
+      "file": "assets/dl/8fd334943a3844ea.bin",
+      "salt": "jSxn88712PR+xXpKlk7qJg==",
+      "iv": "OULVrVb7eG+UR4fQ",
+      "k": "/d/5XoS2OgYnPF2CS6Do7b6kdCqEYAce",
+      "added": "2026-12-26"
+    },
+    {
+      "id": "25285ccf218e40d1",
+      "title": "Excel VBA loops: notes with examples",
+      "desc": "For...Next, For Each, Do While and Do Until in simple words, with ready-to-run macros, common mistakes, and practice questions with answers.",
+      "cat": "VBA Macros",
+      "type": "PDF",
+      "size": "172 KB",
+      "name": "Excel-VBA-Loops-Notes-MARS.pdf",
+      "file": "assets/dl/25285ccf218e40d1.bin",
+      "salt": "DkuaqAalLDof4lJeQsIrig==",
+      "iv": "xHEzkGW5aVnrgGQ+",
+      "k": "tyHTHCbGbC0Wfswz3HTj0+6YztcSXT6B",
+      "added": "2026-12-26"
     }
   ]
 };

@@ -62,9 +62,10 @@
   const open = async (pw, salt, iv, data) => new Uint8Array(await subtle.decrypt({ name: 'AES-GCM', iv: unb64(iv) }, await keyFor(pw, salt), data));
   const checkPw = async pw => { try { return new TextDecoder().decode(await open(pw, D.check.salt, D.check.iv, unb64(D.check.data))) === 'MARS-OK'; } catch (e) { return false; } };
   const MIME = { PDF: 'application/pdf', Excel: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', Word: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', PowerPoint: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', ZIP: 'application/zip', CSV: 'text/csv' };
+  // a file with its own key (k) opens with that key, but only after checkPw has accepted the download password
   async function fetchAndSave(it, pw) {
     const r = await fetch(it.file, { cache: 'force-cache' }); if (!r.ok) throw new Error('file');
-    const plain = await open(pw, it.salt, it.iv, new Uint8Array(await r.arrayBuffer()));
+    const plain = await open(it.k || pw, it.salt, it.iv, new Uint8Array(await r.arrayBuffer()));
     const url = URL.createObjectURL(new Blob([plain], { type: MIME[it.type] || 'application/octet-stream' }));
     const a = document.createElement('a'); a.href = url; a.download = it.name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);

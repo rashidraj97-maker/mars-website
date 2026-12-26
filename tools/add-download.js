@@ -57,8 +57,8 @@ const sizeOf = n => n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1
   if (process.argv.includes('--rekey')) {
     const np = process.env.DL_NEW_PASSWORD; if (!np || np.length < 8) throw new Error('Set DL_NEW_PASSWORD (at least 8 characters).');
     for (const it of cat.items) {
-      const plain = await open(pw, it.salt, it.iv, fs.readFileSync(path.join(ROOT, it.file)));
-      const s = await seal(np, plain); fs.writeFileSync(path.join(ROOT, it.file), s.data); it.salt = s.salt; it.iv = s.iv;
+      const plain = await open(it.k || pw, it.salt, it.iv, fs.readFileSync(path.join(ROOT, it.file)));
+      const s = await seal(np, plain); fs.writeFileSync(path.join(ROOT, it.file), s.data); it.salt = s.salt; it.iv = s.iv; delete it.k;   // files that had their own key are now locked with the password
     }
     const c = await seal(np, enc.encode('MARS-OK')); cat.check = { salt: c.salt, iv: c.iv, data: b64(c.data) }; save(cat);
     return console.log('Password changed for', cat.items.length, 'files.');
