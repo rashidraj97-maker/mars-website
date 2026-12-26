@@ -399,7 +399,8 @@ export default {
     "Advanced Excel",
     "Advanced Excel & Gen Ai",
     "Gen AI (ChatGPT, Gemini & Copilot)",
-    "MIS Specialist with Gen AI"
+    "MIS Specialist with Gen AI",
+    "AI-Powered Office & Data Skills"
    ],
    "blogs": [
     "gen-ai-at-work-safely",
@@ -531,7 +532,8 @@ export default {
     "Advanced Excel with AI",
     "MS Office with Gen AI",
     "Gen AI (ChatGPT, Gemini & Copilot)",
-    "Advanced Excel"
+    "Advanced Excel",
+    "AI-Powered Office & Data Skills"
    ],
    "blogs": [
     "ms-office-gen-ai-check-ai-output",
@@ -3165,7 +3167,8 @@ export default {
     "Claude AI",
     "MS Office with Gen AI",
     "Advanced Excel & Gen Ai",
-    "Advanced Excel with AI"
+    "Advanced Excel with AI",
+    "AI-Powered Office & Data Skills"
    ],
    "blogs": [
     "gen-ai-at-work-safely",
@@ -3283,7 +3286,8 @@ export default {
    "related": [
     "Gen AI (ChatGPT, Gemini & Copilot)",
     "MS Office with Gen AI",
-    "Advanced Excel with AI"
+    "Advanced Excel with AI",
+    "AI-Powered Office & Data Skills"
    ],
    "blogs": [
     "claude-ai-for-beginners-office-guide",
@@ -3737,7 +3741,8 @@ export default {
     "MS Office",
     "MS Office Mastery with Gen AI",
     "Gen AI (ChatGPT, Gemini & Copilot)",
-    "Advanced Excel & Gen Ai"
+    "Advanced Excel & Gen Ai",
+    "AI-Powered Office & Data Skills"
    ],
    "blogs": [
     "ms-office-gen-ai-check-ai-output",
@@ -4871,7 +4876,8 @@ export default {
     "MS Power Apps",
     "MS Teams with Forms",
     "VBA/Macros",
-    "Google Sheets with App script (AUTOMATION)"
+    "Google Sheets with App script (AUTOMATION)",
+    "AI-Powered Office & Data Skills"
    ],
    "blogs": [
     "ms-office-skills-checklist-for-jobs",
@@ -6498,11 +6504,11 @@ export default {
   },
   "ai powered office data skills": {
    "name": "AI-Powered Office & Data Skills",
-   "title": "AI, Excel & Automation Course in Kolkata & Online | MARS",
+   "title": "AI Course for Office Work in Kolkata & Online | MARS",
    "h1": "AI-Powered Office & Data Skills Course",
-   "meta": "AI-Powered Office & Data Skills: ChatGPT, Gemini and Copilot with Excel, dashboards and no-code automation. 24 hours, classroom in Kolkata or live online.",
-   "lead": "A 24-hour hands-on course for everyone: use AI tools with clear prompts, build strong Excel skills and dashboards, and automate routine work with Google Forms, Sheets and Power Automate. No coding needed.",
-   "kw": "AI-Powered Office & Data Skills",
+   "meta": "Learn AI for office work with Excel, dashboards, Power BI basics and no-code automation. A 24-hour beginner-friendly course in Kolkata or live online.",
+   "lead": "A 24-hour hands-on course in AI for office work: use ChatGPT, Gemini and Copilot with clear prompts, build Excel skills and dashboards, and automate routine work with Google Forms, Sheets and Power Automate. No coding needed.",
+   "kw": "AI for Office Work",
    "who": "Built for students and job seekers, office staff in accounts, HR, sales, purchase, stores and administration, business owners, teachers and freelancers, and anyone restarting a career. You only need basic computer knowledge.",
    "level": "Beginner to Intermediate",
    "load": "16 sessions of 1.5 hours over 2.5 months, with hands-on practice in every module",
@@ -6596,8 +6602,20 @@ export default {
      "No. You only need basic computer knowledge. Every topic starts from the basics and is taught in simple steps."
     ],
     [
+     "Is this AI course suitable for beginners?",
+     "Yes. If you can use a computer, open files and type an email, you can start. AI tools, Excel, dashboards and automation are all taught from the first step."
+    ],
+    [
      "How is it different from the Gen AI course?",
      "The Gen AI course is 10 hours and covers AI tools with Excel, PowerPoint and Word. This 24-hour course also builds Excel skills, dashboards, an introduction to Power BI and no-code automation, and ends with a project."
+    ],
+    [
+     "Should I choose this course or Advanced Excel with AI?",
+     "Choose this course if you want a wider mix: AI for emails, documents and slides, working Excel, dashboards, an introduction to Power BI and simple automation. Choose Advanced Excel with AI (38 hours) if Excel and MIS reporting are your main need, because it goes much deeper into Excel."
+    ],
+    [
+     "Will I learn to use ChatGPT and Copilot with Excel?",
+     "Yes. You learn to ask for formulas in plain English, understand the formula you get, and test it on your own data before using it. Copilot features depend on your Microsoft plan, so the same work is also taught with other AI tools."
     ],
     [
      "Which software is used?",
@@ -6619,7 +6637,9 @@ export default {
     "MS PowerAutomate"
    ],
    "blogs": [
-    "gen-ai-at-work-safely"
+    "gen-ai-at-work-safely",
+    "power-automate-for-beginners-first-flow",
+    "ms-office-gen-ai-check-ai-output"
    ]
   }
  },
