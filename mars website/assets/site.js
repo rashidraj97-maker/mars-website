@@ -645,6 +645,7 @@ function coverOf(title) {
 /* Photo covers: free photos from Unsplash (Unsplash License). First match wins; LibreOffice and OpenOffice share one photo per app.
    If a photo fails to load, the drawn cover underneath shows instead. */
 const PHOTOS = [
+  [['ai-powered office'], '1684369175833-4b445ad6bfb5'],   // white robot with a laptop (Unsplash)
   [['complete ms office'], '1713947503717-b5b1deec8a0d'], [['ms office with gen ai'], '1694903089438-bf28d4697d9a'], [['advanced excel with ai'], '1744640326166-433469d102f2'], [['advanced excel'], '1783115259399-3a5a3e0e4592'], [['basic excel'], '1542744173-05336fcc7ad4'],
   [['app script'], '1498050108023-c5249f4df085'], [['google form'], '1586282023639-dbd68e65a9fe'], [['looker'], '1560472354-b33ff0c44a43'], [['google sheet'], '1599658880436-c61792e70672'],
   [['sql'], '1580106815433-a5b1d1d53d85'], [['ms access'], '1544383835-bda2bc66a55d'], [['power bi'], '1551288049-bebda4e38f71'], [['tableau'], '1666875753105-c63a6f3bdc86'],
@@ -706,7 +707,7 @@ const MISAIART = () => `<span class="mxa"><span class="mxa-glow"></span>
     <span class="mxa-bars"><i style="height:45%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:75%"></i></span>
     <span class="mxa-spark">AI</span></span></span>`;
 function coverHtml(c) {
-  const k = coverOf(c.title), tile = (x, cls = '') => `<span class="tile ${cls}">${esc(x)}</span>`, withAi = k.kind !== 'ai' && k.kind !== 'photo' && k.kind !== 'misai' && /\b(ai|gen ai)\b/i.test(c.title);
+  const k = coverOf(c.title), tile = (x, cls = '') => `<span class="tile ${cls}">${esc(x)}</span>`, withAi = k.kind !== 'ai' && k.kind !== 'photo' && k.kind !== 'misai' && /\b(ai|gen ai)\b/i.test(c.title) && !/^ai-powered/i.test(c.title);   // AI-Powered: its tile already says AI
   let art = '';
   if (k.kind === 'grid') art = `<span class="gridbg"></span>${tile(k.ic)}<code>${esc(k.fx)}</code>`;
   else if (k.kind === 'trio') art = `<span class="trio">${k.l.map(([x, col], i) => `<span style="background:${col}">${x}</span>`).join('')}</span>`;
