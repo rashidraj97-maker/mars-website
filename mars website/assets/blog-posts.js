@@ -5,6 +5,96 @@
    course: the MARS course the article is about (exact title from the Courses page; used for the "View the course" link)
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
+  { slug: 'how-to-use-ai-for-daily-office-work', title: 'How to use AI for daily office work: a practical routine', cat: 'AI & Programming', course: 'AI-Powered Office & Data Skills',
+    date: '2026-12-26', read: 6,
+    excerpt: 'How to use AI for daily office work, from the morning inbox to the evening report: ready prompts, a worked sales example and simple checks before you send.',
+    body: `
+<p>You open an AI tool, type a question, get a long and rather general answer, and go back to doing the work by hand. This is where many people stop. The tool is rarely the problem. What is missing is a routine: knowing which tasks to hand over, what to type, and what to check.</p>
+<p>This guide shows how to use AI for daily office work across one normal day, from the morning inbox to the evening report. The prompts work in ChatGPT, Gemini, Copilot or Claude, and you can copy them and change the details.</p>
+
+<h2>First, sort your tasks into three groups</h2>
+<p>Write down what you did yesterday and put each task in one of these groups. It takes five minutes and saves you from using AI in the wrong places.</p>
+<ul>
+<li><b>Let AI draft it:</b> routine emails, notices, meeting summaries, slide outlines and formula suggestions. You can check these quickly.</li>
+<li><b>Do it together:</b> monthly reports, replies to unhappy customers and comparisons of options. AI helps with the structure and wording; the facts and the judgement are yours.</li>
+<li><b>Keep it yourself:</b> approvals, decisions about people, final figures, and anything confidential that your company has not cleared for AI use.</li>
+</ul>
+<p>Start with the first group only. When checking a draft takes longer than writing it yourself, that task does not belong there.</p>
+
+<h2>Morning: clear the inbox</h2>
+<p>AI writes a better email when you give it the facts instead of the topic. Compare "write a payment reminder" with this:</p>
+<pre><code>Write a payment reminder email.
+Reader: accounts manager at a regular customer
+Facts: invoice 118, due on 10 December, no reply to our first email
+Goal: get a payment date this week
+Tone: polite and firm
+Length: under 90 words</code></pre>
+<p>The five labels (reader, facts, goal, tone and length) work for almost any email. Save them in a note and fill them in each time. Before you send, check the names, the dates and any promise the draft makes on your behalf. AI may add a line such as "we will be happy to extend the date" that nobody has approved.</p>
+
+<h2>Midday: turn meeting notes into actions</h2>
+<p>Rough notes are useful only when somebody acts on them. Remove confidential names or details, paste the notes and ask for a fixed layout:</p>
+<pre><code>Turn these notes into a table with four columns:
+Task, Owner, Due date, Open question.
+Use only what is in the notes.
+If an owner or date is missing, write "Not decided".</code></pre>
+<p>The last line matters most. Without it, the tool may fill a gap with a sensible guess, and a guess in the minutes soon becomes a "decision". The "Not decided" rows also tell you exactly what to ask before people leave the room.</p>
+
+<h2>Afternoon: build the report in Excel, explain it with AI</h2>
+<p>Use Excel for the calculation and AI for the wording. Suppose your summary looks like this:</p>
+<pre><code>Region   Last month   This month   Change
+North      4,00,000     4,20,000     +5%
+South      3,50,000     3,15,000    -10%
+East       2,50,000     2,65,000     +6%
+Total     10,00,000    10,00,000      0%</code></pre>
+<p>The Change column is one Excel formula. With last month in B2 and this month in C2, enter this, format it as a percentage and copy it down:</p>
+<pre><code>=IF(B2=0,"",C2/B2-1)</code></pre>
+<p>Now give AI the finished table, not the raw data, and ask:</p>
+<pre><code>Write three sentences for a busy manager.
+Use only the figures in this table.
+Say what changed and what needs attention.
+Do not suggest reasons, because the table does not show them.</code></pre>
+<p>A good answer says that total sales did not move, that South fell by 10%, and that North and East made up the difference. A poor answer says that South fell "because of weak demand". The table does not tell you that, so take it out, or find out the real reason and add it yourself.</p>
+
+<h2>Evening: hand over repeated steps</h2>
+<p>Some work does not need a prompt at all. If you copy the same details or send the same alert every day, it is better to automate it. Look for tasks with three signs:</p>
+<ol>
+<li>It starts the same way each time, such as a form being submitted.</li>
+<li>The steps do not change.</li>
+<li>No judgement is needed in the middle.</li>
+</ol>
+<p>An enquiry form that fills a sheet and emails the right person is a good first project. Our guide to <a href="/blog/power-automate-for-beginners-first-flow">building your first Power Automate flow</a> shows a similar one step by step, without code.</p>
+
+<h2>The two-minute check before you send</h2>
+<ul>
+<li><b>Facts:</b> does every name, date and number match your source?</li>
+<li><b>Promises:</b> does the text agree to anything you have not approved?</li>
+<li><b>Gaps:</b> did AI add a reason, a source or a detail that you never gave it?</li>
+<li><b>Privacy:</b> did you leave out customer details, salaries and passwords?</li>
+<li><b>Voice:</b> would a colleague believe that you wrote it?</li>
+</ul>
+<p>For spreadsheets and documents, use the longer method in <a href="/blog/ms-office-gen-ai-check-ai-output">how to check AI output before you use it</a>.</p>
+
+<h2>A simple plan for your first week</h2>
+<ul>
+<li><b>Day 1:</b> sort your tasks into the three groups.</li>
+<li><b>Day 2:</b> use the email prompt for two real emails.</li>
+<li><b>Day 3:</b> turn one set of meeting notes into an action table.</li>
+<li><b>Day 4:</b> write the summary of one report with AI, and check each figure.</li>
+<li><b>Day 5:</b> save the prompts that worked, and drop the ones that did not.</li>
+</ul>
+<p>Two or three prompts that you trust are worth more than a long list that you never open.</p>
+
+<h2>Learn AI for office work with MARS</h2>
+<p>The MARS <a href="/course/ai-powered-office-data-skills">AI-Powered Office &amp; Data Skills course</a> covers this whole routine in 2.5 months (24 hours), online or in the classroom in Kolkata. You learn clear prompting and data privacy, emails, reports and presentations with AI, Excel formulas and Power Query, dashboards with an introduction to Power BI, and simple automation with Google Forms, Sheets and Power Automate. You finish with a project from your own field.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Which AI tool is best for office work?</h3>
+<p>Start with the one your company approves. If your files are in Word, Excel and Outlook, Copilot can be convenient because it works inside those apps, depending on your Microsoft plan. Gemini plays a similar part for people who use Google Docs and Sheets. A clear prompt matters more than the brand.</p>
+<h3>Can I use AI at work without knowing Excel?</h3>
+<p>You can use it for emails, notes and drafts. For reports, basic Excel is still important, because you need to know whether a formula or total is right before you share it.</p>
+<h3>Is it safe to paste office data into an AI tool?</h3>
+<p>Not by default. Follow your company's policy, use approved tools, and keep customer details, salaries and passwords out of public ones. When you need help with a layout or a formula, use a few rows of made-up data instead.</p>
+` },
   { slug: 'strengths-and-weaknesses-interview-answer', title: 'Strengths and weaknesses: how to answer this interview question', cat: 'Career Skills', course: 'Career Communication & Interview Skills Program',
     date: '2026-12-26', read: 6,
     excerpt: 'How to answer "What are your strengths and weaknesses?" in an interview: a simple method, sample answers for freshers and professionals, and mistakes to avoid.',
