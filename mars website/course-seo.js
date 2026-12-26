@@ -6495,6 +6495,132 @@ export default {
    "blogs": [
     "sap-fico-s4hana-changes-from-ecc"
    ]
+  },
+  "ai powered office data skills": {
+   "name": "AI-Powered Office & Data Skills",
+   "title": "AI, Excel & Automation Course in Kolkata & Online | MARS",
+   "h1": "AI-Powered Office & Data Skills Course",
+   "meta": "AI-Powered Office & Data Skills: ChatGPT, Gemini and Copilot with Excel, dashboards and no-code automation. 24 hours, classroom in Kolkata or live online.",
+   "lead": "A 24-hour hands-on course for everyone: use AI tools with clear prompts, build strong Excel skills and dashboards, and automate routine work with Google Forms, Sheets and Power Automate. No coding needed.",
+   "kw": "AI-Powered Office & Data Skills",
+   "who": "Built for students and job seekers, office staff in accounts, HR, sales, purchase, stores and administration, business owners, teachers and freelancers, and anyone restarting a career. You only need basic computer knowledge.",
+   "level": "Beginner to Intermediate",
+   "load": "16 sessions of 1.5 hours over 2.5 months, with hands-on practice in every module",
+   "outline": true,
+   "learnH": "What you will learn in the",
+   "tools": [
+    [
+     "AI basics and clear prompting",
+     "3 hours",
+     "What ChatGPT, Gemini, Copilot and Claude are useful for, how to write a clear prompt, check the answer and keep private data safe."
+    ],
+    [
+     "Everyday office work with AI",
+     "3 hours",
+     "Emails, letters, reports, meeting notes and presentations drafted with AI, then corrected by you."
+    ],
+    [
+     "Excel for work, with AI help",
+     "6 hours",
+     "Tables, SUMIFS, COUNTIFS, IF, text and date formulas, XLOOKUP, data cleaning and Power Query, with AI to explain and test formulas."
+    ],
+    [
+     "Reports and dashboards",
+     "4.5 hours",
+     "Pivot Tables, charts, slicers, a one-page interactive Excel dashboard and an introduction to Power BI."
+    ],
+    [
+     "No-code automation",
+     "4.5 hours",
+     "Google Forms, live Google Sheets trackers, and email alerts and simple approvals with Power Automate."
+    ],
+    [
+     "Final project and presentation",
+     "3 hours",
+     "Plan, build and present a project from your own field, with trainer support and feedback."
+    ]
+   ],
+   "projSub": "You practise in every module and finish with one project from your own field. These are some of the things you build.",
+   "projects": [
+    [
+     "Interactive sales dashboard",
+     "Excel",
+     "A one-page dashboard with Pivot Tables, charts and slicers from a sales register."
+    ],
+    [
+     "8-slide business presentation",
+     "PowerPoint + AI",
+     "A presentation drafted with AI, then checked and edited by you."
+    ],
+    [
+     "Live enquiry tracker",
+     "Google Forms + Sheets",
+     "A form that collects enquiries and a sheet that tracks them as they arrive."
+    ],
+    [
+     "Automatic email alert",
+     "Power Automate",
+     "A simple flow that sends an alert or reminder without manual work."
+    ]
+   ],
+   "rolesH": "Where you will use these skills",
+   "roles": [
+    [
+     "Office and admin teams",
+     "Prepare documents, registers and reports faster and with fewer errors."
+    ],
+    [
+     "Accounts, HR and sales staff",
+     "Turn daily data into clear summaries and dashboards."
+    ],
+    [
+     "Business owners",
+     "Track enquiries, sales and stock with simple reports and alerts."
+    ],
+    [
+     "Students and job seekers",
+     "Show practical AI, Excel and reporting skills through a finished project."
+    ]
+   ],
+   "faq": [
+    [
+     "What is the fee for the AI-Powered Office & Data Skills course?",
+     "{fee}"
+    ],
+    [
+     "How long is the course?",
+     "{duration}: 16 sessions of 1.5 hours."
+    ],
+    [
+     "Do I need coding or AI experience?",
+     "No. You only need basic computer knowledge. Every topic starts from the basics and is taught in simple steps."
+    ],
+    [
+     "How is it different from the Gen AI course?",
+     "The Gen AI course is 10 hours and covers AI tools with Excel, PowerPoint and Word. This 24-hour course also builds Excel skills, dashboards, an introduction to Power BI and no-code automation, and ends with a project."
+    ],
+    [
+     "Which software is used?",
+     "ChatGPT, Gemini, Copilot and Claude; Excel, PowerPoint and Word; Power BI Desktop; Google Forms and Sheets; and Power Automate. Some features depend on the account or version you have."
+    ],
+    [
+     "Can I join online from outside Kolkata?",
+     "Yes. Classes run at our Kolkata centre and live online, so you can join from anywhere in India."
+    ],
+    [
+     "Will I get a certificate?",
+     "Yes. After the course you take the MARS completion exam and, on passing, receive the MARS Course Completion Certificate."
+    ]
+   ],
+   "related": [
+    "Gen AI (ChatGPT, Gemini & Copilot)",
+    "Advanced Excel with AI",
+    "Power BI",
+    "MS PowerAutomate"
+   ],
+   "blogs": [
+    "gen-ai-at-work-safely"
+   ]
   }
  },
  "blogs": {
