@@ -5,6 +5,104 @@
    course: the MARS course the article is about (exact title from the Courses page; used for the "View the course" link)
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
+  { slug: 'strengths-and-weaknesses-interview-answer', title: 'Strengths and weaknesses: how to answer this interview question', cat: 'Career Skills', course: 'Career Communication & Interview Skills Program',
+    date: '2026-12-26', read: 6,
+    excerpt: 'How to answer "What are your strengths and weaknesses?" in an interview: a simple method, sample answers for freshers and professionals, and mistakes to avoid.',
+    body: `
+<p>"What are your strengths and weaknesses?" is one of the most common questions in job interviews, and one of the most uncomfortable. Talk about strengths and you worry about sounding boastful. Talk about weaknesses and you worry about losing the job on the spot. Many candidates end up giving vague answers like "I am hardworking" or the famous "I am a perfectionist".</p>
+<p>This guide explains what the interviewer is really checking, gives you a simple method to prepare both halves of the answer, shows sample answers for freshers and experienced professionals, and lists the mistakes to avoid. You can prepare your own strengths and weaknesses answer in under an hour.</p>
+
+<h2>Why interviewers ask about strengths and weaknesses</h2>
+<p>The question is not a trap. The interviewer wants to see how well you know yourself and whether you can talk about yourself honestly and clearly. A good answer shows three things.</p>
+<ul>
+<li><b>Self-awareness:</b> you understand what you do well and where you still need to improve.</li>
+<li><b>Fit for the role:</b> your strengths match what the job actually needs.</li>
+<li><b>A growth mindset:</b> when you find a gap in your skills, you do something about it.</li>
+</ul>
+<p>The question may come as one ("strengths and weaknesses") or as two separate questions, sometimes in other words: "What would your manager say you are good at?" or "What is one area you are working on?" The same preparation works for all of them.</p>
+
+<h2>How to talk about your strengths</h2>
+<p>A strength only convinces the interviewer when it is relevant and backed by proof. Use this three-step method.</p>
+<h3>1. Read the job description first</h3>
+<p>List the skills the role asks for: for example accuracy with numbers, Excel reporting, customer handling, teamwork or meeting deadlines. Your strengths should come from this list, not from a general list of nice words.</p>
+<h3>2. Pick two or three strengths you can prove</h3>
+<p>Choose strengths you have actually shown at college, in an internship, in a job or even in a family business. Prefer specific strengths ("I am careful with data and I check my work") over generic ones ("I am hardworking").</p>
+<h3>3. Back each strength with a short example</h3>
+<p>One or two sentences of evidence are enough: what the situation was, what you did and what happened. An example turns a claim into something the interviewer can believe and remember.</p>
+
+<h2>How to talk about your weaknesses</h2>
+<p>This is the half people fear, but it follows a simple pattern: name a real weakness, show that you understand it, and explain what you are doing to improve it.</p>
+<h3>Choose the right kind of weakness</h3>
+<ul>
+<li>It should be <b>real</b>. Interviewers have heard "I work too hard" many times and it sounds rehearsed.</li>
+<li>It should <b>not be a core requirement</b> of the job. A candidate for an accounts role should not say "I get confused with numbers".</li>
+<li>It should be <b>improvable</b>: a skill or habit, not a personality flaw you cannot change.</li>
+</ul>
+<p>Good examples include public speaking, hesitation to ask questions, saying yes to too many tasks, limited experience with a particular tool, or spending too long on small details.</p>
+<h3>Show the action you are taking</h3>
+<p>Spend most of the answer on improvement. Say what you noticed, what you have started doing about it and what has changed so far. This turns a weakness into evidence that you can learn.</p>
+
+<h2>Sample answers you can adapt</h2>
+<p>Use these for the structure only. Rewrite them with your own true examples, because an answer you have memorised word for word is easy to spot.</p>
+<h3>Fresher applying for an office or data role</h3>
+<pre><code>Strength:
+"One of my strengths is attention to detail. In my final-year
+project I collected survey data from classmates in Excel, and
+before the analysis I checked every row for duplicates and
+missing entries. My guide said it was one of the cleanest
+datasets in the batch.
+
+Weakness:
+"I used to be nervous speaking in front of a group. In class
+presentations I would rush through my slides. Over the last
+few months I have volunteered to present more often and I
+practise out loud beforehand. I am more comfortable now,
+though I am still working on it."</code></pre>
+<h3>Experienced professional</h3>
+<pre><code>Strength:
+"I am good at turning messy data into clear reports. In my
+current role I took over a weekly sales report that was built
+by hand, set it up so it updated from one data sheet, and it
+now takes a fraction of the time it used to.
+
+Weakness:
+"I tend to take on too much myself instead of delegating.
+It once caused a delay on a month-end task. Since then I
+plan my week in a simple task list, flag early when my
+workload is too high, and share tasks with colleagues."</code></pre>
+<p>Notice that each answer is short, honest and specific, and that each weakness ends with what the person is doing about it. If you are also preparing your opening answer, our guide on <a href="/blog/tell-me-about-yourself-interview-answer">how to answer "Tell me about yourself"</a> uses the same idea of short, evidence-based stories.</p>
+
+<h2>Common mistakes to avoid</h2>
+<ol>
+<li><b>The disguised strength.</b> "I am a perfectionist" or "I work too hard" sounds like you are avoiding the question.</li>
+<li><b>Saying you have no weaknesses.</b> Everyone has some. This answer suggests low self-awareness.</li>
+<li><b>Choosing a weakness that disqualifies you.</b> Always check your weakness against the job description.</li>
+<li><b>Listing strengths without proof.</b> Five adjectives in a row are less convincing than one strength with an example.</li>
+<li><b>Over-explaining the weakness.</b> Keep the problem short and spend more time on the improvement.</li>
+<li><b>Sounding unsure.</b> Your delivery matters as much as your words. Keep eye contact and a calm pace; our <a href="/blog/body-language-tips-for-job-interviews">body language guide for interviews</a> covers this in detail.</li>
+</ol>
+
+<h2>A quick preparation checklist</h2>
+<ul>
+<li>Underline the key skills in the job description.</li>
+<li>Write down two or three strengths that match them, each with one true example.</li>
+<li>Choose one real, improvable weakness that is not central to the role.</li>
+<li>Write two or three sentences on what you are doing to improve it.</li>
+<li>Say both answers out loud and keep each one under about a minute.</li>
+<li>Practise with a friend or record yourself, then cut anything that sounds memorised.</li>
+</ul>
+
+<h2>Practise with the MARS Career Communication program</h2>
+<p>Knowing the method is one thing; saying it confidently in English under interview pressure is another. The <a href="/course/career-communication-interview-skills-program">Career Communication &amp; Interview Skills Program</a> at MARS is a 3-month program (36 to 40 hours) that builds spoken English, confidence and interview skills for the workplace. It covers grammar, vocabulary and fluency, pronunciation and listening, self-introduction and personal branding, interview questions and mock interviews, group discussions and presentations, and body language, grooming and etiquette. You can join online or in the classroom in Kolkata.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How many strengths and weaknesses should I mention?</h3>
+<p>Usually two or three strengths and one weakness is enough. If the interviewer asks for more, have a second weakness ready, prepared in the same way.</p>
+<h3>Can a fresher use examples from college?</h3>
+<p>Yes. Projects, internships, college events, part-time work and volunteering are all valid evidence. What matters is that the example is true and connects to the job.</p>
+<h3>Is it okay to mention a technical skill as a weakness?</h3>
+<p>Yes, if the skill is not central to the role and you are actively learning it. For example, "I am still building my Power BI skills, so I am practising with small dashboards" can work well for a role where Power BI is a bonus, not a requirement.</p>
+` },
   {
     slug: 'sap-fico-integration-mm-sd-postings',
     title: 'SAP FICO integration with MM and SD: how postings flow',
