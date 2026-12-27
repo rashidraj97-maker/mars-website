@@ -2118,12 +2118,13 @@ Month-to-date sales (from the 1st of this month to today):
     title: 'Tell me about yourself: how to answer it in a job interview',
     cat: 'Career Skills',
     course: 'Career Communication & Interview Skills Program',
-    date: '2026-12-12',
-    read: 6,
-    excerpt: 'How to answer "Tell me about yourself" in a job interview: a simple 3-part structure, sample answers for freshers and professionals, and mistakes to avoid.',
+    date: '2026-12-12', updated: '2026-12-27',
+    read: 8,
+    excerpt: 'Tell me about yourself: 5 sample interview answers for freshers, accounts, MIS and career changers, a template to fill in, and the mistakes to avoid.',
     body: `
 <p>Almost every job interview starts the same way: "So, tell me about yourself." It sounds like the easiest question in the room, yet many candidates either freeze or talk for five minutes about their school, their hobbies and their family. Because it comes first, your answer sets the tone for everything that follows.</p>
-<p>This guide explains what the interviewer really wants to hear, gives you a simple three-part structure, shows two sample answers (one for a fresher and one for an experienced professional), and lists the common mistakes to avoid. By the end you will be able to prepare your own answer in about half an hour.</p>
+<p><b>Short answer:</b> speak for 60 to 90 seconds in three parts. Say what you do now, give one or two experiences that suit the job, and finish with why you want this role.</p>
+<p>This guide explains what the interviewer wants to hear and gives sample <b>"Tell me about yourself" interview answers</b> for a data or MIS fresher, an accounts fresher, an MIS executive, a job changer and a career changer. You will also find a template and the common mistakes to avoid.</p>
 
 <h2>What the interviewer is really asking</h2>
 <p>"Tell me about yourself" is not a request for your life story. The interviewer wants a short, clear summary of who you are professionally and why you fit this role. At the same time, they are quietly checking a few other things.</p>
@@ -2144,6 +2145,15 @@ Month-to-date sales (from the 1st of this month to today):
 <h3>3. Future: why this role</h3>
 <p>Finish by linking your story to this job. Say what you want to do next and why this company or role is a good next step. This turns your answer from a summary into a reason to hire you, and it hands the conversation back to the interviewer neatly.</p>
 
+<h2>A template you can fill in</h2>
+<pre><code>"I am a [your role or qualification], and I work with / have
+learned [two skills this job needs].
+
+Recently I [one project, task or result that suits this job].
+
+I applied for this role because [what attracts you to the work],
+and I would like to [what you want to do or learn next]."</code></pre>
+
 <h2>Sample answers you can adapt</h2>
 <p>Read these for the shape, not to memorise word for word. An answer that sounds recited is easy to spot, so always rewrite it in your own words.</p>
 <h3>Fresher applying for an MIS or data role</h3>
@@ -2161,6 +2171,41 @@ reports, which is why I applied for this MIS Executive role.
 I would like to start my career in a team where I can learn
 from experienced analysts and keep growing my reporting skills."</code></pre>
 <p>If you are aiming for a role like this, it also helps to show you know the everyday tools. Our article on <a href="/blog/excel-shortcuts-for-mis">Excel shortcuts every MIS professional should know</a> is a good place to start.</p>
+<h3>Fresher applying for an accounts role</h3>
+<pre><code>"I have completed my B.Com and I have learned to work in
+TallyPrime and Excel.
+
+For practice, I set up a sample trading company in Tally. I
+created the ledgers, entered purchase, sales and payment
+vouchers, and checked the trial balance. I also prepared a
+simple bank reconciliation in Excel.
+
+I enjoy work where every figure has to match, so an accounts
+assistant role suits me. I would like to learn how a real
+accounts team handles month-end."</code></pre>
+<h3>MIS executive with some experience</h3>
+<pre><code>"I am an MIS executive with two years of experience in a
+distribution company. I prepare the daily sales report and the
+monthly review, mainly in Excel and Power BI.
+
+One task I am proud of is the branch report. Five branches sent
+separate files, so I combined them with Power Query. Now the
+report refreshes from one folder and we spend that time checking
+the numbers.
+
+I would like to work with larger data and more automation, and
+that is what your job description mentions."</code></pre>
+<h3>Career change from another field</h3>
+<pre><code>"I have worked in customer support for four years. Part of my job
+was tracking complaints, and I started keeping that data in
+Excel to see which problems came up most often.
+
+I realised I liked that part best, so I took a course in Excel
+and SQL and built two small practice projects.
+
+I am now looking for a junior data role. I bring four years of
+dealing with customers, along with the reporting skills I have
+been building."</code></pre>
 <h3>Experienced professional changing jobs</h3>
 <pre><code>"I am an accounts executive with about four years of experience
 in a trading company, where I handle vendor payments, bank
@@ -2173,7 +2218,7 @@ sheet, which cut down repeated manual work and reduced errors.
 I am now looking for a role where reporting and analysis are a
 bigger part of the job, and this position combines my
 accounting background with exactly that kind of work."</code></pre>
-<p>Notice what both answers leave out: date of birth, family details, a list of every subject studied, and hobbies that have nothing to do with the job. Notice also that both end by pointing at the role.</p>
+<p>Use only facts that are true for you, because the interviewer may ask about any of them. Notice what these answers leave out: date of birth, family details, a list of every subject studied, and hobbies that have nothing to do with the job. Notice also that each one ends by pointing at the role.</p>
 
 <h2>Common mistakes to avoid</h2>
 <ol>
@@ -2196,6 +2241,8 @@ accounting background with exactly that kind of work."</code></pre>
 <li>Practise once in front of a friend or family member and ask them what they remember. That is what the interviewer will remember too.</li>
 <li>For video interviews, check your camera angle and lighting, and look at the camera, not the screen, while you speak.</li>
 </ul>
+
+<p>The next question is often about your strengths and weaknesses, so prepare that too with our <a href="/blog/strengths-and-weaknesses-interview-answer">strengths and weaknesses guide</a>.</p>
 
 <h2>Build interview confidence with MARS</h2>
 <p>If speaking confidently in English or handling interviews is what holds you back, structured practice makes a real difference. The MARS <a href="/course/career-communication-interview-skills-program">Career Communication &amp; Interview Skills Program</a> is built for exactly this. It covers spoken English (grammar, vocabulary and fluency), pronunciation and listening skills, self-introduction and personal branding, common interview questions with mock interviews, group discussions and presentations, and body language, grooming and etiquette.</p>
@@ -2502,10 +2549,12 @@ print(march.groupby("Region")["Amount"].sum().sort_values(ascending=False))</cod
     title: 'Data analytics vs data analysis: what is the difference?',
     cat: 'Data & Analytics',
     course: 'Data Analytics with AI',
-    date: '2026-12-06',
-    read: 5,
-    excerpt: 'Data analytics vs data analysis in plain words: what each term means, how they differ, a worked example, the roles involved and which skills to learn first.',
+    date: '2026-12-06', updated: '2026-12-27',
+    read: 6,
+    excerpt: 'Data analytics vs data analysis: a short answer, a comparison table, one worked example, how the data analyst role fits in and which skills to learn first.',
     body: `
+<p><b>Short answer:</b> data analysis means examining data to answer a question. Data analytics is the wider process around it, from collecting and cleaning data to dashboards and forecasts. A data analyst is the person who does this work.</p>
+<table><thead><tr><th>Point</th><th>Data analysis</th><th>Data analytics</th></tr></thead><tbody><tr><td>What it is</td><td>One activity</td><td>The complete process</td></tr><tr><td>Main question</td><td>What happened, and why?</td><td>What happened, why, and what next?</td></tr><tr><td>How often</td><td>Often a one-time answer</td><td>Repeated, with reports that refresh</td></tr><tr><td>Common tools</td><td>Excel</td><td>Excel, SQL, Power BI, Python</td></tr><tr><td>Result</td><td>A finding</td><td>Findings, dashboards and forecasts</td></tr><tr><td>Example</td><td>Why did sales fall in May?</td><td>A sales dashboard updated every week</td></tr></tbody></table>
 <p>Open a few job posts and you will see "data analysis" in one and "data analytics" in the next, often describing almost the same work. Students often ask which one they should learn, and working professionals wonder whether the Excel reports they already make count as either. The confusion is understandable, because the two terms overlap a lot.</p>
 <p>This article explains <b>data analytics vs data analysis</b> in plain words: what each term means, where they differ, one example seen both ways, the roles that use them, and which skills to learn first.</p>
 
@@ -2524,14 +2573,18 @@ print(march.groupby("Region")["Amount"].sum().sort_values(ascending=False))</cod
 <p>Data analytics is the wider discipline that data analysis sits inside. It covers the whole cycle: deciding which questions matter, collecting and cleaning data from different sources, analysing it, automating reports, presenting results in dashboards and, at more advanced levels, estimating what is likely to happen next.</p>
 <p>Put simply, data analysis is one activity, while data analytics is the complete process, together with the tools and methods around it. Every data analytics project includes data analysis, but a one-off analysis in a spreadsheet is not a full analytics process.</p>
 
-<h2>The key differences at a glance</h2>
-<ul>
-<li><b>Scope:</b> data analysis focuses on examining a dataset; data analytics covers the full journey from raw data to decisions.</li>
-<li><b>Time:</b> analysis mostly explains what has already happened; analytics also uses past data to estimate what may happen next.</li>
-<li><b>Repetition:</b> an analysis is often a one-time answer; analytics builds repeatable reports and dashboards that refresh with new data.</li>
-<li><b>Tools:</b> analysis can be done in Excel alone; analytics usually combines Excel with SQL, a BI tool such as Power BI, and often Python.</li>
-<li><b>Output:</b> analysis gives findings; analytics gives findings plus a system that keeps producing them.</li>
-</ul>
+<h2>Data analyst vs data analytics: are they the same?</h2>
+<p>No. <b>Data analytics</b> is the field of work, and a <b>data analyst</b> is a job title in that field. It is similar to accounting and accountant. A data analyst may do a one-time analysis in the morning and build an automatic dashboard in the afternoon, so the same person often does both.</p>
+
+<h2>Four questions that show the difference</h2>
+<p>Analytics work is often described by the question it answers. Take a coaching centre that tracks its admissions:</p>
+<ol>
+<li><b>Descriptive:</b> how many students joined each month?</li>
+<li><b>Diagnostic:</b> why did fewer students join in June?</li>
+<li><b>Predictive:</b> how many are likely to join next month?</li>
+<li><b>Prescriptive:</b> which batch timings should we add to fill more seats?</li>
+</ol>
+<p>Data analysis usually covers the first two. Data analytics covers all four, although many teams spend most of their time on the first two as well.</p>
 
 <h2>One example, seen both ways</h2>
 <p>A distributor notices that customers paid more slowly last quarter.</p>
@@ -2746,34 +2799,68 @@ North Sales = CALCULATE([Total Sales], Customers[Region] = "North")</code></pre>
     title: 'XLOOKUP vs VLOOKUP: which one should you use?',
     cat: 'Data & Analytics',
     course: 'Advanced Excel',
-    date: '2026-12-05',
-    read: 5,
-    excerpt: 'VLOOKUP has been the go-to lookup for decades, but XLOOKUP fixes most of its weak spots. Here is how the two compare, with examples you can copy.',
+    date: '2026-12-05', updated: '2026-12-27',
+    read: 4,
+    excerpt: 'XLOOKUP vs VLOOKUP explained with examples: a comparison table, left lookups, two conditions, slabs, common errors and which one to use in your Excel version.',
     body: `
-<p>If you work with reports, you look things up all day: a price for a product code, a manager for an employee ID, a region for a customer. For years, <b>VLOOKUP</b> was the answer. Newer versions of Excel give you <b>XLOOKUP</b>, which is simpler and safer. Here is what changes.</p>
+<p>If you work with reports, you look things up all day: a price for a product code, a manager for an employee ID, a region for a customer. For years <b>VLOOKUP</b> was the answer. Newer versions of Excel give you <b>XLOOKUP</b>, which is simpler and safer.</p>
+<p><b>Short answer:</b> use XLOOKUP if everyone who opens the file has Excel 2021, Excel 2024, Microsoft 365 or Excel for the web. Use VLOOKUP or INDEX-MATCH if the file must work in Excel 2019 or older.</p>
 
-<h2>The syntax side by side</h2>
-<pre><code>=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])
-=XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode])</code></pre>
-<p>Example: find the price of the product code in A2.</p>
-<pre><code>=VLOOKUP(A2, Products!A:D, 4, FALSE)
-=XLOOKUP(A2, Products!A:A, Products!D:D, "Not found")</code></pre>
+<h2>XLOOKUP vs VLOOKUP at a glance</h2>
+<table><thead><tr><th>Point</th><th>VLOOKUP</th><th>XLOOKUP</th></tr></thead><tbody><tr><td>Default match</td><td>Approximate, unless you type FALSE</td><td>Exact</td></tr><tr><td>Look to the left</td><td>No</td><td>Yes</td></tr><tr><td>After inserting a column</td><td>Can return the wrong field</td><td>Still correct</td></tr><tr><td>If nothing is found</td><td>#N/A, needs IFERROR or IFNA</td><td>Your own message, built in</td></tr><tr><td>Find the last match</td><td>No</td><td>Yes</td></tr><tr><td>Return several columns</td><td>One formula for each</td><td>One formula</td></tr><tr><td>Works in Excel 2019 and older</td><td>Yes</td><td>No</td></tr></tbody></table>
 
-<h2>5 reasons XLOOKUP is better</h2>
-<ol>
-<li><b>Exact match by default.</b> VLOOKUP does an approximate match unless you type FALSE (or 0) at the end, a classic source of wrong numbers. XLOOKUP looks for an exact match unless you ask otherwise.</li>
-<li><b>It can look left.</b> VLOOKUP only returns values to the right of the lookup column. XLOOKUP takes separate lookup and return ranges, so the result can be on either side.</li>
-<li><b>Inserting columns does not break it.</b> VLOOKUP uses a column number (4 in the example). Insert a column in the table and the formula quietly returns the wrong field. XLOOKUP points at the actual return column.</li>
-<li><b>Built-in "not found" message.</b> The fourth argument replaces the #N/A error, so you no longer need to wrap the formula in IFERROR.</li>
-<li><b>Search from the bottom.</b> Set search_mode to -1 to find the <i>last</i> match, for example the latest transaction for a customer.</li>
-</ol>
+<h2>The same lookup, both ways</h2>
+<p>Suppose this product list is on a sheet called Products, in columns A to D, with headings in row 1:</p>
+<table><thead><tr><th>Code</th><th>Product</th><th>Category</th><th>Price</th></tr></thead><tbody><tr><td>P101</td><td>Keyboard</td><td>Accessories</td><td>850</td></tr><tr><td>P102</td><td>Mouse</td><td>Accessories</td><td>450</td></tr><tr><td>P103</td><td>Monitor</td><td>Display</td><td>9500</td></tr><tr><td>P104</td><td>Webcam</td><td>Accessories</td><td>1900</td></tr></tbody></table>
+<p>On your report sheet, cell A2 contains P103. Both formulas return <b>9500</b>:</p>
+<pre><code>=VLOOKUP(A2, Products!A2:D5, 4, FALSE)
+=XLOOKUP(A2, Products!A2:A5, Products!D2:D5, "Not found")</code></pre>
+<p>VLOOKUP counts to the 4th column. XLOOKUP points straight at the code column and the price column. That is why adding a column in the middle breaks the first formula and not the second. When you copy either formula down, add dollar signs to the ranges, such as <code>Products!$A$2:$A$5</code>.</p>
+
+<h2>Five things XLOOKUP does better</h2>
+<h3>1. Look to the left</h3>
+<p>You know the product name and need its code, which is in the column before it:</p>
+<pre><code>=XLOOKUP("Webcam", Products!B2:B5, Products!A2:A5)</code></pre>
+<p>The result is <b>P104</b>. VLOOKUP cannot do this without rearranging the data.</p>
+<h3>2. Return the whole record</h3>
+<pre><code>=XLOOKUP("P103", Products!A2:A5, Products!B2:D5)</code></pre>
+<p>One formula fills three cells: Monitor, Display and 9500. Keep the cells to the right empty, or Excel shows a #SPILL! error.</p>
+<h3>3. Match on two conditions</h3>
+<p>With region in column A, month in column B and sales in column C:</p>
+<pre><code>=XLOOKUP(1, (A2:A5="East")*(B2:B5="May"), C2:C5)</code></pre>
+<p>Each test gives TRUE or FALSE, and multiplying them gives 1 only where both are true. XLOOKUP then finds that 1.</p>
+<h3>4. Find the right slab</h3>
+<p>If F2:F4 holds 0, 50000 and 100000, and G2:G4 holds 0%, 2% and 5%, this finds the rate for sales of 72000:</p>
+<pre><code>=XLOOKUP(72000, F2:F4, G2:G4, , -1)</code></pre>
+<p>The -1 means "exact match, or the next smaller value", so the result is <b>2%</b>.</p>
+<h3>5. Find the latest entry</h3>
+<p>If a customer appears many times and the newest entry is at the bottom, search from the end:</p>
+<pre><code>=XLOOKUP(A2, Orders!A:A, Orders!C:C, "No orders", 0, -1)</code></pre>
 
 <h2>When VLOOKUP still makes sense</h2>
-<p>XLOOKUP is available in Excel for Microsoft 365, Excel 2021 and later, and Excel for the web. Google Sheets has it too. If your file will be opened in Excel 2019 or older, XLOOKUP shows a #NAME? error there, so stay with VLOOKUP, or use the classic <b>INDEX + MATCH</b> pair, which also looks left:</p>
-<pre><code>=INDEX(Products!D:D, MATCH(A2, Products!A:A, 0))</code></pre>
+<p>If your file will be opened in Excel 2019 or older, XLOOKUP shows a #NAME? error when it recalculates. Stay with VLOOKUP, or use <b>INDEX-MATCH</b>, which works in every version and can also look left:</p>
+<pre><code>=INDEX(Products!D2:D5, MATCH(A2, Products!A2:A5, 0))</code></pre>
+<p>You should also know VLOOKUP because many existing office files use it, and interviewers still ask about it.</p>
 
-<h2>Quick tip</h2>
-<p>Turn your data into a table first (<b>Ctrl + T</b>). Then your formula can use names instead of ranges, such as <code>=XLOOKUP(A2, Products[Code], Products[Price], "Not found")</code>, and it grows automatically when new rows are added.</p>
+<h2>Common lookup errors and how to fix them</h2>
+<ul>
+<li><b>#N/A when the value is clearly there:</b> one side is a number and the other is text, or there is a stray space. Test with <code>=A2=Products!A2</code>, and clean text with <code>TRIM</code>.</li>
+<li><b>#VALUE! in XLOOKUP:</b> the lookup range and the return range are different sizes, such as A2:A5 and D2:D6.</li>
+<li><b>Wrong answer in VLOOKUP:</b> the last part is missing, so Excel uses an approximate match. Add FALSE.</li>
+<li><b>Only the first match appears:</b> the code is repeated. Both functions return one match, so use <code>FILTER</code> to list them all, or <code>SUMIFS</code> to add them.</li>
+</ul>
+<p>Lookups on thousands of rows can also make a workbook slow. Turning the source data into a Table with <b>Ctrl + T</b> keeps the ranges exact, and it is one of the habits in our <a href="/blog/excel-shortcuts-for-mis">Excel shortcuts for MIS</a> guide.</p>
+
+<h2>Practise lookups on real reports</h2>
+<p>The MARS <a href="/course/advanced-excel">Advanced Excel course</a> covers VLOOKUP, HLOOKUP, INDEX-MATCH and XLOOKUP, along with SUMIFS, dynamic arrays, data cleaning, Pivot Tables and dashboards. It runs for 2.5 months (30 hours), live online from anywhere in India or in the classroom in Kolkata.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Is XLOOKUP available in Excel 2019?</h3>
+<p>No. XLOOKUP is available in Excel 2021, Excel 2024, Microsoft 365 and Excel for the web. In Excel 2019 and older, use VLOOKUP or INDEX-MATCH.</p>
+<h3>Does Google Sheets have XLOOKUP?</h3>
+<p>Yes. Google Sheets supports XLOOKUP as well as VLOOKUP, with the same basic order: what to find, where to look and what to return.</p>
+<h3>Should I still learn VLOOKUP?</h3>
+<p>Yes. Many office files are built with it, so you need to read and fix it. Learn VLOOKUP first to understand lookups, then use XLOOKUP for new work where your version allows it.</p>
 `
   },
   {
@@ -2781,38 +2868,54 @@ North Sales = CALCULATE([Total Sales], Customers[Region] = "North")</code></pre>
     title: '12 Excel shortcuts every MIS professional should know',
     cat: 'Data & Analytics',
     course: 'MIS Specialist',
-    date: '2026-12-03',
+    date: '2026-12-03', updated: '2026-12-27',
     read: 4,
-    excerpt: 'Stop reaching for the mouse. These twelve keyboard shortcuts cover the moves you make hundreds of times a day while building and checking reports.',
+    excerpt: 'Excel shortcuts for MIS work: 12 keyboard shortcuts in one table, with a short report exercise, tips for F4 and Flash Fill, and answers to common questions.',
     body: `
-<p>Most report work is the same few moves repeated: jump to the end of the data, select a block, filter, total, fill a formula down. Doing them from the keyboard saves real time every day. These shortcuts are for Excel on Windows.</p>
+<p>Most report work is the same few moves repeated: jump to the end of the data, select a block, filter, total and fill a formula down. Doing them from the keyboard saves time every day and keeps your eyes on the numbers.</p>
+<p>These are the 12 <b>Excel shortcuts for MIS work</b> to learn first. They are for Excel on Windows. After the list, you will find a short report exercise that uses most of them.</p>
+
+<h2>The 12 shortcuts at a glance</h2>
+<table><thead><tr><th>Shortcut</th><th>What it does</th></tr></thead><tbody><tr><td>Ctrl + Arrow key</td><td>Jump to the edge of the data</td></tr><tr><td>Ctrl + Shift + Arrow key</td><td>Select to the edge of the data</td></tr><tr><td>Ctrl + Space, Shift + Space</td><td>Select the whole column, the whole row</td></tr><tr><td>Ctrl + Page Up, Page Down</td><td>Previous sheet, next sheet</td></tr><tr><td>Ctrl + T</td><td>Turn a range into a Table</td></tr><tr><td>Ctrl + Shift + L</td><td>Switch filters on or off</td></tr><tr><td>Ctrl + E</td><td>Flash Fill</td></tr><tr><td>Alt + Enter</td><td>New line inside a cell</td></tr><tr><td>Alt + =</td><td>AutoSum</td></tr><tr><td>F4 while editing a formula</td><td>Change A1 to $A$1, A$1 or $A1</td></tr><tr><td>Ctrl + D, Ctrl + R</td><td>Fill down, fill right</td></tr><tr><td>Ctrl + ;</td><td>Enter today's date</td></tr></tbody></table>
 
 <h2>Move and select</h2>
-<ul>
-<li><b>Ctrl + Arrow key</b>: jump to the last filled cell in that direction.</li>
-<li><b>Ctrl + Shift + Arrow key</b>: select from the current cell to the end of the data.</li>
-<li><b>Ctrl + Space / Shift + Space</b>: select the whole column / the whole row.</li>
-<li><b>Ctrl + Page Up / Page Down</b>: move to the previous / next worksheet.</li>
-</ul>
+<p><b>Ctrl + Arrow key</b> stops at the last filled cell before a blank. That makes it a quick check as well: if you press Ctrl + Down Arrow in a full column and stop at row 340 instead of row 2,000, there is a gap in the data.</p>
+<p>Add <b>Shift</b> to select while you move. To select a whole block from its first cell, press Ctrl + Shift + Right Arrow, then Ctrl + Shift + Down Arrow.</p>
 
 <h2>Build and clean data</h2>
-<ul>
-<li><b>Ctrl + T</b>: turn a range into a table, with filters and banded rows.</li>
-<li><b>Ctrl + Shift + L</b>: switch filters on or off.</li>
-<li><b>Ctrl + E</b>: Flash Fill. Type one example (say, first names from full names) and Excel fills the rest.</li>
-<li><b>Alt + Enter</b>: start a new line inside the same cell.</li>
-</ul>
+<p><b>Ctrl + T</b> turns a range into a Table. Formulas, charts and Pivot Tables based on it can then pick up new rows. <b>Ctrl + Shift + L</b> adds or removes filter buttons on an ordinary range.</p>
+<p><b>Ctrl + E</b> is useful for splitting or joining text. If column A has full names, type the first name for the first row in column B, move to the next cell and press Ctrl + E. Check the results, because Flash Fill guesses the pattern and does not update when the source changes.</p>
 
 <h2>Formulas and totals</h2>
-<ul>
-<li><b>Alt + =</b>: AutoSum the numbers above or to the left.</li>
-<li><b>F4</b> while editing a formula: cycle a reference between A1, $A$1, A$1 and $A1.</li>
-<li><b>Ctrl + D / Ctrl + R</b>: copy the cell above down / the cell on the left to the right, into the selected cells.</li>
-<li><b>Ctrl + ;</b>: type today's date (<b>Ctrl + Shift + ;</b> types the current time).</li>
-</ul>
+<p><b>F4</b> prevents one of the most common report errors. Suppose C2 has a sales figure and the total is in C20. To show each row as a share of the total, type:</p>
+<pre><code>=C2/$C$20</code></pre>
+<p>Click on C20 inside the formula and press F4 once to add both dollar signs. Without them, the next row divides by C21, which is blank, and shows #DIV/0!. On some laptops you need to press <b>Fn + F4</b>.</p>
+<p>To fill the formula down, select the cell with the formula and the empty cells below it, then press <b>Ctrl + D</b>.</p>
+
+<h2>Practise them on one small report</h2>
+<p>Open any sales list with a heading row and try this without the mouse:</p>
+<ol>
+<li>Press <b>Ctrl + Home</b> to go to the top, then <b>Ctrl + Down Arrow</b> to see how many rows you have.</li>
+<li>Press Ctrl + Home again, then <b>Ctrl + T</b> and Enter to make a Table.</li>
+<li>Go to the first empty cell below the sales column and press <b>Alt + =</b>, then Enter.</li>
+<li>Add a new column for each row's share of the total, using <b>F4</b> to lock the total.</li>
+<li>In an empty cell, type "Report date" and press Tab. Then press <b>Ctrl + ;</b> and Enter.</li>
+</ol>
+<p>Repeat it until you no longer need to look at the list. For more on working with that data, see <a href="/blog/xlookup-vs-vlookup">XLOOKUP vs VLOOKUP</a>.</p>
 
 <h2>How to make them stick</h2>
-<p>Do not try to learn all twelve at once. Pick three you would use today, write them on a sticky note next to your screen, and force yourself to use them for a week. Then add three more.</p>
+<p>Do not try to learn all twelve at once. Pick three you would use today, write them on a note beside your screen and use them for a week. Then add three more. If you repeat a longer set of steps every day, the next stage is to record them as a <a href="/blog/excel-vba-macros-for-beginners">macro</a>.</p>
+
+<h2>Use them in real MIS work</h2>
+<p>Speed matters most when the report is also right. The MARS <a href="/course/mis-specialist">MIS Specialist course</a> teaches the full reporting process, from Excel formulas and Pivot Tables to automation and dashboards. If you want Excel alone, start with <a href="/course/advanced-excel">Advanced Excel</a>. Both are available live online or in the classroom in Kolkata.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Which Excel shortcuts should I learn first?</h3>
+<p>Start with Ctrl + Arrow key, Ctrl + Shift + Arrow key and F4. You will use them in almost every report.</p>
+<h3>Why is F4 not working in Excel?</h3>
+<p>F4 changes a cell reference only while you are editing a formula and the cursor is on that reference. Many laptops also need Fn + F4, because the key controls something else, such as sound or brightness.</p>
+<h3>Do these shortcuts work in Google Sheets?</h3>
+<p>Some do, such as Ctrl + Arrow key, Ctrl + D and F4. Others are different, so check Help and then Keyboard shortcuts in Google Sheets.</p>
 `
   },
   {

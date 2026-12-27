@@ -433,6 +433,19 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 const hasApp = /^https:\/\//.test(SITE.enquiryApp);
 const wa = msg => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg || 'Hi MARS, I would like to know more about your courses.')}`;
 const appLink = (course, tab) => SITE.enquiryApp.replace(/\/?$/, '/') + (course && !/corporate/i.test(course) ? '?course=' + encodeURIComponent(course) : '') + '#' + tab;   // the app pre-selects ?course=
+/* Which blog article brought an enquiry: the first article read in this visit is added to links to the enquiry app, which saves it in the
+   UTM column of the Enquiries sheet (website/blog/<article>). Kept in this browser tab only; nothing personal is stored. */
+(() => {
+  const at = (location.pathname.match(/^\/blog\/([a-z0-9-]+)(?:\.html)?\/?$/) || [])[1];
+  let slug = ''; try { slug = sessionStorage.getItem('mars_blog') || ''; if (!slug && at) { slug = at; sessionStorage.setItem('mars_blog', at); } } catch (e) { slug = at || ''; }
+  if (!slug) return;
+  const tag = e => {
+    const a = e.target.closest && e.target.closest('a[href^="https://app.marstraining.in"]'); if (!a) return;
+    const u = new URL(a.href); if (u.searchParams.get('utm_source')) return;
+    u.searchParams.set('utm_source', 'website'); u.searchParams.set('utm_medium', 'blog'); u.searchParams.set('utm_campaign', slug); a.href = u.href;
+  };
+  ['click', 'auxclick', 'contextmenu'].forEach(n => document.addEventListener(n, tag, true));
+})();
 const enquire = course => hasApp ? appLink(course, 'enquire') : wa(course ? `Hi MARS, I would like to know more about ${course}.` : '');
 const enroll = course => hasApp ? appLink(course, 'enroll') : wa(course ? `Hi MARS, I would like to enroll in ${course}.` : 'Hi MARS, I would like to enroll in a course.');
 

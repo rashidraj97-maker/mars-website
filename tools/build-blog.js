@@ -53,7 +53,7 @@ const twCard = (p, live) => live && shareImg[p.slug] ? `<meta name="twitter:card
 <meta name="twitter:image" content="${shareImg[p.slug]}">` : `<meta name="twitter:card" content="summary">`;
 const coverImg = (p, eager) => `<img class="bl-img" src="/assets/blog-covers/${p.slug}.svg?v=${coverV[p.slug]}" alt="${esc(covers.altFor(p.coverKey))}" width="1200" height="675"` +
   (eager ? ' fetchpriority="high"' : ' loading="lazy"') + ` decoding="async" onerror="this.onerror=null;this.src='/assets/blog-covers/fallback.svg?v=${coverV.fallback}'">`;
-const meta = p => `<span class="bl-cat">${esc(p.cat)}</span><time datetime="${p.date}">${fmt(p.date)}</time><span>${p.read} min read</span>`;
+const meta = p => `<span class="bl-cat">${esc(p.cat)}</span>${p.updated ? `<time datetime="${p.updated}">Updated ${fmt(p.updated)}</time>` : `<time datetime="${p.date}">${fmt(p.date)}</time>`}<span>${p.read} min read</span>`;
 const card = p => `<a class="bl-card" href="/blog/${p.slug}" data-cat="${esc(p.cat)}">` + coverImg(p) +
   `<span class="bl-meta">${meta(p)}</span><h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p><span class="bl-more">Read article →</span></a>`;
 const ORG = { '@type': 'Organization', name: 'MARS Training & Solution', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/assets/logo.png' } };
@@ -87,7 +87,7 @@ posts.forEach((p, i) => {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base href="/">
-<title>${esc(p.title)} | MARS Training &amp; Solution</title>
+<title>${esc(p.title.length <= 58 ? p.title + ' | MARS' : p.title)}</title>
 <meta name="description" content="${esc(p.excerpt)}">
 <meta name="author" content="MARS Training Team">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -121,7 +121,7 @@ ${header}<main>
     <figure class="bl-hero">${coverImg(p, true)}</figure>
     <article class="bl-body">${p.body.trim()}</article>
     <div class="bl-cta"><div><b>${p.course ? 'Learn ' + esc(p.course) + ' with MARS' : 'Want to learn this hands-on?'}</b><span>Live classes online or in Kolkata, with practice files, a certificate and placement support.</span></div>
-      ${p.course ? `<a class="btn acc" href="/course/${slugOf(p.course)}">View the ${esc(/\b(course|program|programme)$/i.test(p.course) ? p.course : p.course + ' course')}</a>` : '<a class="btn acc" href="courses.html">See courses</a>'}<a class="btn glass" data-enquire href="index.html#contact">Enquire now</a></div>
+      ${p.course ? `<a class="btn acc" href="/course/${slugOf(p.course)}">View the ${esc(/\b(course|program|programme)$/i.test(p.course) ? p.course : p.course + ' course')}</a>` : '<a class="btn acc" href="courses.html">See courses</a>'}<a class="btn glass" data-enquire="${esc(p.course || '')}" href="index.html#contact">Enquire now</a></div>
     ${others.length ? `<h2 class="bl-next-h">More articles</h2>\n    <div class="bl-grid">${others.map(card).join('')}</div>` : ''}
     <a class="bl-back" href="blog.html">← All articles</a>
   </div></section>
