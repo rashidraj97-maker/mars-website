@@ -532,6 +532,11 @@ function coursePage2(c, d, b, outlines, trainers, pages, s3, posts, notr) {
   <p class="cp-sub">${P.projSub ? esc(P.projSub) : sap ? 'Every module includes hands-on practice in SAP on realistic business scenarios. These are the main exercises and projects you complete.' : `Every module ends with hands-on practice on realistic business data. These are the main projects you build${k === 'data analytics' ? ', ending with a capstone that joins all five tools' : ''}.`}</p>
   <ol class="cp-proj">${P.projects.map(([n, tool, t]) => `<li><span class="cp-tag">${esc(tool)}</span><h3>${esc(n)}</h3><p>${esc(t)}</p></li>`).join('')}</ol>` : ''}
 
+  ${s3 && s3.online ? `<h2>${esc(s3.online.h)}</h2>
+  <p class="cp-sub">${esc(s3.online.p)}</p>
+  <ul class="cp-roles">${s3.online.items.map(([n, t]) => `<li>${ck}<div><b>${esc(n)}</b><span>${esc(t)}</span></div></li>`).join('')}</ul>
+  <p class="cp-sub" style="margin-top:20px">Training a team? <a href="/corporate-enquiry">Ask about corporate training</a> at your office or live online.</p>` : ''}
+
   ${P.roles.length ? `<h2>${esc(P.rolesH || 'Career roles this course prepares you for')}</h2>
   <ul class="cp-roles">${P.roles.map(([n, t]) => `<li>${ck}<div><b>${esc(n)}</b><span>${esc(t)}</span></div></li>`).join('')}</ul>` : ''}
 
@@ -560,7 +565,7 @@ function coursePage2(c, d, b, outlines, trainers, pages, s3, posts, notr) {
 
   ${cmp ? `<h2>Data Analytics or Business Analytics?</h2>${cmp}` : ''}${sap ? sapLevels(normT(c.t), d) : ''}
 
-${faqUse.length ? `<h2>${esc(cw(nm))} in Kolkata: frequently asked questions</h2>
+${faqUse.length ? `<h2>${esc(cw(nm))}${s3 && s3.faqWhere != null ? esc(s3.faqWhere) : ' in Kolkata'}: frequently asked questions</h2>
   <div class="cp-faq">${faqUse.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : ''}
 
   ${rel.length ? `<h2>Related courses</h2><p class="cp-rel">${rel.map(x => { const n = sap ? sapName(x.t) : dispName(x.t, !!s3); return `<a href="/course/${slugOf(x.t)}">${esc(/\b(course|program|programme)$/i.test(n) ? n : n + ' course')}</a>`; }).join('')}</p>` : ''}
@@ -627,7 +632,7 @@ async function coursePage(req, env, ctx, slug) {
     }
     html = html.replace(/(<section class="page-hero">[\s\S]*?)(<h1>[\s\S]*?<\/h1>\s*<p>[\s\S]*?<\/p>)/, (m, pre, orig) =>
       `${pv && !/class="jrl"/.test(pre) ? pre.replace(/(<span class="pill">[\s\S]*?<\/span>)/, `$1<span class="jrl">${JR_ICON}<span>Every MARS course is <b>job-oriented</b> and built around <b>current industry demand and market requirements</b>.</span></span>`) : pre}`
-      + (pv ? `<h1 id="course-h1">${esc(s3 && s3.h1 ? s3.h1 : sapS ? sapS[1] : courseWord(name))} <span class="grad">in Kolkata</span></h1>` : `<h1 id="course-h1">${esc(name)} <span class="grad">course.</span></h1>`)
+      + (pv ? `<h1 id="course-h1">${esc(s3 && s3.h1 ? s3.h1 : sapS ? sapS[1] : courseWord(name))} <span class="grad">${esc((s3 && s3.h1Where) || 'in Kolkata')}</span></h1>` : `<h1 id="course-h1">${esc(name)} <span class="grad">course.</span></h1>`)
       + `\n    <p id="course-intro">${esc(intro)}</p>${rel}\n    <template id="hero-orig" data-title="Courses | MARS Training &amp; Solution">${orig}</template>`)
       ;
   } else if (known) {
@@ -674,7 +679,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 const SITE = 'https://marstraining.in';
 const ADDRESS = { '@type': 'PostalAddress', streetAddress: 'Ground Floor, P-74 Nani Gopal Roy Chowdhury Avenue, CIT Road', addressLocality: 'Kolkata', addressRegion: 'West Bengal', postalCode: '700014', addressCountry: 'IN' };
-const PROVIDER = { '@type': 'EducationalOrganization', '@id': SITE + '/#org', name: 'MARS Training & Solution', url: SITE + '/', logo: SITE + '/assets/logo.png', address: ADDRESS };
+const PROVIDER = { '@type': 'EducationalOrganization', '@id': SITE + '/#org', name: 'MARS Training & Solution', url: SITE + '/', logo: SITE + '/assets/logo.png', address: ADDRESS, areaServed: { '@type': 'Country', name: 'India' } };
 /* schema.org Course (Google "Course info"): name, description, provider, price, online + classroom instances with the course hours */
 function courseLd(c, link, x) {
   const hrs = (String(c.dur).match(/(\d+(?:\.\d+)?)\s*(?:[–-]\s*\d+\s*)?hours/i) || [])[1];
@@ -874,7 +879,10 @@ const OLD_PAGES = [
   [/^\/wp-content\/uploads\//i, '/blog'],
   [/^\/(category\/(blogs?|news)|author|tag|feed)(\/|$)/, '/blog'],
   [/^\/(how-to-[a-z0-9-]+|hot-performance-issues-solution-in-excel-workbooks|create-a-pivottable-with-an-external-data-source-without-opening-file)(\/|$)/, '/blog'],
-  [/^\/(course|category\/course|ms-office-365|ms-word-basic-to-advance|tableau|advance-excel|open-office|ms-teams|mis-excel-dashboard|excel-vba|post-training-supportno-conditions-apply)(\/|$)/, '/courses'],
+  [/^\/advance-excel(\/|$)/, '/course/advanced-excel'],
+  [/^\/excel-vba(\/|$)/, '/course/vba-macros'],
+  [/^\/mis-excel-dashboard(\/|$)/, '/course/mis-reporting-dashboards'],
+  [/^\/(course|category\/course|ms-office-365|ms-word-basic-to-advance|tableau|open-office|ms-teams|post-training-supportno-conditions-apply)(\/|$)/, '/courses'],
   [/^\/testimonials?(\/|$)/, '/reviews'],
   [/^\/(product|product-tag|product-category)\/[a-z0-9-]+\/?$/, '/#services'],
   [/^\/(services|shop)\/?$/, '/#services'],

@@ -138,9 +138,9 @@ export default {
   },
   "advanced excel": {
    "name": "Advanced Excel",
-   "title": "Advanced Excel Course in Kolkata & Online | MARS",
+   "title": "Advanced Excel Course Online in India & Kolkata | MARS",
    "h1": "Advanced Excel Course",
-   "meta": "Advanced Excel course: IFS, SUMIFS, XLOOKUP, dynamic arrays, data cleaning, Pivot Tables, dashboards and MIS reports. 30 hours, Kolkata classroom or online.",
+   "meta": "Advanced Excel course, live online across India or in Kolkata: XLOOKUP, SUMIFS, dynamic arrays, Pivot Tables, dashboards and MIS reports. 30 hours.",
    "lead": "A 30-hour Advanced Excel course that takes you from essential formulas to the tools MIS and reporting jobs use every day: lookups, dynamic arrays, data cleaning, Pivot Tables, charts and dashboards.",
    "kw": "Advanced Excel",
    "who": "Built for students and freshers preparing for office, accounts, MIS or data roles, executives in accounts, sales, HR, operations and purchase, MIS and back-office staff who want to work faster with fewer errors, and managers who review reports.",
@@ -242,6 +242,18 @@ export default {
      "{duration}: 8 hours of Excel essentials followed by 22 hours of advanced Excel."
     ],
     [
+     "Can I join the Advanced Excel course online from anywhere in India?",
+     "Yes. Classes run live online with a trainer, so you can join from any city or town in India. Batches also run in the classroom at our Kolkata centre, with weekday and weekend timings."
+    ],
+    [
+     "What do I need for the online classes?",
+     "A computer or laptop with Microsoft Excel installed and a steady internet connection. Excel 2021, 2024 or Microsoft 365 is best, because XLOOKUP and dynamic arrays need them."
+    ],
+    [
+     "Will I get a certificate for the Advanced Excel course?",
+     "Yes. After you complete the course and the final exam, you receive the MARS Course Completion Certificate. MARS is an ISO 9001:2015 certified training organisation."
+    ],
+    [
      "What will I be able to do after this course?",
      "Build MIS reports with Pivot Tables, look up data with XLOOKUP and INDEX-MATCH, clean exported data, write SUMIFS and IFS formulas, and present results in charts and dashboards."
     ],
@@ -252,10 +264,6 @@ export default {
     [
      "Is Advanced Excel enough for an MIS job?",
      "Advanced Excel is the core skill for MIS roles. Many MIS jobs also ask for VBA macros and Power BI, which the MIS Specialist programs add on top of Advanced Excel."
-    ],
-    [
-     "Can I join online from outside Kolkata?",
-     "Yes. Batches run in the classroom at our Kolkata centre and live online, with weekday and weekend timings."
     ],
     [
      "Can I try a sample test before joining?",
@@ -273,7 +281,31 @@ export default {
     "xlookup-vs-vlookup",
     "excel-shortcuts-for-mis",
     "mis-course-skills-tools-careers"
-   ]
+   ],
+   "h1Where": "Online Across India & in Kolkata",
+   "faqWhere": "",
+   "online": {
+    "h": "Learn Advanced Excel live online from anywhere in India",
+    "p": "You do not need to be in Kolkata to join. Online learners follow the same 30-hour syllabus and build the same projects as the classroom batch.",
+    "items": [
+     [
+      "Live classes with a trainer",
+      "Follow each step on your own computer and ask questions during the class."
+     ],
+     [
+      "Weekday and weekend timings",
+      "Choose a batch that fits around your job, college or business."
+     ],
+     [
+      "Doubt-clearing sessions",
+      "Time is kept at the end of every module to go over what was not clear."
+     ],
+     [
+      "Course completion certificate",
+      "You receive it after the final exam, whether you study online or in the classroom."
+     ]
+    ]
+   }
   },
   "advanced excel with ai": {
    "name": "Advanced Excel with AI",
