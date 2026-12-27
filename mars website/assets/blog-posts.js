@@ -5,6 +5,86 @@
    course: the MARS course the article is about (exact title from the Courses page; used for the "View the course" link)
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
+  { slug: 'ms-office-workflow-monthly-report', title: 'MS Office workflow: one monthly report from Excel to Outlook', cat: 'Office & Productivity', course: 'Complete MS Office',
+    date: '2026-12-27', read: 6,
+    excerpt: 'A practical MS Office workflow: build one monthly report in Excel, present it in PowerPoint, write it up in Word and send it from Outlook, step by step.',
+    body: `
+<p>Most people learn the MS Office apps, Excel, Word, PowerPoint and Outlook, as four separate subjects, with no workflow joining them. Then the first monthly report arrives, and they copy numbers by hand, rebuild the same chart in slides and send twenty emails one at a time. One wrong figure means doing half of it again.</p>
+<p>This article shows a simple MS Office workflow that connects the four apps around one task: a monthly sales report. You will build the data in Excel, show it in PowerPoint, write the summary and personal letters in Word, and send and follow up in Outlook. The menu names are from the Microsoft 365 desktop apps on Windows; older versions are very similar.</p>
+
+<h2>The idea: one source of truth</h2>
+<p>The biggest time-saver in any Office workflow is simple: keep the numbers in one place. Excel holds the data and the calculations. Every other app shows or sends what Excel has already worked out, rather than holding its own copy of the figures.</p>
+<p>When a number changes, you fix it once in Excel and the rest follows, so a slide never says one total while the document says another.</p>
+<p>Here is the plan for our example report:</p>
+<ol>
+<li><b>Excel:</b> clean the month's sales data, summarise it with a PivotTable and make a chart.</li>
+<li><b>PowerPoint:</b> paste the chart as a linked chart for the review meeting.</li>
+<li><b>Word:</b> write a short report with styles and an automatic table of contents, and create personal letters with mail merge.</li>
+<li><b>Outlook:</b> send the report, schedule the meeting and set up rules for the replies.</li>
+</ol>
+
+<h2>Step 1: Build the data in Excel</h2>
+<h3>Turn the data into a table</h3>
+<p>Start with one row per sale and clear headings: Date, Region, Salesperson, Product and Amount. Click any cell in the data and press <b>Ctrl+T</b> to format it as an Excel table. A table grows when you add next month's rows, so formulas and PivotTables pick up the new data without changing ranges.</p>
+<h3>Summarise with a formula and a PivotTable</h3>
+<p>For a quick total per region, a SUMIFS formula works well. If your table is named <i>Sales</i>:</p>
+<pre><code>=SUMIFS(Sales[Amount], Sales[Region], "East")</code></pre>
+<p>This adds every Amount where Region is East. For a full summary, use <b>Insert &gt; PivotTable</b>, put Region in Rows and Amount in Values. After new data arrives, <b>Data &gt; Refresh All</b> updates the PivotTable.</p>
+<h3>Make one clear chart</h3>
+<p>Select the PivotTable and choose a clustered column chart. Give it a title that states the message, for example "East leads sales this month", rather than a label such as "Chart 1". If you want a refresher on lookups for joining data from other sheets, see our guide to <a href="/blog/xlookup-vs-vlookup">XLOOKUP vs VLOOKUP</a>.</p>
+
+<h2>Step 2: Present it in PowerPoint with a linked chart</h2>
+<p>Copy the chart in Excel and go to your slide. On the <b>Home</b> tab, click the arrow under <b>Paste</b> and choose <b>Use Destination Theme &amp; Link Data</b>. The chart now takes the colours and fonts of your presentation, but its numbers still come from the Excel file.</p>
+<p>Next month, update the workbook, open the presentation, select the chart and click <b>Chart Design &gt; Refresh Data</b>. Keep the Excel file and the presentation in the same folder, and do not rename them, so the link keeps working.</p>
+<p>Set your logo, fonts and colours once in <b>View &gt; Slide Master</b> instead of on every slide, and keep one message per slide.</p>
+
+<h2>Step 3: Write the report and letters in Word</h2>
+<h3>Styles and a table of contents</h3>
+<p>Write the report with the built-in <b>Heading 1</b> and <b>Heading 2</b> styles from the Home tab rather than making text bold and larger by hand. Then go to <b>References &gt; Table of Contents</b> and pick an automatic style. When you add or move sections, right-click the table of contents and choose <b>Update Field</b>.</p>
+<h3>Mail merge for personal letters</h3>
+<p>Suppose each regional manager should get a short letter with their own region's total. Instead of writing ten letters, use mail merge:</p>
+<ol>
+<li>Prepare an Excel sheet with one row per manager: Name, Email, Region and Total.</li>
+<li>In Word, go to <b>Mailings &gt; Start Mail Merge &gt; Letters</b>.</li>
+<li>Click <b>Select Recipients &gt; Use an Existing List</b> and choose the Excel sheet.</li>
+<li>Write the letter and add fields with <b>Insert Merge Field</b>, for example "Dear «Name», your region's total for the month is «Total»."</li>
+<li>Click <b>Preview Results</b> and check a few records.</li>
+<li>Click <b>Finish &amp; Merge</b> to create the letters or print them.</li>
+</ol>
+<p>A common problem: numbers can appear in the merge without the formatting you see in Excel, for example with extra decimal places. The simplest fix is to add a helper column in Excel with the <code>TEXT</code> function, such as <code>=TEXT(D2,"#,##0")</code>, and merge that column instead.</p>
+
+<h2>Step 4: Send and follow up in Outlook</h2>
+<p>Word's <b>Finish &amp; Merge &gt; Send Email Messages</b> can send each manager their own message, using the Email column as the address. This works through the classic Outlook desktop app set up as your email program, so check that first and send one test to yourself.</p>
+<p>Outlook then helps you manage what comes back:</p>
+<ul>
+<li><b>Schedule the review meeting</b> from the Calendar as a recurring monthly meeting, with the presentation attached or linked.</li>
+<li><b>Create a rule</b> (<b>Home &gt; Rules</b>) that moves replies with "Monthly report" in the subject into a folder of their own, so they do not get lost in your inbox.</li>
+</ul>
+
+<h2>A monthly checklist you can reuse</h2>
+<p>Once the files are set up, the next month's report is mostly refreshing. Save this checklist with your files:</p>
+<ul>
+<li>Paste the new month's rows at the bottom of the Excel table.</li>
+<li>Click Data &gt; Refresh All and check the totals against the source system.</li>
+<li>Open the presentation and refresh each linked chart.</li>
+<li>Update the Word report text and the table of contents.</li>
+<li>Run the mail merge, preview a few records and send a test to yourself.</li>
+<li>Send, then let your Outlook rules sort the replies.</li>
+</ul>
+<p>The first month takes longer because you are building the system; after that, your time goes on reading the numbers and writing the comments. For a wider list of skills employers look for, read our <a href="/blog/ms-office-skills-checklist-for-jobs">MS Office skills checklist for office jobs</a>.</p>
+
+<h2>Learn the full workflow with MARS</h2>
+<p>The <a href="/course/complete-ms-office">Complete MS Office</a> course at MARS Training &amp; Solution covers all four apps used in this article. It runs for 6 months (69 hours) in 46 practical sessions of 1.5 hours. You learn Excel from basics to advanced, including formulas, lookups, data validation, Pivot Tables, slicers, charts and professional MIS reports. PowerPoint covers slide masters, SmartArt, animations and confident delivery; Word covers styles, tables, long documents, templates and mail merge; and Outlook covers email tools, rules, folders, automatic replies, calendar, meetings, contacts and tasks. The course ends with a doubt-clearing session and is available online or in the classroom in Kolkata. See all options on the <a href="/courses">Courses page</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Do I need Microsoft 365, or will an older Office version work?</h3>
+<p>The steps work in Microsoft 365 and recent desktop versions such as Office 2019 and 2021, though a few menu names can differ slightly. Linked charts, styles, mail merge and Outlook rules have been part of Office for many years.</p>
+<h3>Why does my linked chart in PowerPoint not update?</h3>
+<p>The most common reasons are that the Excel file was moved or renamed, or that the chart was pasted as a picture rather than with a link. Paste it again with the Link Data option, keep both files in the same place, and use Refresh Data after changing the workbook.</p>
+<h3>Should I learn the apps separately or together?</h3>
+<p>Separately is fine for the basics, but the real time savings come from how they connect: Excel feeding PowerPoint and Word, and Word sending through Outlook.</p>
+`
+  },
   { slug: 'how-to-use-ai-for-daily-office-work', title: 'How to use AI for daily office work: a practical routine', cat: 'AI & Programming', course: 'AI-Powered Office & Data Skills',
     date: '2026-12-26', read: 6,
     excerpt: 'How to use AI for daily office work, from the morning inbox to the evening report: ready prompts, a worked sales example and simple checks before you send.',
