@@ -2,6 +2,7 @@
  * Rendered into <div id="vrev"></div> (home page, before "What our clients say"; Reviews page, above the tabs).
  * To add a review: add one line to VREV (16:9 MP4 + poster JPG in assets/reviews/),
  * or for a video on the MARS YouTube channel: yt: '<video id>' and poster: 'https://i.ytimg.com/vi/<video id>/maxresdefault.jpg'.
+ * ns: 1 = no star row (the learner gave a spoken review, not a star rating); course can be left out.
  * A line with pv: 'name' shows only with ?preview=name in the address, until it is approved. */
 (function () {
   const PREVIEW = /[?&]preview=vreview\b/.test(location.search), LIVE = true;
@@ -14,6 +15,14 @@
     catch (e) { return /[?&]preview=revslider\b/.test(q); } })();
 
   const VREV = [
+    { name: 'Shamsul Hossain', course: 'Advanced Excel', mode: 'MARS Learner', video: 'assets/reviews/shamsul-hossain.mp4', poster: 'assets/reviews/shamsul-hossain.jpg', len: '0:59', tall: 1, sl: 1, ns: 1,
+      text: 'Shamsul talks about his Advanced Excel course at MARS: how it cleared his doubts and why he recommends it to students and working professionals.' },
+    { name: 'Adnan Alam Khan', mode: 'MARS Learner', video: 'assets/reviews/adnan-alam-khan.mp4', poster: 'assets/reviews/adnan-alam-khan.jpg', len: '0:47', tall: 1, sl: 1, ns: 1,
+      text: 'Adnan talks about learning Excel at MARS: how the teaching goes from the basics to advanced, with formulas and pivot tables.' },
+    { name: 'Md Yusuf Alam', mode: 'MARS Learner', video: 'assets/reviews/md-yusuf-alam.mp4', poster: 'assets/reviews/md-yusuf-alam.jpg', len: '0:41', tall: 1, sl: 1, ns: 1,
+      text: 'Yusuf joined after his friends suggested MARS. He talks about the clear explanations and the family-like support.' },
+    { name: 'Adnai Ali', mode: 'MARS Learner', video: 'assets/reviews/adnai-ali.mp4', poster: 'assets/reviews/adnai-ali.jpg', len: '0:34', tall: 1, sl: 1, ns: 1,
+      text: 'Adnai talks about the teaching style at MARS, the class recordings and the help he gets even after the training.' },
     { name: 'Sourav Jalan', course: 'Advanced Excel & PowerPoint', mode: 'MARS Learner', video: 'assets/reviews/sourav-jalan.mp4', poster: 'assets/reviews/sourav-jalan.jpg', len: '0:55', tall: 1, sl: 1,
       text: 'Sourav shares his experience of learning Advanced Excel & PowerPoint at MARS, in his own words.' },
     { name: 'Suman Hait', course: 'SAP MM', mode: 'MARS Learner', yt: 'NmAcYBlQ4J8', poster: 'https://i.ytimg.com/vi/NmAcYBlQ4J8/maxresdefault.jpg', len: '2:31',
@@ -109,6 +118,7 @@ body[data-page=reviews] #vrev+section{padding-top:56px}
 .vrs-b{display:flex;flex-direction:column;gap:12px;padding:20px 22px 22px;flex:1}
 .vrs-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .vrs-top .st{color:#F5A623;letter-spacing:2px;font-size:1rem}
+.vrs-top .vb{font:700 .82rem Inter,sans-serif;color:var(--brand)}
 .vrs-top .ok{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:99px;background:rgba(34,197,94,.1);color:#15803D;font:700 .7rem Inter,sans-serif}
 .vrs-top .ok svg{width:12px;height:12px}
 .vrs-b p{margin:0;color:#334155;font-size:.95rem;line-height:1.55}
@@ -143,9 +153,9 @@ body[data-page=reviews] #vrev+section{padding-top:56px}
           <button class="vrs-play" type="button" aria-label="Play ${esc(r.name)}'s video review">${PLAY}</button>
           ${r.yt ? '<span class="vrs-yt">YouTube</span>' : ''}<span class="vr-len">▶ ${esc(r.len)}</span></div>
         <div class="vrs-b">
-          <div class="vrs-top"><span class="st" aria-label="5 out of 5">★★★★★</span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Verified learner</span></div>
+          <div class="vrs-top">${r.ns ? '<span class="vb">Video review</span>' : '<span class="st" aria-label="5 out of 5">★★★★★</span>'}<span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Verified learner</span></div>
           <p>${esc(r.text)}</p>
-          <div class="vrs-who"><span class="vr-av">${esc(ini(r.name))}</span><div><b>${esc(r.name)}</b><span>${esc(r.course)}${r.mode ? ' · ' + esc(r.mode) : ''}</span></div></div>
+          <div class="vrs-who"><span class="vr-av">${esc(ini(r.name))}</span><div><b>${esc(r.name)}</b><span>${[r.course, r.mode].filter(Boolean).map(esc).join(' · ')}</span></div></div>
         </div></article>`).join('')}</div>
       <button class="vrs-arw next" type="button" aria-label="Next video review">${ARW('M9 5l7 7-7 7')}</button>
     </div>
