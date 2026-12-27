@@ -5,6 +5,121 @@
    course: the MARS course the article is about (exact title from the Courses page; used for the "View the course" link)
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
+  { slug: 'vba-loops-explained-with-examples', title: 'VBA loops explained with examples: For, For Each and Do While', cat: 'Automation & Google', course: 'VBA/Macros',
+    date: '2026-12-27', read: 6,
+    excerpt: 'VBA loops explained with simple Excel examples: For Next, For Each, Do While and Do Until, which one to use, and how to fix loops that skip rows or never stop.',
+    body: `
+<p>You have a list of 500 marks and need "Pass" or "Fail" beside each one. Or a workbook with 12 monthly sheets that all need the same heading format. Doing it row by row or sheet by sheet is slow, and it is easy to miss one.</p>
+<p><b>VBA loops</b> solve this. A loop repeats the same instructions for every row, cell or sheet, so a few lines of code can handle the whole list. This guide explains the main Excel VBA loops with short examples you can paste and run, how to choose between them, and the mistakes that make a loop skip rows or never stop.</p>
+
+<h2>What is a loop in VBA?</h2>
+<p>A loop is a block of code that runs again and again until a count is finished or a condition is met. These are the four you will use most:</p>
+<ul>
+<li><b>For...Next:</b> repeats a known number of times, such as row 2 to the last row.</li>
+<li><b>For Each...Next:</b> goes through every item in a group, such as every sheet or every cell.</li>
+<li><b>Do While...Loop:</b> repeats as long as a condition is true.</li>
+<li><b>Do Until...Loop:</b> repeats until a condition becomes true.</li>
+</ul>
+<p>To try the examples, press <b>Alt + F11</b>, choose <b>Insert &gt; Module</b> and paste the code. Work on a copy of your file, because changes made by a macro usually cannot be undone with Ctrl + Z. If you have never run a macro before, start with our guide to <a href="/blog/excel-vba-macros-for-beginners">recording and writing your first macro</a>.</p>
+
+<h2>For...Next: when you know the first and last row</h2>
+<p>Suppose names are in column A and marks in column B, starting in row 2. You want the result in column C, with 40 as the pass mark:</p>
+<pre><code>Sub MarkResults()
+    Dim lastRow As Long, r As Long
+    lastRow = Cells(Rows.Count, "A").End(xlUp).Row
+
+    For r = 2 To lastRow
+        If Cells(r, "B").Value &gt;= 40 Then
+            Cells(r, "C").Value = "Pass"
+        Else
+            Cells(r, "C").Value = "Fail"
+        End If
+    Next r
+End Sub</code></pre>
+<p>The variable <code>r</code> starts at 2. Each time the code reaches <code>Next r</code>, it goes up by 1, and the loop ends after the last filled row. With marks of 72, 35 and 40 in rows 2 to 4, column C shows Pass, Fail and Pass. A blank mark counts as 0, so it shows Fail.</p>
+<h3>Going backwards with Step -1</h3>
+<p>Add <code>Step</code> to change how the counter moves. Counting backwards is essential when you delete rows:</p>
+<pre><code>Sub DeleteBlankRows()
+    Dim lastRow As Long, r As Long
+    lastRow = Cells(Rows.Count, "A").End(xlUp).Row
+
+    For r = lastRow To 2 Step -1
+        If Cells(r, "A").Value = "" Then Rows(r).Delete
+    Next r
+End Sub</code></pre>
+<p>Why backwards? If you delete row 5 while counting up, the old row 6 becomes row 5, but the loop moves on to 6 and never checks it. Starting from the bottom avoids that. This macro deletes every row where column A is empty, so make sure column A is one that should always be filled.</p>
+
+<h2>For Each...Next: every sheet or every cell</h2>
+<p>When you want to visit every item and do not care about its number, <code>For Each</code> is easier to read. This macro makes the first row bold and fits the column widths on every worksheet in the file:</p>
+<pre><code>Sub FormatAllSheets()
+    Dim ws As Worksheet
+
+    For Each ws In ThisWorkbook.Worksheets
+        ws.Rows(1).Font.Bold = True
+        ws.Columns.AutoFit
+    Next ws
+End Sub</code></pre>
+<p>Notice the <code>ws.</code> before <code>Rows</code> and <code>Columns</code>. Without it, the code would format the active sheet again and again and leave the others untouched.</p>
+<p>The same loop works on cells. For example, <code>For Each cell In Range("B2:B20")</code> visits each cell in that range, one after another.</p>
+
+<h2>Do While and Do Until: when you do not know how many</h2>
+<p>Sometimes the number of repeats depends on the data. This macro adds the amounts in column B until it meets the first empty cell:</p>
+<pre><code>Sub AddUntilBlank()
+    Dim r As Long, total As Double
+    r = 2
+
+    Do While Cells(r, "B").Value &lt;&gt; ""
+        total = total + Cells(r, "B").Value
+        r = r + 1
+    Loop
+
+    MsgBox "Total: " &amp; total
+End Sub</code></pre>
+<p>If column B holds 100, 250 and 50 and then a blank cell, the message shows 400. You could write the same condition the other way round as <code>Do Until Cells(r, "B").Value = ""</code>. Both give the same answer, so pick the one that reads more naturally to you.</p>
+<p>The line <code>r = r + 1</code> matters. Unlike <code>For...Next</code>, a Do loop does not move the counter for you. Forget that line and the macro checks the same row forever.</p>
+
+<h2>Leaving a loop early with Exit For</h2>
+<p>If you only need the first match, there is no reason to check the remaining rows. <code>Exit For</code> stops the loop at once:</p>
+<pre><code>Sub FindFirstPending()
+    Dim lastRow As Long, r As Long
+    lastRow = Cells(Rows.Count, "A").End(xlUp).Row
+
+    For r = 2 To lastRow
+        If Cells(r, "C").Value = "Pending" Then
+            MsgBox "First pending item is in row " &amp; r
+            Exit For
+        End If
+    Next r
+End Sub</code></pre>
+<p>For Do loops, the matching command is <code>Exit Do</code>.</p>
+
+<h2>Which VBA loop should you use?</h2>
+<ul>
+<li>Rows from a start to an end: <b>For...Next</b></li>
+<li>Deleting rows: <b>For...Next with Step -1</b></li>
+<li>Every sheet, workbook or cell in a group: <b>For Each...Next</b></li>
+<li>Repeating until something happens: <b>Do While</b> or <b>Do Until</b></li>
+</ul>
+<h3>Common mistakes to check first</h3>
+<ul>
+<li><b>The loop never stops:</b> the condition never changes. Press <b>Esc</b> or <b>Ctrl + Break</b> to interrupt it, then check your counter line. Save your work before testing a new Do loop.</li>
+<li><b>Type mismatch error:</b> a cell holds text where the code expects a number. Test it with <code>IsNumeric</code> before doing the maths.</li>
+<li><b>Rows are skipped:</b> you are deleting while counting upwards. Use <code>Step -1</code>.</li>
+<li><b>The macro is slow:</b> put <code>Application.ScreenUpdating = False</code> before the loop and set it back to <code>True</code> after it, so Excel does not redraw the screen at every step.</li>
+</ul>
+<p>To see what a loop is doing, click inside the macro and press <b>F8</b> to run it one line at a time. Hold the mouse over <code>r</code> to see its current value.</p>
+
+<h2>Practise loops in the MARS VBA course</h2>
+<p>Loops become useful when you combine them with conditions, ranges and your own reports. The MARS <a href="/course/vba-macros">Excel VBA and Macros course</a> covers the VBA editor, variables, IF and Select Case, loops, workbook and range objects, user forms, add-ins, error handling and report automation. It runs for 2.5 months (24 hours), online or in the classroom in Kolkata.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the difference between For Next and For Each in VBA?</h3>
+<p>For...Next uses a counter, so you control the start, the end and the step. For Each goes through every item in a group without a counter, which suits sheets, workbooks and cells.</p>
+<h3>How do I stop an endless loop in Excel VBA?</h3>
+<p>Press Esc or Ctrl + Break. When Excel shows the message that code execution has been interrupted, choose End or Debug. If Excel does not respond, you may have to close it, so save your file before you test a new loop.</p>
+<h3>Can I use one loop inside another?</h3>
+<p>Yes, this is called a nested loop. A common use is an outer loop for rows and an inner loop for columns. Use a different variable for each, such as r and c, and keep the inner loop short, because it runs in full for every step of the outer one.</p>
+` },
   { slug: 'ms-office-workflow-monthly-report', title: 'MS Office workflow: one monthly report from Excel to Outlook', cat: 'Office & Productivity', course: 'Complete MS Office',
     date: '2026-12-27', read: 6,
     excerpt: 'A practical MS Office workflow: build one monthly report in Excel, present it in PowerPoint, write it up in Word and send it from Outlook, step by step.',
@@ -2255,7 +2370,7 @@ End Sub</code></pre>
     Next r
 End Sub</code></pre>
 <p>Walk through it once with a small example. If the data runs from row 2 to row 6, <code>lastRow</code> becomes 6, because <code>End(xlUp)</code> jumps from the bottom of the sheet up to the last filled cell in column A. The loop then checks rows 2, 3, 4, 5 and 6 in turn. A row with 80 units is highlighted, a row with 150 is left alone, and a blank cell is skipped instead of being treated as zero.</p>
-<p>The same pattern of finding the last row, looping and checking a condition sits behind a large share of everyday Excel automation: flagging overdue invoices, marking absentees, or copying matching rows to another sheet.</p>
+<p>The same pattern of finding the last row, looping and checking a condition sits behind a large share of everyday Excel automation: flagging overdue invoices, marking absentees, or copying matching rows to another sheet. For more loop types, see <a href="/blog/vba-loops-explained-with-examples">VBA loops explained with examples</a>.</p>
 
 <h2>Common beginner mistakes to avoid</h2>
 <ul>
