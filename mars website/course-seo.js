@@ -435,7 +435,7 @@ export default {
     "AI-Powered Office & Data Skills"
    ],
    "blogs": [
-    "gen-ai-at-work-safely",
+    "how-to-use-ai-for-daily-office-work",
     "ms-office-gen-ai-check-ai-output",
     "xlookup-vs-vlookup"
    ]
@@ -569,7 +569,7 @@ export default {
    ],
    "blogs": [
     "ms-office-gen-ai-check-ai-output",
-    "gen-ai-at-work-safely"
+    "how-to-use-ai-for-daily-office-work"
    ]
   },
   "advanced excel for hr professionals": {
@@ -1099,7 +1099,7 @@ export default {
    ],
    "blogs": [
     "mis-course-skills-tools-careers",
-    "gen-ai-at-work-safely",
+    "how-to-use-ai-for-daily-office-work",
     "ms-office-gen-ai-check-ai-output"
    ]
   },
@@ -1359,7 +1359,7 @@ export default {
    ],
    "blogs": [
     "mis-course-skills-tools-careers",
-    "gen-ai-at-work-safely",
+    "how-to-use-ai-for-daily-office-work",
     "power-bi-for-beginners"
    ]
   },
@@ -2461,7 +2461,7 @@ export default {
    "blogs": [
     "data-analytics-vs-data-analysis",
     "data-analytics-for-beginners-roadmap",
-    "gen-ai-at-work-safely"
+    "how-to-use-ai-for-daily-office-work"
    ]
   },
   "business analytics with gen ai": {
@@ -2601,7 +2601,7 @@ export default {
    ],
    "blogs": [
     "machine-learning-for-beginners-guide",
-    "gen-ai-at-work-safely",
+    "how-to-use-ai-for-daily-office-work",
     "data-analytics-vs-data-analysis"
    ]
   },
@@ -3203,7 +3203,7 @@ export default {
     "AI-Powered Office & Data Skills"
    ],
    "blogs": [
-    "gen-ai-at-work-safely",
+    "how-to-use-ai-for-daily-office-work",
     "ms-office-gen-ai-check-ai-output",
     "claude-ai-for-beginners-office-guide"
    ]
@@ -3323,7 +3323,7 @@ export default {
    ],
    "blogs": [
     "claude-ai-for-beginners-office-guide",
-    "gen-ai-at-work-safely"
+    "how-to-use-ai-for-daily-office-work"
    ]
   },
   "basics of computer": {
@@ -3778,7 +3778,7 @@ export default {
    ],
    "blogs": [
     "ms-office-gen-ai-check-ai-output",
-    "gen-ai-at-work-safely",
+    "how-to-use-ai-for-daily-office-work",
     "ms-office-skills-checklist-for-jobs"
    ]
   },
@@ -4022,7 +4022,7 @@ export default {
    ],
    "blogs": [
     "ms-office-gen-ai-check-ai-output",
-    "gen-ai-at-work-safely"
+    "how-to-use-ai-for-daily-office-work"
    ]
   },
   "ms word": {
@@ -4913,7 +4913,7 @@ export default {
    ],
    "blogs": [
     "ms-office-skills-checklist-for-jobs",
-    "gen-ai-at-work-safely"
+    "how-to-use-ai-for-daily-office-work"
    ]
   },
   "libre office calc excel": {
@@ -6669,13 +6669,14 @@ export default {
     "MS PowerAutomate"
    ],
    "blogs": [
-    "gen-ai-at-work-safely",
+    "how-to-use-ai-for-daily-office-work",
     "power-automate-for-beginners-first-flow",
     "ms-office-gen-ai-check-ai-output"
    ]
   }
  },
  "blogs": {
+  "how-to-use-ai-for-daily-office-work": "How to use AI for daily office work: prompts and safety rules",
   "ms-office-gen-ai-check-ai-output": "MS Office with Gen AI: how to check AI output before you use it",
   "tableau-for-beginners-first-dashboard": "Tableau for beginners: build your first interactive dashboard",
   "python-pandas-for-beginners-clean-analyse": "Python Pandas for beginners: clean and analyse a sales file",
@@ -6685,12 +6686,11 @@ export default {
   "body-language-tips-for-job-interviews": "Body language in job interviews: a practical guide for freshers",
   "google-sheets-query-function-guide": "Google Sheets QUERY function: a practical guide with examples",
   "household-budget-in-excel-for-homemakers": "Household budget in Excel: a simple guide for homemakers",
-  "gen-ai-at-work-safely": "5 practical ways to use Gen AI at work (and stay safe)",
-  "basic-computer-skills-for-beginners": "Basic computer skills for beginners: where to start and why",
+  "basic-computer-skills-for-beginners": "Basic computer skills for beginners: checklist and 4-week plan",
   "sap-fico-integration-mm-sd-postings": "SAP FICO integration with MM and SD: how postings flow",
   "machine-learning-for-beginners-guide": "Machine learning for beginners: how a model learns, step by step",
   "sap-fico-s4hana-changes-from-ecc": "SAP FICO in S/4HANA: 7 key changes from ECC you should know",
-  "ms-office-skills-checklist-for-jobs": "MS Office skills for office jobs: a practical checklist",
+  "ms-office-skills-checklist-for-jobs": "MS Office skills for office jobs: checklist and self-test",
   "mis-course-skills-tools-careers": "MIS course in Kolkata: skills, tools and careers explained",
   "tell-me-about-yourself-interview-answer": "Tell me about yourself: how to answer it in a job interview",
   "dynamics-365-business-central-beginners-guide": "Dynamics 365 Business Central for beginners: a practical guide",
@@ -6700,7 +6700,7 @@ export default {
   "looker-studio-google-sheets-dashboard": "Looker Studio with Google Sheets: build a live sales dashboard",
   "group-discussion-tips-gd-round": "Group discussion tips: how to stand out in a GD round",
   "power-automate-for-beginners-first-flow": "Power Automate for beginners: build your first cloud flow",
-  "power-bi-for-beginners": "Power BI for beginners: what you learn in a Power BI course",
+  "power-bi-for-beginners": "Power BI for beginners: build your first report step by step",
   "xlookup-vs-vlookup": "XLOOKUP vs VLOOKUP: which one should you use?",
   "google-apps-script-for-beginners": "Google Apps Script for beginners: automate your Google Sheets",
   "claude-ai-for-beginners-office-guide": "Claude AI for beginners: a practical guide for office work",

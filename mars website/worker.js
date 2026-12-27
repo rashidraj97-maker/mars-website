@@ -915,6 +915,7 @@ const gone = () => new Response('<!doctype html><meta charset="utf-8"><meta name
 function legacy(url) {
   const p = url.pathname;
   if ((p === '/' || p === '/index.php') && [...url.searchParams.keys()].some(k => WP_QUERY.test(k))) return gone();
+  if (/^\/blog\/gen-ai-at-work-safely(\.html)?\/?$/.test(p)) return Response.redirect(url.origin + '/blog/how-to-use-ai-for-daily-office-work', 301);   // merged into that article, Dec 2026
   if (p === '/' || p.startsWith('/api/') || p.startsWith('/assets/') || p.startsWith('/blog/')) return null;
   for (const [re, to] of OLD_PAGES) if (re.test(p)) return Response.redirect(/^https?:/.test(to) ? to : url.origin + to, 301);
   if (SPAM.some(re => re.test(p))) return gone();

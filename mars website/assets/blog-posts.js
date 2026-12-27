@@ -200,11 +200,12 @@ End Sub</code></pre>
 <p>Separately is fine for the basics, but the real time savings come from how they connect: Excel feeding PowerPoint and Word, and Word sending through Outlook.</p>
 `
   },
-  { slug: 'how-to-use-ai-for-daily-office-work', title: 'How to use AI for daily office work: a practical routine', cat: 'AI & Programming', course: 'AI-Powered Office & Data Skills',
-    date: '2026-12-26', read: 6,
-    excerpt: 'How to use AI for daily office work, from the morning inbox to the evening report: ready prompts, a worked sales example and simple checks before you send.',
+  { slug: 'how-to-use-ai-for-daily-office-work', title: 'How to use AI for daily office work: prompts and safety rules', cat: 'AI & Programming', course: 'AI-Powered Office & Data Skills',
+    date: '2026-12-26', updated: '2026-12-27', read: 7,
+    excerpt: 'How to use AI for daily office work: ready prompts for emails, notes, reports, formulas and slides, plus safety rules and simple checks before you send.',
     body: `
 <p>You open an AI tool, type a question, get a long and rather general answer, and go back to doing the work by hand. This is where many people stop. The tool is rarely the problem. What is missing is a routine: knowing which tasks to hand over, what to type, and what to check.</p>
+<p><b>Short answer:</b> use AI for first drafts, formulas, summaries and outlines. Give it clear facts, keep confidential data out, and check every name, number and promise before you use the result.</p>
 <p>This guide shows how to use AI for daily office work across one normal day, from the morning inbox to the evening report. The prompts work in ChatGPT, Gemini, Copilot or Claude, and you can copy them and change the details.</p>
 
 <h2>First, sort your tasks into three groups</h2>
@@ -250,6 +251,24 @@ Say what changed and what needs attention.
 Do not suggest reasons, because the table does not show them.</code></pre>
 <p>A good answer says that total sales did not move, that South fell by 10%, and that North and East made up the difference. A poor answer says that South fell "because of weak demand". The table does not tell you that, so take it out, or find out the real reason and add it yourself.</p>
 
+<h2>Any time: get formulas, clean data and plan slides</h2>
+<h3>Ask for a formula and an explanation</h3>
+<pre><code>In Excel, column B has dates and column C has sales.
+Give me a formula for total sales in March 2026.
+Explain each part, and tell me how to test it.</code></pre>
+<p>A correct answer looks like this:</p>
+<pre><code>=SUMIFS(C:C,B:B,">="&amp;DATE(2026,3,1),B:B,"&lt;"&amp;DATE(2026,4,1))</code></pre>
+<p>Test it on four rows: one sale in February, two in March (including 31 March) and one on 1 April. Only the two March sales should be added.</p>
+<h3>Clean up messy names</h3>
+<p>If a list has entries such as "&nbsp; rahul &nbsp; GUPTA", do not paste the real list. Give the tool one made-up example and ask for a formula. For extra spaces and mixed capitals, it should suggest:</p>
+<pre><code>=PROPER(TRIM(A2))</code></pre>
+<p>The result is Rahul Gupta. Check unusual names afterwards, because PROPER also changes "McDonald" to "Mcdonald".</p>
+<h3>Plan a presentation</h3>
+<pre><code>Suggest a 6-slide structure for a monthly sales review.
+Audience: senior managers with 10 minutes.
+For each slide, give a headline and the one chart or table it needs.</code></pre>
+<p>Use the structure as a start, and remove any slide that does not help the decision.</p>
+
 <h2>Evening: hand over repeated steps</h2>
 <p>Some work does not need a prompt at all. If you copy the same details or send the same alert every day, it is better to automate it. Look for tasks with three signs:</p>
 <ol>
@@ -259,28 +278,25 @@ Do not suggest reasons, because the table does not show them.</code></pre>
 </ol>
 <p>An enquiry form that fills a sheet and emails the right person is a good first project. Our guide to <a href="/blog/power-automate-for-beginners-first-flow">building your first Power Automate flow</a> shows a similar one step by step, without code.</p>
 
+<h2>Safety rules for using AI at work</h2>
+<ul>
+<li><b>Follow your company's AI policy</b> and use only the tools it has approved.</li>
+<li><b>Never paste confidential data into a public tool.</b> This includes customer details, salaries, passwords and unpublished accounts. Use made-up sample rows instead.</li>
+<li><b>Test formulas on a few rows</b> where you already know the answer.</li>
+<li><b>You are responsible for the final work</b>, not the tool. Read it fully before you share it.</li>
+</ul>
+
 <h2>The two-minute check before you send</h2>
 <ul>
 <li><b>Facts:</b> does every name, date and number match your source?</li>
 <li><b>Promises:</b> does the text agree to anything you have not approved?</li>
 <li><b>Gaps:</b> did AI add a reason, a source or a detail that you never gave it?</li>
-<li><b>Privacy:</b> did you leave out customer details, salaries and passwords?</li>
 <li><b>Voice:</b> would a colleague believe that you wrote it?</li>
 </ul>
 <p>For spreadsheets and documents, use the longer method in <a href="/blog/ms-office-gen-ai-check-ai-output">how to check AI output before you use it</a>.</p>
 
-<h2>A simple plan for your first week</h2>
-<ul>
-<li><b>Day 1:</b> sort your tasks into the three groups.</li>
-<li><b>Day 2:</b> use the email prompt for two real emails.</li>
-<li><b>Day 3:</b> turn one set of meeting notes into an action table.</li>
-<li><b>Day 4:</b> write the summary of one report with AI, and check each figure.</li>
-<li><b>Day 5:</b> save the prompts that worked, and drop the ones that did not.</li>
-</ul>
-<p>Two or three prompts that you trust are worth more than a long list that you never open.</p>
-
 <h2>Learn AI for office work with MARS</h2>
-<p>The MARS <a href="/course/ai-powered-office-data-skills">AI-Powered Office &amp; Data Skills course</a> covers this whole routine in 2.5 months (24 hours), online or in the classroom in Kolkata. You learn clear prompting and data privacy, emails, reports and presentations with AI, Excel formulas and Power Query, dashboards with an introduction to Power BI, and simple automation with Google Forms, Sheets and Power Automate. You finish with a project from your own field.</p>
+<p>The MARS <a href="/course/ai-powered-office-data-skills">AI-Powered Office &amp; Data Skills course</a> covers this whole routine in 2.5 months (24 hours), online or in the classroom in Kolkata. You learn clear prompting and data privacy, emails, reports and presentations with AI, Excel formulas and Power Query, dashboards with an introduction to Power BI, and simple automation with Google Forms, Sheets and Power Automate. You finish with a project from your own field. For a shorter start, the 10-hour <a href="/course/gen-ai-chatgpt-gemini-copilot">Gen AI course</a> covers ChatGPT, Gemini and Copilot with Excel, PowerPoint and Word.</p>
 
 <h2>Frequently asked questions</h2>
 <h3>Which AI tool is best for office work?</h3>
@@ -972,7 +988,7 @@ pivot = df.pivot_table(index="Region", columns="Product",
 
 <h2>Writing Pandas code faster with AI</h2>
 <p>AI assistants such as ChatGPT, Gemini and Claude are good at suggesting Pandas code from a plain-English request, for example "group this DataFrame by region and month and sum Amount". They save time, especially when you cannot remember a method name.</p>
-<p>They can also be wrong in quiet ways: a column name that does not exist in your file, or a step that drops more rows than you expected. Run AI-written code on a small sample first, compare row counts before and after each step, and make sure you can explain every line. Our article on <a href="/blog/gen-ai-at-work-safely">using Gen AI at work safely</a> covers the same habits for other tasks.</p>
+<p>They can also be wrong in quiet ways: a column name that does not exist in your file, or a step that drops more rows than you expected. Run AI-written code on a small sample first, compare row counts before and after each step, and make sure you can explain every line. Our article on <a href="/blog/how-to-use-ai-for-daily-office-work">using AI for daily office work</a> covers the same habits for other tasks.</p>
 
 <h2>Learning Python with AI at MARS</h2>
 <p>The MARS <a href="/course/python-with-ai">Python with AI</a> course takes you from programming basics to data analysis. It covers statistics and probability for analytics; Python variables, loops and functions; lists, tuples, dictionaries and sets; files, dates and error handling; NumPy and Pandas for data cleaning and analysis; Matplotlib and Seaborn visualisation; and AI-assisted coding and automation.</p>
@@ -1050,7 +1066,7 @@ pivot = df.pivot_table(index="Region", columns="Product",
 </ol>
 
 <h2>Data safety: what not to paste into an AI tool</h2>
-<p>Checking the output is only half the job. Be careful about what you put in. Do not paste customer details, employee data, passwords, unreleased financial results or anything confidential into a public AI tool unless your company has approved that tool for that data. When in doubt, use sample values or describe the structure of your data instead. Our article on <a href="/blog/gen-ai-at-work-safely">using Gen AI at work safely</a> covers this in more detail.</p>
+<p>Checking the output is only half the job. Be careful about what you put in. Do not paste customer details, employee data, passwords, unreleased financial results or anything confidential into a public AI tool unless your company has approved that tool for that data. When in doubt, use sample values or describe the structure of your data instead. Our article on <a href="/blog/how-to-use-ai-for-daily-office-work">using AI for daily office work</a> covers this in more detail.</p>
 
 <h2>A one-minute checklist for AI output</h2>
 <ul>
@@ -1467,14 +1483,19 @@ print("Average error:", mean_absolute_error(y_test, predictions))</code></pre>
   },
   {
     slug: 'ms-office-skills-checklist-for-jobs',
-    title: 'MS Office skills for office jobs: a practical checklist',
+    title: 'MS Office skills for office jobs: checklist and self-test',
     cat: 'Office & Productivity',
     course: 'MS Office',
-    date: '2026-12-18',
-    read: 6,
-    excerpt: 'What MS Office skills do employers expect? A practical checklist for Excel, Word and PowerPoint, with a worked SUMIFS example and common mistakes to avoid.',
-    body: `<p>Almost every office job advert asks for "good knowledge of MS Office", but few say what that actually means. Is typing a letter in Word enough? Do you need pivot tables? Should your PowerPoint slides look a certain way? If you are a student, a fresher or someone returning to work, that vague line can feel worrying.</p>
-<p>This article turns "MS Office skills" into a clear, practical checklist for Excel, Word and PowerPoint. For each application you will see what employers usually expect on day one, a small worked example, and the common habits that make your work look professional. Use it to test yourself honestly and find the gaps worth filling first.</p>
+    date: '2026-12-18', updated: '2026-12-27',
+    read: 7,
+    excerpt: 'MS Office skills for office jobs: a checklist for Excel, Word and PowerPoint, skills by job type and a 30-minute self-test with Excel answers.',
+    body: `
+<p>Many office job adverts ask for "good knowledge of MS Office", but few say what that means. Is typing a letter enough? Do you need Pivot Tables? If you are a student, a fresher or returning to work, that vague line can be worrying.</p>
+<p><b>Short answer:</b> for most office jobs, you should be able to total and look up data in Excel, format a report with styles in Word, and make clear, consistent slides in PowerPoint. This guide gives you a checklist for each one and a <b>30-minute self-test with answers</b>, so you can see what to practise first.</p>
+
+<h2>Which MS Office skills does each job use?</h2>
+<table><thead><tr><th>Type of work</th><th>Focus on first</th></tr></thead><tbody><tr><td>Office assistant, front office</td><td>Word letters, simple Excel lists, printing, email</td></tr><tr><td>Data entry, back office</td><td>Fast and accurate typing, sorting, filtering, data validation</td></tr><tr><td>Accounts</td><td>SUMIFS, lookups, Pivot Tables, checking totals</td></tr><tr><td>MIS and reporting</td><td>Lookups, Pivot Tables, charts, dashboards</td></tr><tr><td>HR and administration</td><td>Mail merge, Word tables, Excel trackers</td></tr><tr><td>Sales and marketing</td><td>PowerPoint, charts, Excel summaries</td></tr></tbody></table>
+<p>These are common patterns, not fixed rules. The task list in the job advert is always the better guide.</p>
 
 <h2>What "MS Office skills" means in a real office</h2>
 <p>In most offices, Microsoft Office is used for three kinds of work: handling numbers and lists (Excel), writing documents and letters (Word), and presenting information to others (PowerPoint). Interviewers rarely ask you to recite features. Instead, they give you a small task, such as "total these sales by region" or "format this report", and watch how you do it.</p>
@@ -1497,18 +1518,6 @@ print("Average error:", mean_absolute_error(y_test, predictions))</code></pre>
 <li>Conditional formatting to highlight overdue dates, low stock or targets missed.</li>
 <li>Pivot tables (Insert &gt; PivotTable) with slicers to summarise thousands of rows in seconds.</li>
 </ul>
-<h3>A quick worked example</h3>
-<p>Suppose column A holds the region, column B the month and column C the sales amount for rows 2 to 6:</p>
-<pre><code>Region   Month   Sales
-East     Jan     500
-West     Jan     300
-East     Feb     200
-East     Jan     100
-West     Feb     400</code></pre>
-<p>To total East sales for January, use:</p>
-<pre><code>=SUMIFS(C2:C6, A2:A6, "East", B2:B6, "Jan")</code></pre>
-<p>Excel adds only the rows where both conditions match (500 and 100), so the result is 600. Notice that the range to add comes first in SUMIFS, followed by each criteria range and its criteria. Getting that order right is a classic interview check.</p>
-
 <h2>Word skills checklist</h2>
 <p>Many people think they know Word because they can type in it. Professional Word use is really about structure, so that long documents stay consistent and easy to update.</p>
 <ul>
@@ -1517,9 +1526,8 @@ West     Feb     400</code></pre>
 <li><b>Page breaks and sections:</b> press <b>Ctrl + Enter</b> for a new page instead of pressing Enter many times. Use section breaks when one part needs landscape pages or different headers.</li>
 <li><b>Tables:</b> insert, merge cells, repeat the header row across pages, and keep tables aligned.</li>
 <li><b>Templates:</b> save a letterhead or report format as a template so every document starts the same way.</li>
-<li><b>Mail merge:</b> create personalised letters, certificates or labels from an Excel list using the Mailings tab. This one skill can save an office hours of copy-and-paste work.</li>
+<li><b>Mail merge:</b> create personalised letters, certificates or labels from an Excel list using the Mailings tab. </li>
 </ul>
-<p>A simple self-test: take a 10-page report, apply heading styles, add a table of contents and page numbers, and make the first page a cover page without a number. If you can do that without searching for help, your Word skills are in good shape.</p>
 
 <h2>PowerPoint skills checklist</h2>
 <p>PowerPoint is less about decoration and more about making a message clear to a busy audience.</p>
@@ -1533,16 +1541,42 @@ West     Feb     400</code></pre>
 </ul>
 <p>A good rule for office presentations: one idea per slide, a headline that states the conclusion, and no more text than you would comfortably read aloud.</p>
 
+<h2>Test yourself in 30 minutes</h2>
+<h3>Excel: 15 minutes</h3>
+<p>Type this table in cells A1 to D7. Then answer the five questions with formulas, not by counting.</p>
+<table><thead><tr><th>Invoice</th><th>Region</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>101</td><td>East</td><td>500</td><td>Paid</td></tr><tr><td>102</td><td>West</td><td>300</td><td>Unpaid</td></tr><tr><td>103</td><td>East</td><td>200</td><td>Unpaid</td></tr><tr><td>104</td><td>East</td><td>100</td><td>Paid</td></tr><tr><td>105</td><td>West</td><td>400</td><td>Paid</td></tr><tr><td>106</td><td>North</td><td>700</td><td>Unpaid</td></tr></tbody></table>
+<ol>
+<li>What is the total amount?</li>
+<li>How many invoices are unpaid?</li>
+<li>What is the total of paid invoices in the East region?</li>
+<li>What is the amount of invoice 105?</li>
+<li>In column E, show "Follow up" for unpaid invoices of 300 or more.</li>
+</ol>
+<p>Try them before you read the answers:</p>
+<pre><code>1. =SUM(C2:C7)                                    2200
+2. =COUNTIF(D2:D7,"Unpaid")                       3
+3. =SUMIFS(C2:C7,B2:B7,"East",D2:D7,"Paid")       600
+4. =VLOOKUP(105,A2:D7,3,FALSE)                    400
+5. =IF(AND(D2="Unpaid",C2>=300),"Follow up","")   invoices 102 and 106</code></pre>
+<h3>Word: 10 minutes</h3>
+<p>Paste any three pages of text. Add three headings with Heading 1, insert an automatic table of contents, add page numbers and start the last section on a new page with Ctrl + Enter.</p>
+<h3>PowerPoint: 5 minutes</h3>
+<p>Make two slides. Set the font once in the Slide Master, then use one slide for a chart and write its main point as the headline.</p>
+<h3>What your result means</h3>
+<ul>
+<li><b>You finished everything without searching:</b> you are ready for most basic office tests. Practise Pivot Tables next.</li>
+<li><b>You needed help with one or two tasks:</b> repeat those until they feel easy.</li>
+<li><b>You were stuck early:</b> start with cell references, simple formulas and Word styles. If using the computer itself is new, begin with our <a href="/blog/basic-computer-skills-for-beginners">basic computer skills guide</a>.</li>
+</ul>
+
 <h2>Common mistakes that make Office work look unprofessional</h2>
 <ol>
 <li><b>Typing numbers as text in Excel</b>, so totals silently ignore them. Check that numbers align to the right by default.</li>
 <li><b>Hard-coding values in formulas</b>, such as =C2*18%, instead of referring to a cell that holds the rate.</li>
 <li><b>Merging cells in data tables</b>, which breaks sorting, filtering and pivot tables.</li>
 <li><b>Formatting Word documents by hand</b> with spaces and repeated Enter keys instead of styles and page breaks.</li>
-<li><b>Overloaded slides</b> with full paragraphs, many fonts and clashing colours.</li>
-<li><b>Poor file names</b> like "final_new_2.xlsx". Use clear names with dates so colleagues can find the right version.</li>
 </ol>
-<p>If you want to speed up once the basics are solid, our list of <a href="/blog/excel-shortcuts-for-mis">Excel shortcuts every MIS professional should know</a> is a good next step.</p>
+<p>To see how the three programs work together on one job, follow our <a href="/blog/ms-office-workflow-monthly-report">monthly report workflow</a>.</p>
 
 <h2>Learning these skills with MARS</h2>
 <p>The <a href="/course/ms-office">MS Office course</a> at MARS Training &amp; Solution follows the same path as this checklist. It is a 57.5-hour program for professionals, run over 5 months in 1.5-hour sessions. You start with basic Excel (interface, cell references, formulas, sorting and filtering), move to advanced Excel with logical, date, text and lookup functions including VLOOKUP and INDEX-MATCH, data validation, conditional formatting, protection and auditing, and then pivot tables, slicers, charts and MIS reports. The course then covers PowerPoint (slide masters, SmartArt, charts, multimedia and animations) and Word (styles, tables, long documents, templates and mail merge), and ends with a 2-hour doubt-clearing session. You can join online or in the classroom in Kolkata.</p>
@@ -1553,7 +1587,8 @@ West     Feb     400</code></pre>
 <h3>How do I show MS Office skills on my resume?</h3>
 <p>Be specific rather than writing "MS Office". List what you can do, for example "Excel: SUMIFS, VLOOKUP, pivot tables, conditional formatting; Word: styles, mail merge; PowerPoint: slide masters, charts", and be ready to demonstrate any of them in a practical test.</p>
 <h3>Are these skills the same in older versions of Office?</h3>
-<p>Most of the checklist works in any recent version of Microsoft Office, because styles, pivot tables, SUMIFS, mail merge and the Slide Master have been around for many years. Newer functions such as XLOOKUP and dynamic array formulas need Microsoft 365 or a recent version of Excel.</p>`
+<p>Most of the checklist works in any recent version of Microsoft Office, because styles, pivot tables, SUMIFS, mail merge and the Slide Master have been around for many years. Newer functions such as XLOOKUP and dynamic array formulas need Microsoft 365 or a recent version of Excel.</p>
+`
   },
   {
     slug: 'group-discussion-tips-gd-round',
@@ -1866,7 +1901,7 @@ Total                 85,000       85,000</code></pre>
 <li><b>Planning and structuring:</b> an outline for a presentation, a checklist for a process or the agenda for a meeting.</li>
 <li><b>Learning:</b> asking Claude to explain a concept, such as a finance term or an Excel feature, step by step and in simple language.</li>
 </ul>
-<p>Every department can find a use: HR for policies and job descriptions, sales for proposals, accounts for explaining variances, operations for SOPs. If you already use AI with Excel, PowerPoint and Word, our article on <a href="/blog/gen-ai-at-work-safely">practical ways to use Gen AI at work</a> covers more ideas.</p>
+<p>Every department can find a use: HR for policies and job descriptions, sales for proposals, accounts for explaining variances, operations for SOPs. If you already use AI with Excel, PowerPoint and Word, our article on <a href="/blog/how-to-use-ai-for-daily-office-work">practical ways to use Gen AI at work</a> covers more ideas.</p>
 
 <h2>How to write a prompt that works</h2>
 <p>The single biggest difference between a weak answer and a strong one is the prompt. A one-line request forces the AI to guess. A structured prompt gives it what a new colleague would need. A simple structure to remember:</p>
@@ -2630,19 +2665,19 @@ print(march.groupby("Region")["Amount"].sum().sort_values(ascending=False))</cod
   },
   {
     slug: 'basic-computer-skills-for-beginners',
-    title: 'Basic computer skills for beginners: where to start and why',
+    title: 'Basic computer skills for beginners: checklist and 4-week plan',
     cat: 'Office & Productivity',
     course: 'Basics of Computer',
-    date: '2026-12-06',
-    read: 6,
-    excerpt: 'Learning basic computer skills from scratch? A beginner guide to Windows, files, email, Word, Excel and shortcuts, with a simple 4-week practice plan.',
+    date: '2026-12-06', updated: '2026-12-27',
+    read: 7,
+    excerpt: 'Basic computer skills for beginners: a checklist to test yourself, simple steps for files, email and PDFs, key shortcuts and a 4-week practice plan.',
     body: `
-<p>Almost every job form, college admission, bank service and government scheme now expects you to use a computer. If you have never been taught properly, that can feel stressful: you know the computer can do a lot, but you are not sure where to click, where your files went, or how to send a document by email without help.</p>
-<p>The good news is that <b>basic computer skills</b> are learnable by anyone, at any age, in a few weeks of regular practice. This guide explains which skills matter most, in what order to learn them, the shortcuts worth memorising on day one, and a simple practice plan you can follow at home.</p>
+<p>Job forms, college admissions, bank services and school work often need a computer now. If nobody taught you properly, that can feel stressful. You may not know where a file went, or how to send a document without help.</p>
+<p><b>Short answer:</b> the basic computer skills to learn first are using the mouse, keyboard and Windows, saving and finding files, using the internet and email safely, typing a simple document in Word and adding numbers in Excel. Learn them in that order. This guide gives you a checklist, exact steps for the tasks people find hardest, and a 4-week practice plan.</p>
 
-<h2>Why basic computer skills matter today</h2>
-<p>Computer skills are no longer only for office jobs. Students submit assignments online, shop owners keep records in spreadsheets, and families pay bills, book tickets and download documents through websites and email.</p>
-<p>Being comfortable with a computer also makes you more independent. You stop waiting for someone else to fill in a form, print a file or find an email. And once the basics are strong, learning bigger tools such as Advanced Excel, Tally or Power BI becomes much easier, because you are no longer fighting the computer itself.</p>
+<h2>Basic computer skills checklist</h2>
+<p>Try each task without help. Start your learning at the first one you cannot do.</p>
+<table><thead><tr><th>Skill</th><th>You know it when you can</th></tr></thead><tbody><tr><td>Mouse, keyboard and Windows</td><td>Open two programs and switch between them</td></tr><tr><td>Files and folders</td><td>Save a file in a folder you chose, close it and find it again</td></tr><tr><td>Internet</td><td>Open a website by typing its address and download a file</td></tr><tr><td>Email</td><td>Send a message with an attachment</td></tr><tr><td>Online safety</td><td>Recognise a message that wants your OTP or password</td></tr><tr><td>Word</td><td>Type a one-page letter and save it as a PDF</td></tr><tr><td>Excel</td><td>Add a list of numbers with a formula</td></tr></tbody></table>
 
 <h2>The core skills to learn, in the right order</h2>
 <p>Beginners often jump straight into Excel or Word and get lost. It works better to build up in layers, where each skill supports the next one.</p>
@@ -2663,6 +2698,29 @@ print(march.groupby("Region")["Amount"].sum().sort_values(ascending=False))</cod
 <h3>5. Basic Excel: simple calculations</h3>
 <p>Excel looks frightening at first, but the basics are simple. Learn what a cell, row and column are, how to type data, and how to add up numbers with a formula. Sorting and filtering a small list comes next.</p>
 
+<h2>Three tasks people find hardest, step by step</h2>
+<h3>Find a file you have lost</h3>
+<ol>
+<li>Press <b>Windows key + E</b> to open File Explorer.</li>
+<li>Open the <b>Downloads</b> folder first, because files from the internet and email usually go there.</li>
+<li>If it is not there, click the search box and type part of the file name.</li>
+<li>Still missing? Look in the <b>Recycle Bin</b>. Right-click the file and choose Restore.</li>
+</ol>
+<h3>Send a document by email</h3>
+<ol>
+<li>Open your email and start a new message.</li>
+<li>Type the email address, a clear subject and a short message.</li>
+<li>Click the paperclip, choose the file and wait until it finishes uploading.</li>
+<li>Read the address once more, then send. Check the Sent folder to confirm it has gone.</li>
+</ol>
+<h3>Save a Word letter as a PDF</h3>
+<ol>
+<li>Press <b>F12</b> to open Save As. On some laptops, press Fn + F12.</li>
+<li>Choose the folder and type a clear name, such as "Job application Asha Sen".</li>
+<li>In <b>Save as type</b>, choose PDF and select Save.</li>
+</ol>
+<p>A PDF keeps its layout on other computers and phones, so it is a good choice for applications.</p>
+
 <h2>A worked example: your first Excel formula</h2>
 <p>Suppose you want to total a week of household expenses. Type the items in column A and the amounts in column B:</p>
 <pre><code>     A            B
@@ -2672,7 +2730,7 @@ print(march.groupby("Region")["Amount"].sum().sort_values(ascending=False))</cod
 4    Electricity  1200
 5    Mobile       299
 6    Total        =SUM(B2:B5)</code></pre>
-<p>Click cell B6, type <code>=SUM(B2:B5)</code> and press Enter. Excel shows 2569, the total of the four amounts. Change any amount and the total updates automatically. That one idea, that a formula recalculates when the data changes, is the foundation of everything people do in Excel.</p>
+<p>Click cell B6, type <code>=SUM(B2:B5)</code> and press Enter. Excel shows 2569, the total of the four amounts. Change any amount and the total updates automatically. That one idea, that a formula recalculates when the data changes, is the foundation of everything people do in Excel. When you are ready for more, try our <a href="/blog/household-budget-in-excel-for-homemakers">household budget in Excel</a>.</p>
 
 <h2>Keyboard shortcuts every beginner should know</h2>
 <p>Shortcuts make you faster and more confident. These work in Windows and in most programs:</p>
@@ -2696,7 +2754,6 @@ print(march.groupby("Region")["Amount"].sum().sort_values(ascending=False))</cod
 <li><b>Saving files with names like "New Document (3)".</b> Use clear names such as "Rent receipt March".</li>
 <li><b>Keeping everything on the desktop.</b> Use folders instead, so the desktop stays clean and files are easy to find.</li>
 <li><b>Clicking every link in an email.</b> Be careful with messages asking for passwords, OTPs or urgent payments. Banks and genuine services do not ask for your OTP or password by email.</li>
-<li><b>Practising only in class.</b> Skills stick when you use them at home, even for 20 minutes a day.</li>
 </ul>
 
 <h2>A simple 4-week practice plan</h2>
@@ -2718,52 +2775,62 @@ print(march.groupby("Region")["Amount"].sum().sort_values(ascending=False))</cod
 <h3>Do I need my own computer or laptop?</h3>
 <p>It helps a lot, because daily practice between classes is what makes the skills stick. Even a shared family computer is fine if you can use it regularly.</p>
 <h3>What should I learn after basic computer skills?</h3>
-<p>That depends on your goal. For office work, MS Office or Advanced Excel is a natural next step. For accounting, Tally is popular, and for reporting roles, Excel followed by Power BI is a common path.</p>
+<p>That depends on your goal. For office work, see our <a href="/blog/ms-office-skills-checklist-for-jobs">MS Office skills checklist</a>, then choose MS Office or Advanced Excel. For accounting, Tally is popular, and for reporting roles, Excel followed by Power BI is a common path.</p>
 `
   },
   {
     slug: 'power-bi-for-beginners',
-    title: 'Power BI for beginners: what you learn in a Power BI course',
+    title: 'Power BI for beginners: build your first report step by step',
     cat: 'Data & Analytics',
     course: 'Power BI',
-    date: '2026-12-05',
-    read: 7,
-    excerpt: 'New to Power BI? What a beginner-friendly Power BI course covers, from Power Query and data modelling to DAX and sharing dashboards, and who it suits.',
+    date: '2026-12-05', updated: '2026-12-27',
+    read: 5,
+    excerpt: 'Power BI for beginners: build your first report with a small sales table and three simple measures, avoid a common filter mistake and see what to learn next.',
     body: `
-<p>If you build reports in Excel today, you already know the routine: copy data from three systems, clean it, paste it into a template, fix the formulas that broke, and send it out. Next month you do it all again. <b>Power BI</b>, Microsoft's business intelligence tool, is built to end that routine. You set the report up once, and after that a refresh brings in the new data and every chart updates.</p>
-<p>This guide explains what Power BI is, what you learn in a beginner Power BI course, step by step, and who benefits most from learning it.</p>
+<p>If you build reports in Excel today, you know the routine: copy data from three systems, clean it, paste it into a template, fix the formulas that broke and send it out. Next month you do it all again. <b>Power BI</b> is built to end that routine. You set the report up once, and a refresh brings in the new data.</p>
+<p><b>Short answer:</b> to start with Power BI, install the free Power BI Desktop on a Windows computer, load one clean Excel table, write two or three measures and add a few charts. This guide takes you through that first report, shows a filter mistake that catches many beginners, and explains what to learn next.</p>
 
 <h2>What is Power BI?</h2>
-<p>Power BI is a set of Microsoft tools for turning raw data into interactive reports and dashboards. The two parts you will use most are:</p>
+<p>Power BI is a set of Microsoft tools for turning raw data into interactive reports. You will mostly use two parts:</p>
 <ul>
-<li><b>Power BI Desktop</b>: a free Windows application where you connect to data, clean it, build the data model and design the report.</li>
-<li><b>Power BI Service</b>: the online platform where reports are published, shared with colleagues and refreshed automatically.</li>
+<li><b>Power BI Desktop:</b> a free Windows application where you connect to data, clean it, build the model and design the report.</li>
+<li><b>Power BI Service:</b> the online platform where reports are published, shared and refreshed.</li>
 </ul>
-<p>Viewers do not need Power BI Desktop. They open the report in a browser or on the Power BI mobile app, click on a chart and the whole page filters to what they clicked.</p>
 
-<h2>What you learn in a Power BI course, step by step</h2>
-
-<h3>1. Connecting to your data</h3>
-<p>You start by pulling data in from where it already lives: Excel workbooks, CSV exports from your accounting or ERP software, and databases such as SQL Server. One report can combine several sources, for example sales from one file and targets from another.</p>
-
-<h3>2. Cleaning and shaping data with Power Query</h3>
-<p>Real-world data is messy: extra header rows, merged cells, dates stored as text, one column per month. <b>Power Query</b> fixes this with clicks rather than formulas. You learn to remove and split columns, change data types, merge tables (similar to a VLOOKUP, but for whole tables), append monthly files, and pivot or <b>unpivot</b> data into a proper list. Every step is recorded, so next month the same clean-up runs again automatically.</p>
-
-<h3>3. Building the data model</h3>
-<p>This is the step that separates Power BI from a pile of spreadsheets. Instead of one huge flat table, you keep separate tables, for example Sales, Products, Customers and Dates, and connect them with <b>relationships</b>. You learn the <b>star schema</b>, where a central fact table (the transactions) is surrounded by dimension tables (who, what, when, where). A good model keeps reports fast and formulas simple.</p>
-
-<h3>4. Calculations with DAX</h3>
-<p><b>DAX</b> (Data Analysis Expressions) is Power BI's formula language. If you know Excel formulas, the first steps feel familiar:</p>
+<h2>Build your first Power BI report</h2>
+<p>Type this small table in Excel, select it, press <b>Ctrl + T</b>, name the table <b>Sales</b> on the Table Design tab and save the file.</p>
+<table><thead><tr><th>Date</th><th>Region</th><th>Product</th><th>Amount</th></tr></thead><tbody><tr><td>12-Apr-2026</td><td>North</td><td>Keyboard</td><td>12000</td></tr><tr><td>18-Apr-2026</td><td>North</td><td>Monitor</td><td>38000</td></tr><tr><td>07-May-2026</td><td>South</td><td>Keyboard</td><td>9000</td></tr><tr><td>21-May-2026</td><td>East</td><td>Monitor</td><td>27000</td></tr><tr><td>03-Jun-2026</td><td>North</td><td>Keyboard</td><td>14000</td></tr></tbody></table>
+<h3>Step 1: Load the data</h3>
+<p>In Power BI Desktop, choose <b>Home</b>, then <b>Excel workbook</b>, and pick your file. Tick the Sales table and select <b>Transform Data</b>. In Power Query, check that Date is a date and Amount is a number. Then select <b>Close &amp; Apply</b>.</p>
+<h3>Step 2: Write three measures</h3>
+<p>Right-click the Sales table, choose <b>New measure</b> and enter these one at a time:</p>
 <pre><code>Total Sales = SUM(Sales[Amount])
-Sales YTD = TOTALYTD([Total Sales], 'Date'[Date])
-North Sales = CALCULATE([Total Sales], Customers[Region] = "North")</code></pre>
-<p>You learn to write <b>measures</b> such as these, use <b>CALCULATE</b> and <b>FILTER</b> to change what a number is counting, add time intelligence such as year-to-date and month-to-date (this needs a proper date table), and rank products or salespeople with <b>RANKX</b>.</p>
 
-<h3>5. Designing interactive reports</h3>
-<p>Next comes the part everyone sees: cards for key numbers, bar and line charts, matrices, maps and slicers. A good course also teaches the features that make reports feel like an app: <b>drill-down</b> from year to month to day, <b>drill-through</b> pages that show the detail behind one number, <b>bookmarks</b> to switch views, and custom <b>tooltips</b>.</p>
+North Sales = CALCULATE([Total Sales], Sales[Region] = "North")
 
-<h3>6. Publishing, sharing and security</h3>
-<p>Finally, you publish the report to the Power BI Service, set up scheduled refresh and share it. You also learn <b>row-level security (RLS)</b>, so each manager sees only their own region or branch from the same report. Note that sharing reports with colleagues in the Service usually needs a paid licence such as Power BI Pro; your company's IT team will know which licences you have.</p>
+Region Share = DIVIDE([Total Sales],
+    CALCULATE([Total Sales], ALL(Sales[Region])))</code></pre>
+<p>Format Region Share as a percentage.</p>
+<h3>Step 3: Add the visuals</h3>
+<ol>
+<li>Add a <b>card</b> with Total Sales. It should show 1,00,000, although Power BI may shorten it to 100K.</li>
+<li>Add a <b>table</b> with Region, Total Sales and Region Share.</li>
+<li>Add a <b>bar chart</b> with Product and Total Sales.</li>
+<li>Add a <b>slicer</b> with Region.</li>
+</ol>
+<p>Check your table against these figures before you go further:</p>
+<table><thead><tr><th>Region</th><th>Total Sales</th><th>Region Share</th></tr></thead><tbody><tr><td>East</td><td>27000</td><td>27%</td></tr><tr><td>North</td><td>64000</td><td>64%</td></tr><tr><td>South</td><td>9000</td><td>9%</td></tr><tr><td>Total</td><td>100000</td><td>100%</td></tr></tbody></table>
+
+<h2>The filter mistake that surprises beginners</h2>
+<p>Now add a card with North Sales and choose <b>South</b> in the slicer. Total Sales changes to 9000, but North Sales still shows 64000. Nothing is broken. When you write a condition on a column inside <b>CALCULATE</b>, it replaces the filter that the slicer placed on that column.</p>
+<p>If you want the measure to respect the slicer as well, write it like this:</p>
+<pre><code>North Sales = CALCULATE([Total Sales],
+    KEEPFILTERS(Sales[Region] = "North"))</code></pre>
+<p>Now choosing South shows a blank, because no sale is both South and North. Understanding this one example makes the rest of DAX much easier.</p>
+
+<h2>What to learn next</h2>
+<table><thead><tr><th>Skill</th><th>What it lets you do</th></tr></thead><tbody><tr><td>Power Query</td><td>Clean files, combine monthly sheets, and repeat the same steps on refresh</td></tr><tr><td>Data model</td><td>Connect Sales, Products, Customers and Dates in a star schema</td></tr><tr><td>DAX</td><td>Calculate year-to-date, growth, rankings and shares</td></tr><tr><td>Report design</td><td>Use drill-down, drill-through, bookmarks and tooltips</td></tr><tr><td>Sharing and security</td><td>Publish, schedule refresh, and use row-level security so each manager sees only their own data</td></tr></tbody></table>
+<p>Learn them in this order. A report built on messy data or a poor model gives trouble later, however good the charts look.</p>
 
 <h2>Power BI or Excel: do you still need Excel?</h2>
 <p>Yes. The two work together rather than compete:</p>
@@ -2780,10 +2847,8 @@ North Sales = CALCULATE([Total Sales], Customers[Region] = "North")</code></pre>
 <li><b>Aspiring data analysts</b>, for whom Power BI is one of the most commonly listed skills in job descriptions, along with Excel and SQL.</li>
 <li><b>Students and freshers</b> who want a practical, job-ready skill to show in interviews, ideally with a dashboard project in their portfolio.</li>
 </ul>
-<p>If you later want an official credential, Microsoft offers the Power BI Data Analyst certification (exam PL-300). A hands-on course is a good foundation for it.</p>
-
 <h2>How long does it take to learn Power BI?</h2>
-<p>With regular practice, most learners can build and publish useful dashboards within a few weeks. The MARS <a href="/course/power-bi">Power BI course in Kolkata</a> runs for about 2.5 months (22 hours of live training), online or in the classroom in Kolkata, and covers every step above using practice files and real business examples.</p>
+<p>You can finish the small report above in one sitting. Being able to clean, model and present real business data takes regular practice over a few weeks or months. The MARS <a href="/course/power-bi">Power BI course in Kolkata</a> runs for about 2.5 months (22 hours of live training), online or in the classroom in Kolkata, and covers all these skills using practice files and real business examples. If you come from Excel reporting, our <a href="/blog/mis-course-skills-tools-careers">guide to MIS skills and tools</a> shows where Power BI fits.</p>
 
 <h2>Frequently asked questions</h2>
 <h3>Do I need coding knowledge to learn Power BI?</h3>
@@ -2918,39 +2983,4 @@ North Sales = CALCULATE([Total Sales], Customers[Region] = "North")</code></pre>
 <p>Some do, such as Ctrl + Arrow key, Ctrl + D and F4. Others are different, so check Help and then Keyboard shortcuts in Google Sheets.</p>
 `
   },
-  {
-    slug: 'gen-ai-at-work-safely',
-    title: '5 practical ways to use Gen AI at work (and stay safe)',
-    cat: 'AI & Programming',
-    course: 'Gen AI (ChatGPT, Gemini & Copilot)',
-    date: '2026-12-01',
-    read: 5,
-    excerpt: 'ChatGPT, Gemini and Copilot can save office professionals hours every week. Five everyday uses, plus the rules that keep your company data safe.',
-    body: `
-<p>Gen AI tools such as ChatGPT, Google Gemini and Microsoft Copilot are now part of everyday office work. Used well, they take the slow first draft off your plate. Used carelessly, they can leak data or slip a wrong number into a report. Here are five uses that work, and the rules to follow.</p>
-
-<h2>1. Write formulas, and have them explained</h2>
-<p>Describe what you need in plain words: <i>"Column B has dates and column C has sales. Give me an Excel formula for total sales in March 2026."</i> Ask the tool to explain each part of the formula too, then test it on a few rows where you already know the answer.</p>
-
-<h2>2. Draft emails and replies</h2>
-<p>Give the key points and the tone you want (<i>"polite reminder, payment due 10 days ago, keep it short"</i>). Edit the draft so it sounds like you before sending.</p>
-
-<h2>3. Summarise long documents</h2>
-<p>Paste a long policy, a meeting transcript or a report (only if it is not confidential, see the rules below) and ask for the five main points and the action items.</p>
-
-<h2>4. Plan reports and presentations</h2>
-<p>Ask for an outline: <i>"Suggest a 6-slide structure for a monthly sales review for senior management."</i> You get a starting structure in seconds and spend your time on the numbers and the story.</p>
-
-<h2>5. Clean up text data</h2>
-<p>Messy names, mixed date formats, addresses in one cell: ask the tool for the steps or the formula to split and standardise them, then apply it in Excel or Google Sheets.</p>
-
-<h2>The rules that keep you safe</h2>
-<ul>
-<li><b>Never paste confidential data</b> (customer details, salaries, passwords, unpublished financials) into a public AI tool. Follow your company's AI policy and use the tools it approves.</li>
-<li><b>Check every number and fact.</b> AI tools can sound confident and still be wrong.</li>
-<li><b>Test formulas on sample data</b> before using them in a real report.</li>
-<li><b>You are responsible for the final output</b>, not the tool. Read it before you send it.</li>
-</ul>
-`
-  }
 ];
