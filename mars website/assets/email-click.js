@@ -1,10 +1,10 @@
 /* Home page: a click on contactus@marstraining.in
  * 1. The normal mailto: link opens the visitor's own email app (To filled in, subject and message empty).
  * 2. A browser cannot tell a website whether an email app exists. So: if this window still has the focus 2.5 seconds after the click,
- *    nothing opened, and Gmail's compose page opens in a new tab with the same address.
+ *    nothing opened, and Gmail's compose page opens with the same address: in a new tab, or in this tab when the browser stops new tabs.
  *    Chrome on Windows can flash an empty tab for a moment when no app is set: being away for under 0.8 seconds does not count as an app.
  *    Half a second after the click a small box says the email is opening, with Gmail one click away, so a click never looks dead.
- * 3. If the browser stops that new tab, or the visitor comes straight back (Windows only asked "choose an app"), a small box offers
+ * 3. If the visitor comes straight back (Windows only asked "choose an app"), a small box offers
  *    Gmail or "Copy address". Nobody is made to sign in or change a setting. Without this script the mailto: link still works. */
 (function () {
   var TO = 'contactus@marstraining.in', WAIT = 2500, BACK = 15000, FLASH = 800;
@@ -53,7 +53,8 @@
       if (document.hidden || !document.hasFocus()) { away(); return; }
       stop();
       var w = null; try { w = window.open(GMAIL, '_blank'); } catch (err) { /* stopped by the browser */ }
-      if (w) { try { w.opener = null; } catch (err) { /* fine */ } close(); } else offer('No email app opened');
+      if (w) { try { w.opener = null; } catch (err) { /* fine */ } close(); }
+      else { offer('Opening Gmail…'); location.assign(GMAIL); }          // Chrome lets a click open one thing only, and mailto: used it: same tab, Back returns here
     };
     var wait = function () {
       var t = Date.now() - start; clearTimeout(timer); clearTimeout(note);
