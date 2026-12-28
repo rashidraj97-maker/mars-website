@@ -2,12 +2,14 @@
  * 1. The normal mailto: link opens the visitor's own email app (To filled in, subject and message empty).
  * 2. A browser cannot tell a website whether an email app exists. So: if this window still has the focus 2.5 seconds after the click,
  *    nothing opened, and Gmail's compose page opens in a new tab with the same address.
+ *    Chrome on Windows can flash an empty tab for a moment when no app is set: being away for under 0.8 seconds does not count as an app.
+ *    Half a second after the click a small box says the email is opening, with Gmail one click away, so a click never looks dead.
  * 3. If the browser stops that new tab, or the visitor comes straight back (Windows only asked "choose an app"), a small box offers
  *    Gmail or "Copy address". Nobody is made to sign in or change a setting. Without this script the mailto: link still works. */
 (function () {
-  var TO = 'contactus@marstraining.in', WAIT = 2500, BACK = 15000;
+  var TO = 'contactus@marstraining.in', WAIT = 2500, BACK = 15000, FLASH = 800;
   var GMAIL = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(TO);
-  var timer = 0, box = null, stop = null;
+  var timer = 0, note = 0, box = null, stop = null;
 
   function close() { if (box) { box.remove(); box = null; } }
   function offer(title) {
@@ -25,10 +27,10 @@
     box = document.createElement('div'); box.id = 'emc'; box.setAttribute('role', 'status');
     box.innerHTML = '<b></b><p>Write to us at ' + TO + '</p><div class="r"><a target="_blank" rel="noopener">Open Gmail</a><button type="button" class="c">Copy address</button></div><button type="button" class="x" aria-label="Close">×</button>';
     box.querySelector('b').textContent = title;
-    var a = box.querySelector('a'); a.href = GMAIL; a.addEventListener('click', function () { setTimeout(close, 0); });
-    box.querySelector('.x').addEventListener('click', close);
+    var a = box.querySelector('a'); a.href = GMAIL; a.addEventListener('click', function () { if (stop) stop(); setTimeout(close, 0); });
+    box.querySelector('.x').addEventListener('click', function () { if (stop) stop(); close(); });
     box.querySelector('.c').addEventListener('click', function (e) {
-      var b = e.currentTarget, ok = function () { b.textContent = 'Address copied'; }, no = function () { b.textContent = 'Please copy it from above'; };
+      if (stop) stop(); var b = e.currentTarget, ok = function () { b.textContent = 'Address copied'; }, no = function () { b.textContent = 'Please copy it from above'; };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(TO).then(ok, no); else no();
     });
     document.body.appendChild(box);
@@ -37,18 +39,29 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href="mailto:' + TO + '"]');
     if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    clearTimeout(timer); if (stop) stop(); close();
-    var left = 0;
-    var away = function () { if (!left) left = Date.now(); clearTimeout(timer); };          // another window (the email app) came to the front
+    if (stop) stop(); close();
+    var left = 0, start = Date.now();
+    var away = function () { if (!left) left = Date.now(); clearTimeout(timer); clearTimeout(note); };          // another window came to the front
     var hid = function () { if (document.hidden) away(); else back(); };
-    var back = function () { if (!left) return; var quick = Date.now() - left < BACK; stop(); if (quick) offer('Did your email app open?'); };
-    stop = function () { removeEventListener('blur', away); removeEventListener('focus', back); document.removeEventListener('visibilitychange', hid); clearTimeout(timer); stop = null; };
-    addEventListener('blur', away); addEventListener('focus', back); document.addEventListener('visibilitychange', hid);
-    timer = setTimeout(function () {
-      if (left || document.hidden || !document.hasFocus()) { away(); return; }
+    var back = function () {
+      if (!left || document.hidden) return;
+      var gone = Date.now() - left; left = 0;
+      if (gone < FLASH) { wait(); return; }                    // only a flash: no email app, carry on to Gmail
+      stop(); close(); if (gone < BACK) offer('Did your email app open?');
+    };
+    var gmail = function () {
+      if (document.hidden || !document.hasFocus()) { away(); return; }
       stop();
       var w = null; try { w = window.open(GMAIL, '_blank'); } catch (err) { /* stopped by the browser */ }
-      if (w) { try { w.opener = null; } catch (err) { /* fine */ } } else offer('No email app opened');
-    }, WAIT);
+      if (w) { try { w.opener = null; } catch (err) { /* fine */ } close(); } else offer('No email app opened');
+    };
+    var wait = function () {
+      var t = Date.now() - start; clearTimeout(timer); clearTimeout(note);
+      note = setTimeout(function () { if (!document.hidden && document.hasFocus()) offer('Opening your email…'); }, Math.max(100, 500 - t));
+      timer = setTimeout(gmail, Math.max(300, WAIT - t));
+    };
+    stop = function () { removeEventListener('blur', away); removeEventListener('focus', back); document.removeEventListener('visibilitychange', hid); clearTimeout(timer); clearTimeout(note); stop = null; };
+    addEventListener('blur', away); addEventListener('focus', back); document.addEventListener('visibilitychange', hid);
+    wait();
   });
 })();
