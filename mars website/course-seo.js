@@ -6534,6 +6534,16 @@ export default {
     "sap-fico-s4hana-changes-from-ecc"
    ]
   },
+  "sap pp user level": {
+   "blogs": [
+    "sap-fico-s4hana-changes-from-ecc"
+   ]
+  },
+  "sap pp consultant level": {
+   "blogs": [
+    "sap-fico-s4hana-changes-from-ecc"
+   ]
+  },
   "ai powered office data skills": {
    "name": "AI-Powered Office & Data Skills",
    "title": "AI Course for Office Work in Kolkata & Online | MARS",

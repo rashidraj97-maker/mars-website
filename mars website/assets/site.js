@@ -42,10 +42,12 @@ const SEO_RELATED = {   // same list as worker.js
   'machine learning ml': ['Business Analytics', 'Python with AI'],
   'sap fico': ['SAP FICO with MM and SD Integration', 'SAP MM (User Level)', 'SAP SD (User Level)', 'SAP Business One'],
   'sap fico with mm and sd integration': ['SAP FICO', 'SAP MM (Consultant Level)', 'SAP SD (Consultant Level)'],
-  'sap mm user level': ['SAP MM (Consultant Level)', 'SAP FICO', 'SAP SD (User Level)', 'SAP FICO with MM and SD Integration'],
-  'sap mm consultant level': ['SAP MM (User Level)', 'SAP FICO with MM and SD Integration', 'SAP SD (Consultant Level)'],
+  'sap mm user level': ['SAP MM (Consultant Level)', 'SAP PP (User Level)', 'SAP SD (User Level)', 'SAP FICO'],
+  'sap mm consultant level': ['SAP MM (User Level)', 'SAP PP (Consultant Level)', 'SAP FICO with MM and SD Integration', 'SAP SD (Consultant Level)'],
   'sap sd user level': ['SAP SD (Consultant Level)', 'SAP FICO', 'SAP MM (User Level)', 'SAP FICO with MM and SD Integration'],
-  'sap sd consultant level': ['SAP SD (User Level)', 'SAP FICO with MM and SD Integration', 'SAP MM (Consultant Level)']
+  'sap sd consultant level': ['SAP SD (User Level)', 'SAP FICO with MM and SD Integration', 'SAP MM (Consultant Level)'],
+  'sap pp user level': ['SAP PP (Consultant Level)', 'SAP MM (User Level)', 'SAP SD (User Level)', 'SAP FICO'],
+  'sap pp consultant level': ['SAP PP (User Level)', 'SAP MM (Consultant Level)', 'SAP SD (Consultant Level)', 'SAP FICO with MM and SD Integration']
 };
 /* Fee Refund & Cancellation Policy (/refund-policy): link in every footer and in the course window. Preview: ?preview=refund */
 const REFUND_LIVE = true;   /* live 13 Dec 2026 */
@@ -201,6 +203,8 @@ const COURSES = [
   ["ERP & Accounting", "SAP MM (Consultant Level)", "SAP MM consultant training: configuration of enterprise structure, procure-to-pay, inventory, pricing and S/4HANA specifics.", "", "4 months (60 hours)"],
   ["ERP & Accounting", "SAP SD (User Level)", "SAP S/4HANA Sales & Distribution for end users: the complete order-to-cash process.", "", "2 months (18–20 hours)"],
   ["ERP & Accounting", "SAP SD (Consultant Level)", "SAP SD consultant training: O2C configuration, pricing, shipping, billing and integration with MM and FI.", "", "3.5 months"],
+  ["ERP & Accounting", "SAP PP (User Level)", "SAP S/4HANA Production Planning for end users: BOMs, routings, MRP and production orders, from forecast to finished goods.", "New", "2 months (24 hours)"],
+  ["ERP & Accounting", "SAP PP (Consultant Level)", "SAP PP consultant training: S/4HANA configuration, MRP, production orders, capacity planning and integration with MM, SD, QM and FI/CO.", "New", "4 months (54 hours)"],
   ["ERP & Accounting", "NetSuite", "Oracle NetSuite cloud ERP: accounting, order-to-cash, procure-to-pay, inventory, CRM, reporting and dashboards.", "", "3 months (50 hours)"],
   ["AI & Programming", "AI-Powered Office & Data Skills", "One practical course for everyone: use AI tools with clear prompts, build strong Excel skills and dashboards, and automate routine work with Google Forms, Sheets and Power Automate. No coding needed.", "New", "2.5 months (24 hours)"],
   ["AI & Programming", "Python with AI", "Python for data analytics: programming basics, NumPy, Pandas, visualisation and statistics, with AI tools to code faster.", "", "3 months (26 hours)"],
@@ -687,7 +691,7 @@ const PHOTOS = [
   [['python'], '1587620962725-abab7fe55159'], [['machine learning'], '1677442135703-1787eea5ce01'], [['web app'], '1547658719-da2b51169166'],
   [['tally'], '1626266061368-46a8f578ddd6'], [['sap fico'], '1762427354051-a9bdb181ae3b'], [['business one'], '1600880292203-757bb62b4baf'],
   [['sap mm (consultant'], '1553413077-190dd305871c'], [['sap mm'], '1782948603191-065fb15e2e8e'],
-  [['sap sd (consultant'], '1494412519320-aa613dfb7738'], [['sap sd'], '1759272840538-ae4b07214c71'], [['netsuite'], '1667984390553-7f439e6ae401'],
+  [['sap sd (consultant'], '1494412519320-aa613dfb7738'], [['sap sd'], '1759272840538-ae4b07214c71'], [['sap pp (consultant'], '1647427060118-4911c9821b82'], [['sap pp'], '1717386255773-1e3037c81788'], [['netsuite'], '1667984390553-7f439e6ae401'],
   [['career', 'interview'], '1698047682091-782b1e5c6536'],
   [['powerpoint'], '1758691736483-5f600b509962'], [['ms word'], '1586943759341-be5595944989', 'center 22%'], [['outlook'], '1567473030492-533b30c5494c'],
   [['ms office'], '1535957998253-26ae1ef29506'], [['ms project'], '1649478680984-01586ce84ac0'], [['basics of computer'], '1778489769184-45868633c527'],
@@ -823,6 +827,8 @@ const LINES_LIST = [   // [course title, marketing line shown on mouse-over]
   ['SAP MM (Consultant Level)', 'Become the SAP consultant companies look for'],
   ['SAP SD (User Level)', "Master sales in the world's leading ERP"],
   ['SAP SD (Consultant Level)', 'Step into a high-demand SAP consulting career'],
+  ['SAP PP (User Level)', 'Plan production the way large factories do'],
+  ['SAP PP (Consultant Level)', 'Set up SAP for the factory floor'],
   ['NetSuite', 'Learn the cloud ERP fast-growing companies love'],
   ['AI-Powered Office & Data Skills', 'AI, Excel, dashboards and automation in one course'],
   ['Python with AI', "The world's most wanted language, now with AI"],

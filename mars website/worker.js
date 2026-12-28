@@ -244,7 +244,7 @@ const RELATED = {   // course -> related courses (links on its page and in its c
  * Live 19 Dec 2026. The Integration course was renamed in the Courses tab on the same day (spelling fixed); its old address
  * /course/sap-fico-with-mm-and-sd-integrartion moves to the new one with a 301 (SLUG_MOVED). */
 const SLUG_MOVED = { 'sap-fico-with-mm-and-sd-integrartion': 'sap-fico-with-mm-and-sd-integration' };
-const isSap = t => /^sap (fico|mm|sd)\b/.test(normT(t));
+const isSap = t => /^sap (fico|mm|sd|pp)\b/.test(normT(t));
 const SAP_NAME = { 'sap fico with mm and sd integrartion': 'SAP FICO with MM and SD Integration' };   // the old spelling, in case it comes back in a sheet
 const sapName = t => SAP_NAME[normT(t)] || t;
 const SAP_SEO = {   // [Google title, main heading before "in Kolkata", Google description, opening sentence on the page]
@@ -263,6 +263,12 @@ const SAP_SEO = {   // [Google title, main heading before "in Kolkata", Google d
   'sap sd consultant level': ['SAP SD Consultant Training in Kolkata (S/4HANA) | MARS', 'SAP SD Consultant Training',
     'SAP SD consultant training in Kolkata: order-to-cash configuration, pricing, shipping, billing and MM and FI integration in S/4HANA. Classroom or online.',
     'Consultant-level SAP SD on S/4HANA: sales document configuration, pricing procedures, availability check, credit management, shipping, billing and MM and FI integration.'],
+  'sap pp user level': ['SAP PP Course in Kolkata (User Level, S/4HANA) | MARS', 'SAP PP Course (User Level)',
+    'SAP PP course in Kolkata for end users: BOM, routing, MRP, production orders, confirmation and reports in SAP S/4HANA. Classroom or live online.',
+    'SAP S/4HANA Production Planning for end users: BOMs, routings, demand, MRP, production orders, confirmations and production reports, practised hands-on in SAP.'],
+  'sap pp consultant level': ['SAP PP Consultant Training in Kolkata (S/4HANA) | MARS', 'SAP PP Consultant Training',
+    'SAP PP consultant training in Kolkata: S/4HANA configuration, MRP, shop floor control, costing and MM, SD, QM and FI/CO integration, with a capstone.',
+    'Consultant-level SAP PP on S/4HANA: planning strategies, MRP, production order configuration, capacity planning and integration with MM, SD, QM and FI/CO, ending in a capstone project.'],
   'sap fico with mm and sd integration': ['SAP FICO with MM & SD Integration Course, Kolkata | MARS', 'SAP FICO with MM & SD Integration Course',
     'SAP FICO with MM and SD integration in Kolkata: FI, CO, procure-to-pay, order-to-cash, GST and a capstone project on S/4HANA. Classroom or online.',
     'SAP Financial Accounting and Controlling on S/4HANA with procure-to-pay (MM) and order-to-cash (SD) integration, Indian GST and period-end closing, ending in a two-part capstone project.']
@@ -271,10 +277,12 @@ const sapSeo = t => SAP_SEO[normT(sapName(t))] || null;
 const SAP_RELATED = {
   'sap fico': ['SAP FICO with MM and SD Integration', 'SAP MM (User Level)', 'SAP SD (User Level)', 'SAP Business One'],
   'sap fico with mm and sd integration': ['SAP FICO', 'SAP MM (Consultant Level)', 'SAP SD (Consultant Level)'],
-  'sap mm user level': ['SAP MM (Consultant Level)', 'SAP FICO', 'SAP SD (User Level)', 'SAP FICO with MM and SD Integration'],
-  'sap mm consultant level': ['SAP MM (User Level)', 'SAP FICO with MM and SD Integration', 'SAP SD (Consultant Level)'],
+  'sap mm user level': ['SAP MM (Consultant Level)', 'SAP PP (User Level)', 'SAP SD (User Level)', 'SAP FICO'],
+  'sap mm consultant level': ['SAP MM (User Level)', 'SAP PP (Consultant Level)', 'SAP FICO with MM and SD Integration', 'SAP SD (Consultant Level)'],
   'sap sd user level': ['SAP SD (Consultant Level)', 'SAP FICO', 'SAP MM (User Level)', 'SAP FICO with MM and SD Integration'],
-  'sap sd consultant level': ['SAP SD (User Level)', 'SAP FICO with MM and SD Integration', 'SAP MM (Consultant Level)']
+  'sap sd consultant level': ['SAP SD (User Level)', 'SAP FICO with MM and SD Integration', 'SAP MM (Consultant Level)'],
+  'sap pp user level': ['SAP PP (Consultant Level)', 'SAP MM (User Level)', 'SAP SD (User Level)', 'SAP FICO'],
+  'sap pp consultant level': ['SAP PP (User Level)', 'SAP MM (Consultant Level)', 'SAP SD (Consultant Level)', 'SAP FICO with MM and SD Integration']
 };
 /* related course titles for a course, matched to the course list by either spelling */
 /* ---------- SEO plan phase 3: every remaining course gets its own full page (Dec 2026) ----------
@@ -290,13 +298,13 @@ const SEO3_LIVE = true;   /* live 24 Dec 2026 */
 const NOTR_LIVE = true;   /* live 25 Dec 2026 */
 const notrOn = req => { if (NOTR_LIVE) return true; const q = new URL(req.url).searchParams; return q.get('preview') !== 'off' && q.get('preview') !== 'names' && (q.get('preview') === 'notrainer' || /(?:^|;\s*)mars_pv_notr=1(?:;|$)/.test(req.headers.get('Cookie') || '')); };
 const seo3On = req => { const q = new URL(req.url).searchParams; return q.get('preview') !== 'off' && (SEO3_LIVE || q.get('preview') === 'seo3' || /(?:^|;\s*)mars_pv_seo3=1(?:;|$)/.test(req.headers.get('Cookie') || '')); };
-const PAGE2_KEEP = new Set(['data analytics', 'business analytics', 'power bi', 'sap fico', 'sap fico with mm and sd integration', 'sap mm user level', 'sap mm consultant level', 'sap sd user level', 'sap sd consultant level']);
+const PAGE2_KEEP = new Set(['data analytics', 'business analytics', 'power bi', 'sap fico', 'sap fico with mm and sd integration', 'sap mm user level', 'sap mm consultant level', 'sap sd user level', 'sap sd consultant level', 'sap pp user level', 'sap pp consultant level']);
 const seoKey = t => normT(String(t || '').replace(/\+\+/g, 'pp'));   // "C++ Programming" -> "cpp programming" (normT alone would make it "c programming")
 const seo3Of = (t, on) => on ? SEO3.courses[seoKey(sapName(t))] || SEO3.courses[seoKey(t)] || null : null;
 const cw = n => /\b(course|program|programme|training)$/i.test(n) ? n : n + ' course';   // "Tally course", but "Career ... Program"
 const relTitles = (t, on) => SAP_RELATED[normT(sapName(t))] || ((seo3Of(t, on) || {}).related) || RELATED[normT(t)] || [];   // phase 3 lists win in preview; the nine earlier pages keep theirs
 const findCourse = (d, t) => d && (d.courses.find(x => x.t === t) || d.courses.find(x => normT(x.t) === normT(t) || normT(sapName(x.t)) === normT(t)));   // exact name first (C and C++ look the same to normT)
-const SAP_LEVELS = {   // User Level vs Consultant Level, on the SAP MM and SD pages
+const SAP_LEVELS = {   // User Level vs Consultant Level, on the SAP MM, SD and PP pages
   mm: { user: 'SAP MM (User Level)', cons: 'SAP MM (Consultant Level)', rows: [
     ['Best for', 'Purchase, stores and inventory staff who use SAP every day', 'Graduates, engineers and SAP users aiming for SAP MM consultant roles'],
     ['What you learn', 'Master data, purchase requisitions and orders, goods receipt, stock movements, invoice verification and reports', 'Everything in User Level plus configuration, release strategy, pricing, stock transport orders, and FI, SD and EWM integration'],
@@ -304,13 +312,17 @@ const SAP_LEVELS = {   // User Level vs Consultant Level, on the SAP MM and SD p
   sd: { user: 'SAP SD (User Level)', cons: 'SAP SD (Consultant Level)', rows: [
     ['Best for', 'Sales, billing and customer-service staff who use SAP every day', 'Graduates and SAP users aiming for SAP SD consultant roles'],
     ['What you learn', 'Customer and material data, sales orders, delivery, post goods issue, billing, pricing, returns and reports', 'Everything in User Level plus configuration, pricing procedures, availability check, credit management, output and MM and FI integration'],
-    ['Outcome', 'Run order-to-cash confidently as an SAP SD user', 'Configure and support SAP SD on S/4HANA, with an end-to-end case study and interview preparation']] }
+    ['Outcome', 'Run order-to-cash confidently as an SAP SD user', 'Configure and support SAP SD on S/4HANA, with an end-to-end case study and interview preparation']] },
+  pp: { user: 'SAP PP (User Level)', cons: 'SAP PP (Consultant Level)', rows: [
+    ['Best for', 'Students, freshers and working professionals who want to run production planning in SAP', 'Experienced professionals and aspiring SAP PP consultants'],
+    ['What you learn', 'BOMs, routings, demand, MRP, production orders, confirmations, goods movements and reports', 'Configuration of planning and production, repetitive, process and Kanban production, and MM, SD, QM, PM and FI/CO integration'],
+    ['Outcome', 'Run plan-to-produce confidently as an SAP PP user', 'Configure, test and support SAP PP on S/4HANA, with a capstone project and interview preparation']] }
 };
 function sapLevels(k, d) {
-  const m = k.match(/^sap (mm|sd) (user|consultant) level$/); if (!m) return '';
+  const m = k.match(/^sap (mm|sd|pp) (user|consultant) level$/); if (!m) return '';
   const L = SAP_LEVELS[m[1]], u = findCourse(d, L.user), c = findCourse(d, L.cons); if (!u || !c) return '';
   const head = x => `<a href="/course/${slugOf(x.t)}">${esc(x.t)}</a>`;
-  return `<h2>${m[1].toUpperCase() === 'MM' ? 'SAP MM' : 'SAP SD'}: User Level or Consultant Level?</h2><div class="cp-tw"><table class="cp-t"><thead><tr><th scope="col"></th><th scope="col">${head(u)}</th><th scope="col">${head(c)}</th></tr></thead><tbody>
+  return `<h2>SAP ${m[1].toUpperCase()}: User Level or Consultant Level?</h2><div class="cp-tw"><table class="cp-t"><thead><tr><th scope="col"></th><th scope="col">${head(u)}</th><th scope="col">${head(c)}</th></tr></thead><tbody>
       ${L.rows.map(r => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('\n      ')}
       <tr><th scope="row">Duration</th><td>${esc(u.dur || '')}</td><td>${esc(c.dur || '')}</td></tr>
       <tr><th scope="row">Fee</th><td>${u.fee ? inr(u.fee) : 'On request'}</td><td>${c.fee ? inr(c.fee) : 'On request'}</td></tr>
