@@ -878,6 +878,7 @@ const OLD_PAGES = [
   [/^\/wp-content\/uploads\/.*feedback/i, '/reviews'],
   [/^\/wp-content\/uploads\//i, '/blog'],
   [/^\/(category\/(blogs?|news)|author|tag|feed)(\/|$)/, '/blog'],
+  [/^\/how-to-calculate-difference-between-two-date-in-excel-datedif(\/|$)/, '/blog/datedif-in-excel-difference-between-two-dates'],
   [/^\/(how-to-[a-z0-9-]+|hot-performance-issues-solution-in-excel-workbooks|create-a-pivottable-with-an-external-data-source-without-opening-file)(\/|$)/, '/blog'],
   [/^\/advance-excel(\/|$)/, '/course/advanced-excel'],
   [/^\/excel-vba(\/|$)/, '/course/vba-macros'],

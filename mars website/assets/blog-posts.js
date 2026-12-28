@@ -5,6 +5,79 @@
    course: the MARS course the article is about (exact title from the Courses page; used for the "View the course" link)
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
+  { slug: 'datedif-in-excel-difference-between-two-dates', title: 'DATEDIF in Excel: find the difference between two dates', cat: 'Data & Analytics', course: 'Advanced Excel',
+    date: '2026-12-28', read: 4,
+    excerpt: 'DATEDIF in Excel explained with examples: calculate age, months, days and length of service between two dates, and fix #NUM! and #VALUE! errors.',
+    body: `
+<p>How old is this employee today? How many months has this customer been with us? How many days is this invoice overdue? Excel can answer all of these from two dates, but a simple subtraction only gives you days.</p>
+<p>The <b>DATEDIF function in Excel</b> gives the difference between two dates in complete years, months or days. This guide covers the formula, every unit it accepts, worked examples for age and length of service, and what to do when it shows an error.</p>
+
+<h2>The DATEDIF formula</h2>
+<pre><code>=DATEDIF(start_date, end_date, unit)</code></pre>
+<ul>
+<li><b>start_date:</b> the earlier date.</li>
+<li><b>end_date:</b> the later date. It must be the same as or after the start date.</li>
+<li><b>unit:</b> a short code in double quotes that says what to count.</li>
+</ul>
+<p>DATEDIF is an old function kept for compatibility, so Excel does not list it when you start typing <code>=DATE</code>. Type the full name yourself and it works.</p>
+
+<h2>The six DATEDIF units with results</h2>
+<p>Put <b>15-Jan-2019</b> in A2 and <b>10-Mar-2026</b> in B2. Each unit then gives:</p>
+<ul>
+<li><code>=DATEDIF(A2, B2, "Y")</code> returns <b>7</b>: complete years.</li>
+<li><code>=DATEDIF(A2, B2, "M")</code> returns <b>85</b>: complete months.</li>
+<li><code>=DATEDIF(A2, B2, "D")</code> returns <b>2611</b>: days.</li>
+<li><code>=DATEDIF(A2, B2, "YM")</code> returns <b>1</b>: months left after the complete years.</li>
+<li><code>=DATEDIF(A2, B2, "MD")</code> returns <b>23</b>: days left after the complete months.</li>
+<li><code>=DATEDIF(A2, B2, "YD")</code> returns <b>54</b>: days left after the complete years.</li>
+</ul>
+<p>DATEDIF counts only completed units. If someone joined on 15 January, a new month is counted on the 15th, not on the 1st.</p>
+<p>Use <b>"MD"</b> with care. Microsoft warns that it can give a wrong result, such as zero or a negative number, for some dates near the end of a month. A safer way to get the leftover days is:</p>
+<pre><code>=B2 - EDATE(A2, DATEDIF(A2, B2, "M"))</code></pre>
+<p>It moves the start date forward by the completed months, then counts the days that remain. For the example above it also gives 23. Format the cell as General or Number if it shows a date.</p>
+
+<h2>Practical examples you can copy</h2>
+<h3>Calculate age from date of birth</h3>
+<p>With the date of birth in A2:</p>
+<pre><code>=DATEDIF(A2, TODAY(), "Y")</code></pre>
+<p><code>TODAY()</code> always returns the current date, so the age updates by itself.</p>
+<h3>Show length of service in years and months</h3>
+<p>With the joining date in A2:</p>
+<pre><code>=DATEDIF(A2, TODAY(), "Y") &amp; " years, " &amp; DATEDIF(A2, TODAY(), "YM") &amp; " months"</code></pre>
+<p>For the dates in our example, using B2 in place of <code>TODAY()</code>, the result is <b>7 years, 1 months</b>. This is useful in employee records, and it fits well beside the tracker in our guide to <a href="/blog/excel-for-hr-attendance-leave-tracker">Excel for HR</a>.</p>
+<h3>Count overdue days without negative numbers</h3>
+<p>DATEDIF shows an error when the due date is still in the future. For overdue invoices, this is simpler, with the due date in A2:</p>
+<pre><code>=MAX(0, TODAY() - A2)</code></pre>
+<p>It returns 0 until the due date passes, then counts the days.</p>
+
+<h2>Why DATEDIF shows an error, and how to fix it</h2>
+<ul>
+<li><b>#NUM!</b> The start date is later than the end date, or the unit is not one of the six codes. Swap the dates or check the unit.</li>
+<li><b>#VALUE!</b> One of the dates is text, not a real date. Check with <code>=ISNUMBER(A2)</code>. If it returns FALSE, select the column, go to <b>Data &gt; Text to Columns</b>, click Next twice, choose <b>Date: DMY</b> and click Finish.</li>
+<li><b>#NAME?</b> The unit is missing its double quotes, or the function name is misspelt.</li>
+<li><b>A date appears instead of a number.</b> Change the cell format to General.</li>
+</ul>
+<p>Text dates are common in files exported from other software, especially when day and month are in a different order. Fix them first and the formula usually works.</p>
+
+<h2>When another function is a better choice</h2>
+<ul>
+<li><b>Only days:</b> <code>=B2-A2</code> or <code>=DAYS(B2, A2)</code>.</li>
+<li><b>Working days:</b> <code>=NETWORKDAYS(A2, B2)</code> leaves out Saturdays and Sundays and counts both the first and the last day. Add a list of holidays as the third part if you need to.</li>
+<li><b>A different weekly off:</b> <code>=NETWORKDAYS.INTL(A2, B2, 11)</code> treats only Sunday as the weekly off.</li>
+<li><b>Years as a decimal:</b> <code>=YEARFRAC(A2, B2, 1)</code>.</li>
+</ul>
+
+<h2>Learn date functions properly with MARS</h2>
+<p>Dates cause trouble in almost every report, which is why they have their own place in the MARS <a href="/course/advanced-excel">Advanced Excel course</a>. It covers logical, date and text functions, lookups, dynamic arrays, data cleaning, Pivot Tables and dashboards. The course runs for 2.5 months (30 hours), live online from anywhere in India or in the classroom in Kolkata.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Why is DATEDIF not in the Excel function list?</h3>
+<p>Excel keeps DATEDIF for compatibility with older spreadsheets, so it does not suggest it as you type. The function still works in current versions when you type its name and all three parts.</p>
+<h3>How do I find the number of months between two dates in Excel?</h3>
+<p>Use =DATEDIF(A2, B2, "M"), with the earlier date in A2 and the later date in B2. It returns complete months only.</p>
+<h3>Does DATEDIF count the last day?</h3>
+<p>No. From 1 March to 2 March it returns 1 day. If you need to count both the first and the last day, add 1 to the result.</p>
+` },
   { slug: 'vba-loops-explained-with-examples', title: 'VBA loops explained with examples: For, For Each and Do While', cat: 'Automation & Google', course: 'VBA/Macros',
     date: '2026-12-27', read: 6,
     excerpt: 'VBA loops explained with simple Excel examples: For Next, For Each, Do While and Do Until, which one to use, and how to fix loops that skip rows or never stop.',
