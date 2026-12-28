@@ -27,6 +27,9 @@
 <link rel="stylesheet" href="assets/why.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
 <style>
+/* keeps the ISO / reviews strip's place until site.js adds it, so the page does not jump down */
+.mtb-hold{display:none;height:42px;background:#0B1E3F}.js .mtb-hold{display:block}.mtb+.mtb-hold{display:none}
+@media(max-width:900px){.mtb-hold{height:40px}}
 /* Corporate Training: offline-training highlight (Mumbai, Pune & other metro cities) */
 .cityhl{position:relative;z-index:1;display:flex;gap:16px;align-items:center;margin-top:22px;padding:16px 18px;border-radius:18px;background:linear-gradient(120deg,rgba(255,194,60,.18),rgba(255,194,60,.04) 70%);border:1px solid rgba(255,194,60,.4)}
 .cityhl-ic{flex:none;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#FFC23C,#F59E0B);color:#0B1B33;box-shadow:0 8px 20px rgba(245,158,11,.35)}
@@ -75,6 +78,7 @@
     <a class="btn getapp" data-getapp href="https://app.marstraining.in/?install=1#courses" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Get the App</a>
   </nav>
 </div></header>
+<div class="mtb-hold" aria-hidden="true"></div>
 
 <main>
   <!-- Hero -->

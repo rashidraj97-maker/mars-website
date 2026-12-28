@@ -594,6 +594,19 @@ async function coursesPage(req, env, ctx) {
   html = steadyClass(html);
   return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': OBAR_LIVE ? 'public, max-age=0, must-revalidate' : 'private, no-store' } });
 }
+/* GET / : the home page with the running offer line already at the top, for the same reason. The page never waits more than 0.3 s
+   for the offers: if they are late or anything fails, the plain page is sent and the website's script adds the line as before. */
+async function homePage(req, env, ctx) {
+  if (new URL(req.url).searchParams.get('preview') === 'off') return env.ASSETS.fetch(req);
+  try {
+    const bar = await Promise.race([offerBarHtml(ctx), new Promise(r => setTimeout(r, 300, ''))]);
+    if (!bar) return env.ASSETS.fetch(req);
+    const page = await env.ASSETS.fetch(new Request(new URL('/', req.url)));
+    if (page.status !== 200) return env.ASSETS.fetch(req);
+    const html = await page.text();
+    return new Response(/id="obar"/.test(html) ? html : html.replace(/<body([^>]*)>/, (m) => m + '\n' + bar), { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, must-revalidate' } });
+  } catch (e) { return env.ASSETS.fetch(req); }
+}
 async function coursePage(req, env, ctx, slug) {
   const origin = new URL(req.url).origin, q = new URL(req.url).searchParams;
   const pv = q.get('preview') !== 'off' && (SEO_LIVE || q.get('preview') === 'seo' || /(?:^|;\s*)mars_pv_seo=1(?:;|$)/.test(req.headers.get('Cookie') || ''));
@@ -955,6 +968,7 @@ export default {
     if (cm && req.method === 'GET') return coursePage(req, env, ctx, cm[1].toLowerCase());
     const old = legacy(url);   // old WordPress addresses and hacked spam pages (only reached when no page of the site matches)
     if (old) return old;
+    if (url.pathname === '/' && req.method === 'GET') return homePage(req, env, ctx);
     return env.ASSETS.fetch(req);
   }
 };
