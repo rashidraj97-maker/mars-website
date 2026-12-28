@@ -304,7 +304,10 @@ document.addEventListener('DOMContentLoaded', () => {
   catch (e) { if (m) { on = true; n = +(m[1] || 1); pv = true; } }
   const s = document.getElementById('corporate'); if (!on || !s) return;
   const B = CORP_BGS[(n - 1) % CORP_BGS.length], u = w => `url("https://images.unsplash.com/photo-${B[0]}?auto=format&fit=crop&w=${w}&q=70")`;
-  s.classList.add('cp'); s.style.setProperty('--cpimg', FAST ? u(1600).replace('q=70', 'q=60') : u(2000)); s.style.setProperty('--cpimg-s', FAST ? u(800).replace('q=70', 'q=60') : u(1000)); s.style.setProperty('--cppos', B[2]);
+  s.classList.add('cp'); const bg = () => { s.style.setProperty('--cpimg', FAST ? u(1600).replace('q=70', 'q=60') : u(2000)); s.style.setProperty('--cpimg-s', FAST ? u(800).replace('q=70', 'q=60') : u(1000)); };
+  // the background photo loads when the section is about one screen away, not when the page opens
+  if (!pv && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); bg(); } }, { rootMargin: '1000px 0px' }); io.observe(s); } else bg();
+  s.style.setProperty('--cppos', B[2]);
   const h = s.querySelector('.sh h2'); if (h && !h.querySelector('em')) h.innerHTML = h.innerHTML.replace('the systems around them.', '<em>the systems around them.</em>');
   if (pv) {   // preview only: a bar to switch between the photos
     const sw = document.createElement('div'); sw.className = 'cp-pvsw';

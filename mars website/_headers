@@ -1,0 +1,20 @@
+# How long a visitor's browser keeps each kind of file. Styles and scripts: 5 minutes, then refreshed quietly in the background;
+# pictures: 1 day. Web pages themselves are always checked, so new content shows at once. One rule per file type: rules must not overlap.
+/assets/*.css
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/assets/*.js
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/assets/*.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/*.jpg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/*.jpeg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/*.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/*.svg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/*.woff2
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/*.mp4
+  Cache-Control: public, max-age=86400

@@ -58,7 +58,7 @@
       '</div>' +
       '<div class="ic-reels">' + REELS.map(function (r, i) {
         return '<button type="button" class="ic-r" data-i="' + i + '" aria-label="Play ' + r.tag + ' class video with sound">' +
-          '<video src="' + r.v + '" poster="' + r.p + '" muted loop playsinline preload="metadata"></video>' +
+          '<video src="' + r.v + '" data-poster="' + r.p + '" muted loop playsinline preload="none"></video>' +
           '<span class="snd">🔇 Tap for sound</span><span class="len">' + r.len + '</span>' +
           '<span class="lab"><span><b>' + r.tag + '</b><small>' + r.sub + '</small></span><span class="pl">' + PLAY + '</span></span></button>';
       }).join('') + '</div>' +
@@ -67,6 +67,12 @@
 
     // silent preview plays only while on screen
     var vids = s.querySelectorAll('.ic-r video');
+    // the still picture loads when the section is about one screen away, not when the page opens
+    var still = function (v) { if (v.dataset.poster) { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); } };
+    if ('IntersectionObserver' in window) {
+      var near = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { still(e.target); near.unobserve(e.target); } }); }, { rootMargin: '900px 0px' });
+      vids.forEach(function (v) { near.observe(v); });
+    } else vids.forEach(still);
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: .35 });
       vids.forEach(function (v) { io.observe(v); });
