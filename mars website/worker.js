@@ -535,7 +535,7 @@ function coursePage2(c, d, b, outlines, trainers, pages, s3, posts, notr) {
   ${s3 && s3.online ? `<h2>${esc(s3.online.h)}</h2>
   <p class="cp-sub">${esc(s3.online.p)}</p>
   <ul class="cp-roles">${s3.online.items.map(([n, t]) => `<li>${ck}<div><b>${esc(n)}</b><span>${esc(t)}</span></div></li>`).join('')}</ul>
-  <p class="cp-sub" style="margin-top:20px">Training a team? <a href="/corporate-enquiry">Ask about corporate training</a> at your office or live online.</p>` : ''}
+  <p class="cp-sub" style="margin-top:20px">Training a team? <a href="/corporate-training">See MARS corporate training</a> at your office or live online.</p>` : ''}
 
   ${P.roles.length ? `<h2>${esc(P.rolesH || 'Career roles this course prepares you for')}</h2>
   <ul class="cp-roles">${P.roles.map(([n, t]) => `<li>${ck}<div><b>${esc(n)}</b><span>${esc(t)}</span></div></li>`).join('')}</ul>` : ''}
@@ -888,6 +888,7 @@ const OLD_PAGES = [
   [/^\/(services|shop)\/?$/, '/#services'],
   [/^\/downloads\/$/, '/downloads'],
   [/^\/about(-us)?\/?$/, '/#about'],
+  [/^\/(corporate|corporate-trainings|corporate-training-kolkata)\/?$/, '/corporate-training'],
   [/^\/contact(-us)?\/?$/, '/#contact'],
   [/^\/faqs?\/?$/, '/'],
   [/^\/home\d*\/?$/, '/'],                       // /home2/: the old site's second home page

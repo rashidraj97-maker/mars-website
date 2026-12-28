@@ -181,7 +181,7 @@ const lastmod = u => {
   if (!pageDates[u] || pageDates[u].hash !== h) pageDates[u] = { hash: h, date: today };
   return pageDates[u].date;
 };
-const pages = [['/', '1.0'], ['/courses', '0.9'], ['/blog', '0.8'], ['/reviews', '0.6'], ['/gallery', '0.6'], ['/jobs', '0.6'], ['/corporate-enquiry', '0.6'], ['/downloads', '0.5'], ['/certificate', '0.5'], ['/join', '0.4'], ['/refund-policy', '0.3']];
+const pages = [['/', '1.0'], ['/courses', '0.9'], ['/blog', '0.8'], ['/reviews', '0.6'], ['/gallery', '0.6'], ['/jobs', '0.6'], ['/corporate-training', '0.9'], ['/corporate-enquiry', '0.6'], ['/downloads', '0.5'], ['/certificate', '0.5'], ['/join', '0.4'], ['/refund-policy', '0.3']];
 wr('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages.map(([u, pr]) => `<url><loc>${SITE}${u}</loc><lastmod>${lastmod(u)}</lastmod><priority>${pr}</priority></url>`).join('\n')}

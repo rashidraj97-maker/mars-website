@@ -446,6 +446,20 @@ const appLink = (course, tab) => SITE.enquiryApp.replace(/\/?$/, '/') + (course 
   };
   ['click', 'auxclick', 'contextmenu'].forEach(n => document.addEventListener(n, tag, true));
 })();
+/* Where this visit started (Google search, a link, or direct) and its first page. Kept in this browser tab only, and added as one line
+   to a corporate enquiry so MARS can count enquiries that came from Google. */
+const VISIT = (() => {
+  try {
+    let v = sessionStorage.getItem('mars_src');
+    if (!v) {
+      const q = new URLSearchParams(location.search), h = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '';
+      const src = q.get('utm_source') ? [q.get('utm_source'), q.get('utm_medium'), q.get('utm_campaign')].filter(Boolean).join(' / ').slice(0, 80)
+        : /(^|\.)google\.[a-z.]+$/.test(h) ? 'Google search' : /(^|\.)(bing|yahoo|duckduckgo)\./.test(h) ? h + ' search' : h && h !== location.hostname ? h : 'Direct or unknown';
+      v = src + ' | first page: ' + location.pathname; sessionStorage.setItem('mars_src', v);
+    }
+    return v;
+  } catch (e) { return ''; }
+})();
 const enquire = course => hasApp ? appLink(course, 'enquire') : wa(course ? `Hi MARS, I would like to know more about ${course}.` : '');
 const enroll = course => hasApp ? appLink(course, 'enroll') : wa(course ? `Hi MARS, I would like to enroll in ${course}.` : 'Hi MARS, I would like to enroll in a course.');
 
@@ -1244,7 +1258,7 @@ const CORP_FALLBACK = [
   { q: 'Preferred start date', type: 'date' }, { q: 'Requirements / message', type: 'textarea' }];
 function corporatePage() {
   const form = $('#cform'), box = $('#cfields'), err = $('#cerr'), btn = $('#cbtn');
-  let fields = [];
+  let fields = []; const btnText = btn.textContent;
   const id = i => 'cf' + i, isOther = o => /^other\b/i.test(String(o).trim());
   const othBox = i => `<input class="othtxt" id="${id(i)}o" type="text" maxlength="300" placeholder="Please specify…" hidden>`;
   function draw(list) {
@@ -1268,6 +1282,10 @@ function corporatePage() {
     const fi = e.target.dataset.find;
     if (fi !== undefined) { const q = e.target.value.toLowerCase(); $$('.mlist label', e.target.parentNode).forEach(l => { l.hidden = q && !l.textContent.toLowerCase().includes(q); }); }
   });
+  const preselect = () => (document.body.dataset.want || '').split('|').filter(Boolean).forEach(w => {   // module pages tick their own programme
+    const c = $$('input[type=checkbox]', box).find(x => x.value.trim().toLowerCase() === w.trim().toLowerCase());
+    if (c) { c.checked = true; c.dispatchEvent(new Event('change', { bubbles: true })); c.closest('.mlist') && (c.closest('.mlist').scrollTop = Math.max(0, c.closest('label').offsetTop - c.closest('.mlist').offsetTop - 20)); }
+  });
   const picked = i => $$(`[name="${id(i)}"]`, form).some(x => (x.tagName === 'SELECT' || x.checked) && isOther(x.value));
   box.addEventListener('change', e => {
     const fs = e.target.closest('fieldset');
@@ -1279,9 +1297,9 @@ function corporatePage() {
   (api ? sheetGet('corpform').then(r => r.json()) : Promise.reject()).then(d => {
     if (!d || !d.ok || !d.fields || !d.fields.length) throw 0;
     if (d.title) $('#ctitle').textContent = d.title; if (d.intro) $('#cintro').textContent = d.intro; if (d.success) $('#cok').textContent = d.success;
-    draw(d.fields);
-  }).catch(() => draw(CORP_FALLBACK));
-  const fail = m => { err.textContent = m; err.hidden = false; btn.disabled = false; btn.textContent = 'Send enquiry'; err.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+    draw(d.fields); preselect();
+  }).catch(() => { draw(CORP_FALLBACK); preselect(); });
+  const fail = m => { err.textContent = m; err.hidden = false; btn.disabled = false; btn.textContent = btnText; err.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
   form.addEventListener('submit', async e => {
     e.preventDefault(); err.hidden = true;
     const answers = {};
@@ -1299,6 +1317,8 @@ function corporatePage() {
       if (v && f.type === 'phone' && v.replace(/\D/g, '').length < 10) return fail('Please enter a valid 10-digit mobile number.');
       answers[f.q] = v;
     }
+    const mf = fields.find(f => f.type === 'textarea');
+    if (mf && VISIT) answers[mf.q] = [answers[mf.q], '[Website: ' + VISIT + ' | enquiry page: ' + location.pathname + ']'].filter(Boolean).join('\n\n');
     if (!api) return fail('Online enquiries are not set up yet. Please email contactus@marstraining.in.');
     btn.disabled = true; btn.textContent = 'Sending…';
     try {
@@ -1616,7 +1636,7 @@ function trainersSection() {
   const links = [...document.querySelectorAll('#nav > a:not(.btn), #nav .ddm a')];
   if (!links.length) return;
   const norm = f => { f = String(f || '').toLowerCase().replace(/\.html?$/, ''); return f === '' || f === 'index' ? 'index' : f; };
-  const page = document.body.dataset.page === 'blog' ? 'blog' : norm(location.pathname.replace(/\/+$/, '').split('/').pop());   // article pages (/blog/...) highlight About ▾ like the Blogs page
+  const page = document.body.dataset.page === 'blog' ? 'blog' : /^\/corporate-training\//.test(location.pathname) ? 'corporate-training' : norm(location.pathname.replace(/\/+$/, '').split('/').pop());   // article pages (/blog/...) highlight About ▾ like the Blogs page
   const mark = a => (a && a.closest('.dd')) ? a.closest('.dd').querySelector('.ddb') : a;   // a dropdown item highlights "About ▾"
   const set = a => { const t = mark(a); links.map(mark).forEach(x => { if (x === t) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); }); };
   const fileOf = a => { const h = a.getAttribute('href') || ''; return h.startsWith('#') ? 'index' : norm(h.split('#')[0].split('/').pop()); };
