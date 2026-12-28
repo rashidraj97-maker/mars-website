@@ -166,6 +166,11 @@ const TOPICS = {
     ['Purchase order', 'Goods receipt', 'Invoice', 'Payment'].map((s, i) => { const x = MF + 40 + i * 172; return R(x, MY + 200, 150, 120, 16, i === 3 ? a : '#F2F6FB', `stroke="${i === 3 ? a : LINE}"`) + T(x + 75, MY + 256, s.split(' ')[0], { size: 19, weight: 700, fill: i === 3 ? '#fff' : INK, anchor: 'middle' }) + T(x + 75, MY + 282, s.split(' ')[1] || '', { size: 19, weight: 700, fill: i === 3 ? '#fff' : INK, anchor: 'middle' }) + (i < 3 ? arrow(x + 152, MY + 260, x + 170, MY + 260, a) : ''); }).join('') +
     lines(MF + 40, MY + 370, [520, 420, 600], '#E3EAF4', 14, 30) +
     card(70, 400, 280, 160) + check(130, 480, 30, a) + T(176, 472, 'Posted', { size: 22, weight: 700 }) + T(176, 502, 'to the ledger', { size: 18, fill: MUTED })],
+  prod: ['SAP PP', 'Plan-to-produce process: forecast, MRP run, production order and finished goods', a =>
+    frame(MF, MY, MW, MH, 'Plan to produce', a) +
+    ['Sales forecast', 'MRP run', 'Production order', 'Finished goods'].map((s, i) => { const x = MF + 40 + i * 172; return R(x, MY + 200, 150, 120, 16, i === 3 ? a : '#F2F6FB', `stroke="${i === 3 ? a : LINE}"`) + T(x + 75, MY + 256, s.split(' ')[0], { size: 19, weight: 700, fill: i === 3 ? '#fff' : INK, anchor: 'middle' }) + T(x + 75, MY + 282, s.split(' ')[1] || '', { size: 19, weight: 700, fill: i === 3 ? '#fff' : INK, anchor: 'middle' }) + (i < 3 ? arrow(x + 152, MY + 260, x + 170, MY + 260, a) : ''); }).join('') +
+    lines(MF + 40, MY + 370, [520, 420, 600], '#E3EAF4', 14, 30) +
+    card(70, 400, 280, 160) + check(130, 480, 30, a) + T(176, 472, 'Produced', { size: 22, weight: 700 }) + T(176, 502, 'and in stock', { size: 18, fill: MUTED })],
   tally: ['TallyPrime', 'Sales voucher with debit and credit entries including CGST and SGST, beside an accounts ledger', a =>
     frame(MF, MY, MW, MH, 'Sales voucher', a) +
     sheet(MF + 24, MY + 78, [330, 180, 182], [['Particulars', 'Debit (₹)', 'Credit (₹)'], ['Customer A/c', '11,800', ''], ['   Sales A/c', '', '10,000'], ['   CGST @ 9%', '', '900'], ['   SGST @ 9%', '', '900'], ['Total', '11,800', '11,800']], { num: [1, 2], rh: 54, hi: 5, hiCol: -1, acc: a }) +
@@ -208,7 +213,7 @@ const TOPICS = {
 
 /* which picture fits an article: first by its title and address, then its course, then its category */
 const RULES = [
-  ['sap4', /s\s?\/?\s?4\s?hana|\becc\b/], ['tally', /tally|voucher|\bledger|\bgst\b/], ['erp', /\bsap\b|netsuite|business central|dynamics 365|\berp\b/],
+  ['prod', /\bsap pp\b|production planning/], ['sap4', /s\s?\/?\s?4\s?hana|\becc\b/], ['tally', /tally|voucher|\bledger|\bgst\b/], ['erp', /\bsap\b|netsuite|business central|dynamics 365|\berp\b/],
   ['lookup', /xlookup|vlookup|index.?match|lookup/], ['shortcuts', /shortcut|keyboard/], ['budget', /budget|household|homemaker|expense/],
   ['vba', /\bvba\b|macro/], ['query', /query function|\bquery\b(?!.*power)/], ['appsscript', /apps? ?script|automat/],
   ['powerbi', /power ?bi|\bdax\b|dashboard|power query|power pivot|tableau|looker/], ['roadmap', /roadmap|learning path|career path|how to become/],

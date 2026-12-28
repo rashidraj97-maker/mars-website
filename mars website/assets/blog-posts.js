@@ -5,6 +5,101 @@
    course: the MARS course the article is about (exact title from the Courses page; used for the "View the course" link)
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
+  {
+    slug: 'sap-pp-for-beginners-plan-to-produce',
+    title: 'SAP PP for beginners: the plan-to-produce cycle with T-codes',
+    cat: 'ERP & Accounting',
+    course: 'SAP PP (User Level)',
+    date: '2026-12-28',
+    read: 7,
+    excerpt: 'Learn SAP PP step by step: what production planning does, the plan-to-produce cycle, the main T-codes and a worked MRP example with real numbers.',
+    body: `
+<p>A furniture factory has an order for 100 chairs. How many should it make, how much wood should it buy, and on which day must cutting start? One wrong answer means a late delivery or a store full of unused material. SAP PP is the part of SAP that answers these questions.</p>
+<p>This guide explains SAP PP for beginners in plain language: what the module does, the plan-to-produce cycle, the transaction codes used at each step, and a worked MRP example that you can check with a pencil.</p>
+
+<h2>What is SAP PP?</h2>
+<p>SAP PP stands for <b>Production Planning</b>. It is the SAP module that manufacturing companies use to plan what to make, how much and when, and then to record what was actually made. It works closely with the other modules: SAP MM supplies the materials, SAP SD brings in the customer orders, SAP QM checks quality, and SAP FICO records the cost.</p>
+<p>Planners, production supervisors, stores teams and production MIS staff all use it. In a factory that runs SAP, almost every job on the shop floor starts with a document created in PP.</p>
+
+<h2>The four master data records you need first</h2>
+<p>Planning is only as good as the data behind it. Four records must be correct before anything else works.</p>
+<ul>
+<li><b>Material master (MM01):</b> the details of each item. The MRP views tell SAP how to plan it, for example whether it is made in-house or bought.</li>
+<li><b>Bill of material, or BOM (CS01):</b> the list of components and quantities needed to make one product.</li>
+<li><b>Work centre (CR01):</b> the machine, line or team where the work is done, with its capacity.</li>
+<li><b>Routing (CA01):</b> the operations in order, with the time each one needs.</li>
+</ul>
+<p>In SAP S/4HANA you also need a <b>production version</b> (C223). It joins one BOM and one routing, and planning uses it to find both.</p>
+
+<h2>The plan-to-produce cycle, step by step</h2>
+<ol>
+<li><b>Enter the demand.</b> A forecast goes in as planned independent requirements (MD61). Customer orders arrive from SAP SD.</li>
+<li><b>Run MRP.</b> MRP Live (MD01N) compares demand with stock and expected receipts, then proposes what to make and what to buy.</li>
+<li><b>Check the result.</b> The stock/requirements list (MD04) shows every demand and receipt for a material in date order.</li>
+<li><b>Create the production order.</b> A planned order is converted (CO40 or CO41), or an order is created directly (CO01).</li>
+<li><b>Release the order.</b> Until it is released, nobody can issue material or confirm work on it.</li>
+<li><b>Issue the components.</b> Stores posts a goods issue to the order (MIGO, movement type 261).</li>
+<li><b>Confirm the work.</b> The operator records good pieces, scrap and time (CO11N for an operation, CO15 for the whole order).</li>
+<li><b>Receive the finished goods.</b> A goods receipt (MIGO, movement type 101) puts the product into stock.</li>
+<li><b>Close the order.</b> Once nothing more is expected, the order is technically completed, and its cost is settled in SAP CO at month end.</li>
+</ol>
+
+<h2>A worked MRP example: 100 chairs</h2>
+<p>The factory needs 100 chairs and already has 20 in stock. Each chair needs 1 seat, 4 legs and 8 screws. The legs are cut in the factory, and one plank of wood gives 2 legs. Seats, screws and planks are bought. To keep it simple, there is no safety stock or scrap, and SAP orders exactly the shortage.</p>
+<table>
+<thead><tr><th>Item</th><th>Needed</th><th>In stock</th><th>Shortage</th><th>What MRP proposes</th></tr></thead>
+<tbody>
+<tr><td>Chair</td><td>100</td><td>20</td><td>80</td><td>Planned order for 80</td></tr>
+<tr><td>Seat (1 per chair)</td><td>80</td><td>0</td><td>80</td><td>Purchase requisition for 80</td></tr>
+<tr><td>Leg (4 per chair)</td><td>320</td><td>100</td><td>220</td><td>Planned order for 220</td></tr>
+<tr><td>Screw (8 per chair)</td><td>640</td><td>1,000</td><td>0</td><td>Nothing</td></tr>
+<tr><td>Plank (1 per 2 legs)</td><td>110</td><td>50</td><td>60</td><td>Purchase requisition for 60</td></tr>
+</tbody>
+</table>
+<p>Look at the legs. A beginner often calculates 100 chairs × 4 = 400 legs. MRP is smarter: 20 chairs are already finished, so only 80 are needed, which is 320 legs. It then subtracts the 100 legs in stock and plans 220. The planks are worked out from those 220 legs, not from the 100 chairs.</p>
+<p>This top-down calculation is called <b>BOM explosion</b>. If you understand this one table, you understand the heart of SAP PP.</p>
+
+<h2>SAP PP T-codes every beginner should know</h2>
+<table>
+<thead><tr><th>Task</th><th>T-code</th></tr></thead>
+<tbody>
+<tr><td>Create, change or display a BOM</td><td>CS01, CS02, CS03</td></tr>
+<tr><td>See where a component is used</td><td>CS15</td></tr>
+<tr><td>Create a routing</td><td>CA01</td></tr>
+<tr><td>Enter a forecast</td><td>MD61</td></tr>
+<tr><td>Run MRP Live</td><td>MD01N</td></tr>
+<tr><td>Check stock and requirements</td><td>MD04</td></tr>
+<tr><td>Create, change or display a production order</td><td>CO01, CO02, CO03</td></tr>
+<tr><td>Confirm an operation or cancel a confirmation</td><td>CO11N, CO13</td></tr>
+<tr><td>Fix failed goods movements</td><td>COGI</td></tr>
+<tr><td>Report on production orders</td><td>COOIS</td></tr>
+</tbody>
+</table>
+<p>Do not try to memorise codes on their own. Learn them in the order of the cycle above, and each one will have a reason. Many companies also use SAP Fiori apps for the same tasks.</p>
+
+<h2>Common beginner mistakes</h2>
+<ul>
+<li><b>MRP creates no proposal.</b> Check the MRP type and the procurement type in the material master, and check that the demand is active.</li>
+<li><b>The planned order has no components.</b> In S/4HANA, look for a missing or expired production version.</li>
+<li><b>Work is confirmed, but the finished stock does not rise.</b> The goods receipt has probably not been posted.</li>
+<li><b>A changed BOM does not show in an old order.</b> The order copied the BOM when it was created.</li>
+<li><b>Entries pile up in COGI.</b> An automatic goods issue failed, often because the stock was not there. Correct the stock, then post the entry again.</li>
+</ul>
+
+<h2>SAP PP or SAP MM: which should you learn first?</h2>
+<p>Choose <b>SAP PP</b> if you work in production, planning or engineering, or want to. Choose <b>SAP MM</b> if purchasing, stores or suppliers interest you more. The two meet every day, because MRP in PP creates the purchase requisitions that MM turns into orders. Learners who like the money side can read how <a href="/blog/sap-fico-integration-mm-sd-postings">SAP FICO postings flow from MM and SD</a>.</p>
+
+<h2>Learning SAP PP at MARS</h2>
+<p>MARS Training & Solution teaches SAP PP on S/4HANA at two levels. <a href="/course/sap-pp-user-level">SAP PP (User Level)</a> is a 24-hour course over 2 months for students, freshers and working professionals. It covers the full cycle in this article with hands-on practice. <a href="/course/sap-pp-consultant-level">SAP PP (Consultant Level)</a> is a 54-hour course over 4 months. It adds configuration, integration with MM, SD, QM and FI/CO, testing and a capstone project. Both run live online and in the classroom in Kolkata.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Can a fresher learn SAP PP?</h3>
+<p>Yes. A fresher can start with the user side: master data, MRP and production orders. Knowing how a factory works helps, but it can be learnt along the way.</p>
+<h3>Does SAP PP need coding?</h3>
+<p>No. PP users and functional consultants work with screens and settings. ABAP programming is a separate role.</p>
+<h3>What is the difference between a planned order and a production order?</h3>
+<p>A planned order is a proposal from MRP and can still change. A production order is the firm instruction to the shop floor, with goods issues, confirmations and costs posted to it.</p>
+` },
   { slug: 'datedif-in-excel-difference-between-two-dates', title: 'DATEDIF in Excel: find the difference between two dates', cat: 'Data & Analytics', course: 'Advanced Excel',
     date: '2026-12-28', read: 4,
     excerpt: 'DATEDIF in Excel explained with examples: calculate age, months, days and length of service between two dates, and fix #NUM! and #VALUE! errors.',
@@ -546,7 +641,7 @@ workload is too high, and share tasks with colleagues."</code></pre>
 </ul>
 <h3>SD revenue account determination (VKOA)</h3>
 <p>For billing, SAP uses condition technique. The account key on each pricing condition (for example ERL for revenue) is combined with values such as the chart of accounts, sales organisation, customer account assignment group and material account assignment group to find the G/L account. This is how domestic and export sales, or products and services, can post to separate revenue accounts.</p>
-<p>In S/4HANA, all of these postings land in the Universal Journal, which brings FI and CO line items together. Our article on <a href="/blog/sap-fico-s4hana-changes-from-ecc">SAP FICO changes in S/4HANA</a> explains this in more detail.</p>
+<p>In S/4HANA, all of these postings land in the Universal Journal, which brings FI and CO line items together. Our article on <a href="/blog/sap-fico-s4hana-changes-from-ecc">SAP FICO changes in S/4HANA</a> explains this in more detail. If your company also manufactures, see how <a href="/blog/sap-pp-for-beginners-plan-to-produce">SAP PP plans production</a> before those goods movements happen.</p>
 
 <h2>Common integration mistakes and how to check them</h2>
 <ul>

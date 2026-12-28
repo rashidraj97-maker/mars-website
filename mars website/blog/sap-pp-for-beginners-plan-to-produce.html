@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>SAP PP for beginners: the plan-to-produce cycle with T-codes</title>
+<meta name="description" content="Learn SAP PP step by step: what production planning does, the plan-to-produce cycle, the main T-codes and a worked MRP example with real numbers.">
+<meta name="author" content="MARS Training Team">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://marstraining.in/blog/sap-pp-for-beginners-plan-to-produce">
+<link rel="alternate" type="application/rss+xml" title="MARS Blog" href="https://marstraining.in/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MARS Training &amp; Solution">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="SAP PP for beginners: the plan-to-produce cycle with T-codes">
+<meta property="og:description" content="Learn SAP PP step by step: what production planning does, the plan-to-produce cycle, the main T-codes and a worked MRP example with real numbers.">
+<meta property="og:url" content="https://marstraining.in/blog/sap-pp-for-beginners-plan-to-produce">
+<meta property="og:image" content="https://marstraining.in/assets/logo.png">
+<meta property="article:published_time" content="2026-12-28">
+<meta property="article:section" content="ERP &amp; Accounting">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SAP PP for beginners: the plan-to-produce cycle with T-codes">
+<meta name="twitter:description" content="Learn SAP PP step by step: what production planning does, the plan-to-produce cycle, the main T-codes and a worked MRP example with real numbers.">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/mobile.css?v=2">
+<link rel="stylesheet" href="assets/blog.css?v=6">
+<script src="assets/mobile.js?v=3"></script>
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://marstraining.in/blog/sap-pp-for-beginners-plan-to-produce#article","headline":"SAP PP for beginners: the plan-to-produce cycle with T-codes","description":"Learn SAP PP step by step: what production planning does, the plan-to-produce cycle, the main T-codes and a worked MRP example with real numbers.","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@type":"Organization","name":"MARS Training Team","url":"https://marstraining.in/"},"publisher":{"@type":"Organization","name":"MARS Training & Solution","url":"https://marstraining.in/","logo":{"@type":"ImageObject","url":"https://marstraining.in/assets/logo.png"}},"image":"https://marstraining.in/assets/logo.png","mainEntityOfPage":"https://marstraining.in/blog/sap-pp-for-beginners-plan-to-produce","url":"https://marstraining.in/blog/sap-pp-for-beginners-plan-to-produce","articleSection":"ERP & Accounting","inLanguage":"en-IN","about":{"@type":"Course","name":"SAP PP (User Level)","url":"https://marstraining.in/course/sap-pp-user-level","provider":{"@type":"Organization","name":"MARS Training & Solution","url":"https://marstraining.in/","logo":{"@type":"ImageObject","url":"https://marstraining.in/assets/logo.png"}}},"isPartOf":{"@type":"Blog","@id":"https://marstraining.in/blog#blog","name":"MARS Blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://marstraining.in/"},{"@type":"ListItem","position":2,"name":"Blogs","item":"https://marstraining.in/blog"},{"@type":"ListItem","position":3,"name":"SAP PP for beginners: the plan-to-produce cycle with T-codes","item":"https://marstraining.in/blog/sap-pp-for-beginners-plan-to-produce"}]}]}</script>
+</head>
+<body data-page="blog">
+<script src="assets/intro.js?v=8" async></script>
+
+<div class="strip"><div class="wrap">
+  <div class="sl big"><a href="tel:+919870259245"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+91 98702 59245</a><a href="tel:+917439602303">+91 74396 02303</a><a href="mailto:contactus@marstraining.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>contactus@marstraining.in</a></div>
+  <div class="sl hide-s"><a class="join-link" href="join.html"><span class="hire">We're hiring</span>Become a MARS Trainer →</a><a class="cert-link" href="certificate.html" title="Download or verify a MARS certificate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.9 7 22l5-3 5 3-1.5-8.1"/></svg>Certificate</a></div><div class="soc sm"><a class="s-li" href="https://www.linkedin.com/company/mars-training-solution/" target="_blank" rel="noopener" aria-label="MARS on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a class="s-ig" href="https://www.instagram.com/marstrainingandsolution/" target="_blank" rel="noopener" aria-label="MARS on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></a><a class="s-fb" href="https://www.facebook.com/MARS.TrainingSolutions/" target="_blank" rel="noopener" aria-label="MARS on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.86v2.24h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a></div>
+</div></div>
+
+<header class="head"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="MARS Training & Solution home"><img src="assets/logo.png" alt="MARS Training & Solution, We enhance professionals" width="560" height="149"></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E1A2B" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="courses.html">Courses</a>
+    <a href="/corporate-training">Corporate Training</a>
+    <div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true">Services<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm"><a href="index.html#services"><span>Services<small>Automation, add-ins and migration</small></span></a><a href="downloads.html"><span>Downloads<small>Cheat sheets and practice files</small></span></a></div></div>
+    <div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true">About<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm"><a href="index.html#about"><span>About us<small>Our story and trainers</small></span></a><a href="reviews.html"><span>Reviews<small>Client feedback and ratings</small></span></a><a href="blog.html"><span>Blogs<small>Tips, guides and news</small></span></a></div></div>
+    <a href="gallery.html">Gallery</a>
+    <a href="jobs.html">Jobs</a>
+    <a class="mob" href="certificate.html">Certificates</a>
+    <a href="index.html#contact">Contact</a>
+    <a class="btn line enq" data-enquire href="index.html#contact">Enquire</a>
+    <a class="btn pri app" data-enquire data-enroll href="index.html#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Enroll Now</a>
+    <a class="btn getapp" data-getapp href="https://app.marstraining.in/?install=1#courses" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Get the App</a>
+  </nav>
+</div></header>
+
+<main>
+  <section class="bl-read"><div class="wrap bl-wrap">
+    <nav class="bl-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><a href="blog.html">Blogs</a><span>›</span><span aria-current="page">ERP &amp; Accounting</span></nav>
+    <div class="bl-meta"><span class="bl-cat">ERP &amp; Accounting</span><time datetime="2026-12-28">28 Dec 2026</time><span>7 min read</span></div>
+    <h1>SAP PP for beginners: the plan-to-produce cycle with T-codes</h1>
+    <div class="bl-by"><span class="bl-av" aria-hidden="true">M</span><span><b>MARS Training Team</b>MARS Training &amp; Solution, Kolkata</span>
+      <a class="bl-share" href="https://wa.me/?text=SAP%20PP%20for%20beginners%3A%20the%20plan-to-produce%20cycle%20with%20T-codes%20%E2%80%93%20https%3A%2F%2Fmarstraining.in%2Fblog%2Fsap-pp-for-beginners-plan-to-produce" target="_blank" rel="noopener">Share on WhatsApp</a></div>
+    <figure class="bl-hero"><img class="bl-img" src="/assets/blog-covers/sap-pp-for-beginners-plan-to-produce.svg?v=5626fdfc" alt="Plan-to-produce process: forecast, MRP run, production order and finished goods" width="1200" height="675" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='/assets/blog-covers/fallback.svg?v=374714ea'"></figure>
+    <article class="bl-body"><p>A furniture factory has an order for 100 chairs. How many should it make, how much wood should it buy, and on which day must cutting start? One wrong answer means a late delivery or a store full of unused material. SAP PP is the part of SAP that answers these questions.</p>
+<p>This guide explains SAP PP for beginners in plain language: what the module does, the plan-to-produce cycle, the transaction codes used at each step, and a worked MRP example that you can check with a pencil.</p>
+
+<h2>What is SAP PP?</h2>
+<p>SAP PP stands for <b>Production Planning</b>. It is the SAP module that manufacturing companies use to plan what to make, how much and when, and then to record what was actually made. It works closely with the other modules: SAP MM supplies the materials, SAP SD brings in the customer orders, SAP QM checks quality, and SAP FICO records the cost.</p>
+<p>Planners, production supervisors, stores teams and production MIS staff all use it. In a factory that runs SAP, almost every job on the shop floor starts with a document created in PP.</p>
+
+<h2>The four master data records you need first</h2>
+<p>Planning is only as good as the data behind it. Four records must be correct before anything else works.</p>
+<ul>
+<li><b>Material master (MM01):</b> the details of each item. The MRP views tell SAP how to plan it, for example whether it is made in-house or bought.</li>
+<li><b>Bill of material, or BOM (CS01):</b> the list of components and quantities needed to make one product.</li>
+<li><b>Work centre (CR01):</b> the machine, line or team where the work is done, with its capacity.</li>
+<li><b>Routing (CA01):</b> the operations in order, with the time each one needs.</li>
+</ul>
+<p>In SAP S/4HANA you also need a <b>production version</b> (C223). It joins one BOM and one routing, and planning uses it to find both.</p>
+
+<h2>The plan-to-produce cycle, step by step</h2>
+<ol>
+<li><b>Enter the demand.</b> A forecast goes in as planned independent requirements (MD61). Customer orders arrive from SAP SD.</li>
+<li><b>Run MRP.</b> MRP Live (MD01N) compares demand with stock and expected receipts, then proposes what to make and what to buy.</li>
+<li><b>Check the result.</b> The stock/requirements list (MD04) shows every demand and receipt for a material in date order.</li>
+<li><b>Create the production order.</b> A planned order is converted (CO40 or CO41), or an order is created directly (CO01).</li>
+<li><b>Release the order.</b> Until it is released, nobody can issue material or confirm work on it.</li>
+<li><b>Issue the components.</b> Stores posts a goods issue to the order (MIGO, movement type 261).</li>
+<li><b>Confirm the work.</b> The operator records good pieces, scrap and time (CO11N for an operation, CO15 for the whole order).</li>
+<li><b>Receive the finished goods.</b> A goods receipt (MIGO, movement type 101) puts the product into stock.</li>
+<li><b>Close the order.</b> Once nothing more is expected, the order is technically completed, and its cost is settled in SAP CO at month end.</li>
+</ol>
+
+<h2>A worked MRP example: 100 chairs</h2>
+<p>The factory needs 100 chairs and already has 20 in stock. Each chair needs 1 seat, 4 legs and 8 screws. The legs are cut in the factory, and one plank of wood gives 2 legs. Seats, screws and planks are bought. To keep it simple, there is no safety stock or scrap, and SAP orders exactly the shortage.</p>
+<table>
+<thead><tr><th>Item</th><th>Needed</th><th>In stock</th><th>Shortage</th><th>What MRP proposes</th></tr></thead>
+<tbody>
+<tr><td>Chair</td><td>100</td><td>20</td><td>80</td><td>Planned order for 80</td></tr>
+<tr><td>Seat (1 per chair)</td><td>80</td><td>0</td><td>80</td><td>Purchase requisition for 80</td></tr>
+<tr><td>Leg (4 per chair)</td><td>320</td><td>100</td><td>220</td><td>Planned order for 220</td></tr>
+<tr><td>Screw (8 per chair)</td><td>640</td><td>1,000</td><td>0</td><td>Nothing</td></tr>
+<tr><td>Plank (1 per 2 legs)</td><td>110</td><td>50</td><td>60</td><td>Purchase requisition for 60</td></tr>
+</tbody>
+</table>
+<p>Look at the legs. A beginner often calculates 100 chairs × 4 = 400 legs. MRP is smarter: 20 chairs are already finished, so only 80 are needed, which is 320 legs. It then subtracts the 100 legs in stock and plans 220. The planks are worked out from those 220 legs, not from the 100 chairs.</p>
+<p>This top-down calculation is called <b>BOM explosion</b>. If you understand this one table, you understand the heart of SAP PP.</p>
+
+<h2>SAP PP T-codes every beginner should know</h2>
+<table>
+<thead><tr><th>Task</th><th>T-code</th></tr></thead>
+<tbody>
+<tr><td>Create, change or display a BOM</td><td>CS01, CS02, CS03</td></tr>
+<tr><td>See where a component is used</td><td>CS15</td></tr>
+<tr><td>Create a routing</td><td>CA01</td></tr>
+<tr><td>Enter a forecast</td><td>MD61</td></tr>
+<tr><td>Run MRP Live</td><td>MD01N</td></tr>
+<tr><td>Check stock and requirements</td><td>MD04</td></tr>
+<tr><td>Create, change or display a production order</td><td>CO01, CO02, CO03</td></tr>
+<tr><td>Confirm an operation or cancel a confirmation</td><td>CO11N, CO13</td></tr>
+<tr><td>Fix failed goods movements</td><td>COGI</td></tr>
+<tr><td>Report on production orders</td><td>COOIS</td></tr>
+</tbody>
+</table>
+<p>Do not try to memorise codes on their own. Learn them in the order of the cycle above, and each one will have a reason. Many companies also use SAP Fiori apps for the same tasks.</p>
+
+<h2>Common beginner mistakes</h2>
+<ul>
+<li><b>MRP creates no proposal.</b> Check the MRP type and the procurement type in the material master, and check that the demand is active.</li>
+<li><b>The planned order has no components.</b> In S/4HANA, look for a missing or expired production version.</li>
+<li><b>Work is confirmed, but the finished stock does not rise.</b> The goods receipt has probably not been posted.</li>
+<li><b>A changed BOM does not show in an old order.</b> The order copied the BOM when it was created.</li>
+<li><b>Entries pile up in COGI.</b> An automatic goods issue failed, often because the stock was not there. Correct the stock, then post the entry again.</li>
+</ul>
+
+<h2>SAP PP or SAP MM: which should you learn first?</h2>
+<p>Choose <b>SAP PP</b> if you work in production, planning or engineering, or want to. Choose <b>SAP MM</b> if purchasing, stores or suppliers interest you more. The two meet every day, because MRP in PP creates the purchase requisitions that MM turns into orders. Learners who like the money side can read how <a href="/blog/sap-fico-integration-mm-sd-postings">SAP FICO postings flow from MM and SD</a>.</p>
+
+<h2>Learning SAP PP at MARS</h2>
+<p>MARS Training & Solution teaches SAP PP on S/4HANA at two levels. <a href="/course/sap-pp-user-level">SAP PP (User Level)</a> is a 24-hour course over 2 months for students, freshers and working professionals. It covers the full cycle in this article with hands-on practice. <a href="/course/sap-pp-consultant-level">SAP PP (Consultant Level)</a> is a 54-hour course over 4 months. It adds configuration, integration with MM, SD, QM and FI/CO, testing and a capstone project. Both run live online and in the classroom in Kolkata.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Can a fresher learn SAP PP?</h3>
+<p>Yes. A fresher can start with the user side: master data, MRP and production orders. Knowing how a factory works helps, but it can be learnt along the way.</p>
+<h3>Does SAP PP need coding?</h3>
+<p>No. PP users and functional consultants work with screens and settings. ABAP programming is a separate role.</p>
+<h3>What is the difference between a planned order and a production order?</h3>
+<p>A planned order is a proposal from MRP and can still change. A production order is the firm instruction to the shop floor, with goods issues, confirmations and costs posted to it.</p></article>
+    <div class="bl-cta"><div><b>Learn SAP PP (User Level) with MARS</b><span>Live classes online or in Kolkata, with practice files, a certificate and placement support.</span></div>
+      <a class="btn acc" href="/course/sap-pp-user-level">View the SAP PP (User Level) course</a><a class="btn glass" data-enquire="SAP PP (User Level)" href="index.html#contact">Enquire now</a></div>
+    <h2 class="bl-next-h">More articles</h2>
+    <div class="bl-grid"><a class="bl-card" href="/blog/datedif-in-excel-difference-between-two-dates" data-cat="Data &amp; Analytics"><img class="bl-img" src="/assets/blog-covers/datedif-in-excel-difference-between-two-dates.svg?v=a6a95963" alt="Spreadsheet with a SUMIFS formula and a column chart" width="1200" height="675" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/blog-covers/fallback.svg?v=374714ea'"><span class="bl-meta"><span class="bl-cat">Data &amp; Analytics</span><time datetime="2026-12-28">28 Dec 2026</time><span>4 min read</span></span><h3>DATEDIF in Excel: find the difference between two dates</h3><p>DATEDIF in Excel explained with examples: calculate age, months, days and length of service between two dates, and fix #NUM! and #VALUE! errors.</p><span class="bl-more">Read article →</span></a><a class="bl-card" href="/blog/vba-loops-explained-with-examples" data-cat="Automation &amp; Google"><img class="bl-img" src="/assets/blog-covers/vba-loops-explained-with-examples.svg?v=e7493a76" alt="Code window with a VBA macro that formats a report, and a run button" width="1200" height="675" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/blog-covers/fallback.svg?v=374714ea'"><span class="bl-meta"><span class="bl-cat">Automation &amp; Google</span><time datetime="2026-12-27">27 Dec 2026</time><span>6 min read</span></span><h3>VBA loops explained with examples: For, For Each and Do While</h3><p>VBA loops explained with simple Excel examples: For Next, For Each, Do While and Do Until, which one to use, and how to fix loops that skip rows or never stop.</p><span class="bl-more">Read article →</span></a></div>
+    <a class="bl-back" href="blog.html">← All articles</a>
+  </div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><span class="brand"><img src="assets/logo.png" alt="MARS Training & Solution"></span><p>IT corporate Training and solutions for teams and individuals.</p><a class="fiso" href="assets/iso-certificate.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1 3 1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1L2.7 15.5l1-3-1-3 2.8-1.6.9-3.1 3.2.3z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>ISO 9001:2015 Certified · Cert. No. QCCI/25Q/MRN/7721</a><span class="fgst">GSTIN: 19AENPR3824A1ZG</span><div class="soc"><a class="s-li" href="https://www.linkedin.com/company/mars-training-solution/" target="_blank" rel="noopener" aria-label="MARS on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a class="s-ig" href="https://www.instagram.com/marstrainingandsolution/" target="_blank" rel="noopener" aria-label="MARS on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></a><a class="s-fb" href="https://www.facebook.com/MARS.TrainingSolutions/" target="_blank" rel="noopener" aria-label="MARS on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.86v2.24h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a></div></div>
+    <div><h4>Learn</h4><a href="courses.html">All courses</a><a href="/corporate-training">Corporate Training</a><a href="gallery.html">Gallery</a><a href="jobs.html">Job openings</a><a href="certificate.html">Download certificate</a><a href="certificate.html#verify">Verify a certificate</a></div>
+    <div><h4>Company</h4><a href="index.html#about">About</a><a href="index.html#services">Services</a><a href="downloads.html">Downloads</a><a href="index.html#clients">Clients</a><a href="gallery.html">Training gallery</a><a href="blog.html">Blogs</a><a href="join.html">Join as a Trainer</a></div>
+    <div><h4>Contact</h4><a class="fsoc addr" href="https://www.google.com/maps/search/?api=1&amp;query=MARS%20Training%20%26%20Solution&amp;query_place_id=ChIJA2Tq7_ax5zsRdXed0byIdqg" target="_blank" rel="noopener"><span class="fi s-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>Head office: Ground Floor, P-74 Nani Gopal Roy Chowdhury Avenue, CIT Road, Kolkata – 700014</span></a><a class="fsoc" href="tel:+919870259245"><span class="fi s-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>+91 98702 59245</a><a class="fsoc" href="tel:+917439602303"><span class="fi s-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>+91 74396 02303</a><a class="fsoc" href="tel:+917044470064"><span class="fi s-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>+91 70444 70064</a><a class="fsoc" href="mailto:contactus@marstraining.in"><span class="fi s-ml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span>contactus@marstraining.in</a><a class="fsoc" href="mailto:mars.admission@gmail.com"><span class="fi s-ml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span>mars.admission@gmail.com</a><a class="fsoc" href="https://www.linkedin.com/company/mars-training-solution/" target="_blank" rel="noopener"><span class="fi s-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span>LinkedIn</a><a class="fsoc" href="https://www.instagram.com/marstrainingandsolution/" target="_blank" rel="noopener"><span class="fi s-ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span>Instagram</a><a class="fsoc" href="https://www.facebook.com/MARS.TrainingSolutions/" target="_blank" rel="noopener"><span class="fi s-fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 .9-1h2.4V2.1L14 2c-3.7 0-4.5 2.7-4.5 4.5v2H7.3V12h2.2v10H14V12h3l.4-3.5H14z"/></svg></span>Facebook</a></div>
+  </div>
+  <div class="bottom"><span>© <span data-year>2026</span> MARS Training & Solution. All rights reserved.</span><span>We enhance professionals.</span></div>
+</div></footer>
+
+<a class="wa" data-wa href="#contact" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"/></svg></a>
+
+<script src="assets/site.js"></script>
+<script src="assets/back-top.js" defer></script>
+<script src="assets/ai-chat.js" defer></script>
+<script src="assets/offer-pop.js?v=5" defer></script>
+<script src="assets/promo-pop.js?v=6" defer></script>
+</body>
+</html>

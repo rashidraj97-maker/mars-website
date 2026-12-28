@@ -6536,11 +6536,13 @@ export default {
   },
   "sap pp user level": {
    "blogs": [
+    "sap-pp-for-beginners-plan-to-produce",
     "sap-fico-s4hana-changes-from-ecc"
    ]
   },
   "sap pp consultant level": {
    "blogs": [
+    "sap-pp-for-beginners-plan-to-produce",
     "sap-fico-s4hana-changes-from-ecc"
    ]
   },
@@ -6699,6 +6701,7 @@ export default {
   "basic-computer-skills-for-beginners": "Basic computer skills for beginners: checklist and 4-week plan",
   "sap-fico-integration-mm-sd-postings": "SAP FICO integration with MM and SD: how postings flow",
   "machine-learning-for-beginners-guide": "Machine learning for beginners: how a model learns, step by step",
+  "sap-pp-for-beginners-plan-to-produce": "SAP PP for beginners: the plan-to-produce cycle with T-codes",
   "sap-fico-s4hana-changes-from-ecc": "SAP FICO in S/4HANA: 7 key changes from ECC you should know",
   "ms-office-skills-checklist-for-jobs": "MS Office skills for office jobs: checklist and self-test",
   "mis-course-skills-tools-careers": "MIS course in Kolkata: skills, tools and careers explained",
