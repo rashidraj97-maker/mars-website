@@ -1,5 +1,5 @@
 /* Welcome banner shown the moment the website opens: "31 Years of Corporate Exposure".
- * Once per visit (browser tab session), about 3 seconds, closes on tap / click / any key. */
+ * Once per visit (browser tab session), 2.5 seconds in total, closes on tap / click / any key. */
 (function () {
   const ISO = true;   // ISO + Google Reviews badges (always on)
   const PREVIEW = /[?&]preview=(intro|iso|welcome)\b/.test(location.search), LIVE = true;
@@ -16,9 +16,9 @@
   addEventListener('pageshow', touch);
   if (!PREVIEW && inVisit) return;
   const FAST = true;   // about 1.5 s with quicker animations (live 14 Dec 2026; was 3.2 s)
-  // Welcome screen on screen for 3 s (was 1.5 s) so visitors can read it; preview: ?preview=welcome, WELCOME_LIVE = true for everyone
+  // Welcome screen takes 2.5 s in total: 2.15 s on screen + 0.35 s fade (29 Dec 2026; was 3 s + fade); preview: ?preview=welcome, WELCOME_LIVE = true for everyone
   const WELCOME_LIVE = true /* live 14 Dec 2026 */, LONG = WELCOME_LIVE || /[?&]preview=welcome\b/.test(location.search);
-  const YEARS = 31, STAY = LONG ? 3000 : FAST ? 1500 : 3200;
+  const YEARS = 31, STAY = LONG ? 2150 : FAST ? 1500 : 3200;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const css = `
