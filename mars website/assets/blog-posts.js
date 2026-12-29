@@ -5,6 +5,76 @@
    course: the MARS course the article is about (exact title from the Courses page; used for the "View the course" link)
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
+  { slug: 'excel-file-running-slow-how-to-fix', title: 'Excel file running slow? How to fix it step by step', cat: 'Data & Analytics', course: 'Advanced Excel',
+    date: '2026-12-29', read: 5,
+    excerpt: 'Excel file running slow? Find the cause and fix it: unused cells, volatile formulas, conditional formatting, large pictures, add-ins and calculation settings.',
+    body: `
+<p>You change one cell and the word "Calculating" sits at the bottom of the screen. Scrolling jumps, saving takes a minute, and sometimes the title bar says Not Responding. A <b>slow Excel file</b> is rarely caused by one thing, but the usual causes are easy to check.</p>
+<p>This guide shows how to speed up a slow workbook, starting with the quickest checks. Save a copy of the file before you begin, so you can always go back.</p>
+
+<h2>First, find out what kind of slow it is</h2>
+<ul>
+<li><b>Slow after every entry:</b> the formulas are heavy. Start with the section on formulas.</li>
+<li><b>Slow to open or save:</b> the file is too large. Look at unused cells, pictures and file format.</li>
+<li><b>Slow while scrolling:</b> usually formatting, conditional formatting or many shapes.</li>
+<li><b>Every file is slow:</b> the problem is probably Excel or the computer, not the workbook. Check add-ins.</li>
+</ul>
+
+<h2>Step 1: Remove the empty area Excel still remembers</h2>
+<p>Press <b>Ctrl + End</b> on each sheet. Excel jumps to what it thinks is the last used cell. If your data ends at row 2,000 but the cursor lands on row 90,000, the sheet is carrying thousands of formatted but empty rows.</p>
+<ol>
+<li>Select the first empty row below your data.</li>
+<li>Press <b>Ctrl + Shift + Down Arrow</b> to select everything below it.</li>
+<li>Right-click the row numbers and choose <b>Delete</b>. Do not just press the Delete key, because that clears the contents and leaves the formatting.</li>
+<li>Do the same for empty columns on the right, then save the file.</li>
+</ol>
+<p>Press Ctrl + End again to check. The size of the file often drops as well.</p>
+
+<h2>Step 2: Fix the formulas that make Excel recalculate</h2>
+<h3>Reduce volatile functions</h3>
+<p>Most formulas recalculate only when a cell they depend on changes. Volatile functions recalculate every time Excel calculates. The common ones are <code>TODAY</code>, <code>NOW</code>, <code>RAND</code>, <code>RANDBETWEEN</code>, <code>OFFSET</code> and <code>INDIRECT</code>.</p>
+<p>If 5,000 rows each contain <code>TODAY()</code>, put it once in a cell such as <code>H1</code> and refer to that cell:</p>
+<pre><code>Slow:    =TODAY()-A2      (repeated in 5,000 rows)
+Better:  =$H$1-A2         (with =TODAY() only in H1)</code></pre>
+<h3>Do not calculate the same thing twice</h3>
+<p>A lookup inside an IF often runs twice for each row:</p>
+<pre><code>Slow:    =IF(ISNA(VLOOKUP(A2,Data!A:D,4,FALSE)),"",VLOOKUP(A2,Data!A:D,4,FALSE))
+Better:  =IFNA(VLOOKUP(A2,Data!A:D,4,FALSE),"")</code></pre>
+<p>If you need several columns for the same record, find the row once with <code>MATCH</code> in a helper column, then use <code>INDEX</code> for each column. Our comparison of <a href="/blog/xlookup-vs-vlookup">XLOOKUP and VLOOKUP</a> explains when each lookup suits you.</p>
+<h3>Avoid full columns in array formulas</h3>
+<p><code>SUMPRODUCT</code> on whole columns such as <code>A:A</code> makes Excel work through more than a million rows. Use the real range or an Excel Table, or switch to <code>SUMIFS</code>, which handles this kind of total much more efficiently.</p>
+<h3>Turn finished formulas into values</h3>
+<p>Last year's figures will not change. Copy those cells and use <b>Paste Special &gt; Values</b>, keeping one row of live formulas or a backup copy for reference.</p>
+
+<h2>Step 3: Clean up conditional formatting</h2>
+<p>Copying and pasting rows can create hundreds of duplicate rules. Go to <b>Home &gt; Conditional Formatting &gt; Manage Rules</b> and choose <b>This Worksheet</b> in the list at the top. Delete repeated rules, and make one rule cover the whole range instead of many small pieces.</p>
+
+<h2>Step 4: Make the file smaller</h2>
+<ul>
+<li><b>Compress pictures:</b> select a picture, then <b>Picture Format &gt; Compress Pictures</b>.</li>
+<li><b>Look for hidden objects:</b> press <b>Alt + F10</b> to see every shape and picture on the sheet. Data copied from websites often brings invisible ones.</li>
+<li><b>Try the binary format:</b> <b>File &gt; Save As &gt; Excel Binary Workbook (*.xlsb)</b> usually opens and saves large files faster. Some other programs cannot read it, so keep an .xlsx copy if you share the file.</li>
+<li><b>Break old links:</b> check the links option on the <b>Data</b> tab for connections to files that no longer exist. Breaking a link turns its formulas into values, so do this on a copy.</li>
+</ul>
+
+<h2>Step 5: Use manual calculation while you work</h2>
+<p>For a heavy file, go to <b>Formulas &gt; Calculation Options &gt; Manual</b>. Excel then waits until you press <b>F9</b>. This is a temporary help, not a fix. Results on the screen can be out of date until you press F9, so switch back to <b>Automatic</b> before you share or print the report.</p>
+
+<h2>Step 6: Check add-ins if every file is slow</h2>
+<p>Close Excel, press <b>Windows + R</b>, type <code>excel /safe</code> and press Enter. This opens Excel without add-ins. If it is fast now, go to <b>File &gt; Options &gt; Add-ins</b>, choose <b>COM Add-ins</b> beside Manage, click <b>Go</b>, and switch them off one at a time to find the cause.</p>
+
+<h2>When the data has outgrown formulas</h2>
+<p>If you paste new data every month and fill formulas down thousands of rows, a better design will help more than any setting. Import and clean the data with <b>Power Query</b>, then summarise it with a <b>Pivot Table</b>. The report refreshes in a few clicks and holds far fewer formulas.</p>
+<p>These skills are part of the MARS <a href="/course/advanced-excel">Advanced Excel course</a>, along with lookups, SUMIFS, dynamic arrays, data cleaning and dashboards. It runs for 2.5 months (30 hours), live online from anywhere in India or in the classroom in Kolkata.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Why is my Excel file so large when it has little data?</h3>
+<p>The usual reasons are formatted empty rows and columns, large pictures, hidden objects and Pivot Tables that store a copy of their source data. Press Ctrl + End on each sheet first to look for unused cells.</p>
+<h3>Does saving as .xlsb remove my formulas or macros?</h3>
+<p>No. The Excel Binary Workbook format keeps formulas, formatting and macros. Keep an .xlsx or .xlsm copy as well if other people or other software need the file.</p>
+<h3>Will more RAM make Excel faster?</h3>
+<p>It helps with very large files, especially with 64-bit Excel. For most slow workbooks, fixing the formulas and removing unused cells makes a bigger difference.</p>
+` },
   {
     slug: 'sap-pp-for-beginners-plan-to-produce',
     title: 'SAP PP for beginners: the plan-to-produce cycle with T-codes',
