@@ -123,6 +123,7 @@
     const L = [];
     L.push(`Hi ${name ? name.split(/\s+/)[0] : 'there'} 👋`, 'Greetings from *MARS Training & Solution*!', '', `Thank you for your interest in *${x.title}*. Here are the complete course details:`, '');
     if (isAdvExcel(x.title)) L.push(`🎁 *${BXL_LINE}*`, '');
+    if (typeof RSP_ON !== 'undefined' && RSP_ON) L.push('🛠️ *Real Scenario Assignments & Projects included*', 'Practise on real work, before the real job.', '');   // see RSP_LIVE in site.js
     if (x.fee) L.push(x.price < x.fee ? `💰 *Fee:* ${inr(x.price)} ~${inr(x.fee)}~ (${Math.round((1 - x.price / x.fee) * 100)}% off${x.offEnd ? ', offer till ' + day(x.offEnd) : ''})` : `💰 *Fee:* ${inr(x.fee)}`);
     else L.push('💰 *Fee:* please call us');
     if (x.dur) L.push(`⏳ *Duration:* ${x.dur}`);

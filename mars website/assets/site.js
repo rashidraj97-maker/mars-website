@@ -868,6 +868,12 @@ const hoverMsg = t => {
   const jobs = j ? `<div class="hm-j"><div class="hm-big">${TREND_IC}<b>${esc(j.n)}</b></div><div class="hm-lbl"><span class="hm-skill">${esc(j.s)} </span>jobs open in India</div><small class="hm-src">${JOBS_SRC}</small></div>` : '';
   return `<div class="hovmsg${m ? ' msg' : ''}${j ? ' jobs' : ''}" role="note">${m ? `<span class="hm-star" aria-hidden="true">★</span><b class="hm-msg">${esc(m)}</b>${subFor(t) ? `<span class="hm-sub">${esc(subFor(t))}</span>` : ''}` : ''}${jobs}</div>`;
 };
+/* Real scenario assignments & projects: strip on every course card, box in the course window, band on the Courses page */
+const RSP_LIVE = false;   // preview first: ?preview=real
+const RSP_ON = RSP_LIVE || /[?&]preview=real\b/.test(location.search);
+const RSP_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M8.5 13.5l2.4 2.4 4.6-4.8"/></svg>';
+const realCard = () => RSP_ON ? `<div class="rsp">${RSP_IC}<span>Real scenario <b>assignments &amp; projects</b></span></div>` : '';
+const realBox = () => RSP_ON ? `<div class="rspb"><div class="rsph">${RSP_IC}<b>Practise on real work, before the real job.</b></div><p>This course includes real scenario assignments and projects. You solve the kind of tasks people handle at work, with your trainer’s help.</p></div>` : '';
 const perkCard = t => hasFreeBasic(t) ? `<div class="sapx perk">${GIFT_IC}<span><b>Basic Excel included</b> at no extra cost</span></div>` : '';
 const perkBox = t => hasFreeBasic(t) ? `<div class="sapbox perk">${GIFT_IC}<div><b>Basic Excel course included, complimentary.</b><span>New to Excel? Start with our Basic Excel course at no extra cost, then move on to Advanced Excel.</span></div></div>` : '';
 /* SAP courses: the fee includes unlimited SAP server access (shown on the card and in the course details) */
@@ -893,7 +899,7 @@ function courseCard(c) {
   return `<article class="cc4">${coverHtml(c)}${hoverMsg(c.title)}${badge ? `<span class="bdg">${esc(badge)}</span>` : ''}${off ? `<span class="offp">${off}% OFF</span>` : ''}
     <div class="bd">${c.cat ? `<span class="ccat">${esc(c.cat)}</span>` : ''}<h3><a href="${esc(courseLink(c.title))}" data-course="${esc(c.title)}">${esc(c.title)}</a></h3>
     <a class="rt" href="https://search.google.com/local/reviews?placeid=ChIJA2Tq7_ax5zsRdXed0byIdqg" target="_blank" rel="noopener"><b>5.0</b><span class="st" aria-hidden="true">★★★★★</span><span>Google rating</span></a>
-    <div class="ft">${facts.map(x => `<span>${esc(x)}</span>`).join('')}</div>${hl ? loc + hl : loc}${sapCard(c.title)}${perkCard(c.title)}
+    <div class="ft">${facts.map(x => `<span>${esc(x)}</span>`).join('')}</div>${hl ? loc + hl : loc}${realCard()}${sapCard(c.title)}${perkCard(c.title)}
     <div class="pr">${price}${buy ? `<span class="bts"><a class="eq" href="${esc(enquire(c.title))}" target="_blank" rel="noopener" style="--cv:${coverOf(c.title).bg}">Enquire</a>` : ''}<a class="eb" href="${esc(buy ? enroll(c.title) : enquire(c.title))}" target="_blank" rel="noopener" style="--cv:${coverOf(c.title).bg}">${buy ? 'Enroll' : 'Enquire'}</a>${buy ? '</span>' : ''}</div>
     <div class="lk">${links}</div></div></article>`;
 }
@@ -1009,6 +1015,7 @@ function showCourse(c) {
       <small>${esc(c.cat)}</small><h3>${esc(c.title)}</h3><p class="sub">${esc(c.desc)}</p><p class="cdfull"><a href="/course/${slugOf(c.title)}">View full course page</a></p>${JOBREADY ? `<p class="cdj">${JR_ICON}<span><b>Job-oriented course</b> · aligned with current industry demand</span></p>` : ''}
       ${sapBox(c.title)}${perkBox(c.title)}${price}${REFUND_LINK && d && d.fee ? '<p class="cdn cdr"><a href="/refund-policy" target="_blank" rel="noopener">Fee refund &amp; cancellation policy</a></p>' : ''}
       <dl class="cdf">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      ${realBox()}
       ${batchBox(c, d)}
       ${mods ? `<h4>Modules</h4>${modChips(mods)}` : ''}
       ${hl.length ? `<h4>What you will learn</h4><ul class="cdl">${hl.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
@@ -1827,3 +1834,9 @@ a.mtb-i:hover span{color:#fff;text-decoration:underline;text-decoration-color:rg
     if (pill && !document.querySelector('.jrl')) pill.insertAdjacentHTML('afterend', `<span class="jrl">${JR_ICON}<span>Every MARS course is <b>job-oriented</b> and built around <b>current industry demand and market requirements</b>.</span></span>`);
   }
 })();
+/* Courses page: "Practise on real work" band under the category buttons */
+if (RSP_ON && $('#list') && $('#q')) {
+  const tb = $('#chips');
+  if (tb) tb.insertAdjacentHTML('afterend', `<div class="rspw"><div class="rspt"><h2>Practise on real work, before the real job.</h2><p>Every MARS course comes with <b>real scenario assignments and projects</b>.</p></div>
+    <ol><li><b>Learn it</b><span>live, with a trainer</span></li><li><b>Practise it</b><span>on real scenario assignments</span></li><li><b>Build it</b><span>as a complete project</span></li></ol></div>`);
+}

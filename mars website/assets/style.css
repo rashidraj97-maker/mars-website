@@ -1917,3 +1917,17 @@ html.pv-obar #count:empty{min-width:131px;min-height:50px;visibility:hidden}
 /* Jobs page: Placement Gallery closer to the page header (live 19 Dec 2026). html body[...] beats the .plc rule placed.js adds */
 html body[data-page="jobs"] .plc{padding-top:38px}
 @media (max-width:900px){html body[data-page="jobs"] .plc{padding-top:26px}}
+
+/* Real scenario assignments & projects (card strip, course window box, Courses page band) */
+.rsp{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:11px;background:var(--navy);color:#D7E3F5;font-size:.82rem;font-weight:600;line-height:1.35}
+.rsp svg{width:19px;height:19px;flex:none;color:var(--gold)}.rsp b{color:#fff;font-weight:800}
+.rspb{margin:16px 0;padding:16px 18px;border-radius:14px;background:var(--navy);color:#C9D8EE}
+.rsph{display:flex;align-items:center;gap:11px;color:#fff;font-size:1.06rem;line-height:1.3}.rsph svg{width:25px;height:25px;flex:none;color:var(--gold)}
+.rspb p{margin:7px 0 0;font-size:.9rem;line-height:1.5}
+.rspw{display:grid;grid-template-columns:1fr 1.15fr;gap:22px 48px;align-items:center;margin:24px 0 0;padding:30px 36px;border-radius:var(--r);background:var(--navy);color:#C9D8EE}
+.rspw h2{margin:0;color:#fff;font-size:clamp(1.55rem,2.7vw,2.15rem);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+.rspw p{margin:10px 0 0;font-size:1.02rem;line-height:1.5}.rspw p b{color:var(--gold)}
+.rspw ol{list-style:none;counter-reset:r;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rspw li{counter-increment:r;border-top:3px solid var(--gold);padding-top:12px}
+.rspw li b{display:block;color:#fff;font-size:1.12rem;font-weight:800}.rspw li b:before{content:counter(r) ". ";color:var(--gold)}.rspw li span{display:block;margin-top:3px;font-size:.9rem;line-height:1.4}
+@media(max-width:860px){.rspw{grid-template-columns:1fr;padding:22px}.rspw ol{display:none}}
