@@ -1931,3 +1931,21 @@ html body[data-page="jobs"] .plc{padding-top:38px}
 .rspw li{counter-increment:r;border-top:3px solid var(--gold);padding-top:12px}
 .rspw li b{display:block;color:#fff;font-size:1.12rem;font-weight:800}.rspw li b:before{content:counter(r) ". ";color:var(--gold)}.rspw li span{display:block;margin-top:3px;font-size:.9rem;line-height:1.4}
 @media(max-width:860px){.rspw{grid-template-columns:1fr;padding:22px}.rspw ol{display:none}}
+
+/* Jobs page: placement assistance, not a guarantee */
+.prom{background:#F6F8FC;padding-bottom:64px}
+.prom-g{display:grid;grid-template-columns:1fr 1.05fr;gap:40px 60px;align-items:center}
+.prom-l h2{font-size:clamp(1.75rem,3.1vw,2.5rem);line-height:1.1;letter-spacing:-.03em;margin:0 0 20px;text-wrap:balance}
+.prom-l p{margin:0 0 14px;font-size:1.05rem;line-height:1.62;color:#3B4A63;max-width:54ch}
+.prom-l .prom-s{margin:20px 0 0;color:var(--ink);font-weight:700}
+.prom-c{background:#fff;border-radius:22px;padding:30px 32px;border-top:5px solid var(--gold);box-shadow:0 18px 44px -22px rgba(11,22,48,.35)}
+.prom-c h3{margin:0 0 6px;font-size:1.28rem}
+.prom-c ul{list-style:none;margin:0;padding:0}
+.prom-c li{display:flex;gap:14px;padding:15px 0;border-top:1px solid var(--line)}.prom-c li:first-child{border-top:0}
+.prom-c li svg{flex:none;width:26px;height:26px;padding:5px;box-sizing:border-box;border-radius:50%;background:#16A34A;color:#fff;margin-top:1px}
+.prom-c li b{display:block;font-size:1.04rem;color:var(--ink)}.prom-c li span{display:block;margin-top:3px;font-size:.94rem;line-height:1.5;color:#4A5A74}
+.prom-own{display:grid;grid-template-columns:1.5fr auto;gap:24px 40px;align-items:center;margin-top:44px;padding:30px 36px;border-radius:22px;background:var(--navy);color:#C9D8EE}
+.prom-own h3{margin:0;color:#fff;font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.2;text-wrap:balance}
+.prom-own p{margin:9px 0 0;line-height:1.55;max-width:62ch}
+.prom-a{display:flex;flex-direction:column;gap:10px}.prom-a .btn{justify-content:center;text-align:center}
+@media(max-width:860px){.prom-g,.prom-own{grid-template-columns:1fr}.prom-c{padding:24px 20px}.prom-own{padding:26px 22px}}
