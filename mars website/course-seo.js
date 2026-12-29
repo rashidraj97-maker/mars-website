@@ -5713,6 +5713,133 @@ export default {
     "tallyprime-for-beginners-company-ledgers-vouchers"
    ]
   },
+  "advanced excel with tally prime": {
+   "name": "Advanced Excel with Tally Prime",
+   "title": "Advanced Excel with Tally Prime Course, Kolkata | MARS",
+   "h1": "Advanced Excel with Tally Prime Course",
+   "meta": "Advanced Excel with Tally Prime course in Kolkata or live online: Excel, accounting, GST, payroll and MIS reports in 50 hours, with an integrated final project.",
+   "lead": "A 50-hour, job-oriented course that teaches both tools an accounts team uses every day: keep accurate books in Tally Prime, export the data and turn it into clear MIS reports in Excel.",
+   "kw": "Advanced Excel with Tally Prime",
+   "who": "Built for commerce students and graduates preparing for accounts jobs, accountants and Tally operators who want stronger reporting skills, executives in finance, billing, purchase, stores and MIS, and small business owners who want to manage their own books.",
+   "level": "Beginner to advanced",
+   "load": "25 sessions of 2 hours, about five sessions a month",
+   "outline": true,
+   "learnH": "What you will learn in the",
+   "tools": [
+    [
+     "Excel essentials",
+     "8 hours",
+     "Formatting, printing, cell references, everyday formulas, sorting, filtering and Excel Tables."
+    ],
+    [
+     "Advanced Excel functions",
+     "10 hours",
+     "Logical, conditional, date and text functions, data cleaning, conditional formatting, VLOOKUP, INDEX-MATCH and XLOOKUP, and data validation."
+    ],
+    [
+     "Reports and analysis in Excel",
+     "10 hours",
+     "Dynamic arrays, protection and templates, Pivot Tables, What-If Analysis, charts and Power Query basics."
+    ],
+    [
+     "Accounting, ledgers and vouchers",
+     "7 hours",
+     "Accounting fundamentals, company set-up, groups, ledgers and all the main accounting vouchers in Tally Prime."
+    ],
+    [
+     "Inventory, GST, TDS, banking and payroll",
+     "9 hours",
+     "Stock items and godowns, GST invoices and reports, TDS entries, bank reconciliation, payroll, cost centres and budgets."
+    ],
+    [
+     "Reports, security and Tally project",
+     "4 hours",
+     "Balance Sheet, Profit & Loss account, stock and ledger reports, backup and user control, and one month of accounts for a trading company."
+    ],
+    [
+     "Tally Prime to Excel",
+     "2 hours",
+     "Export reports from Tally Prime, prepare and check them in Excel, and review the integrated final project."
+    ]
+   ],
+   "projSub": "Eight practical assignments connect the two tools, and the course ends with an integrated final project.",
+   "projects": [
+    [
+     "Month-end accounts and MIS report of a trading company",
+     "Tally Prime + Excel",
+     "Complete the month’s books, export the data, check the totals and present a month-end MIS report."
+    ],
+    [
+     "Receivables ageing report",
+     "Tally Prime + Excel",
+     "Export outstanding bills and show who owes how much, and for how long."
+    ],
+    [
+     "Budget vs actual and profit planning",
+     "Tally Prime + Excel",
+     "Compare the Profit & Loss account with the budget, then plan with Goal Seek and Scenario Manager."
+    ]
+   ],
+   "roles": [
+    [
+     "Accounts Executive / Accounts Assistant",
+     "Maintains day-to-day books and prepares month-end reports."
+    ],
+    [
+     "Tally Operator",
+     "Records vouchers, inventory and reports accurately."
+    ],
+    [
+     "GST Assistant",
+     "Handles GST invoices, reports and reconciliations."
+    ],
+    [
+     "MIS Executive (Accounts & Finance)",
+     "Turns accounts data into reports for managers."
+    ]
+   ],
+   "team": [],
+   "faq": [
+    [
+     "What is the fee for the Advanced Excel with Tally Prime course?",
+     "{fee}"
+    ],
+    [
+     "How long is the course?",
+     "{duration}. That is 30 hours of Advanced Excel and 20 hours of Tally Prime, in 25 sessions of 2 hours."
+    ],
+    [
+     "Do I need to know Excel, Tally or accounting before joining?",
+     "No. Both parts start with the fundamentals. Basic computer knowledge is enough, and a commerce background helps you move faster in the Tally part."
+    ],
+    [
+     "Why learn Excel and Tally together?",
+     "Most accounts teams record transactions in Tally and prepare management reports in Excel. Learning both helps you do the complete job: correct books and clear reports."
+    ],
+    [
+     "Does the course cover GST, TDS and payroll?",
+     "Yes. You create GST invoices and view GST reports, record TDS deductions and payables, and process payroll with payslips in Tally Prime."
+    ],
+    [
+     "Can I join online?",
+     "Yes. Classes run in the classroom at our Kolkata centre on CIT Road and live online, so you can join from anywhere in India."
+    ],
+    [
+     "What certificate will I get?",
+     "After the course completion assessment you receive the MARS Training course completion certificate. MARS is an ISO 9001:2015 certified training organisation."
+    ]
+   ],
+   "related": [
+    "Tally",
+    "Advanced Excel",
+    "MIS Reporting & Dashboards",
+    "SAP FICO"
+   ],
+   "blogs": [
+    "tallyprime-for-beginners-company-ledgers-vouchers",
+    "gst-in-tally-prime-setup-sales-entry"
+   ]
+  },
   "microsoft dynamics 365 business central": {
    "name": "Microsoft Dynamics 365 Business Central",
    "title": "Dynamics 365 Business Central Training, Kolkata | MARS",

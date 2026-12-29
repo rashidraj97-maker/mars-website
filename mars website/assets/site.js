@@ -156,6 +156,8 @@ const COURSES = [
   ["Data & Analytics", "Advanced Excel with AI", "Excel from basics to professional MIS reporting, then AI inside Excel to write formulas, analyse data and build reports faster.", "New", "4 months (38 hours)"],
   ["Data & Analytics", "Advanced Excel & Gen Ai", "A 40-hour program: Excel from the first formula to professional MIS reports, then Gen AI to write formulas, analyse data, build presentations and create error-free documents faster in Excel, PowerPoint and Word.", "", "4 months (40 hours)"],
   ["Data & Analytics", "Advanced Excel for HR Professionals", "Excel built around HR work: employee master data, attendance and leave, payroll with PF, ESI and PT, recruitment and appraisal analysis, and interactive HR dashboards, all on real data for a 250-employee company. 16 sessions of 1.5 hours.", "", "3 months (24 hours)"],
+  ["ERP & Accounting", "Tally", "Accounting and GST in TallyPrime: company setup, vouchers, inventory, GST returns and financial reports.", "", "2 months (20–24 hours)"],
+  ["ERP & Accounting", "Advanced Excel with Tally Prime", "Keep accurate books in Tally Prime and turn them into MIS reports in Excel: a 50-hour, job-oriented program for accounts, finance and MIS roles. 25 sessions of 2 hours.", "New", "5 months (50 hours)"],
   ["AI & Programming", "Gen AI (ChatGPT, Gemini & Copilot)", "A 10-hour hands-on course in five 2-hour sessions: use ChatGPT, Gemini and Copilot with Excel, PowerPoint and Word to write formulas, analyse data, build presentations and create error-free documents. No coding needed.", "", "1 month (10 hours)"],
   ["AI & Programming", "Claude AI", "A 6-hour Generative AI program in six 1-hour sessions for non-technical teams: Claude compared with ChatGPT, Gemini and Grok, structured prompt design, document and data workflows, and responsible use at work.", "", "6 days (6 hours)"],
   ["Data & Analytics", "MIS Specialist", "A 6-month MIS program: Advanced Excel, VBA automation and Power BI to build automated MIS reports and dashboards.", "", "6 months (60–70 hours)"],
@@ -196,7 +198,6 @@ const COURSES = [
   ["Data & Analytics", "Business Analytics", "A 12-month program: Excel, VBA, Power BI, SQL, Python, statistics and machine learning applied to business decisions.", "", "12 months (145–160 hours)"],
   ["Data & Analytics", "Business Analytics with Gen AI", "Business Analytics with Generative AI: Excel, Power BI, SQL, Python and machine learning, supported by AI tools for faster insight.", "", "12 months (150–160 hours)"],
   ["AI & Programming", "Machine Learning (ML)", "Machine learning with Python: the maths, key algorithms and the full lifecycle to train, evaluate and use models.", "", "2.5 months (20 hours)"],
-  ["ERP & Accounting", "Tally", "Accounting and GST in TallyPrime: company setup, vouchers, inventory, GST returns and financial reports.", "", "2 months (20–24 hours)"],
   ["ERP & Accounting", "SAP FICO", "SAP Financial Accounting and Controlling in S/4HANA/ECC: configuration, transactions and management reporting.", "", "3 months (30 hours)"],
   ["ERP & Accounting", "SAP Business One", "SAP Business One ERP for small and mid-size companies: sales, purchasing, inventory, finance and production. Practice software provided.", "", "2 months (20–22 hours)"],
   ["ERP & Accounting", "SAP MM (User Level)", "SAP S/4HANA Materials Management for end users: master data, the full procurement cycle and inventory.", "", "2 months (30 hours)"],
@@ -228,7 +229,8 @@ const MOD_INFO = {
   'MS Word': ['W', '#1D4ED8', 'Professional documents, styles, tables, templates and mail merge'],
   'MS PowerPoint': ['P', '#C2410C', 'Impactful presentations with SmartArt, charts and animation'],
   'MS Excel': ['X', '#15803D', 'Excel from basics to advanced: formulas, lookups and pivots'],
-  'MS Outlook': ['O', '#0F6CBD', 'Email, calendar, contacts and tasks in Outlook']
+  'MS Outlook': ['O', '#0F6CBD', 'Email, calendar, contacts and tasks in Outlook'],
+  'Tally Prime': ['T', '#0B7A75', 'Accounting, vouchers, inventory, GST, TDS, banking, payroll and reports']
 };
 const DA = ['Advanced Excel', 'Excel VBA', 'Power BI', 'SQL', 'Python'], MIS = ['Advanced Excel', 'Excel VBA', 'Power BI'];
 const MODULES = {
@@ -240,7 +242,8 @@ const MODULES = {
   'complete ms office': ['MS Excel', 'MS PowerPoint', 'MS Word', 'MS Outlook'],
   'advanced excel with ai': ['Advanced Excel', 'Generative AI'],
   'advanced mis specialist': ['Advanced Excel', 'Power BI', 'Excel VBA', 'SQL'], 'advanced mis specialist with gen ai': ['Advanced Excel', 'Power BI', 'Excel VBA', 'SQL', 'Generative AI'], 'mis reporting dashboards': ['Advanced Excel', 'Power BI'],
-  'advanced excel gen ai': ['Advanced Excel', 'Generative AI']
+  'advanced excel gen ai': ['Advanced Excel', 'Generative AI'],
+  'advanced excel with tally prime': ['Advanced Excel', 'Tally Prime']
 };
 if (OFX) MODULES['ms office mastery with gen ai'] = ['MS Excel', 'MS PowerPoint', 'MS Word', 'MS Outlook', 'Generative AI'];
 const modulesFor = title => MODULES[normT(title)] || null;
@@ -821,6 +824,7 @@ const LINES_LIST = [   // [course title, marketing line shown on mouse-over]
   ['Business Analytics with Gen AI', 'Analytics + AI: lead the future of business'],
   ['Machine Learning (ML)', 'Teach machines to think. Build the future'],
   ['Tally', 'Every business needs someone who knows Tally'],
+  ['Advanced Excel with Tally Prime', 'Keep the books in Tally. Tell the story in Excel'],
   ['SAP FICO', 'Master the finance system top companies run on'],
   ['SAP Business One', 'Learn the ERP that growing businesses trust'],
   ['SAP MM (User Level)', 'Run purchasing and inventory like the big companies'],
