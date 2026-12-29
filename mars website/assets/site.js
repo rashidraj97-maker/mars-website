@@ -869,7 +869,7 @@ const hoverMsg = t => {
   return `<div class="hovmsg${m ? ' msg' : ''}${j ? ' jobs' : ''}" role="note">${m ? `<span class="hm-star" aria-hidden="true">★</span><b class="hm-msg">${esc(m)}</b>${subFor(t) ? `<span class="hm-sub">${esc(subFor(t))}</span>` : ''}` : ''}${jobs}</div>`;
 };
 /* Real scenario assignments & projects: strip on every course card, box in the course window, band on the Courses page */
-const RSP_LIVE = false;   // preview first: ?preview=real
+const RSP_LIVE = true;   // live 29 Dec 2026, every course
 const RSP_ON = RSP_LIVE || /[?&]preview=real\b/.test(location.search);
 const RSP_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M8.5 13.5l2.4 2.4 4.6-4.8"/></svg>';
 const realCard = () => RSP_ON ? `<div class="rsp">${RSP_IC}<span>Real scenario <b>assignments &amp; projects</b></span></div>` : '';
