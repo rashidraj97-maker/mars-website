@@ -5,6 +5,96 @@
    course: the MARS course the article is about (exact title from the Courses page; used for the "View the course" link)
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
+  {
+    slug: 'gst-in-tally-prime-setup-sales-entry',
+    title: 'GST in Tally Prime: set-up, tax ledgers and sales entry',
+    cat: 'ERP & Accounting',
+    course: 'Tally',
+    date: '2026-12-29',
+    read: 5,
+    excerpt: 'GST in Tally Prime step by step: enable GST, create CGST, SGST and IGST ledgers, record sales and purchases, and check GSTR-1 with a worked example.',
+    body: `<p>You can record a simple sale in Tally, but the first GST invoice is where many beginners get stuck. Which ledgers do you need? Where does the 18% go? And why does the tax sometimes stay blank?</p>
+<p>This guide to <b>GST in Tally Prime</b> takes you through it in order: switching on GST, creating the tax ledgers, setting the rate on an item, and recording purchase and sales entries. It ends with a worked example whose figures you can check on your own screen. If you have not created a company or ledgers before, start with <a href="/blog/tallyprime-for-beginners-company-ledgers-vouchers">TallyPrime for beginners</a>.</p>
+
+<h2>CGST, SGST and IGST: which one applies?</h2>
+<p>The answer depends on the seller's location and the place of supply. For ordinary goods that usually means where they are delivered.</p>
+<ul>
+<li><b>Same state</b> (a Kolkata shop sells to a buyer in Howrah): the tax is split equally into <b>CGST</b> and <b>SGST</b>. An 18% rate becomes 9% + 9%.</li>
+<li><b>Different states</b> (a Kolkata shop sells to a buyer in Bhubaneswar): the full 18% is charged as <b>IGST</b>.</li>
+</ul>
+<p>The total tax is the same either way. Only the ledgers change, so the State entered in your company and party details matters a great deal.</p>
+
+<h2>Step 1: Switch on GST for the company</h2>
+<ol>
+<li>Open the company and press <b>F11</b> (Company Features).</li>
+<li>Set <b>Enable Goods and Services Tax (GST)</b> to <b>Yes</b>.</li>
+<li>Check the <b>State</b>, then enter the <b>Registration Type</b> (Regular for most businesses) and the 15-digit <b>GSTIN/UIN</b>.</li>
+<li>Choose the <b>Periodicity of GSTR-1</b>, monthly or quarterly, and save with <b>Ctrl+A</b>.</li>
+</ol>
+<p>Field names can differ slightly between TallyPrime releases, but the order stays the same.</p>
+
+<h2>Step 2: Create the GST tax ledgers</h2>
+<p>You need three ledgers, all under the group <b>Duties &amp; Taxes</b>. Go to <b>Gateway of Tally &gt; Create &gt; Ledger</b> and fill them in like this:</p>
+<pre><code>Ledger   Under            Type of Duty/Tax   Tax Type
+CGST     Duties &amp; Taxes   GST                Central Tax
+SGST     Duties &amp; Taxes   GST                State Tax
+IGST     Duties &amp; Taxes   GST                Integrated Tax</code></pre>
+<p>Choosing the wrong Tax Type is an easy slip. If the CGST ledger is marked as Integrated Tax, the amount will not calculate properly in a local sale.</p>
+
+<h2>Step 3: Set the GST rate on the stock item</h2>
+<p>In the stock item, set <b>GST applicability</b> to <b>Applicable</b>. Under both the HSN/SAC and the GST rate details, choose <b>Specify Details Here</b>. Enter the HSN code, set the <b>Taxability Type</b> to <b>Taxable</b> and type the GST rate.</p>
+<p>Always confirm the current rate and HSN code for the actual product before you use them in real books. Rates change, and TallyPrime will use whatever you enter. The sales and purchase ledgers should also be marked as GST applicable.</p>
+
+<h2>Step 4: Record a sale with GST</h2>
+<ol>
+<li>Open <b>Vouchers</b> and press <b>F8</b> for Sales. Use <b>Ctrl+H</b> to choose <b>Item Invoice</b>.</li>
+<li>Select the customer and check the state and GSTIN in <b>Party Details</b>.</li>
+<li>Select the sales ledger, then the item, quantity and rate.</li>
+<li>Below the item, select <b>CGST</b> and <b>SGST</b> for a local sale, or only <b>IGST</b> for an interstate sale. TallyPrime works out the amounts.</li>
+<li>Press <b>Ctrl+O</b> and select <b>GST – Tax Analysis</b> to check the tax, then save with <b>Ctrl+A</b>.</li>
+</ol>
+<p>A purchase works the same way with <b>F9</b>. The tax you pay on it is your input tax credit, provided the purchase qualifies for credit.</p>
+
+<h2>A worked example you can practise</h2>
+<p>Take a practice trading company in West Bengal and one stock item with a GST rate of 18%. Enter these three transactions:</p>
+<ol>
+<li>Buy goods worth ₹3,000 from a supplier in Kolkata.</li>
+<li>Sell goods worth ₹5,000 to a customer in Howrah.</li>
+<li>Sell goods worth ₹2,000 to a customer in Odisha.</li>
+</ol>
+<pre><code>Entry            Value   CGST   SGST   IGST   Invoice total
+Purchase (F9)    3,000    270    270      -           3,540
+Local sale       5,000    450    450      -           5,900
+Interstate sale  2,000      -      -    360           2,360</code></pre>
+<p>The local sale is posted like this:</p>
+<pre><code>Customer A/c   Dr   5,900
+   To Sales               5,000
+   To CGST                  450
+   To SGST                  450</code></pre>
+<p>Now compare tax collected with tax paid. CGST is 450 less 270, so ₹180 remains. SGST is also ₹180. IGST is ₹360, as there was no interstate purchase to set against it. The total for this small example is ₹720. If your ledgers show these balances, your set-up is correct.</p>
+
+<h2>Check GSTR-1 before you file</h2>
+<p>Press <b>Alt+G</b> (Go To), type <b>GSTR-1</b> and open the report. Look first at <b>Uncertain Transactions (Corrections needed)</b>. Vouchers land there when something is missing or does not match, such as a party's GSTIN or an HSN code. Drill down, correct them, and they move to <b>Included in Return</b>.</p>
+
+<h2>Common GST mistakes in Tally</h2>
+<ul>
+<li><b>Tax stays blank</b>: the item has no GST rate, or a tax ledger has the wrong Tax Type.</li>
+<li><b>IGST used for a local sale</b>: check the State in the party ledger.</li>
+<li><b>Rate set in two places</b>: keep it in the stock item or in the ledger, so you always know which one is used.</li>
+<li><b>Tax amounts typed by hand</b>: fix the set-up instead, or the return will not match your books.</li>
+</ul>
+
+<h2>Learn GST in Tally Prime with MARS</h2>
+<p>The <a href="/course/tally">Tally Prime course with GST at MARS Training &amp; Solution</a> covers accounting basics, ledgers, vouchers, inventory, GST and TDS, bank reconciliation, payroll and final reports. You finish by preparing one month of accounts for a trading company. It runs for 2 months (20–24 hours), online or in the classroom in Kolkata.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the journal entry for GST on sales?</h3>
+<p>Debit the customer with the full invoice value. Credit Sales with the taxable value, and credit CGST and SGST (or IGST) with the tax. In TallyPrime, the sales voucher posts this for you.</p>
+<h3>Why is GST not calculated automatically in Tally Prime?</h3>
+<p>Usually the GST rate is missing in the stock item, or the tax ledger does not have GST as its Type of Duty/Tax with the right Tax Type. Press Ctrl+O in the voucher and select GST – Tax Analysis to check how the tax was worked out.</p>
+<h3>Can I practise GST in Tally without a real GSTIN?</h3>
+<p>Keep practice work in a separate practice company, never in your business books. A trainer can guide you on sample registration details, so you can learn the full flow before touching live data.</p>`
+  },
   { slug: 'excel-file-running-slow-how-to-fix', title: 'Excel file running slow? How to fix it step by step', cat: 'Data & Analytics', course: 'Advanced Excel',
     date: '2026-12-29', read: 5,
     excerpt: 'Excel file running slow? Find the cause and fix it: unused cells, volatile formulas, conditional formatting, large pictures, add-ins and calculation settings.',
@@ -1949,7 +2039,7 @@ Close:    Likely a hybrid future, depending on the job</code></pre>
 <li><b>Financial year beginning from</b>: in India this is usually 1 April.</li>
 <li><b>Books beginning from</b>: the date you start entering transactions.</li>
 </ul>
-<p>Save with <b>Ctrl+A</b>. If the business is registered under GST, press <b>F11</b> (Company Features) and enable GST, then enter the GSTIN and registration details. For your first practice company, you can leave GST off and add it once you are comfortable.</p>
+<p>Save with <b>Ctrl+A</b>. If the business is registered under GST, press <b>F11</b> (Company Features) and enable GST, then enter the GSTIN and registration details. For your first practice company, you can leave GST off and add it once you are comfortable. When you are ready, follow our guide to <a href="/blog/gst-in-tally-prime-setup-sales-entry">GST in Tally Prime</a>.</p>
 
 <h2>Step 2: Understand groups and create ledgers</h2>
 <p>A <b>ledger</b> is an account: a customer, a supplier, a bank account, an expense. Every ledger must sit under a <b>group</b>, and TallyPrime comes with ready-made groups. Two ledgers, Cash and Profit &amp; Loss A/c, are created for you.</p>
@@ -3013,7 +3103,7 @@ print(march.groupby("Region")["Amount"].sum().sort_values(ascending=False))</cod
 <h3>Do I need my own computer or laptop?</h3>
 <p>It helps a lot, because daily practice between classes is what makes the skills stick. Even a shared family computer is fine if you can use it regularly.</p>
 <h3>What should I learn after basic computer skills?</h3>
-<p>That depends on your goal. For office work, see our <a href="/blog/ms-office-skills-checklist-for-jobs">MS Office skills checklist</a>, then choose MS Office or Advanced Excel. For accounting, Tally is popular, and for reporting roles, Excel followed by Power BI is a common path.</p>
+<p>That depends on your goal. For office work, see our <a href="/blog/ms-office-skills-checklist-for-jobs">MS Office skills checklist</a>, then choose MS Office or Advanced Excel. For accounting, a <a href="/course/tally">Tally Prime course</a> is a popular choice, and for reporting roles, Excel followed by Power BI is a common path.</p>
 `
   },
   {

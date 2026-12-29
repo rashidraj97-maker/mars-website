@@ -5579,10 +5579,10 @@ export default {
   },
   "tally": {
    "name": "TallyPrime with GST",
-   "title": "Tally Prime Course with GST & TDS in Kolkata | MARS",
-   "h1": "TallyPrime Course with GST",
-   "meta": "TallyPrime course with GST: accounting basics, ledgers, vouchers, inventory, GST, TDS, banking, payroll and reports, with a one-month practical project.",
-   "lead": "A practical TallyPrime course with GST: accounting fundamentals, company and ledger set-up, accounting and inventory vouchers, GST and TDS, banking, payroll and reports, ending with one full month of accounts for a trading company.",
+   "title": "Tally Prime Course with GST in Kolkata & Online | MARS",
+   "h1": "Tally Prime Course with GST",
+   "meta": "Tally Prime course with GST in Kolkata or live online: ledgers, vouchers, inventory, GST, TDS, payroll and reports, with a practical accounts project.",
+   "lead": "A practical Tally Prime course with GST, in the classroom in Kolkata or live online: accounting fundamentals, company and ledger set-up, accounting and inventory vouchers, GST and TDS, banking, payroll and reports, ending with one full month of accounts for a trading company.",
    "kw": "TallyPrime",
    "who": "Built for commerce students (12th, B.Com and M.Com) looking for accounts jobs, accountants and accounts assistants upgrading to TallyPrime, small business owners who want to manage their own books, and job seekers aiming for accounts and GST roles.",
    "level": "Beginner to intermediate",
@@ -5678,6 +5678,18 @@ export default {
      "No. The course starts with the fundamentals of accounting, so non-commerce learners can join. A commerce background helps you move faster."
     ],
     [
+     "Where are the Tally classes held in Kolkata?",
+     "At MARS Training & Solution, Ground Floor, P-74 Nani Gopal Roy Chowdhury Avenue, CIT Road, Kolkata 700014. If the centre is far from you, you can join the same course live online."
+    ],
+    [
+     "Can I learn Tally in 3 months?",
+     "Yes. This course takes {duration}. Practising between classes helps: enter a set of sample transactions and check that the trial balance matches."
+    ],
+    [
+     "Can I join the Tally course after 12th?",
+     "Yes. Students who have passed 12th, B.Com and M.Com students and working professionals can all join. No earlier Tally experience is needed."
+    ],
+    [
      "Which version of Tally is taught?",
      "TallyPrime, the current version of Tally used by Indian businesses."
     ],
@@ -5697,6 +5709,7 @@ export default {
     "SAP Business One"
    ],
    "blogs": [
+    "gst-in-tally-prime-setup-sales-entry",
     "tallyprime-for-beginners-company-ledgers-vouchers"
    ]
   },
@@ -6708,6 +6721,7 @@ export default {
   "tell-me-about-yourself-interview-answer": "Tell me about yourself: how to answer it in a job interview",
   "dynamics-365-business-central-beginners-guide": "Dynamics 365 Business Central for beginners: a practical guide",
   "data-analytics-for-beginners-roadmap": "Data analytics for beginners: a step-by-step learning roadmap",
+  "gst-in-tally-prime-setup-sales-entry": "GST in Tally Prime: set-up, tax ledgers and sales entry",
   "tallyprime-for-beginners-company-ledgers-vouchers": "TallyPrime for beginners: company, ledgers and first vouchers",
   "sql-for-beginners-select-join-group-by": "SQL for beginners: SELECT, JOIN and GROUP BY with examples",
   "looker-studio-google-sheets-dashboard": "Looker Studio with Google Sheets: build a live sales dashboard",
