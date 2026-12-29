@@ -5582,7 +5582,7 @@ export default {
    "title": "Tally Prime Course with GST in Kolkata & Online | MARS",
    "h1": "Tally Prime Course with GST",
    "meta": "Tally Prime course with GST in Kolkata or live online: ledgers, vouchers, inventory, GST, TDS, payroll and reports, with a practical accounts project.",
-   "lead": "A practical Tally Prime course with GST, in the classroom in Kolkata or live online: accounting fundamentals, company and ledger set-up, accounting and inventory vouchers, GST and TDS, banking, payroll and reports, ending with one full month of accounts for a trading company.",
+   "lead": "A practical Tally Prime course with GST: accounting fundamentals, company and ledger set-up, accounting and inventory vouchers, GST and TDS, banking, payroll and reports, ending with one full month of accounts for a trading company.",
    "kw": "TallyPrime",
    "who": "Built for commerce students (12th, B.Com and M.Com) looking for accounts jobs, accountants and accounts assistants upgrading to TallyPrime, small business owners who want to manage their own books, and job seekers aiming for accounts and GST roles.",
    "level": "Beginner to intermediate",
