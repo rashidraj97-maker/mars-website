@@ -41,6 +41,11 @@ const CAT_KEY = 'https://marstraining.in/__ai/catalog-v2', FRESH_SECS = 60;
    about 0.1 s instead of 2-3 s. Refreshed in the background once a copy is over a minute old (sheet edits show within about
    a minute). Same answers the Apps Script already gives anyone; form submissions still go straight to the Apps Script. */
 const SHEET_API = DATA_URL.split('?')[0], SHEET_ACTIONS = new Set(['data', 'offers', 'clients', 'outlines', 'demos', 'jobs', 'corpform']), SHEET_FRESH = 60;
+/* After a quiet spell the saved copy can be hours old. If it is older than OLD_SECS the visitor waits for the sheet's current
+   answer (2-3 s, "Loading fee…" shows meanwhile) instead of being given the old one. If the sheet does not answer in
+   WAIT_SECS, the saved copy is still used, so the page never stays empty. */
+const OLD_SECS = 300, WAIT_SECS = 7;
+const waitFor = (p, secs) => { let t; return Promise.race([p, new Promise(r => { t = setTimeout(r, secs * 1000); })]).finally(() => clearTimeout(t)); };
 const sheetMemo = {}, sheetBusy = {};
 async function sheetLoad(action) {
   const r = await fetch(SHEET_API + '?action=' + action, { redirect: 'follow', cf: { cacheTtl: 0 } });
@@ -49,24 +54,32 @@ async function sheetLoad(action) {
   await caches.default.put(new Request('https://marstraining.in/__cache/sheet-' + action), new Response(body, { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=604800', 'X-At': String(at) } }));
   return sheetMemo[action];
 }
-async function sheetAction(action, ctx) {
+async function sheetAction(action, ctx, maxAge = Infinity) {
   let m = sheetMemo[action], src = 'memo';
-  if (!m) { src = 'cache'; const hit = await caches.default.match(new Request('https://marstraining.in/__cache/sheet-' + action));
-    if (hit) m = sheetMemo[action] = { at: Number(hit.headers.get('X-At')) || 0, body: await hit.text() }; }
+  if (!m || Date.now() - m.at > SHEET_FRESH * 1000) {   // nothing in memory, or old: another visit may have saved a newer copy
+    const hit = await caches.default.match(new Request('https://marstraining.in/__cache/sheet-' + action)), at = hit ? Number(hit.headers.get('X-At')) || 0 : 0;
+    if (hit && (!m || at > m.at)) { src = 'cache'; m = sheetMemo[action] = { at, body: await hit.text() }; } }
   if (!m) return { body: (await sheetLoad(action)).body, src: 'sheet' };
-  if (Date.now() - m.at > SHEET_FRESH * 1000 && !sheetBusy[action]) {
+  if (Date.now() - m.at > maxAge * 1000) {   // too old to show: this visit gets the current answer
+    const load = sheetLoad(action).catch(e => { console.log('sheet wait', action, String(e && e.message || e)); return null; }); ctx.waitUntil(load);
+    const f = await waitFor(load, WAIT_SECS); if (f) { m = f; src = 'sheet'; }
+  } else if (Date.now() - m.at > SHEET_FRESH * 1000 && !sheetBusy[action]) {
     sheetBusy[action] = sheetLoad(action).catch(e => console.log('sheet refresh', action, String(e && e.message || e))).finally(() => { sheetBusy[action] = null; });
     ctx.waitUntil(sheetBusy[action]);
   }
   return { body: m.body, src, age: Math.round((Date.now() - m.at) / 1000) };
 }
-async function catalog(ctx) {
-  if (!memo) {
+/* maxAge (seconds): wait for the sheet when the saved copy is older than this; left out = never wait (the page must open at once) */
+async function catalog(ctx, maxAge = Infinity) {
+  if (!memo || Date.now() - memo.at > FRESH_SECS * 1000) {
     const hit = await caches.default.match(new Request(CAT_KEY));
-    if (hit) { try { const j = await hit.json(); if (j && j.data) memo = { at: j.at, data: j.data }; } catch (e) { /* ignore a bad copy */ } }
+    if (hit) { try { const j = await hit.json(); if (j && j.data && (!memo || j.at > memo.at)) memo = { at: j.at, data: j.data }; } catch (e) { /* ignore a bad copy */ } }
   }
   if (!memo) return loadCatalog(ctx);
-  if (Date.now() - memo.at > FRESH_SECS * 1000 && !refreshing) {
+  if (Date.now() - memo.at > maxAge * 1000) {
+    const load = loadCatalog(ctx).catch(e => { console.log('catalog wait', String(e && e.message || e)); return null; }); ctx.waitUntil(load);
+    await waitFor(load, WAIT_SECS);
+  } else if (Date.now() - memo.at > FRESH_SECS * 1000 && !refreshing) {
     refreshing = loadCatalog(ctx).catch(e => console.log('catalog refresh', String(e && e.message || e))).finally(() => { refreshing = null; });
     ctx.waitUntil(refreshing);
   }
@@ -185,7 +198,7 @@ async function chat(req, env, ctx) {
   const msgs = (Array.isArray(body.messages) ? body.messages : []).filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
     .slice(-MAX_MSGS).map(m => ({ role: m.role, content: m.content.replace(/\[\[[^\]]*\]\]/g, '').slice(0, MAX_LEN) }));
   if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return json({ ok: false, error: 'Bad request' }, 400);
-  let D; try { D = await catalog(ctx); } catch (e) { return json({ ok: false, fallback: true, error: 'data' }, 503); }
+  let D; try { D = await catalog(ctx, 1800); } catch (e) { return json({ ok: false, fallback: true, error: 'data' }, 503); }
   const recent = msgs.slice(-4).map(m => m.content).join(' ');
   try {
     const run = env.AI.run(MODEL, { messages: [{ role: 'system', content: systemPrompt(D, recent) }].concat(msgs), max_tokens: 450, temperature: 0.3 });
@@ -626,7 +639,10 @@ async function coursePage(req, env, ctx, slug) {
   if (page.status >= 300 && page.status < 400 && page.headers.get('Location')) page = await env.ASSETS.fetch(new Request(new URL(page.headers.get('Location'), origin)));
   let html = await page.text();
   let c = null, b = null, known = false;   // known: the course list loaded, so "no match" really means no such course
-  try { const d = await catalog(ctx); known = true; c =d.courses.find(x => slugOf(x.t) === slug) || d.courses.find(x => slugOf(x.t) === SLUG_ALIAS[slug]) || d.courses.find(x => slugOf(x.t).startsWith(slug + '-')) || null; if (c) b = d.batches.find(x => normT(x.course) === normT(c.t)) || null; } catch (e) { /* preview falls back to the general one */ }
+  try { let d = await catalog(ctx, 1800); known = true;
+    const find = l => l.courses.find(x => slugOf(x.t) === slug) || l.courses.find(x => slugOf(x.t) === SLUG_ALIAS[slug]) || l.courses.find(x => slugOf(x.t).startsWith(slug + '-')) || null;
+    c = find(d); if (!c && !SLUG_MOVED[slug]) { d = await catalog(ctx, FRESH_SECS); c = find(d); }   // a course just added to the sheet: look at the current list before saying it is not there
+    if (c) b = d.batches.find(x => normT(x.course) === normT(c.t)) || null; } catch (e) { /* preview falls back to the general one */ }
   if (known && !c && SLUG_MOVED[slug]) return Response.redirect(origin + '/course/' + SLUG_MOVED[slug] + new URL(req.url).search, 301);   // renamed course: old address moves for good
   const sapS = c ? sapSeo(c.t) : null;   // SAP courses: their own titles, headings and descriptions
   const s3on = seo3On(req), s3 = c ? seo3Of(c.t, s3on) : null;   // phase 3 (preview ?preview=seo3)
@@ -954,12 +970,12 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (url.pathname === '/api/catalog' && req.method === 'GET') {
-      try { return json(await catalog(ctx), 200, { 'Cache-Control': 'public, max-age=60' }); } catch (e) { return json({ ok: false, error: 'data' }, 503); }
+      try { return json(await catalog(ctx, OLD_SECS), 200, { 'Cache-Control': 'public, max-age=60' }); } catch (e) { return json({ ok: false, error: 'data' }, 503); }
     }
     if (url.pathname === '/api/sheet' && req.method === 'GET') {
       const action = url.searchParams.get('action') || '';
       if (!SHEET_ACTIONS.has(action)) return json({ ok: false, error: 'Unknown action' }, 400);
-      try { const t = Date.now(), r = await sheetAction(action, ctx);
+      try { const t = Date.now(), r = await sheetAction(action, ctx, OLD_SECS);
         return new Response(r.body, { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=30',
           'Server-Timing': `sheet;desc="${r.src}";dur=${Date.now() - t}`, 'Timing-Allow-Origin': '*', 'X-Sheet-Age': String(r.age ?? 0) } }); }
       catch (e) { return json({ ok: false, error: 'data' }, 503); }

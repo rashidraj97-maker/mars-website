@@ -5722,7 +5722,7 @@ export default {
    "kw": "Advanced Excel with Tally Prime",
    "who": "Built for commerce students and graduates preparing for accounts jobs, accountants and Tally operators who want stronger reporting skills, executives in finance, billing, purchase, stores and MIS, and small business owners who want to manage their own books.",
    "level": "Beginner to advanced",
-   "load": "25 sessions of 2 hours, about five sessions a month",
+   "load": "About 33 classes of 1.5 hours",
    "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
@@ -5806,7 +5806,7 @@ export default {
     ],
     [
      "How long is the course?",
-     "{duration}. That is 30 hours of Advanced Excel and 20 hours of Tally Prime, in 25 sessions of 2 hours."
+     "{duration}. That is 30 hours of Advanced Excel and 20 hours of Tally Prime, in about 33 classes of 1.5 hours."
     ],
     [
      "Do I need to know Excel, Tally or accounting before joining?",
