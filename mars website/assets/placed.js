@@ -159,17 +159,17 @@
   .sl .plc-halo{width:340px;height:340px}.sl .plc-ring{width:330px;height:330px}.sl .plc-ring.r2{width:400px;height:400px}
 }
 /* closing line: the reviews above are only a few examples */
-.plc-more{position:relative;z-index:2;margin-top:58px;text-align:center}
+.plc-more{position:relative;z-index:2;margin-top:44px;text-align:center}
 .plc-mf{display:flex;justify-content:center;align-items:center}
-.plc-mf img,.plc-mf i{width:68px;height:68px;border-radius:50%;box-sizing:border-box;border:3px solid #0A1B44;box-shadow:0 0 0 2px #FFC23C}
+.plc-mf img,.plc-mf i{width:54px;height:54px;border-radius:50%;box-sizing:border-box;border:3px solid #0A1B44;box-shadow:0 0 0 2px #FFC23C}
 .plc-mf img{object-fit:cover;object-position:50% 38%;background:#14264F}
 .plc-mf>*+*{margin-left:-12px}
 .plc-mf i{display:grid;place-items:center;background:linear-gradient(135deg,#FFE29A,#FFB224);color:#0B1630}
-.plc-mf i svg{width:28px;height:28px}
-.plc .plc-more h3{margin:20px 0 0;padding-bottom:.12em;font:800 clamp(2.2rem,5.4vw,4rem)/1.08 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.03em;background:linear-gradient(90deg,#FFE29A,#FFC23C 45%,#FF9F1C);-webkit-background-clip:text;background-clip:text;color:transparent}
-.plc-more p{margin:12px auto 0;max-width:620px;font-size:1.1rem;line-height:1.6;color:rgba(255,255,255,.84);text-wrap:balance}
-.plc-more+.plc-tick{margin-top:52px}
-@media (max-width:900px){.plc-more{margin-top:44px}.plc-mf img,.plc-mf i{width:58px;height:58px}.plc-more p{font-size:1rem}.plc-more+.plc-tick{margin-top:40px}}`;
+.plc-mf i svg{width:23px;height:23px}
+.plc .plc-more h3{margin:14px 0 0;padding-bottom:.12em;font:800 clamp(1.75rem,3.4vw,2.6rem)/1.1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.03em;background:linear-gradient(90deg,#FFE29A,#FFC23C 45%,#FF9F1C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plc-more p{margin:8px auto 0;max-width:680px;font-size:1rem;line-height:1.6;color:rgba(255,255,255,.84);text-wrap:balance}
+.plc-more+.plc-tick{margin-top:40px}
+@media (max-width:900px){.plc-more{margin-top:38px}.plc-mf img,.plc-mf i{width:48px;height:48px}.plc-more p{font-size:.95rem}.plc-more+.plc-tick{margin-top:34px}}`;
 
   const p = PLACED[0];
   const WA = 'https://wa.me/919870259245?text=' + encodeURIComponent('Hi MARS, I saw your placement gallery. I want to get job-ready too. Which course should I take?');
