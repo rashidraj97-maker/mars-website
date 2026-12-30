@@ -15,9 +15,9 @@
   const PLACED = [
     { name: 'Rakesh Mondal', course: 'MIS', role: 'MIS Executive · IDFC FIRST Bank', video: 'assets/placements/rakesh-mondal.mp4', poster: 'assets/placements/rakesh-mondal.jpg', pv: 1,
       note: 'Placed by MARS as an MIS Executive at IDFC FIRST Bank after completing the MIS training.' },
-    { name: 'Sayens Mallick', course: 'MIS – Advanced Excel', video: 'assets/placements/sayens-mallick.mp4', poster: 'assets/placements/sayens-mallick.jpg',
+    { name: 'Sayens Mallick', course: 'MIS – Advanced Excel', video: 'assets/placements/sayens-mallick-s.mp4', poster: 'assets/placements/sayens-mallick.jpg',
       note: 'Placed by MARS after completing the Advanced Excel – MIS training.' },
-    { name: 'Tuhin Bhattacharyya', course: 'MIS – Advanced Excel', video: 'assets/placements/tuhin-bhattacharyya.mp4', poster: 'assets/placements/tuhin-bhattacharyya.jpg',
+    { name: 'Tuhin Bhattacharyya', course: 'MIS – Advanced Excel', video: 'assets/placements/tuhin-bhattacharyya-s.mp4', poster: 'assets/placements/tuhin-bhattacharyya.jpg',
       note: 'Placed by MARS after completing the Advanced Excel – MIS training.' },
   ].filter(x => !x.pv || SLIDER);
   const SHOW = SLIDER ? PLACED : DUO ? PLACED.slice(0, 2) : PLACED.slice(0, 1);
@@ -247,7 +247,11 @@
   let io;
   if (track) {   // slider: a video plays (muted) only while its card is in the slider window and the slider is on screen
     let secOn = false; const inView = new Set();
-    const sync = () => players.forEach(P => { if (secOn && inView.has(P.v)) { if (P.v.paused) P.v.play().catch(() => {}); } else if (!P.v.paused) { if (!P.v.muted) quiet(P); P.v.pause(); } });
+    // the page comes first: silent videos start only after everything else has loaded, and not on a very slow or data-saving connection (a tap still plays them)
+    const net = navigator.connection || {}, slow = net.saveData || /2g/.test(net.effectiveType || '') || net.downlink < 1; let ready = false;
+    const go = () => setTimeout(() => { ready = !slow; sync(); }, 1500);
+    if (document.readyState === 'complete') go(); else addEventListener('load', go);
+    const sync = () => players.forEach(P => { if (secOn && inView.has(P.v)) { if (!ready && P.v.muted) return; if (P.v.paused) P.v.play().catch(() => {}); } else if (!P.v.paused) { if (!P.v.muted) quiet(P); P.v.pause(); } });
     io = { observe: v => cardIO.observe(v) };
     const cardIO = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)); sync(); }, { root: track, threshold: .6 });
     new IntersectionObserver(es => { secOn = es[es.length - 1].isIntersecting; sync(); }, { threshold: .25 }).observe(track);

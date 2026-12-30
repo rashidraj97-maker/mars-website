@@ -1844,3 +1844,18 @@ if (RSP_ON && $('#list') && $('#q')) {
   if (tb) tb.insertAdjacentHTML('afterend', `<div class="rspw"><div class="rspt"><h2>Practise on real work, before the real job.</h2><p>Every MARS course comes with <b>real scenario assignments and projects</b>.</p></div>
     <ol><li><b>Learn it</b><span>live, with a trainer</span></li><li><b>Practise it</b><span>on real scenario assignments</span></li><li><b>Build it</b><span>as a complete project</span></li></ol></div>`);
 }
+/* Quicker page changes: (1) links use the short address (/jobs, not jobs.html), which saves one round trip to the server;
+   (2) Chrome, Edge and Android fetch a page quietly when the visitor points at its link, so it opens almost at once. */
+(function quickLinks() {
+  const fix = e => {
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a || a.hasAttribute('download')) return;
+    let u; try { u = new URL(a.href); } catch (x) { return; }
+    if (u.origin !== location.origin || !/\.html$/.test(u.pathname) || (a.getAttribute('href') || '')[0] === '#') return;
+    a.href = u.pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '') + u.search + u.hash;
+  };
+  ['pointerover', 'touchstart', 'focusin', 'click'].forEach(t => document.addEventListener(t, fix, { capture: true, passive: true }));
+  if (!(HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) || (navigator.connection || {}).saveData) return;
+  const s = document.createElement('script'); s.type = 'speculationrules';
+  s.textContent = JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: ['/api/*', '/assets/*', '/cdn-cgi/*', '/*.html*'] } }, { not: { selector_matches: '[download],[target=_blank]' } }] }, eagerness: 'moderate' }] });
+  document.head.appendChild(s);
+})();
