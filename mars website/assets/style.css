@@ -1949,3 +1949,24 @@ html body[data-page="jobs"] .plc{padding-top:38px}
 .prom-own p{margin:9px 0 0;line-height:1.55;max-width:62ch}
 .prom-a{display:flex;flex-direction:column;gap:10px}.prom-a .btn{justify-content:center;text-align:center}
 @media(max-width:860px){.prom-g,.prom-own{grid-template-columns:1fr}.prom-c{padding:24px 20px}.prom-own{padding:26px 22px}}
+
+/* Courses page: short top area, so the course cards start higher (course pages keep the full heading) */
+html:not(.cpage) .ctop .page-hero{padding:18px 0 46px}
+html:not(.cpage) .ctop .page-hero .wrap{display:grid;grid-template-columns:auto 1fr;gap:6px 28px;align-items:center}
+html:not(.cpage) .ctop .page-hero .pill{display:none}
+html:not(.cpage) .ctop .page-hero h1{order:1;font-size:clamp(1.7rem,2.7vw,2.15rem);white-space:nowrap}
+html:not(.cpage) .ctop .page-hero .jrl{order:2;justify-self:end;margin:0;font-size:.82rem;padding:6px 14px 6px 10px}
+html:not(.cpage) .ctop .page-hero p{order:3;grid-column:1/-1;margin:0;max-width:none;font-size:.96rem}
+html:not(.cpage) .ctop .tools+.chips{margin-top:-6px}
+html:not(.cpage) .ctop .tools+.chips button{min-height:38px;padding:0 15px;font-size:.87rem}
+html:not(.cpage) .ctop .rspw{display:flex;margin:14px 0 0;padding:11px 20px;border-radius:12px}
+html:not(.cpage) .ctop .rspw ol{display:none}
+html:not(.cpage) .ctop .rspt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+html:not(.cpage) .ctop .rspw h2{font-size:1.08rem;line-height:1.3;letter-spacing:-.01em}
+html:not(.cpage) .ctop .rspw p{margin:0;font-size:.92rem;line-height:1.4}
+html:not(.cpage) .ctop .rspw+div[style]{height:16px!important}
+@media(max-width:1100px){html:not(.cpage) .ctop .page-hero .wrap{grid-template-columns:1fr}html:not(.cpage) .ctop .page-hero .jrl{justify-self:start;order:4;margin-top:4px}}
+@media(max-width:760px){html:not(.cpage) .ctop .page-hero{padding:16px 0 42px}html:not(.cpage) .ctop .page-hero .jrl{display:none}
+html:not(.cpage) .ctop .page-hero p{font-size:.92rem;line-height:1.45}
+html:not(.cpage) .ctop .tools+.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}html:not(.cpage) .ctop .tools+.chips::-webkit-scrollbar{display:none}
+html:not(.cpage) .ctop .tools+.chips button{flex:none;min-height:42px}}
