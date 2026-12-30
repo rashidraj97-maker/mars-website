@@ -70,6 +70,8 @@ async function sheetAction(action, ctx, maxAge = Infinity) {
   return { body: m.body, src, age: Math.round((Date.now() - m.at) / 1000) };
 }
 /* maxAge (seconds): wait for the sheet when the saved copy is older than this; left out = never wait (the page must open at once) */
+/* Course page made from an old saved list: it opens at once, then takes the current fee, batch and links from the refreshed page */
+const FRESH_FEE = `<script>addEventListener('load',function(){fetch('/api/catalog',{cache:'reload'}).then(function(){return fetch(location.pathname,{cache:'reload'})}).then(function(r){return r.ok?r.text():''}).then(function(t){if(!t)return;var n=new DOMParser().parseFromString(t,'text/html');['.cp-facts','.cp-box'].forEach(function(k){var a=document.querySelector(k),b=n.querySelector(k);if(a&&b&&a.innerHTML!==b.innerHTML)a.innerHTML=b.innerHTML})}).catch(function(){})})</script>`;
 async function catalog(ctx, maxAge = Infinity) {
   if (!memo || Date.now() - memo.at > FRESH_SECS * 1000) {
     const hit = await caches.default.match(new Request(CAT_KEY));
@@ -638,8 +640,8 @@ async function coursePage(req, env, ctx, slug) {
   let page = await env.ASSETS.fetch(new Request(origin + '/courses.html'));
   if (page.status >= 300 && page.status < 400 && page.headers.get('Location')) page = await env.ASSETS.fetch(new Request(new URL(page.headers.get('Location'), origin)));
   let html = await page.text();
-  let c = null, b = null, known = false;   // known: the course list loaded, so "no match" really means no such course
-  try { let d = await catalog(ctx, 1800); known = true;
+  let c = null, b = null, known = false, oldList = false;   // known: the course list loaded, so "no match" really means no such course
+  try { let d = await catalog(ctx); known = true; oldList = !!memo && Date.now() - memo.at > OLD_SECS * 1000;   // never wait here: the page must open at once (FRESH_FEE below brings the current fee)
     const find = l => l.courses.find(x => slugOf(x.t) === slug) || l.courses.find(x => slugOf(x.t) === SLUG_ALIAS[slug]) || l.courses.find(x => slugOf(x.t).startsWith(slug + '-')) || null;
     c = find(d); if (!c && !SLUG_MOVED[slug]) { d = await catalog(ctx, FRESH_SECS); c = find(d); }   // a course just added to the sheet: look at the current list before saying it is not there
     if (c) b = d.batches.find(x => normT(x.course) === normT(c.t)) || null; } catch (e) { /* preview falls back to the general one */ }
@@ -709,7 +711,8 @@ async function coursePage(req, env, ctx, slug) {
     if (q.get('preview') === 'seo' && !SEO_LIVE) html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
   }
   if (obarOn(req)) html = steadyClass(html);
-  const hd = new Headers({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': (pv && !SEO_LIVE) || (page2On(req) && !PAGE2_LIVE) || (s3on && !SEO3_LIVE) || (ntOn && !NOTR_LIVE) ? 'private, no-store' : 'public, max-age=300' });
+  if (c && oldList) html = html.replace('</body>', () => FRESH_FEE + '\n</body>');
+  const hd = new Headers({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': (pv && !SEO_LIVE) || (page2On(req) && !PAGE2_LIVE) || (s3on && !SEO3_LIVE) || (ntOn && !NOTR_LIVE) ? 'private, no-store' : oldList ? 'public, max-age=0, must-revalidate' : 'public, max-age=300' });
   if (q.get('preview') === 'seo3') hd.append('Set-Cookie', 'mars_pv_seo3=1; Path=/; SameSite=Lax; Secure');
   else if (q.get('preview') === 'notrainer') hd.append('Set-Cookie', 'mars_pv_notr=1; Path=/; SameSite=Lax; Secure');
   else if (q.get('preview') === 'names') hd.append('Set-Cookie', 'mars_pv_notr=; Path=/; Max-Age=0; SameSite=Lax; Secure');
