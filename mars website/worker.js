@@ -47,11 +47,18 @@ const SHEET_API = DATA_URL.split('?')[0], SHEET_ACTIONS = new Set(['data', 'offe
 const OLD_SECS = 300, WAIT_SECS = 7;
 const waitFor = (p, secs) => { let t; return Promise.race([p, new Promise(r => { t = setTimeout(r, secs * 1000); })]).finally(() => clearTimeout(t)); };
 const sheetMemo = {}, sheetBusy = {};
+/* The same saved answers for every visitor, wherever they connect from (Cloudflare KV, binding SHARED). The edge cache above is separate in
+   each data centre and is dropped when nobody visits; without this copy the next visitor waited 6-9 s for the sheet.
+   Written at most every 15 minutes per answer. Without the binding everything works as before. */
+let KV = null;
+const kvRead = async k => { if (!KV) return null; try { return await KV.get(k, 'json'); } catch (e) { return null; } };
+const kvWrite = async (k, v) => { if (!KV) return; try { const o = await KV.get(k, 'json'); if (!o || v.at - o.at > 900e3) await KV.put(k, JSON.stringify(v)); } catch (e) { console.log('shared copy', k, String(e && e.message || e)); } };
 async function sheetLoad(action) {
   const r = await fetch(SHEET_API + '?action=' + action, { redirect: 'follow', cf: { cacheTtl: 0 } });
   const body = await r.text(); JSON.parse(body);                     // only keep real JSON answers
   const at = Date.now(); sheetMemo[action] = { at, body };
   await caches.default.put(new Request('https://marstraining.in/__cache/sheet-' + action), new Response(body, { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=604800', 'X-At': String(at) } }));
+  await kvWrite('sheet-' + action, sheetMemo[action]);
   return sheetMemo[action];
 }
 async function sheetAction(action, ctx, maxAge = Infinity) {
@@ -59,6 +66,7 @@ async function sheetAction(action, ctx, maxAge = Infinity) {
   if (!m || Date.now() - m.at > SHEET_FRESH * 1000) {   // nothing in memory, or old: another visit may have saved a newer copy
     const hit = await caches.default.match(new Request('https://marstraining.in/__cache/sheet-' + action)), at = hit ? Number(hit.headers.get('X-At')) || 0 : 0;
     if (hit && (!m || at > m.at)) { src = 'cache'; m = sheetMemo[action] = { at, body: await hit.text() }; } }
+  if (!m) { const k = await kvRead('sheet-' + action); if (k && k.at && k.body) { src = 'shared'; m = sheetMemo[action] = k; } }
   if (!m) return { body: (await sheetLoad(action)).body, src: 'sheet' };
   if (Date.now() - m.at > maxAge * 1000) {   // too old to show: this visit gets the current answer
     const load = sheetLoad(action).catch(e => { console.log('sheet wait', action, String(e && e.message || e)); return null; }); ctx.waitUntil(load);
@@ -77,6 +85,7 @@ async function catalog(ctx, maxAge = Infinity) {
     const hit = await caches.default.match(new Request(CAT_KEY));
     if (hit) { try { const j = await hit.json(); if (j && j.data && (!memo || j.at > memo.at)) memo = { at: j.at, data: j.data }; } catch (e) { /* ignore a bad copy */ } }
   }
+  if (!memo) { const k = await kvRead('catalog-v2'); if (k && k.at && k.data) memo = k; }
   if (!memo) return loadCatalog(ctx);
   if (Date.now() - memo.at > maxAge * 1000) {
     const load = loadCatalog(ctx).catch(e => { console.log('catalog wait', String(e && e.message || e)); return null; }); ctx.waitUntil(load);
@@ -111,7 +120,7 @@ async function loadCatalog(ctx) {
     popup: { on: /^(yes|on|true|1)$/i.test(String(S.popup_show || '').trim()), until: isoDay(S.popup_until), img: String(S.popup_image || '').trim(), btn: String(S.popup_button || '').trim(), msg: String(S.popup_message || '').trim(), link: String(S.popup_link || '').trim() },   // batch poster popup (Settings tab)
     faqs: (d.faqs || []).filter(f => f.Question && f.Answer).slice(0, 12).map(f => ({ q: String(f.Question).slice(0, 160), a: String(f.Answer).slice(0, 360) }))
   };
-  const at = Date.now(); memo = { at, data };
+  const at = Date.now(); memo = { at, data }; ctx.waitUntil(kvWrite('catalog-v2', { at, data }));
   ctx.waitUntil(caches.default.put(new Request(CAT_KEY), new Response(JSON.stringify({ at, data }), { headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${CACHE_SECS}` } })));
   return data;
 }
@@ -640,7 +649,8 @@ async function coursePage(req, env, ctx, slug) {
   let page = await env.ASSETS.fetch(new Request(origin + '/courses.html'));
   if (page.status >= 300 && page.status < 400 && page.headers.get('Location')) page = await env.ASSETS.fetch(new Request(new URL(page.headers.get('Location'), origin)));
   let html = await page.text();
-  let c = null, b = null, known = false, oldList = false;   // known: the course list loaded, so "no match" really means no such course
+  let c = null, b = null, known = false, oldList = false; const early = {};   // known: the course list loaded, so "no match" really means no such course
+  if (page2On(req)) for (const a of ['coursepages', 'outlines', 'trainers']) ctx.waitUntil(early[a] = sheetAction(a, ctx).catch(() => ({ body: '{}' })));   // all at the same time
   try { let d = await catalog(ctx); known = true; oldList = !!memo && Date.now() - memo.at > OLD_SECS * 1000;   // never wait here: the page must open at once (FRESH_FEE below brings the current fee)
     const find = l => l.courses.find(x => slugOf(x.t) === slug) || l.courses.find(x => slugOf(x.t) === SLUG_ALIAS[slug]) || l.courses.find(x => slugOf(x.t).startsWith(slug + '-')) || null;
     c = find(d); if (!c && !SLUG_MOVED[slug]) { d = await catalog(ctx, FRESH_SECS); c = find(d); }   // a course just added to the sheet: look at the current list before saying it is not there
@@ -682,13 +692,13 @@ async function coursePage(req, env, ctx, slug) {
     html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');   // no such course (typo or removed course): keep it out of Google
   }
   let pages = null;
-  if (c && page2On(req)) { try { pages = (JSON.parse((await sheetAction('coursepages', ctx)).body) || {}).rows || []; } catch (e) { pages = []; } }
+  if (c && page2On(req)) { try { pages = (JSON.parse((await early.coursepages).body) || {}).rows || []; } catch (e) { pages = []; } }
   let p2x = null;   // phase 3: modules, level and trainers for the Course details
   if (c && page2On(req) && (PAGE2_KEEP.has(normT(sapName(c.t))) || s3) && cpSettings(c.t, pages, s3)) {
     // full course page (phase 2): course content in the page, the catalogue behind "Browse all courses", no window opening by itself
     const d = await catalog(ctx).catch(() => null);
-    let outlines = {}, trainers = []; try { outlines = (JSON.parse((await sheetAction('outlines', ctx)).body) || {}).outlines || {}; } catch (e) {}
-    try { trainers = (JSON.parse((await sheetAction('trainers', ctx)).body) || {}).trainers || []; } catch (e) {}
+    let outlines = {}, trainers = []; try { outlines = (JSON.parse((await early.outlines).body) || {}).outlines || {}; } catch (e) {}
+    try { trainers = (JSON.parse((await early.trainers).body) || {}).trainers || []; } catch (e) {}
     const posts = s3on ? await blogPosts(env, origin) : [];
     const p2 = d && coursePage2(c, d, b, outlines, trainers, pages, s3, posts, ntOn);
     if (p2 && s3on) p2x = { name: p2.nm, level: p2.P.level, team: ntOn ? [] : teamNames(trainers, p2.P.team || (CP[normT(c.t)] ? CP_TEAM : [])), teaches: p2.P.tools.map(t => t[0]).filter(Boolean), sections: p2.P.tools };
@@ -971,6 +981,7 @@ function legacy(url) {
 
 export default {
   async fetch(req, env, ctx) {
+    KV = env.SHARED || null;
     const url = new URL(req.url);
     if (url.pathname === '/api/catalog' && req.method === 'GET') {
       try { return json(await catalog(ctx, OLD_SECS), 200, { 'Cache-Control': 'public, max-age=60' }); } catch (e) { return json({ ok: false, error: 'data' }, 503); }

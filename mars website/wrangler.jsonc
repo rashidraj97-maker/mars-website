@@ -5,5 +5,6 @@
   "compatibility_date": "2026-10-23",
   "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/courses", "/"] },   // /courses: offer line put in the page by worker.js; "/": old WordPress ?p= / ?page_id= addresses get 410 (worker.js legacy)
   "ai": { "binding": "AI" },
+  "kv_namespaces": [{ "binding": "SHARED" }],   // saved copy of the course list, shared by all data centres (created by Cloudflare at the first deploy)
   "observability": { "enabled": true }
 }
