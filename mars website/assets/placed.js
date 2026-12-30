@@ -157,7 +157,19 @@
   .sl .plc-stamp{margin-left:-39px;top:-80px;width:78px;height:78px}.sl .plc-stamp b{font-size:.9rem}.sl .plc-stamp small{font-size:.5rem}.sl .plc-stamp svg{width:16px;height:16px}
   .plc-arw{width:40px;height:40px;margin-top:-20px}.plc-arw.prev{left:-6px}.plc-arw.next{right:-6px}
   .sl .plc-halo{width:340px;height:340px}.sl .plc-ring{width:330px;height:330px}.sl .plc-ring.r2{width:400px;height:400px}
-}`;
+}
+/* closing line: the reviews above are only a few examples */
+.plc-more{position:relative;z-index:2;margin-top:58px;text-align:center}
+.plc-mf{display:flex;justify-content:center;align-items:center}
+.plc-mf img,.plc-mf i{width:68px;height:68px;border-radius:50%;box-sizing:border-box;border:3px solid #0A1B44;box-shadow:0 0 0 2px #FFC23C}
+.plc-mf img{object-fit:cover;object-position:50% 38%;background:#14264F}
+.plc-mf>*+*{margin-left:-12px}
+.plc-mf i{display:grid;place-items:center;background:linear-gradient(135deg,#FFE29A,#FFB224);color:#0B1630}
+.plc-mf i svg{width:28px;height:28px}
+.plc .plc-more h3{margin:20px 0 0;padding-bottom:.12em;font:800 clamp(2.2rem,5.4vw,4rem)/1.08 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.03em;background:linear-gradient(90deg,#FFE29A,#FFC23C 45%,#FF9F1C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plc-more p{margin:12px auto 0;max-width:620px;font-size:1.1rem;line-height:1.6;color:rgba(255,255,255,.84);text-wrap:balance}
+.plc-more+.plc-tick{margin-top:52px}
+@media (max-width:900px){.plc-more{margin-top:44px}.plc-mf img,.plc-mf i{width:58px;height:58px}.plc-more p{font-size:1rem}.plc-more+.plc-tick{margin-top:40px}}`;
 
   const p = PLACED[0];
   const WA = 'https://wa.me/919870259245?text=' + encodeURIComponent('Hi MARS, I saw your placement gallery. I want to get job-ready too. Which course should I take?');
@@ -222,8 +234,10 @@
       <span class="plc-chip c3"><i>▲</i>MIS reporting</span>
     </div>`}
   </div></div>
+  <div class="wrap plc-more"><div class="plc-mf" aria-hidden="true">${SHOW.map(q => `<img src="${esc(q.poster)}" alt="" loading="lazy">`).join('')}<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></div>
+    <h3>And Many More...</h3>
+    <p>The people you see here are only a few examples. Many more <span style="white-space:nowrap">MARS-trained</span> professionals have secured jobs across various organisations.</p></div>
   <div class="plc-tick" aria-hidden="true"><div>${ticker.join('')}${ticker.join('')}</div></div>
-  <div class="wrap" style="position:relative;z-index:2;text-align:center;margin-top:26px"><p style="margin:0;color:rgba(255,255,255,.75)"><b style="color:#fff">${SHOW.map(q => esc(q.name)).join(', ')}</b> and many more · placed by MARS after completing their training.</p></div>
 </section>`;
 
   // videos: play silently when on screen; tap for sound (only one plays with sound at a time)
