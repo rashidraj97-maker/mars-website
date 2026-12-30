@@ -6,6 +6,140 @@
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
   {
+    slug: 'row-number-rank-dense-rank-sql',
+    title: 'ROW_NUMBER vs RANK vs DENSE_RANK in SQL, with worked examples',
+    cat: 'Data & Analytics',
+    course: 'SQL',
+    date: '2026-12-30',
+    read: 6,
+    excerpt: 'ROW_NUMBER, RANK and DENSE_RANK in SQL explained on one sample table: how ties are numbered, the second-highest salary query, top N per group and duplicates.',
+    body: `
+<p>"What is the difference between ROW_NUMBER, RANK and DENSE_RANK?" is one of the most common SQL interview questions for data analyst and MIS roles. It is often followed by "now find the second-highest salary". Many candidates know the definitions but pick the wrong function when the data has ties.</p>
+<p>The short answer: all three number the rows in an order you choose. <b>ROW_NUMBER</b> gives every row a different number, even when values tie. <b>RANK</b> gives tied rows the same number and then skips numbers (1, 1, 3). <b>DENSE_RANK</b> gives tied rows the same number and does not skip (1, 1, 2). This article shows the difference on one small table, then solves three real tasks with it. The queries are written for Microsoft SQL Server, and the results shown are the actual output of each query on the sample data.</p>
+
+<h2>The sample table</h2>
+<p>Run this script in a new query window. It creates a small Employees table with two deliberate ties, because ties are where the three functions behave differently.</p>
+<pre><code>CREATE TABLE Employees (
+  EmpID      INT PRIMARY KEY,
+  EmpName    VARCHAR(30),
+  Department VARCHAR(20),
+  Salary     INT
+);
+
+INSERT INTO Employees VALUES
+(1, 'Anil',   'Sales',    52000),
+(2, 'Bina',   'Sales',    61000),
+(3, 'Chetan', 'Sales',    61000),
+(4, 'Deepa',  'Sales',    45000),
+(5, 'Esha',   'Accounts', 58000),
+(6, 'Farhan', 'Accounts', 49000),
+(7, 'Gita',   'Accounts', 49000),
+(8, 'Hari',   'Accounts', 40000),
+(9, 'Ishaan', 'HR',       47000);</code></pre>
+<p>Bina and Chetan share the top salary, and Farhan and Gita share another. The values are sample data only.</p>
+
+<h2>ROW_NUMBER, RANK and DENSE_RANK side by side</h2>
+<p>All three are window functions. They need an <code>OVER</code> clause, and inside it an <code>ORDER BY</code> that decides the numbering.</p>
+<pre><code>SELECT EmpName, Salary,
+  ROW_NUMBER() OVER (ORDER BY Salary DESC, EmpID) AS RowNum,
+  RANK()       OVER (ORDER BY Salary DESC)        AS Rnk,
+  DENSE_RANK() OVER (ORDER BY Salary DESC)        AS DenseRnk
+FROM Employees
+ORDER BY Salary DESC, EmpID;</code></pre>
+<p>Result:</p>
+<pre><code>EmpName  Salary  RowNum  Rnk  DenseRnk
+Bina     61000   1       1    1
+Chetan   61000   2       1    1
+Esha     58000   3       3    2
+Anil     52000   4       4    3
+Farhan   49000   5       5    4
+Gita     49000   6       5    4
+Ishaan   47000   7       7    5
+Deepa    45000   8       8    6
+Hari     40000   9       9    7</code></pre>
+<p>Read the Esha row carefully. ROW_NUMBER says 3 because she is the third row. RANK says 3 because two people are ahead of her. DENSE_RANK says 2 because hers is the second-highest <i>salary value</i>. That one row is the whole interview answer.</p>
+<p>Notice <code>EmpID</code> in the ROW_NUMBER order. Without a tie-breaker, SQL Server may number Bina and Chetan either way round, and the result can change between runs. Always add a unique column after the main sort when you use ROW_NUMBER.</p>
+
+<h2>Task 1: find the second-highest salary</h2>
+<p>You cannot use a window function directly in <code>WHERE</code>, because WHERE is processed before the SELECT list. Put the ranking in a common table expression (CTE) and filter outside it.</p>
+<pre><code>WITH Ranked AS (
+  SELECT Salary,
+    DENSE_RANK() OVER (ORDER BY Salary DESC) AS DenseRnk
+  FROM Employees
+)
+SELECT DISTINCT Salary
+FROM Ranked
+WHERE DenseRnk = 2;</code></pre>
+<p>Result: <b>58000</b>. Now see what happens with the other two functions on the same data:</p>
+<ul>
+<li><b>RANK = 2</b> returns no rows at all, because the ranks jump from 1 to 3.</li>
+<li><b>ROW_NUMBER = 2</b> returns Chetan with 61000, which is the highest salary again, not the second-highest.</li>
+</ul>
+<p>So DENSE_RANK is the correct choice whenever the question is about distinct values. Change <code>2</code> to any N to get the Nth-highest salary. The older answer without window functions also works for N = 2:</p>
+<pre><code>SELECT MAX(Salary) AS SecondHighest
+FROM Employees
+WHERE Salary &lt; (SELECT MAX(Salary) FROM Employees);</code></pre>
+<p>It returns 58000 too, but it becomes clumsy for the third or fifth highest. In an interview, give the DENSE_RANK version and mention this one as an alternative.</p>
+
+<h2>Task 2: top 2 salaries in each department</h2>
+<p><code>PARTITION BY</code> restarts the numbering for each group, so you can rank within every department in one query.</p>
+<pre><code>WITH Ranked AS (
+  SELECT Department, EmpName, Salary,
+    DENSE_RANK() OVER (PARTITION BY Department
+                       ORDER BY Salary DESC) AS DeptRank
+  FROM Employees
+)
+SELECT Department, EmpName, Salary, DeptRank
+FROM Ranked
+WHERE DeptRank &lt;= 2
+ORDER BY Department, DeptRank, EmpName;</code></pre>
+<p>Result:</p>
+<pre><code>Department  EmpName  Salary  DeptRank
+Accounts    Esha     58000   1
+Accounts    Farhan   49000   2
+Accounts    Gita     49000   2
+HR          Ishaan   47000   1
+Sales       Bina     61000   1
+Sales       Chetan   61000   1
+Sales       Anil     52000   2</code></pre>
+<p>Ties are kept, so Accounts shows three people. If the report must show exactly one person per department (for example, one name per branch on an MIS sheet), switch to ROW_NUMBER with a tie-breaker and filter on <code>= 1</code>:</p>
+<pre><code>ROW_NUMBER() OVER (PARTITION BY Department
+                   ORDER BY Salary DESC, EmpID) AS RowNum</code></pre>
+<p>With <code>WHERE RowNum = 1</code> this returns Esha, Ishaan and Bina: one row per department. Deciding whether ties should be kept is a business question, so confirm it with whoever asked for the report.</p>
+
+<h2>Task 3: remove duplicate records</h2>
+<p>ROW_NUMBER is the standard tool for duplicates. Suppose a CustomerImport table has the same mobile number loaded more than once, and you want to keep only the latest record for each number.</p>
+<pre><code>WITH Numbered AS (
+  SELECT ImportID, Mobile, CustomerName, ImportedOn,
+    ROW_NUMBER() OVER (PARTITION BY Mobile
+                       ORDER BY ImportedOn DESC, ImportID DESC) AS RowNum
+  FROM CustomerImport
+)
+SELECT * FROM Numbered
+WHERE RowNum &gt; 1;</code></pre>
+<p>Every row with RowNum greater than 1 is an older copy. Check the list first. When you are sure, SQL Server lets you delete through the CTE by replacing the final SELECT with <code>DELETE FROM Numbered WHERE RowNum &gt; 1;</code>. Take a backup or test on a copy of the table before deleting anything on live data.</p>
+
+<h2>Which one should you use?</h2>
+<ul>
+<li><b>ROW_NUMBER</b>: exactly one row per position, removing duplicates, picking one record per group, paging through results.</li>
+<li><b>RANK</b>: sports-style or competition ranks, where two people tied for first means the next person is third.</li>
+<li><b>DENSE_RANK</b>: Nth-highest value, top N distinct values, salary bands or grade positions with no gaps.</li>
+</ul>
+<p>If you are new to SQL, start with <a href="/blog/sql-for-beginners-select-join-group-by">SELECT, JOIN and GROUP BY</a> first. Window functions make much more sense once grouping is comfortable.</p>
+
+<h2>Practise window functions in the MARS SQL course</h2>
+<p>The MARS <a href="/course/sql">SQL course</a> teaches Microsoft SQL Server from the basics to advanced analytics in 2.5 months (20 hours), online or in the classroom in Kolkata. Subqueries, CTEs and window functions are part of the syllabus, along with joins and GROUP BY, views and stored procedures, indexing and query tuning, and SQL for MIS, sales and inventory analysis.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Do these functions work in MySQL and PostgreSQL?</h3>
+<p>Yes. ROW_NUMBER, RANK and DENSE_RANK work with the same OVER syntax in PostgreSQL and in MySQL 8.0 and later. Older MySQL versions do not support window functions.</p>
+<h3>Can I use PARTITION BY without ORDER BY?</h3>
+<p>For these three functions, SQL Server requires an ORDER BY inside OVER. PARTITION BY is optional; without it the whole result is treated as one group.</p>
+<h3>Why does my ROW_NUMBER result change every time I run it?</h3>
+<p>Because the ORDER BY inside OVER has ties and no tie-breaker. Add a unique column, such as an ID, after the main sort column so the order is fixed.</p>
+`
+  },
+  {
     slug: 'gst-in-tally-prime-setup-sales-entry',
     title: 'GST in Tally Prime: set-up, tax ledgers and sales entry',
     cat: 'ERP & Accounting',
@@ -930,7 +1064,7 @@ HAVING SUM(Amount) &gt; 10000;</code></pre>
 <p>This explains a puzzle that confuses many beginners: you cannot use a column alias from SELECT inside WHERE, but you can use it in ORDER BY.</p>
 
 <h2>Learn SQL step by step with MARS</h2>
-<p>Once these basics feel natural, the next steps are subqueries, common table expressions (CTEs) and window functions for rankings and running totals. If you are planning a wider analytics path, our <a href="/blog/data-analytics-for-beginners-roadmap">data analytics roadmap</a> shows where SQL fits alongside Excel and Power BI.</p>
+<p>Once these basics feel natural, the next steps are subqueries, common table expressions (CTEs) and <a href="/blog/row-number-rank-dense-rank-sql">window functions such as ROW_NUMBER, RANK and DENSE_RANK</a> for rankings and running totals. If you are planning a wider analytics path, our <a href="/blog/data-analytics-for-beginners-roadmap">data analytics roadmap</a> shows where SQL fits alongside Excel and Power BI.</p>
 <p>The MARS <a href="/course/sql">SQL course</a> teaches Microsoft SQL Server from the basics to advanced analytics in 2.5 months (20 hours), online or in the classroom in Kolkata. It covers database design with tables, keys, relationships and constraints; SELECT, WHERE, joins, GROUP BY and HAVING; subqueries, CTEs and window functions; views, stored procedures, functions and triggers; indexing, execution plans and query tuning; SQL for MIS, sales and inventory analysis; and Python integration with AI-assisted query writing.</p>
 
 <h2>Frequently asked questions</h2>

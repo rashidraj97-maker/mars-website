@@ -1,78 +1,78 @@
 {
  "/": {
-  "hash": "b9a6b17400c3783fa60bd725c73a27f495c7a38b",
-  "date": "2026-12-28"
+  "hash": "38d1fd5565343f2b6b599f0b7d54fd8c087d355e",
+  "date": "2026-12-30"
  },
  "/courses": {
-  "hash": "66fa6d65fa23e897a95cbee134c079c46af01385",
-  "date": "2026-12-29"
+  "hash": "1798a483cb8073acc4d63ad11a7cc437148647fa",
+  "date": "2026-12-30"
  },
  "/reviews": {
-  "hash": "4fc68e888e1c0fc459be20b331d1a7d1d7899cab",
-  "date": "2026-12-28"
+  "hash": "5b7a8cabf7dd12c0850026b8cd5257b1f76d74ad",
+  "date": "2026-12-30"
  },
  "/gallery": {
-  "hash": "2a710a88fba3c367837725d0fa90f312504b4964",
-  "date": "2026-12-28"
+  "hash": "828cd6929de842147feb33e759da87a9e2425766",
+  "date": "2026-12-30"
  },
  "/jobs": {
-  "hash": "ddcc7863b30fe70e3864b125a40466c66fb5014d",
-  "date": "2026-12-28"
+  "hash": "740d752e0fe595bca403327d971a4b68b8f96483",
+  "date": "2026-12-30"
  },
  "/corporate-enquiry": {
-  "hash": "601ce0a7f96da1252935c632bbf1aecb4baf4647",
-  "date": "2026-12-28"
+  "hash": "5c8b78de4de9996c1b06d2cb8703cbba223e86d6",
+  "date": "2026-12-30"
  },
  "/downloads": {
-  "hash": "2ff8e3c9127bf5a52da25fe58b480520321891f2",
-  "date": "2026-12-28"
+  "hash": "ba4b771153ef804ae31855ed58441837e348d513",
+  "date": "2026-12-30"
  },
  "/certificate": {
-  "hash": "f9499b1231a016eda694618b10c2987c01a73e44",
-  "date": "2026-12-28"
+  "hash": "cf841d463e441e43cdf7c695257af14f68dfbd46",
+  "date": "2026-12-30"
  },
  "/join": {
-  "hash": "976dd38df74ee7bc80b91eb29ca74ad3b95b54b6",
-  "date": "2026-12-28"
+  "hash": "add2429affd6966d266bf1dfb345a613eaf3389d",
+  "date": "2026-12-30"
  },
  "/refund-policy": {
   "hash": "796343548fdc16ce11b89121437c1a90b36ff108",
   "date": "2026-12-28"
  },
  "/corporate-training": {
-  "hash": "d04b35b9ba66be318d51c060653a42ed85915ae0",
-  "date": "2026-12-28"
+  "hash": "0b2dff9a243961ee3d1b2aa686b7a123281a304f",
+  "date": "2026-12-30"
  },
  "/corporate-training/advanced-excel": {
-  "hash": "c67796dc471fedf16af02cb9e00139b00ad4facd",
-  "date": "2026-12-28"
+  "hash": "ba5fb4c4d423dcf2c1e8d034c9a2f371b6cf1335",
+  "date": "2026-12-30"
  },
  "/corporate-training/generative-ai": {
-  "hash": "a27eb4e92bdffa3c3cbd01b43432f96234553a54",
-  "date": "2026-12-28"
+  "hash": "cdd7299dc59ee581e91819829e99fcd9278e769a",
+  "date": "2026-12-30"
  },
  "/corporate-training/power-bi": {
-  "hash": "d7f103f2572ac5167ce9511efb143ce13a53b2fa",
-  "date": "2026-12-28"
+  "hash": "90f76454345d228c0eddd8d5c77695b5e34451c3",
+  "date": "2026-12-30"
  },
  "/corporate-training/google-sheets-apps-script": {
-  "hash": "d01a0406d83cc5b7af053f21b6a5037fe8003677",
-  "date": "2026-12-28"
+  "hash": "436b85e136e7b9c705ede419ea7e9370ef2bc224",
+  "date": "2026-12-30"
  },
  "/corporate-training/advanced-powerpoint": {
-  "hash": "39ea2d9cbddc9d28d2c612800c4232e758a5d927",
-  "date": "2026-12-28"
+  "hash": "cf6fa6a0b13c880df85368200186b8bd73a83529",
+  "date": "2026-12-30"
  },
  "/corporate-training/ms-office": {
-  "hash": "25ff1a7ee44edad482721f2c9f95c2f43ad59b36",
-  "date": "2026-12-28"
+  "hash": "6394524421351b53160b9acef0fcb85fbdba66b1",
+  "date": "2026-12-30"
  },
  "/corporate-training/data-analytics": {
-  "hash": "8e963d1a66f9cbf9d809493c5f5151df39975070",
-  "date": "2026-12-28"
+  "hash": "118b0862ee72d3207997d0e6a639e741f263546c",
+  "date": "2026-12-30"
  },
  "/corporate-training/excel-vba-automation": {
-  "hash": "1cebbc4092e1301a28da9461c787f1f55e0eda32",
-  "date": "2026-12-28"
+  "hash": "7f00c7a20bedec4852b3df70487927f15d7c6478",
+  "date": "2026-12-30"
  }
 }
