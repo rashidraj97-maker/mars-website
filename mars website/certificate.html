@@ -75,7 +75,7 @@
       <label data-m="enr">Enrollment ID *<input name="id" id="cid" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. MARS-2611-0123"></label>
       <label data-m="cert" hidden>Certificate ID *<input name="certNo" id="cno" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="As printed, e.g. MARS2023-CL-662"></label>
       <label data-m="cert" hidden>Your name *<input name="name" id="cname" autocomplete="name" placeholder="As printed on your certificate"></label>
-      <label id="cphl"><span id="cphlt">Registered mobile number *</span><input name="phone" id="cph" required inputmode="numeric" autocomplete="tel" placeholder="The 10-digit number you enrolled with"></label>
+      <label id="cphl"><span id="cphlt">Registered mobile number *</span><input name="phone" id="cph" required type="tel" inputmode="tel" autocomplete="tel-national" placeholder="The number you enrolled with"></label>
       <input type="checkbox" name="hardcopy" id="chc" hidden>
       <p class="small cf-hcnote">Want a printed certificate? After you pass, <a href="exam.html">order a hard copy for ₹100 on the Exam page</a> and collect it from our office 10 days later.</p>
       <p class="err" id="cerr" role="alert" hidden></p>
@@ -134,9 +134,11 @@
 <script src="assets/site.js"></script>
 <script src="assets/back-top.js" defer></script>
 <script src="assets/ai-chat.js" defer></script>
+<script src="assets/country-code.js?v=1"></script>
 <script>
 (() => {
   const f = document.getElementById('certForm'), $ = id => document.getElementById(id), err = $('cerr'), wait = $('cwait'), btn = $('cbtn');
+  MARS_CC.attach($('cph'));
   // Demo mode (certificate?demo): shows every screen without checking real records
   const DEMO = /[?&]demo\b/.test(location.search), plus = d => new Date(Date.now() + d * 864e5).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
   if (DEMO) f.insertAdjacentHTML('afterbegin', '<p class="cf-demo"><b>Demo mode</b> Nothing is checked against real records. Try Enrollment ID <b>DEMO-READY</b> (certificate ready) or <b>DEMO-WAIT</b> (not ready yet) with any 10-digit mobile number, or choose Certificate ID and try <b>MARS2023-CL-662</b> with the name <b>Demo Student</b>.</p>');
@@ -153,7 +155,7 @@
     f.querySelectorAll('[data-m]').forEach(el => { el.hidden = el.dataset.m !== m; });
     $('cphl').hidden = old && !$('chc').checked;
     $('cphlt').textContent = old ? 'Mobile number * (for the printed copy)' : 'Registered mobile number *';
-    $('cph').placeholder = old ? 'So our office can reach you' : 'The 10-digit number you enrolled with';
+    $('cph').placeholder = old ? 'So our office can reach you' : 'The number you enrolled with';
     f.querySelectorAll('.cf-idw').forEach(el => { el.textContent = old ? 'certificate ID' : 'Enrollment ID'; });
     $('cnote').textContent = old ? 'We check the certificate ID and your name before showing the certificate.' : 'We check your Enrollment ID and mobile number before showing the certificate.';
   };
@@ -166,15 +168,15 @@
   const show = (el, html) => { el.innerHTML = html; el.hidden = !html; };
   f.addEventListener('submit', async ev => {
     ev.preventDefault(); show(err, ''); show(wait, '');
-    const old = mode() === 'cert', id = $('cid').value.trim().toUpperCase(), phone = $('cph').value.replace(/\D/g, '').slice(-10), hard = $('chc').checked;
+    const old = mode() === 'cert', id = $('cid').value.trim().toUpperCase(), phone = MARS_CC.full($('cph')), hard = $('chc').checked;
     const certNo = $('cno').value.trim().toUpperCase().replace(/\s+/g, ''), name = $('cname').value.trim();
     if (old) {
       if (!certNo) return show(err, 'Please enter your certificate ID as printed on your certificate.');
       if (!name) return show(err, 'Please enter your name as printed on your certificate.');
-      if (hard && phone.length !== 10) return show(err, 'Please enter your 10-digit mobile number for the printed copy.');
+      if (hard && !phone) return show(err, MARS_CC.err($('cph')));
     } else {
       if (!id) return show(err, 'Please enter your Enrollment ID.');
-      if (phone.length !== 10) return show(err, 'Please enter the 10-digit mobile number you registered with.');
+      if (!phone) return show(err, MARS_CC.err($('cph')));
     }
     const body = old ? { action: 'certLookup', certNo, name, hardcopy: hard, phone: hard ? phone : '' } : { action: 'certLookup', id, phone, hardcopy: hard };
     btn.disabled = true; btn.textContent = 'Checking…';

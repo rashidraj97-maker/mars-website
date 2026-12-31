@@ -32,7 +32,7 @@
 
   /* ---------- state ---------- */
   const q = new URLSearchParams(location.search), me = tab(MKEY) || {};
-  const ui = { step: 'login', id: String(q.get('id') || me.id || '').trim().toUpperCase(), ph: me.ph || '', err: '', busy: false, st: null, agree: false, payMsg: '', paidOk: false, done: null, cert: null, review: false, confirm: false, note: '' };
+  const ui = { step: 'login', id: String(q.get('id') || me.id || '').trim().toUpperCase(), ph: me.ph || '', cc: me.cc || 'IN', err: '', busy: false, st: null, agree: false, payMsg: '', paidOk: false, done: null, cert: null, review: false, confirm: false, note: '' };
   let sess = local(SKEY);   // the running exam: { attemptId, token, endsAt, offset, questions, answers, marks, i, kind, course, id }
   if (sess && !(sess.attemptId && sess.token && Array.isArray(sess.questions) && sess.questions.length)) { sess = null; local(SKEY, null); }
   /* Sample exam: a free practice run of the real exam (any course with Sample Exam = Yes in Exam Settings). Nothing is recorded.
@@ -48,7 +48,8 @@
   let smpCats = null;   // [{ name, list: [sample] }] or null for the flat layout
   const ckey = t => String(t || '').toLowerCase().replace(/\s+/g, ' ').trim();
   const smpOf = () => (ui.smp || []).find(x => x.course === ui.smpC) || (ui.smp || [])[0];
-  const who = () => Object.assign({ id: ui.id, phone: ui.ph }, ui.course ? { course: ui.course } : null);   // course: only when one ID has more than one exam (r.old)
+  const phone = () => MARS_CC.number(ui.cc, ui.ph);   // the whole number with its country code (assets/country-code.js)
+  const who = () => Object.assign({ id: ui.id, phone: phone() }, ui.course ? { course: ui.course } : null);   // course: only when one ID has more than one exam (r.old)
   const now = () => Date.now() + ((sess && sess.offset) || 0);
 
   /* ---------- screens ---------- */
@@ -56,7 +57,7 @@
     return `<form class="jform xp-form" id="xpLogin" novalidate>
       <h2>Check your exam</h2>
       <label>Enrollment ID *<input id="xpId" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. MARS-2611-0123" value="${esc(ui.id)}"></label>
-      <label>Registered mobile number *<input id="xpPh" required type="tel" inputmode="numeric" autocomplete="tel" placeholder="The 10-digit number you enrolled with" value="${esc(ui.ph)}"></label>
+      <label>Registered mobile number *<input id="xpPh" required type="tel" inputmode="tel" autocomplete="tel-national" placeholder="The number you enrolled with" value="${esc(ui.ph)}"></label>
       ${ui.err ? `<p class="err" role="alert">${esc(ui.err)}</p>` : ''}
       <button class="btn prime" type="submit"${ui.busy ? ' disabled' : ''}>${ui.busy ? 'Checking…' : 'Check my exam'}</button>
       <p class="small">We check your Enrollment ID and mobile number, then show whether your exam is open and what to do next.</p>
@@ -251,6 +252,7 @@
     document.body.classList.toggle('xp-on', examOn);
     document.body.classList.toggle('xp-focus', !examOn && (ui.step === 'done' || ui.step === 'sdone'));   // the result: just the result, no banner or side notes
     root.innerHTML = examOn ? vExam() : ui.step === 'done' ? vDone() : ui.step === 'sdone' && ui.sdone ? vSmpDone() : ui.step === 'sintro' && smpOf() ? vSmpIntro() : ui.step === 'status' && ui.st ? vStatus() : vLogin();
+    MARS_CC.attach(fv('xpPh'), ui.cc, k => { ui.cc = k; });
     document.getElementById('xpOv')?.remove();
     if (examOn && ui.confirm) { document.body.insertAdjacentHTML('beforeend', vConfirm()); document.querySelector('#xpOv .btn')?.focus(); }
   }
@@ -261,12 +263,12 @@
     ui.err = ''; ui.payMsg = ''; busy(true);
     const r = await api(Object.assign({ op: 'status' }, who())); ui.busy = false;
     if (!r.ok) { ui.step = 'login'; ui.err = r.error; render(); return fv('xpId')?.focus(); }
-    tab(MKEY, { id: ui.id, ph: ui.ph });
+    tab(MKEY, { id: ui.id, ph: ui.ph, cc: ui.cc });
     ui.st = r; ui.step = 'status'; ui.cert = null; ui.agree = false; ui.hc = null; ui.hcNew = false; ui.hcMsg = ''; render(); toTop();
     if (r.status === 'passed') { if (r.cert) { ui.cert = r.cert; render(); } else loadCert(); }
   }
   async function loadCert() {
-    const c = await certLookup(ui.id, ui.ph);
+    const c = await certLookup(ui.id, phone());
     ui.cert = c && c.ok ? c : { ready: false, reason: 'Your certificate is being prepared. You can also get it on the certificate page.' };
     render();
   }
@@ -405,9 +407,9 @@
   });
   root.addEventListener('submit', e => {
     if (e.target.id !== 'xpLogin') return; e.preventDefault();
-    ui.course = ''; ui.id = fv('xpId').value.trim().toUpperCase(); ui.ph = fv('xpPh').value.replace(/\D/g, '').slice(-10);
+    ui.course = ''; ui.id = fv('xpId').value.trim().toUpperCase(); ui.ph = fv('xpPh').value.trim(); ui.cc = MARS_CC.iso(fv('xpPh'));
     if (!ui.id) { ui.err = 'Please enter your Enrollment ID.'; render(); return fv('xpId').focus(); }
-    if (ui.ph.length !== 10) { ui.err = 'Please enter the 10-digit mobile number you enrolled with.'; render(); return fv('xpPh').focus(); }
+    if (!phone()) { ui.err = MARS_CC.err(fv('xpPh')); render(); return fv('xpPh').focus(); }
     check();
   });
   root.addEventListener('input', e => {   // course search in the sample card: redraws only the list, so typing is not interrupted
@@ -430,7 +432,7 @@
   /* ---------- start ---------- */
   render();
   if (sess) { const left = Math.round((sess.endsAt - now()) / 1000); if (left <= 0) finish(true); else ui.note = 'Welcome back. Your exam carries on where you left off. The timer did not stop.'; render(); }
-  else if (ui.id && ui.ph.length === 10) check();
+  else if (ui.id && phone()) check();
   else if (ui.id) setTimeout(() => fv('xpPh')?.focus(), 50);
   if (SAMPLE_ON) smpLoad();
   setInterval(tick, 1000);
