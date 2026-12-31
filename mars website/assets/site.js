@@ -496,7 +496,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const rv = $$('.rv');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-    rv.forEach(el => io.observe(el));
+    // what is on the screen when the page opens is shown at once, without the slide-up
+    if (scrollY < 10) rv.forEach(el => { if (el.getBoundingClientRect().top < innerHeight) { el.style.transition = 'none'; el.classList.add('in'); requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transition = ''; })); } });
+    rv.forEach(el => { if (!el.classList.contains('in')) io.observe(el); });
   } else rv.forEach(el => el.classList.add('in'));
   // ISO certificate viewer
   const iso = $('#isoDlg');
@@ -1105,7 +1107,7 @@ function galleryPage() {
     const corp = G.filter(e => !isCert(e)), certP = G.filter(isCert).reduce((l, e) => l.concat(e.p), []);
     gtabs.forEach(t => t.setAttribute('aria-selected', t.dataset.tab === tab));
     const c1 = $('#gtc1'), c2 = $('#gtc2'); if (c1) c1.textContent = corp.length; if (c2) c2.textContent = certP.length;
-    const tabsWrap = $('.gtabs'); if (tabsWrap) tabsWrap.hidden = !certP.length;
+    const tabsWrap = $('.gtabs'); if (tabsWrap) { tabsWrap.hidden = !certP.length; tabsWrap.classList.remove('wait'); }
     if (!certP.length) tab = 'corp';
     if (certi) certi.hidden = tab !== 'cert'; if (gtools) gtools.hidden = tab === 'cert';
     const h1 = $('.page-hero h1'), hp = $('.page-hero p'); if (h1 && !h1.dataset.corp) { h1.dataset.corp = h1.innerHTML; hp.dataset.corp = hp.innerHTML; }
@@ -1146,12 +1148,16 @@ function galleryPage() {
   // The first drawing waits for it (at most 0.9 s) so Drive albums appear together with the rest instead of popping in later.
   const pic = (id, w) => `https://lh3.googleusercontent.com/d/${encodeURIComponent(id)}=w${w}`;
   const viaScript = () => /^https:\/\/script\.google\.com\//.test(SITE.api) ? fetch(SITE.api + '?action=gallery').then(r => r.json()) : null;
-  const load = fetch('/api/gallery').then(r => r.ok ? r.json() : Promise.reject(r.status)).catch(viaScript).then(d => {
+  const merge = d => {
     const add = ((d && d.events) || []).filter(e => e.ids && e.ids.length).map(e => ({ t: e.t, s: e.s, d: e.d, y: Number(e.y) || new Date().getFullYear(), drive: 1, p: e.ids.map(id => ({ src: pic(id, 800), full: pic(id, 1800) })) }));
     add.forEach(e => { const same = G.find(x => x.t.toLowerCase() === e.t.toLowerCase() && x.y === e.y); if (same) same.p = e.p.concat(same.p); else G.push(e); });
     G.sort((a, b) => b.y - a.y || (b.drive || 0) - (a.drive || 0));   // newest year first; within a year, Drive uploads first
     return add.length;
-  }).catch(() => 0);
+  };
+  // seen earlier in this visit: drawn at once from the kept copy, so nothing moves
+  const KEEP = 'mars_gal1';
+  try { const k = JSON.parse(sessionStorage.getItem(KEEP) || 'null'); if (k && Date.now() - k.at < 10 * 60e3) { merge(k.d); draw(); return; } } catch (e) {}
+  const load = fetch('/api/gallery').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => { try { if (d && d.events && d.events.length) sessionStorage.setItem(KEEP, JSON.stringify({ at: Date.now(), d })); } catch (e) {} return d; }).catch(viaScript).then(merge).catch(() => 0);
   let drawn = false;
   const first = setTimeout(() => { if (!drawn) { drawn = true; draw(); } }, 900);
   load.then(n => { clearTimeout(first); if (!drawn || n) { drawn = true; draw(); } });

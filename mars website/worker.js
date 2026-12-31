@@ -630,17 +630,20 @@ async function coursesPage(req, env, ctx) {
   html = steadyClass(html);
   return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': OBAR_LIVE ? 'public, max-age=120' : 'private, no-store' } });
 }
-/* GET / : the home page with the running offer line already at the top, for the same reason. The page never waits more than 0.3 s
+/* GET / and every other page with the menu (BAR_PAGES): the running offer line is already at the top, so the page does not drop when it opens. The page never waits more than 0.3 s
    for the offers: if they are late or anything fails, the plain page is sent and the website's script adds the line as before. */
+const BAR_PAGES = /^\/($|(corporate-training|blog)(\/[a-z0-9-]+)?$|(downloads|exam|gallery|jobs|reviews|certificate|join|corporate-enquiry|refund-policy)$)/;   // same list as run_worker_first in wrangler.jsonc
 async function homePage(req, env, ctx) {
   if (new URL(req.url).searchParams.get('preview') === 'off') return env.ASSETS.fetch(req);
   try {
+    const u = new URL(req.url); u.search = '';
+    const page = await env.ASSETS.fetch(new Request(u));   // a clean request: never a "not modified" answer without the page
+    if (page.status !== 200 || !/text\/html/.test(page.headers.get('Content-Type') || '')) return env.ASSETS.fetch(req);
     const bar = await Promise.race([offerBarHtml(ctx), new Promise(r => setTimeout(r, 300, ''))]);
     if (!bar) return env.ASSETS.fetch(req);
-    const page = await env.ASSETS.fetch(new Request(new URL('/', req.url)));
-    if (page.status !== 200) return env.ASSETS.fetch(req);
-    const html = await page.text();
-    return new Response(/id="obar"/.test(html) ? html : html.replace(/<body([^>]*)>/, (m) => m + '\n' + bar), { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=120' } });
+    const html = await page.text(), hd = new Headers(page.headers);
+    ['ETag', 'Content-Length', 'Last-Modified'].forEach(k => hd.delete(k)); hd.set('Cache-Control', 'public, max-age=120');
+    return new Response(/id="obar"/.test(html) ? html : html.replace(/<body([^>]*)>/, (m) => m + '\n' + bar), { status: 200, headers: hd });
   } catch (e) { return env.ASSETS.fetch(req); }
 }
 async function coursePage(req, env, ctx, slug) {
@@ -1011,7 +1014,7 @@ export default {
     if (cm && req.method === 'GET') return coursePage(req, env, ctx, cm[1].toLowerCase());
     const old = legacy(url);   // old WordPress addresses and hacked spam pages (only reached when no page of the site matches)
     if (old) return old;
-    if (url.pathname === '/' && req.method === 'GET') return homePage(req, env, ctx);
+    if (BAR_PAGES.test(url.pathname) && req.method === 'GET') return homePage(req, env, ctx);
     return env.ASSETS.fetch(req);
   }
 };
