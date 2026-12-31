@@ -2006,3 +2006,14 @@ html.js .head+main{margin-top:42px}
 .js .hero .badges{min-height:164px;align-content:flex-start}
 @media(max-width:900px){.js .hero .badges{min-height:106px}}
 @media(max-width:480px){.js .hero .badges{min-height:206px}}
+/* Compiled feedback forms on a review card: heading and note of the bars, short comments from participants */
+.fbk .bars-h{font-size:.84rem;font-weight:700;color:var(--ink)}
+.fbk .bars-n{font-size:.8rem;color:var(--muted)}
+.fbk-q{display:grid;gap:8px}
+.fbk-q p{margin:0;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:.94rem;line-height:1.5;color:var(--ink)}
+.fbk-q small{display:block;margin-top:3px;font-size:.8rem;color:var(--muted)}
+.fbk.wide{grid-column:1/-1}
+.fbk-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;align-items:center}
+.fbk-c{display:flex;flex-direction:column;gap:14px;min-width:0}
+.fbk.wide .fbk-q{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.fbk-2,.fbk.wide .fbk-q{grid-template-columns:minmax(0,1fr)}}
