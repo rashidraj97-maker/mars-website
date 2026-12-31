@@ -20,7 +20,7 @@
   const local = (k, v) => keep(window.localStorage, k, v), tab = (k, v) => keep(window.sessionStorage, k, v);
   const initials = n => String(n || '').split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase() || 'M';
   const WA = CFG.whatsapp || '919870259245';
-  const waLink = (id, why) => `https://wa.me/${WA}?text=${encodeURIComponent(`Hi, about my online exam (${why}). Enrollment ID: ${id}`)}`;
+  const waLink = (id, why) => `https://wa.me/${WA}?text=${encodeURIComponent(`Hi, about my online exam (${why}). ID: ${id}`)}`;
   const api = b => !API ? Promise.resolve({ ok: false, error: 'The exam is not connected yet.' })
     : fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action: 'exam' }, b)) }).then(r => r.json())
       .catch(() => ({ ok: false, error: 'Could not connect. Please check your internet and try again.' }));
@@ -48,18 +48,25 @@
   let smpCats = null;   // [{ name, list: [sample] }] or null for the flat layout
   const ckey = t => String(t || '').toLowerCase().replace(/\s+/g, ' ').trim();
   const smpOf = () => (ui.smp || []).find(x => x.course === ui.smpC) || (ui.smp || [])[0];
-  const who = () => ({ id: ui.id, phone: ui.ph });
+  /* Older batches: participants listed in the sheet's OLD BI EXAM / OLD SQL EXAM tabs sign in with Participant ID + name.
+   * Opened with the switch above the form, or directly with /exam?old=1. false hides the switch. */
+  const OLD_ON = true;
+  Object.assign(ui, { old: OLD_ON && (q.has('old') || (!q.get('id') && !!me.old)), name: me.name || '', oc: '' });
+  const who = () => ui.old ? { id: ui.id, old: true, name: ui.name, course: ui.oc } : { id: ui.id, phone: ui.ph };
+  const idName = () => ui.old ? 'Participant ID' : 'Enrollment ID';
   const now = () => Date.now() + ((sess && sess.offset) || 0);
 
   /* ---------- screens ---------- */
   function vLogin() {
     return `<form class="jform xp-form" id="xpLogin" novalidate>
       <h2>Check your exam</h2>
-      <label>Enrollment ID *<input id="xpId" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. MARS-2611-0123" value="${esc(ui.id)}"></label>
-      <label>Registered mobile number *<input id="xpPh" required type="tel" inputmode="numeric" autocomplete="tel" placeholder="The 10-digit number you enrolled with" value="${esc(ui.ph)}"></label>
+      ${OLD_ON ? `<div class="xp-who2" role="group" aria-label="How to sign in"><button type="button" data-xp="mode" data-c="" aria-pressed="${!ui.old}">Enrollment ID<small>and mobile number</small></button><button type="button" data-xp="mode" data-c="old" aria-pressed="${ui.old}">Participant ID<small>and name (older batches)</small></button></div>` : ''}
+      ${ui.old ? `<label>Participant ID *<input id="xpId" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. MARS-123-ABC" value="${esc(ui.id)}"></label>
+      <label>Your name *<input id="xpNm" required autocomplete="name" autocapitalize="words" spellcheck="false" placeholder="As given to MARS" value="${esc(ui.name)}"></label>` : `<label>Enrollment ID *<input id="xpId" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. MARS-2611-0123" value="${esc(ui.id)}"></label>
+      <label>Registered mobile number *<input id="xpPh" required type="tel" inputmode="numeric" autocomplete="tel" placeholder="The 10-digit number you enrolled with" value="${esc(ui.ph)}"></label>`}
       ${ui.err ? `<p class="err" role="alert">${esc(ui.err)}</p>` : ''}
       <button class="btn prime" type="submit"${ui.busy ? ' disabled' : ''}>${ui.busy ? 'Checking…' : 'Check my exam'}</button>
-      <p class="small">We check your Enrollment ID and mobile number, then show whether your exam is open and what to do next.</p>
+      <p class="small">${ui.old ? 'For participants of older batches whose name is on the MARS exam list. Type your Participant ID and name, then take your exam here.' : 'We check your Enrollment ID and mobile number, then show whether your exam is open and what to do next.'}</p>
     </form>${smpCard()}`;
   }
   /* ---------- sample exam screens ---------- */
@@ -131,14 +138,14 @@
   const ck = (ok, label, val, hint) => `<li class="xp-ck ${ok ? 'ok' : 'no'}"><span class="xp-ic" aria-hidden="true">${ok ? '✓' : '✕'}</span><div><b>${label}</b><span>${val}</span>${hint ? `<small>${hint}</small>` : ''}</div></li>`;
   function checksHtml(r) {
     const c = r.checks || {}, f = c.fees || {}, co = c.course || {}, i = r.info;
-    const rows = [
+    const rows = r.old ? [ck(true, 'Participant ID and name', 'Matched')] : [
       ck(f.ok, 'Course fee', f.ok ? 'Fully paid' : f.balance > 0 ? `${inr(f.balance)} due` : 'Not fully paid', f.ok ? '' : 'Pay the balance in the MARS app under My courses.'),
       ck(co.ok, 'Course', co.ok ? `Completed on ${fmtDay(co.done)}` : 'Not marked completed yet', co.ok ? '' : 'Your trainer marks it when your batch ends.'),
       ck(!!c.access, 'Exam opened for you', c.access ? 'Yes' : 'Not yet', c.access ? '' : 'MARS opens your exam once your batch is complete.')
     ];
-    if (c.exam && c.access && f.ok && co.ok) rows.push(ck(c.exam.ok, `${esc(r.course)} exam`, c.exam.ok ? 'Open' : esc(c.exam.msg), ''));
+    if (c.exam && (r.old || (c.access && f.ok && co.ok))) rows.push(ck(c.exam.ok, `${esc(r.course)} exam`, c.exam.ok ? 'Open' : esc(c.exam.msg), ''));
     if (i && c.exam && c.exam.ok) rows.push(ck(!i.needFee || !!i.credit, 'Attempts', i.needFee ? (i.credit ? (i.credit.granted ? 'Extra attempt given by MARS' : `Exam fee paid (${inr(i.credit.amt)})`) : esc(i.why)) : `${i.freeUsed} of ${i.free} free attempts used`,
-      i.inWin ? `Free attempts can be used until ${fmtDay(i.last)} (${i.daysLeft} day${i.daysLeft === 1 ? '' : 's'} left).` : `Your exam window ended on ${fmtDay(i.last)}.`));
+      r.old ? '' : i.inWin ? `Free attempts can be used until ${fmtDay(i.last)} (${i.daysLeft} day${i.daysLeft === 1 ? '' : 's'} left).` : `Your exam window ended on ${fmtDay(i.last)}.`));
     return `<ul class="xp-cks">${rows.join('')}</ul>`;
   }
   function actionHtml(r) {
@@ -169,8 +176,8 @@
     const c = ui.cert;
     const btns = !c ? '<p class="small">Getting your certificate…</p>'
       : c.ready ? `<div class="xp-btns"><a class="btn prime" href="${esc(c.download)}" rel="noopener">Download certificate (PDF)</a><a class="btn line" href="${esc(c.view)}" target="_blank" rel="noopener">View</a></div>`
-      : `<p class="small">${esc(c.reason || 'Your certificate is being prepared. Please check again in a few minutes.')}</p><a class="btn line" href="certificate.html?id=${encodeURIComponent(ui.id)}">Open the certificate page</a>`;
-    return `<div class="xp-cert"><span class="xp-tag">Course completion certificate</span><b>${esc(name)}</b><span>${esc(course)}</span>${certNo ? `<small>Certificate ID: ${esc(certNo)}</small>` : ''}${btns}</div>${hcHtml(hc)}`;
+      : `<p class="small">${esc(c.reason || 'Your certificate is being prepared. Please check again in a few minutes.')}</p>${ui.old ? '<button type="button" class="btn line" data-xp="recheck">Check again</button>' : `<a class="btn line" href="certificate.html?id=${encodeURIComponent(ui.id)}">Open the certificate page</a>`}`;
+    return `<div class="xp-cert"><span class="xp-tag">Course completion certificate</span><b>${esc(name)}</b><span>${esc(course)}</span>${certNo ? `<small>Certificate ID: ${esc(certNo)}</small>` : ''}${btns}</div>${ui.old ? '' : hcHtml(hc)}`;
   }
   /* "Order Hard Copy of Certificate" (only after passing), or the order confirmation once paid */
   function hcHtml(hc) {
@@ -186,13 +193,18 @@
   }
   function vStatus() {
     const r = ui.st;
+    if (r.status === 'choose') return `<div class="jform xp-card"><h2>Choose your exam</h2>${who3(r.name, r.id, 'Older batch')}
+      <p>You are on the list for ${r.courses.length} exams. Each one has its own attempts and certificate.</p>
+      <div class="xp-pick">${r.courses.map(x => `<button type="button" class="btn ${x.passed ? 'line' : 'prime'}" data-xp="pick" data-c="${esc(x.course)}"${ui.busy ? ' disabled' : ''}>${esc(x.course)}${x.passed ? ' (passed): get certificate' : ' exam'}</button>`).join('')}</div>
+      <button type="button" class="linkbtn" data-xp="out">Check another ${idName()}</button></div>`;
+    const other = ui.old && ui.oc ? '<button type="button" class="linkbtn" data-xp="pickagain">Choose the other exam</button>' : '';
     if (r.status === 'passed') return `<div class="jform xp-card"><h2>You have passed</h2>${who3(r.name, r.id, r.course)}
       ${certHtml(r.name, r.course, r.certNo, r.hc)}${r.passedOn ? `<p class="small">Passed on ${esc(r.passedOn)}. Your certificate was also emailed to you.</p>` : ''}
-      <button type="button" class="linkbtn" data-xp="out">Check another Enrollment ID</button></div>`;
+      ${other}<button type="button" class="linkbtn" data-xp="out">Check another ${idName()}</button></div>`;
     const h = { ready: 'You can take your exam', resume: 'Your exam is running', pay: 'Exam fee needed', fee_due: 'Course fee pending', not_completed: 'Course not completed yet', not_opened: 'Exam not opened yet', not_ready: 'Exam not open yet' }[r.status] || 'Your exam';
     return `<div class="jform xp-card"><h2>${h}</h2>${who3(r.name, r.id, r.course)}
       ${checksHtml(r)}${actionHtml(r)}
-      <button type="button" class="linkbtn" data-xp="out">Check another Enrollment ID</button></div>`;
+      ${other}<button type="button" class="linkbtn" data-xp="out">Check another ${idName()}</button></div>`;
   }
   function vExam() {
     const s = sess, i = s.i, qn = s.questions[i], n = s.questions.length, left = Math.max(0, Math.round((s.endsAt - now()) / 1000)), done = Object.keys(s.answers).length;
@@ -226,14 +238,14 @@
   function vDone() {
     const d = ui.done, r = d.result, n = r.ok + r.bad + r.skip || 1, nx = d.next;
     const next = r.pass ? certHtml(d.name, d.course, d.certNo, d.hc)
-      : `<div class="xp-box info"><b>Not passed this time.</b><span>${nx ? (nx.needFee ? `${esc(nx.why)} Your next attempt needs the ${inr(nx.fee)} exam fee.` : `You have ${nx.freeLeft} free attempt${nx.freeLeft === 1 ? '' : 's'} left, until ${fmtDay(nx.last)}.`) : 'Check your exam again to see your next step.'}</span><button class="btn pri" data-xp="recheck">Take the exam again</button></div>`;
+      : `<div class="xp-box info"><b>Not passed this time.</b><span>${nx ? (nx.needFee ? `${esc(nx.why)} Your next attempt needs the ${inr(nx.fee)} exam fee.` : `You have ${nx.freeLeft} free attempt${nx.freeLeft === 1 ? '' : 's'} left${nx.last ? `, until ${fmtDay(nx.last)}` : ''}.`) : 'Check your exam again to see your next step.'}</span><button class="btn pri" data-xp="recheck">Take the exam again</button></div>`;
     return `<div class="jform xp-card xp-done">
       <div class="xp-res ${r.pass ? 'ok' : 'no'}"><span class="xp-tag">${r.pass ? 'Passed' : 'Not passed'}</span><div class="xp-big">${r.score}<small> / ${r.total}</small></div><p>${r.pct}% scored, ${r.passPct}% needed to pass</p></div>
       ${r.auto ? '<p class="small">Time ran out, so your exam was submitted automatically.</p>' : ''}
       ${next}
       <div class="xp-brk" aria-hidden="true"><i class="g" style="width:${r.ok / n * 100}%"></i><i class="r" style="width:${r.bad / n * 100}%"></i></div>
       <p class="xp-brl"><span><b>${r.ok}</b> correct</span><span><b>${r.bad}</b> wrong${r.neg && r.bad ? ` (minus ${num(r.bad * r.neg)})` : ''}</span><span><b>${r.skip}</b> not answered</span></p>
-      <dl class="xp-rules">${[['Name', d.name], ['Enrollment ID', d.id], ['Course', d.course], ['Attempt', r.kind === 'Free' ? 'Free' : r.kind === 'Paid' ? `Paid (${r.pid})` : r.kind], ['Submitted', fmtD(r.at)], ['Time taken', fmtDur(r.secs)]].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      <dl class="xp-rules">${[['Name', d.name], [d.old ? 'Participant ID' : 'Enrollment ID', d.id], ['Course', d.course], ['Attempt', r.kind === 'Free' ? 'Free' : r.kind === 'Paid' ? `Paid (${r.pid})` : r.kind], ['Submitted', fmtD(r.at)], ['Time taken', fmtDur(r.secs)]].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
       ${d.review ? `<button type="button" class="linkbtn" data-xp="review">${ui.review ? 'Hide the answers' : 'See the correct answers'}</button>` : ''}
       ${d.review && ui.review ? `<div class="xp-rev">${sheetHtml(d.review)}</div>` : ''}
     </div>`;
@@ -256,9 +268,9 @@
     ui.err = ''; ui.payMsg = ''; busy(true);
     const r = await api(Object.assign({ op: 'status' }, who())); ui.busy = false;
     if (!r.ok) { ui.step = 'login'; ui.err = r.error; render(); return fv('xpId')?.focus(); }
-    tab(MKEY, { id: ui.id, ph: ui.ph });
+    tab(MKEY, ui.old ? { id: ui.id, old: true, name: ui.name } : { id: ui.id, ph: ui.ph });
     ui.st = r; ui.step = 'status'; ui.cert = null; ui.agree = false; ui.hc = null; ui.hcNew = false; ui.hcMsg = ''; render(); toTop();
-    if (r.status === 'passed') loadCert();
+    if (r.status === 'passed') { if (r.old) { ui.cert = r.cert; render(); } else loadCert(); }
   }
   async function loadCert() {
     const c = await certLookup(ui.id, ui.ph);
@@ -359,8 +371,9 @@
     sess = null; local(SKEY, null);
     Object.assign(ui, { step: 'done', done: r, confirm: false, review: false, err: '', note: '', cert: null });
     if (r.id) ui.id = r.id;
+    if (r.old) { ui.old = true; ui.oc = r.course; if (!ui.name) ui.name = r.name; ui.cert = r.cert || null; }
     render(); toTop();
-    if (r.result.pass) loadCert();
+    if (r.result.pass && !r.old) loadCert();
   }
   function tick() {
     if (!sess) return;
@@ -381,8 +394,11 @@
       case 'smp': if (t.dataset.c) ui.smpC = t.dataset.c; Object.assign(ui, { step: 'sintro', err: '' }); render(); return toTop();
       case 'smpgo': return smpStart();
       case 'smpagain': Object.assign(ui, { step: 'sintro', sdone: null, err: '', review: false }); render(); return toTop();
-      case 'out': Object.assign(ui, { step: 'login', st: null, done: null, sdone: null, err: '', cert: null, hc: null, hcNew: false, hcMsg: '' }); render(); return fv('xpId')?.focus();
+      case 'out': Object.assign(ui, { oc: '', step: 'login', st: null, done: null, sdone: null, err: '', cert: null, hc: null, hcNew: false, hcMsg: '' }); render(); return fv('xpId')?.focus();
       case 'recheck': return check();
+      case 'mode': { const i = fv('xpId'); if (i) ui.id = i.value.trim().toUpperCase(); Object.assign(ui, { old: t.dataset.c === 'old', err: '', oc: '' }); render(); return fv('xpId')?.focus(); }
+      case 'pick': ui.oc = t.dataset.c; return check();
+      case 'pickagain': ui.oc = ''; return check();
       case 'review': ui.review = !ui.review; return render();
       case 'opt': if (s) { const p = +a; if (s.answers[s.i] === p) delete s.answers[s.i]; else s.answers[s.i] = p; saveSoon(); render(); } return;
       case 'jump': if (s) { s.i = +a; local(SKEY, s); render(); } return;
@@ -397,7 +413,14 @@
   });
   root.addEventListener('submit', e => {
     if (e.target.id !== 'xpLogin') return; e.preventDefault();
-    ui.id = fv('xpId').value.trim().toUpperCase(); ui.ph = fv('xpPh').value.replace(/\D/g, '').slice(-10);
+    ui.id = fv('xpId').value.trim().toUpperCase();
+    if (ui.old) {
+      ui.name = fv('xpNm').value.trim(); ui.oc = '';
+      if (!ui.id) { ui.err = 'Please enter your Participant ID.'; render(); return fv('xpId').focus(); }
+      if (!ui.name) { ui.err = 'Please enter your name.'; render(); return fv('xpNm').focus(); }
+      return check();
+    }
+    ui.ph = fv('xpPh').value.replace(/\D/g, '').slice(-10);
     if (!ui.id) { ui.err = 'Please enter your Enrollment ID.'; render(); return fv('xpId').focus(); }
     if (ui.ph.length !== 10) { ui.err = 'Please enter the 10-digit mobile number you enrolled with.'; render(); return fv('xpPh').focus(); }
     check();
@@ -422,8 +445,8 @@
   /* ---------- start ---------- */
   render();
   if (sess) { const left = Math.round((sess.endsAt - now()) / 1000); if (left <= 0) finish(true); else ui.note = 'Welcome back. Your exam carries on where you left off. The timer did not stop.'; render(); }
-  else if (ui.id && ui.ph.length === 10) check();
-  else if (ui.id) setTimeout(() => fv('xpPh')?.focus(), 50);
+  else if (ui.old ? ui.id && ui.name : ui.id && ui.ph.length === 10) check();
+  else if (ui.id) setTimeout(() => fv(ui.old ? 'xpNm' : 'xpPh')?.focus(), 50);
   if (SAMPLE_ON) smpLoad();
   setInterval(tick, 1000);
 })();

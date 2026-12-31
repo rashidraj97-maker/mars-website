@@ -143,3 +143,12 @@ body.xp-on .xp-join,body.xp-focus .xp-join{grid-template-columns:1fr;max-width:8
   .xp-big{font-size:2.5rem}
 }
 @media(prefers-reduced-motion:reduce){.xp-opt{transition:none}}
+
+/* sign-in switch: Enrollment ID, or Participant ID and name (older batches) */
+.xp-who2{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+.xp-who2 button{padding:10px 8px;border:0;border-radius:10px;background:transparent;font:700 .95rem/1.25 Inter,sans-serif;color:var(--ink);cursor:pointer}
+.xp-who2 small{display:block;margin-top:2px;font-weight:500;font-size:.78rem;color:var(--muted)}
+.xp-who2 button[aria-pressed=true]{background:#fff;color:var(--brand);box-shadow:0 1px 5px rgba(16,32,64,.18)}
+.xp-who2 button:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.xp-pick{display:flex;flex-wrap:wrap;gap:12px}
+.xp-pick .btn{flex:1 1 200px;justify-content:center;text-align:center}
