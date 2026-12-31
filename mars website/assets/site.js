@@ -1854,7 +1854,32 @@ if (RSP_ON && $('#list') && $('#q')) {
     a.href = u.pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '') + u.search + u.hash;
   };
   ['pointerover', 'touchstart', 'focusin', 'click'].forEach(t => document.addEventListener(t, fix, { capture: true, passive: true }));
-  if (!(HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) || (navigator.connection || {}).saveData) return;
+  // the clicked menu tab takes the active colour at once, before the next page arrives
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('#nav a[href]:not(.btn)');
+    if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || a.target === '_blank' || a.origin !== location.origin) return;
+    const top = a.closest('.dd') ? a.closest('.dd').querySelector('.ddb') : a;
+    document.querySelectorAll('#nav [aria-current]').forEach(x => x.removeAttribute('aria-current'));
+    a.setAttribute('aria-current', 'page'); top.setAttribute('aria-current', 'page');
+  });
+  const net = navigator.connection || {};
+  if (net.saveData) return;
+  // fetch a page before it is clicked: the browser keeps it for 2 minutes (_headers, worker.js), so the click opens it without waiting.
+  // Done here as well because many browsers have Chrome's own page preloading switched off.
+  const PAGES = /^\/($|(courses|corporate-training|downloads|exam|gallery|jobs|reviews|blog)$|(blog|course)\/[a-z0-9-]+$)/, at = {};
+  const warm = a => {
+    if (!a || a.origin !== location.origin || a.search || a.target === '_blank') return;
+    const p = a.pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+    if (!PAGES.test(p) || p === location.pathname || Date.now() - (at[p] || 0) < 110000) return;
+    at[p] = Date.now();
+    return fetch(p, { headers: { Accept: 'text/html' } }).then(r => r.text()).catch(() => { at[p] = 0; });
+  };
+  const near = e => warm(e.target.closest && e.target.closest('a[href]'));
+  ['pointerover', 'touchstart', 'focusin'].forEach(t => document.addEventListener(t, near, { passive: true }));
+  if (!/2g|3g/.test(net.effectiveType || '')) addEventListener('load', () => setTimeout(async () => {
+    for (const a of document.querySelectorAll('#nav a[href]:not(.btn)')) { if (document.hidden) return; await warm(a); }
+  }, 1200));
+  if (!(HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules'))) return;
   const s = document.createElement('script'); s.type = 'speculationrules';
   s.textContent = JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: ['/api/*', '/assets/*', '/cdn-cgi/*', '/*.html*'] } }, { not: { selector_matches: '[download],[target=_blank]' } }] }, eagerness: 'moderate' }] });
   document.head.appendChild(s);

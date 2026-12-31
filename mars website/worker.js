@@ -628,7 +628,7 @@ async function coursesPage(req, env, ctx) {
   const bar = await offerBarHtml(ctx);
   if (bar && !/id="obar"/.test(html)) html = html.replace(/<body([^>]*)>/, `<body$1>\n${bar}`);
   html = steadyClass(html);
-  return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': OBAR_LIVE ? 'public, max-age=0, must-revalidate' : 'private, no-store' } });
+  return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': OBAR_LIVE ? 'public, max-age=120' : 'private, no-store' } });
 }
 /* GET / : the home page with the running offer line already at the top, for the same reason. The page never waits more than 0.3 s
    for the offers: if they are late or anything fails, the plain page is sent and the website's script adds the line as before. */
@@ -640,7 +640,7 @@ async function homePage(req, env, ctx) {
     const page = await env.ASSETS.fetch(new Request(new URL('/', req.url)));
     if (page.status !== 200) return env.ASSETS.fetch(req);
     const html = await page.text();
-    return new Response(/id="obar"/.test(html) ? html : html.replace(/<body([^>]*)>/, (m) => m + '\n' + bar), { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, must-revalidate' } });
+    return new Response(/id="obar"/.test(html) ? html : html.replace(/<body([^>]*)>/, (m) => m + '\n' + bar), { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=120' } });
   } catch (e) { return env.ASSETS.fetch(req); }
 }
 async function coursePage(req, env, ctx, slug) {
