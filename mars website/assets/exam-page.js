@@ -176,11 +176,13 @@
   /* "Order Hard Copy of Certificate" (only after passing), or the order confirmation once paid */
   function hcHtml(hc) {
     if (!HC_ON) return '';
-    hc = ui.hc || hc || { ordered: false, fee: 100, days: 10 };
+    hc = ui.hc || hc || { ordered: false, fee: 99, days: 10 };
     if (hc.ordered) return `<div class="xp-box go xp-hc">${ui.hcNew ? '<p class="xp-ok" role="status">Payment received. Your hard copy order is confirmed.</p>' : ''}<b>Hard copy ordered</b>
       <dl class="xp-rules">${[['Order date', hc.date], ['Certificate ID', hc.certNo], ['Amount paid', inr(hc.amount)], ['Transaction ID', hc.txn], ['Order status', hc.status]].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-      <span>Collect your printed certificate from the MARS office on or after <b>${esc(hc.collectFrom)}</b>. Please bring your Enrollment ID.</span></div>`;
+      <span>Collect your printed certificate from the MARS office on or after <b>${esc(hc.collectFrom)}</b>. Please bring your Enrollment ID.</span>
+      <span>Need it at your home address? <a href="https://wa.me/${WA}?text=${encodeURIComponent(`Hi, I have ordered my printed certificate and need home delivery. Enrollment ID: ${ui.id}. My address: `)}" target="_blank" rel="noopener">WhatsApp us your address</a>. Standard courier charges apply.</span></div>`;
     return `<div class="xp-box pay xp-hc"><b>Want a printed certificate?</b><span>Order a hard copy for ${inr(hc.fee)}, paid online. Collect it from the MARS office ${hc.days} days after ordering. Your digital certificate stays available to download either way.</span>
+      <span>Need it at your home address? WhatsApp us after ordering. Standard courier charges apply.</span>
       ${ui.hcMsg ? `<p class="err" role="alert">${esc(ui.hcMsg)}</p>` : ''}
       <button class="btn prime" data-xp="hc"${ui.busy ? ' disabled' : ''}>${ui.hcBusy ? 'Please wait…' : 'Order Hard Copy of Certificate'}</button>
       <small>Pay securely with UPI, card or net banking (Razorpay). The order is confirmed only after the payment succeeds.</small></div>`;
