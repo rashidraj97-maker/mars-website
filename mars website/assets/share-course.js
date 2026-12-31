@@ -133,7 +133,7 @@
       x.plans.forEach(p => L.push(`• ${p.n} installments: ${p.amounts.map(inr).join(' + ')} = ${inr(p.total)}${p.extra ? ` (includes ${inr(p.extra)} EMI charge)` : ''}`));
       L.push(x.price < x.fee ? `_The offer price is for full payment only. Installments are on the regular fee of ${inr(x.fee)} plus the EMI charge; no discount or offer applies to them._` : '_No discount or offer applies to installment payments._');
     } else if (x.emi.length) L.push(`💳 *Easy payment:* pay in ${x.emi.join(' or ')} installments`);
-    L.push('🏫 Live online from anywhere, or classroom in Kolkata', '🎓 Certificate on completion', '');
+    L.push('🏫 Live online from anywhere, or classroom in Kolkata', '🎓 *Certificate on completion*', '• Soft copy (PDF): free, unlimited downloads', '• Printed hard copy: ₹99 (optional)', '');   // same price as HC_FEE in Exam.gs
     L.push(`📄 *Course outline (PDF):*\n${x.outline ? dl(x.outline) : 'ask us and we will send it'}`);
     if (x.demo) L.push(`▶️ *Watch a demo class:*\n${x.demo}`);
     L.push(`🔎 *See full course details:*\n${SITE_URL}/course/${slug(x.title)}`, `📚 *Explore other courses:*\n${SITE_URL}/courses`, '');

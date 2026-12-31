@@ -26,7 +26,7 @@
       .catch(() => ({ ok: false, error: 'Could not connect. Please check your internet and try again.' }));
   const certLookup = (id, phone) => fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'certLookup', id, phone, hardcopy: false }) })
     .then(r => r.json()).catch(() => ({ ok: false }));
-  /* Printed certificate (Rs 100, collected from the office), offered after passing. false hides the order box. */
+  /* Printed certificate (fee: HC_FEE in Exam.gs, collected from the office), offered after passing. false hides the order box. */
   const HC_ON = true;
   const toTop = () => { const hd = document.querySelector('.head'), y = root.getBoundingClientRect().top + scrollY - ((hd && hd.offsetHeight) || 0) - 12; scrollTo({ top: Math.max(0, y), behavior: 'instant' }); };
 
