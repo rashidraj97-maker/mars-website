@@ -15,6 +15,8 @@
     catch (e) { return /[?&]preview=revslider\b/.test(q); } })();
 
   const VREV = [
+    { name: 'Mrinmoy Bag', pv: 'mrinmoy', course: 'Advanced Excel', mode: 'MARS Learner', video: 'assets/reviews/mrinmoy-bag.mp4', poster: 'assets/reviews/mrinmoy-bag.jpg', len: '0:59', tall: 1, sl: 1, ns: 1,
+      text: 'Mrinmoy, an MBA student, talks about his Advanced Excel course at MARS: practical, real-time problems instead of theory, and why he recommends it to friends and working professionals.' },
     { name: 'Shamsul Hossain', course: 'Advanced Excel', mode: 'MARS Learner', video: 'assets/reviews/shamsul-hossain.mp4', poster: 'assets/reviews/shamsul-hossain.jpg', len: '0:59', tall: 1, sl: 1, ns: 1,
       text: 'Shamsul talks about his Advanced Excel course at MARS: how it cleared his doubts and why he recommends it to students and working professionals.' },
     { name: 'Adnan Alam Khan', mode: 'MARS Learner', video: 'assets/reviews/adnan-alam-khan.mp4', poster: 'assets/reviews/adnan-alam-khan.jpg', len: '0:47', tall: 1, sl: 1, ns: 1,
