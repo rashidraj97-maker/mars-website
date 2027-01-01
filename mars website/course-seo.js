@@ -3907,6 +3907,374 @@ export default {
    ],
    "blogs": []
   },
+  "ms office for icse class 8": {
+   "name": "MS Office for ICSE Class 8",
+   "title": "MS Office for ICSE Class 8 | Online & Kolkata | MARS",
+   "h1": "MS Office for ICSE Class 8",
+   "meta": "MS Office course for ICSE Class 8: Word, flowcharts, PowerPoint, and Excel formulas, functions and charts. 15 hours, live online or in Kolkata.",
+   "lead": "A 15-hour MS Office course for Class 8 students: project reports and flowcharts in Word, a class presentation in PowerPoint, and formulas, functions and charts in Excel.",
+   "kw": "MS Office for ICSE Class 8",
+   "who": "Built for ICSE students of Class 8. No computer experience is needed. The course starts with files and online safety and builds up to a full class project.",
+   "level": "Foundation",
+   "load": "2 classes a week, 1.5 hours each – 10 classes",
+   "outline": true,
+   "learnH": "What students learn in",
+   "tools": [
+    [
+     "Operating System, Files and Online Safety",
+     "1.5 hours",
+     "What an operating system does; typed commands (CUI) and windows, icons and menus (GUI). Files and folders: create, rename, copy, move, search and restore. Strong passwords, safe browsing and what not to share online."
+    ],
+    [
+     "MS Word: Project Report",
+     "3 hours",
+     "Typing, selecting, copy and move, find and replace, undo and redo. Font, size, colour, alignment, line spacing, bullets and numbering. Tables, pictures and text wrapping. Header, footer, page numbers, spelling check; print and save as PDF."
+    ],
+    [
+     "MS Word: Shapes and Flowcharts",
+     "1.5 hours",
+     "Writing the steps of a task as a simple algorithm. Flowchart symbols: start and stop, input and output, process, decision. Drawing with shapes, connectors and text; align and group."
+    ],
+    [
+     "MS PowerPoint: School Presentation",
+     "3 hours",
+     "Slides, layouts, themes and slide views. Text, pictures, tables and charts on slides. Simple transitions and animations; running a slide show. Good slides: short text, clear pictures, readable colours."
+    ],
+    [
+     "MS Excel: Data and Formulas",
+     "1.5 hours",
+     "Workbook, worksheet, row, column, cell and range. Entering text, numbers and dates; AutoFill and cell formatting. Formulas with + − * / and brackets; the order of calculation."
+    ],
+    [
+     "MS Excel: Functions and Charts",
+     "3 hours",
+     "SUM, AVERAGE, MAX, MIN, COUNT and a simple IF. Relative, absolute and mixed cell references. Sorting a list. Column, line and pie charts: choosing, creating and labelling."
+    ],
+    [
+     "Project and Review",
+     "1.5 hours",
+     "One school topic shown three ways: Word report, Excel table and chart, PowerPoint slides. Doubt clearing and a short practical test."
+    ]
+   ],
+   "projSub": "Every module has a practice task. These are the main pieces of work a student completes.",
+   "projects": [
+    [
+     "History or Geography project",
+     "Word",
+     "A three-page report with a picture, a table and page numbers."
+    ],
+    [
+     "Flowchart",
+     "Word shapes",
+     "Find the larger of two numbers, step by step."
+    ],
+    [
+     "Science presentation",
+     "PowerPoint",
+     "Six slides on one topic, presented to the class."
+    ],
+    [
+     "Mark sheet with chart",
+     "Excel",
+     "Total, average, Pass or Fail, and a labelled chart."
+    ],
+    [
+     "Class project",
+     "Word, Excel, PowerPoint",
+     "One school topic as a report, a chart and slides."
+    ]
+   ],
+   "roles": [],
+   "faq": [
+    [
+     "What is the fee for the MS Office for ICSE Class 8 course?",
+     "{fee}"
+    ],
+    [
+     "How long is the course?",
+     "{duration}: 2 classes a week, 1.5 hours each, 10 classes."
+    ],
+    [
+     "Does this follow the ICSE Class 8 computer book?",
+     "It covers spreadsheets with functions and charts, operating system basics and an introduction to flowcharts, which ICSE Class 8 books commonly include. School books differ, so please compare before joining."
+    ],
+    [
+     "Is anything not covered?",
+     "Program coding, app development and networks are not covered. This is a practical MS Office course and does not replace the school syllabus."
+    ],
+    [
+     "Which software is needed?",
+     "MS Word, MS PowerPoint and MS Excel on a laptop or PC, for home practice."
+    ],
+    [
+     "Can students join online?",
+     "Yes. Classes run live online across India and in the classroom at our centre on CIT Road, Kolkata."
+    ],
+    [
+     "Is this course approved by the ICSE board (CISCE)?",
+     "No. It is an independent MARS course and is not run or approved by CISCE. Students receive the MARS course completion certificate after the completion exam."
+    ]
+   ],
+   "related": [
+    "Java for ICSE Class 9",
+    "Java for ICSE Class 10",
+    "Basics of Computer",
+    "Basic Excel"
+   ],
+   "blogs": []
+  },
+  "java for icse class 9": {
+   "name": "Java for ICSE Class 9",
+   "title": "Java for ICSE Class 9 | Online & Kolkata | MARS",
+   "h1": "Java for ICSE Class 9",
+   "meta": "Java course for ICSE Class 9 Computer Applications (86): first program to nested loops, all theory units for exam year 2028. 24 hours, online or Kolkata.",
+   "lead": "A 24-hour Java course for Class 9 Computer Applications (86): objects and classes, data types, operators, Scanner input, Math methods, conditions, loops, patterns and ethical computing.",
+   "kw": "Java for ICSE Class 9",
+   "who": "Built for ICSE students of Class 9 who take Computer Applications. It starts from zero, so students who have never programmed can join.",
+   "level": "Beginner",
+   "load": "2 classes a week, 1.5 hours each – 16 classes",
+   "outline": true,
+   "learnH": "What students learn in",
+   "tools": [
+    [
+     "Java and Object Oriented Programming",
+     "3 hours",
+     "Procedure-oriented and object-oriented programming. Abstraction, encapsulation, inheritance and polymorphism with daily-life examples. Objects, attributes and methods; class as a blueprint and object factory. Source code, byte code and JVM; BlueJ; structure of a class and the main method."
+    ],
+    [
+     "Values, Tokens and Data Types",
+     "3 hours",
+     "Character set, ASCII codes, Unicode and escape sequences. Tokens: keywords, identifiers, literals, punctuators and operators. Primitive and non-primitive data types and their sizes. Variables and constants; implicit and explicit type conversion."
+    ],
+    [
+     "Operators and Expressions",
+     "3 hours",
+     "Arithmetic, relational, logical, assignment and shorthand operators. Increment and decrement: prefix and postfix. Ternary, new and dot operators; precedence and associativity. print() and println()."
+    ],
+    [
+     "Input, Errors and Math Methods",
+     "3 hours",
+     "Scanner class: nextInt, nextDouble, next, nextLine and next().charAt(0). Comments, and syntax, runtime and logical errors. pow, sqrt, cbrt, ceil, floor, round, rint, abs, max, min, random and hypot. addExact, subtractExact and multiplyExact."
+    ],
+    [
+     "Conditional Statements",
+     "3 hours",
+     "if, if-else, if-else-if ladder and nested if. switch-case, break, default and fall-through. Menu-driven programs; System.exit(0)."
+    ],
+    [
+     "Loops",
+     "3 hours",
+     "for, while and do-while; entry and exit controlled loops. break and continue; finite, infinite and delay loops. Changing one loop into another. Number programs: factorial, prime, palindrome, sum of digits."
+    ],
+    [
+     "Nested for Loops, Series and Patterns",
+     "3 hours",
+     "Square, rectangular and triangular patterns with numbers and characters. Sum of a series. break and continue inside nested loops."
+    ],
+    [
+     "Ethical Computing",
+     "1.5 hours",
+     "Copyright, patents and software piracy. Privacy, data protection and spam. Cyber ethics, digital etiquette and safe use of social media."
+    ],
+    [
+     "Lab Practice and Test",
+     "1.5 hours",
+     "Arranging programs with variable descriptions and comments. Output and error-finding questions; short written test."
+    ]
+   ],
+   "projSub": "Every module has a practice task. These are the main pieces of work a student completes.",
+   "projects": [
+    [
+     "Area calculator",
+     "Conditions",
+     "A menu-driven program for a circle, square and rectangle."
+    ],
+    [
+     "Number checker",
+     "Loops",
+     "Tests whether a number is prime and whether it is a palindrome."
+    ],
+    [
+     "Pattern set",
+     "Nested loops",
+     "Number and letter triangles, as asked in school papers."
+    ],
+    [
+     "Right-angled triangle",
+     "Math methods",
+     "Finds the hypotenuse from two sides."
+    ],
+    [
+     "15 practice programs",
+     "Lab practice",
+     "Tested programs with variable descriptions and comments."
+    ]
+   ],
+   "roles": [],
+   "faq": [
+    [
+     "What is the fee for the Java for ICSE Class 9 course?",
+     "{fee}"
+    ],
+    [
+     "How long is the course?",
+     "{duration}: 2 classes a week, 1.5 hours each, 16 classes."
+    ],
+    [
+     "Does this course cover the full Class 9 syllabus?",
+     "Yes, all the Class IX theory units of Computer Applications (86) for examination year 2028. The school gives and marks the internal assessment."
+    ],
+    [
+     "Does my child need to know programming before joining?",
+     "No. The course starts with the first Java program."
+    ],
+    [
+     "Which software is used?",
+     "BlueJ and OpenJDK. Both are free and run on a normal laptop or PC."
+    ],
+    [
+     "Can students join online?",
+     "Yes. Classes run live online across India and in the classroom at our centre on CIT Road, Kolkata."
+    ],
+    [
+     "Is this course approved by the ICSE board (CISCE)?",
+     "No. It is an independent MARS course and is not run or approved by CISCE. Students receive the MARS course completion certificate after the completion exam."
+    ]
+   ],
+   "related": [
+    "Java for ICSE Class 10",
+    "MS Office for ICSE Class 8",
+    "C Programming",
+    "Python with AI"
+   ],
+   "blogs": []
+  },
+  "java for icse class 10": {
+   "name": "Java for ICSE Class 10",
+   "title": "Java for ICSE Class 10 | Online & Kolkata | MARS",
+   "h1": "Java for ICSE Class 10",
+   "meta": "Java course for ICSE Class 10 Computer Applications (86): constructors, methods, arrays, strings and a practice paper. 30 hours, online or in Kolkata.",
+   "lead": "A 30-hour Java course for Class 10 Computer Applications (86): full Class 9 revision, then constructors, methods, library classes, arrays, searching and sorting, strings and a timed practice paper.",
+   "kw": "Java for ICSE Class 10",
+   "who": "Built for ICSE students of Class 10 who take Computer Applications. Students should know Class 9 Java, which the course revises first.",
+   "level": "Board year",
+   "load": "2 classes a week, 1.5 hours each – 20 classes",
+   "outline": true,
+   "learnH": "What students learn in",
+   "tools": [
+    [
+     "Revision of Class 9",
+     "4.5 hours",
+     "Data types, operators, expressions and type conversion. Scanner input and Math methods. If-else, switch and menu-driven programs. Loops, nested loops, series and patterns."
+    ],
+    [
+     "Classes, Objects and Constructors",
+     "4.5 hours",
+     "Class as a composite type; objects as instances; state and behaviour. Member variables and member methods. Default and parameterised constructors; constructor overloading. Difference between a constructor and a method."
+    ],
+    [
+     "Methods and Overloading",
+     "4.5 hours",
+     "Method prototype, signature, definition and call; return values. Actual and formal parameters; pass by value and pass by reference. Static and non-static, pure and impure methods. Method overloading."
+    ],
+    [
+     "Library Classes",
+     "3 hours",
+     "Wrapper classes, autoboxing and unboxing. parseInt, parseLong, parseFloat and parseDouble. isDigit, isLetter, isLetterOrDigit, isUpperCase, isLowerCase, isWhitespace, toUpperCase and toLowerCase."
+    ],
+    [
+     "Arrays",
+     "3 hours",
+     "Declaring, initialising and entering data in a single dimensional array. Index numbers and length. Sum, average, highest and lowest; counting with conditions."
+    ],
+    [
+     "Searching and Sorting",
+     "3 hours",
+     "Linear search and binary search. Selection sort and bubble sort. Tracing each pass on paper, as board questions ask."
+    ],
+    [
+     "String Handling",
+     "4.5 hours",
+     "length, charAt, substring, indexOf, lastIndexOf, trim, concat and replace. equals, equalsIgnoreCase, compareTo, compareToIgnoreCase, startsWith, endsWith and valueOf. Programs that take out, count and change characters. String arrays: sorting and linear search."
+    ],
+    [
+     "Disruptive Technologies and Cyber Safety",
+     "1.5 hours",
+     "Artificial intelligence, blockchain, Internet of Things, robotics, 5G and cloud computing: meaning, types and uses. Cyber hygiene and cyber laws."
+    ],
+    [
+     "Practice Paper and Lab File",
+     "1.5 hours",
+     "Timed board-style practice with checking and feedback. Variable descriptions, comments and lab file format."
+    ]
+   ],
+   "projSub": "Every module has a practice task. These are the main pieces of work a student completes.",
+   "projects": [
+    [
+     "Electricity bill",
+     "Classes and constructors",
+     "A class that calculates and displays a bill."
+    ],
+    [
+     "Area with overloading",
+     "Methods",
+     "One method name for a square, a rectangle and a triangle."
+    ],
+    [
+     "Sort and search",
+     "Arrays",
+     "Bubble sort on 10 numbers, then binary search."
+    ],
+    [
+     "Sentence and name programs",
+     "Strings",
+     "Count vowels, and sort 10 names in alphabetical order."
+    ],
+    [
+     "Timed practice paper",
+     "Board style",
+     "Solved within the time limit, checked and corrected with the trainer."
+    ]
+   ],
+   "roles": [],
+   "faq": [
+    [
+     "What is the fee for the Java for ICSE Class 10 course?",
+     "{fee}"
+    ],
+    [
+     "How long is the course?",
+     "{duration}: 2 classes a week, 1.5 hours each, 20 classes."
+    ],
+    [
+     "Does this course cover the full Class 10 syllabus?",
+     "Yes, all the Class X theory units of Computer Applications (86) for examination year 2028. The school conducts the internal assessment."
+    ],
+    [
+     "My exam is in 2027. Can I join?",
+     "Please tell us your exam year first. The 2027 syllabus also has double dimensional arrays and encapsulation (access specifiers), and does not have disruptive technologies."
+    ],
+    [
+     "Which software is used?",
+     "BlueJ with JDK 11 or higher. Both are free."
+    ],
+    [
+     "Can students join online?",
+     "Yes. Classes run live online across India and in the classroom at our centre on CIT Road, Kolkata."
+    ],
+    [
+     "Is this course approved by the ICSE board (CISCE)?",
+     "No. It is an independent MARS course and is not run or approved by CISCE. Students receive the MARS course completion certificate after the completion exam."
+    ]
+   ],
+   "related": [
+    "Java for ICSE Class 9",
+    "MS Office for ICSE Class 8",
+    "C Programming",
+    "Python with AI"
+   ],
+   "blogs": []
+  },
   "ms office": {
    "name": "MS Office",
    "title": "MS Office Course in Kolkata: Excel, PowerPoint, Word | MARS",

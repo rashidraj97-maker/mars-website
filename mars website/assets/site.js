@@ -669,6 +669,7 @@ function coverOf(title) {
   if (has('sql')) return { bg: '#0B3B60', kind: 'code', ic: 'SQL', code: ['SELECT region, SUM(sales)', 'FROM orders', 'GROUP BY region', 'ORDER BY 2 DESC;'] };
   if (/^c\+\+/.test(t)) return { bg: '#0A3A6B', kind: 'code', ic: 'C++', code: ['class Account {', '  double balance;', 'public:', '  void deposit(double amt);', '};'] };
   if (/^c programming/.test(t)) return { bg: '#26306E', kind: 'code', ic: 'C', code: ['#include <stdio.h>', 'int main(void) {', '  printf("Hello, MARS!");', '  return 0;', '}'] };
+  if (/^java for/.test(t)) return { bg: '#7A2E12', kind: 'code', ic: 'Java', code: ['class Student {', '  public static void main(', '      String args[]) {', '    System.out.println("Hi");', '  } }'] };
   if (has('python', 'machine learning')) return { bg: '#1E2A44', kind: 'code', ic: 'Py', code: ['import pandas as pd', 'df = pd.read_csv("sales.csv")', 'df.groupby("month").sum()', 'model.fit(X, y)'] };
   if (has('web app')) return { bg: '#111827', kind: 'code', ic: '</>', code: ['<form id="enroll">', '  fetch("/api/save")', '  .then(r => r.json())', '</form>'] };
   if (/^gen ai/.test(t)) return { bg: '#061733', kind: 'photo', src: 'https://cdn.pixabay.com/photo/2024/02/09/15/22/ai-generated-8563259_1280.jpg', pos: '60% 35%' };   // Pixabay, free licence
