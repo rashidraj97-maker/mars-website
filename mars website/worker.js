@@ -564,7 +564,7 @@ function coursePage2(c, d, b, outlines, trainers, pages, s3, posts, notr) {
   ${P.tools.length ? `<h2>${P.learnH ? `${esc(P.learnH)} ${esc(cw(nm))}` : `${sap ? 'Modules covered in the' : 'Tools you will learn in the'} ${esc(nm)} course`}</h2>
   <div class="cp-tools">${P.tools.map(([n, h, t]) => `<div class="cp-tool"><h3>${esc(n)}${h ? ` <span>${esc(h)}</span>` : ''}</h3><p>${esc(t)}</p></div>`).join('')}</div>` : ''}
 
-  ${P.projects.length ? `<h2>Projects and case studies</h2>
+  ${P.projects.length ? `<h2>${/cbse/i.test(nm) ? 'Practice tasks and projects' : 'Projects and case studies'}</h2>
   <p class="cp-sub">${P.projSub ? esc(P.projSub) : sap ? 'Every module includes hands-on practice in SAP on realistic business scenarios. These are the main exercises and projects you complete.' : `Every module ends with hands-on practice on realistic business data. These are the main projects you build${k === 'data analytics' ? ', ending with a capstone that joins all five tools' : ''}.`}</p>
   <ol class="cp-proj">${P.projects.map(([n, tool, t]) => `<li><span class="cp-tag">${esc(tool)}</span><h3>${esc(n)}</h3><p>${esc(t)}</p></li>`).join('')}</ol>` : ''}
 
@@ -584,7 +584,7 @@ function coursePage2(c, d, b, outlines, trainers, pages, s3, posts, notr) {
     <li><b>500+</b><span>corporate clients</span></li>
     <li><b>1,000+</b><span>Google reviews</span></li>
   </ul>
-  <p class="cp-sub">Classes are practical and corporate-oriented: real-world assignments and case studies from sales, finance, HR, inventory and operations, with doubt-clearing sessions at the end of every module.</p>
+  <p class="cp-sub">${/cbse/i.test(nm) ? 'Classes are practical: students do every task themselves in class, with time for doubts in every module.' : 'Classes are practical and corporate-oriented: real-world assignments and case studies from sales, finance, HR, inventory and operations, with doubt-clearing sessions at the end of every module.'}</p>
 
   ${notr ? `<h2>Your trainers</h2>
   <p class="cp-sub">Your batch is taught by one of the experienced MARS corporate trainers, assigned according to the batch schedule and mode (online or classroom). <a href="/#trainers">Meet the MARS trainers</a>.</p>`

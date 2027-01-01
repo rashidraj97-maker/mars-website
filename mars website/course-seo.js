@@ -3556,6 +3556,357 @@ export default {
     "basic-computer-skills-for-beginners"
    ]
   },
+  "ms office for cbse class 8": {
+   "name": "MS Office for CBSE Class 8",
+   "title": "MS Office for CBSE Class 8 | Online & Kolkata | MARS",
+   "h1": "MS Office for CBSE Class 8",
+   "meta": "MS Office course for CBSE Class 8: Word, PowerPoint and Excel from the basics, with school tasks. 15 hours, live online across India or in Kolkata.",
+   "lead": "A 15-hour MS Office course for Class 8 students: write and format documents in Word, present a topic in PowerPoint and make a mark sheet in Excel, with practice tasks from everyday school work.",
+   "kw": "MS Office for CBSE Class 8",
+   "who": "Built for CBSE students of Class 8. No computer experience is needed. The course starts with files and online safety and prepares students for the computer work of Class 9.",
+   "level": "Foundation",
+   "load": "2 classes a week, 1.5 hours each – 10 classes",
+   "outline": true,
+   "learnH": "What students learn in",
+   "tools": [
+    [
+     "Computer Basics, Files and Online Safety",
+     "1.5 hours",
+     "Desktop, windows, keyboard and mouse; starting and closing MS Office programs. Saving work: files, folders, file names and pen drive. Strong passwords, safe browsing and what not to share online."
+    ],
+    [
+     "MS Word: Write and Format",
+     "3 hours",
+     "Typing, selecting, editing, undo and redo, copy and move, find and replace. Font, size, colour, bold, italic and underline; alignment and line spacing. Bullets, numbering, spelling and grammar check."
+    ],
+    [
+     "MS Word: Pictures, Tables and Page Layout",
+     "3 hours",
+     "Pictures, shapes, WordArt and text wrapping. Tables: rows, columns, merge cells, borders and shading. Page size, margins, page border, header, footer and page numbers; print and save as PDF."
+    ],
+    [
+     "MS PowerPoint: First Presentation",
+     "3 hours",
+     "Slides, layouts, themes and slide views. Text, pictures, shapes and tables on slides. Simple transitions and animations; running a slide show. Good slides: short text, clear pictures, readable colours."
+    ],
+    [
+     "MS Excel: First Worksheet",
+     "3 hours",
+     "Workbook, worksheet, row, column, cell and cell address. Entering text, numbers and dates; AutoFill and cell formatting. Formulas with + − * / and the SUM, AVERAGE, MAX and MIN functions. A simple column chart and pie chart."
+    ],
+    [
+     "Project and Review",
+     "1.5 hours",
+     "One school topic shown three ways: Word report, Excel table and chart, PowerPoint slides. Doubt clearing and a short practical test."
+    ]
+   ],
+   "projSub": "Every module has a practice task taken from school life. These are the main pieces of work a student makes.",
+   "projects": [
+    [
+     "Leave application and essay",
+     "Word",
+     "Type, format and print a neat one-page document."
+    ],
+    [
+     "School event poster and timetable",
+     "Word",
+     "Design a poster with pictures and make a class timetable with a table."
+    ],
+    [
+     "Science or Social Science slides",
+     "PowerPoint",
+     "Prepare six slides on a school topic and present them."
+    ],
+    [
+     "Mark sheet with chart",
+     "Excel",
+     "Total, average, highest and lowest marks, with a simple chart."
+    ],
+    [
+     "Class project",
+     "Word, Excel, PowerPoint",
+     "Show one school topic as a report, a chart and slides."
+    ]
+   ],
+   "roles": [],
+   "faq": [
+    [
+     "What is the fee for the MS Office course for CBSE Class 8?",
+     "{fee}"
+    ],
+    [
+     "How long is the course?",
+     "{duration}: 2 classes a week, 1.5 hours each, 10 classes."
+    ],
+    [
+     "Does my child need to know computers before joining?",
+     "No. The course starts with the keyboard, mouse, files and folders."
+    ],
+    [
+     "Does this follow the CBSE syllabus?",
+     "School computer books differ in Class 8, so the course covers the common MS Office skills students need before Class 9. It does not replace the school syllabus."
+    ],
+    [
+     "Which software is taught?",
+     "MS Word, MS PowerPoint and MS Excel. A laptop or PC with MS Office is needed for home practice."
+    ],
+    [
+     "Can students join online?",
+     "Yes. Classes run live online across India and in the classroom at our centre on CIT Road, Kolkata."
+    ],
+    [
+     "Is this course approved by CBSE?",
+     "No. It is an independent MARS course and is not run or approved by CBSE. Students receive the MARS course completion certificate after the completion exam."
+    ]
+   ],
+   "related": [
+    "MS Office for CBSE Class 9",
+    "MS Office for CBSE Class 10",
+    "Basics of Computer"
+   ],
+   "blogs": []
+  },
+  "ms office for cbse class 9": {
+   "name": "MS Office for CBSE Class 9",
+   "title": "MS Office for CBSE Class 9 | Online & Kolkata | MARS",
+   "h1": "MS Office for CBSE Class 9",
+   "meta": "MS Office course for CBSE Class 9: Word, Excel and PowerPoint matched to IT 402 and Computer Applications 165, with LibreOffice. 24 hours, online or Kolkata.",
+   "lead": "A 24-hour course for Class 9 students: typing skills, Word with mail merge, Excel formulas and charts, and PowerPoint, matched to the Office-related units of the CBSE 2026–27 syllabus.",
+   "kw": "MS Office for CBSE Class 9",
+   "who": "Built for CBSE students of Class 9 who take Information Technology (402) or Computer Applications (165), and for students who want strong Word, Excel and PowerPoint skills. New students can join directly.",
+   "level": "Core skills",
+   "load": "2 classes a week, 1.5 hours each – 16 classes",
+   "outline": true,
+   "learnH": "What students learn in",
+   "tools": [
+    [
+     "IT Around Us and Keyboarding Skills",
+     "1.5 hours",
+     "IT and IT-enabled services (ITeS), BPO, and IT in homes, schools, banks and hospitals. Home keys, finger placement, numeric keypad and typing posture. Typing practice: measuring speed and accuracy."
+    ],
+    [
+     "MS Word: Digital Documentation",
+     "4.5 hours",
+     "Window parts, creating, opening and saving; selecting text, including separate blocks. Find and replace, non-printing characters, spelling, grammar and thesaurus. Case, superscript and subscript, indents, borders, colours, bullets and numbering. Page breaks, columns, headers, footers, images, shapes, symbols and equations."
+    ],
+    [
+     "MS Word: Tables, Printing and Mail Merge",
+     "3 hours",
+     "Insert, delete, split and merge rows, columns and cells; copy and move tables. Comments and Track Changes; print preview, page range and print options. Mail merge: main document, data source, merge, edit, print and save letters."
+    ],
+    [
+     "MS Excel: Data, Formulas and Formatting",
+     "4.5 hours",
+     "Labels, values and formulas; cell ranges and operators. SUM, AVERAGE, MAX, MIN, COUNT and a simple IF. Decimal places, scientific notation, date and time formats, alignment. Fill handle for number series and for copying formulas."
+    ],
+    [
+     "MS Excel: Cell References and Charts",
+     "4.5 hours",
+     "Relative, absolute and mixed references, with examples of each. Sorting and filtering a list. Column, bar, line, pie, area and scatter charts: choosing, creating and editing."
+    ],
+    [
+     "MS PowerPoint: Digital Presentation",
+     "4.5 hours",
+     "Planning a presentation; templates, layouts, views, notes and zoom. Insert, duplicate, copy, move and delete slides; save as PDF. Tables, images, shapes, grouping and rotating objects. Slide Master, slide numbers, transitions, custom animation, sound and rehearsed timings."
+    ],
+    [
+     "Project, LibreOffice and Viva Practice",
+     "1.5 hours",
+     "The same tasks in LibreOffice Writer, Calc and Impress: where each command is found. Arranging a practical file and answering common viva questions."
+    ]
+   ],
+   "projSub": "Every module has a practice task taken from school life. These are the main pieces of work a student makes.",
+   "projects": [
+    [
+     "School newsletter",
+     "Word",
+     "A two-column newsletter with pictures, a header and page numbers."
+    ],
+    [
+     "Letter to 20 parents",
+     "Word",
+     "One meeting letter personalised for every parent with mail merge."
+    ],
+    [
+     "Class result sheet",
+     "Excel",
+     "Total, percentage, highest and lowest marks, and Pass or Fail with IF."
+    ],
+    [
+     "Ten-slide presentation",
+     "PowerPoint",
+     "Built with a Slide Master and presented in three minutes."
+    ],
+    [
+     "Practical file",
+     "Word, Excel, PowerPoint",
+     "One document, one spreadsheet and one presentation, ready for viva questions."
+    ]
+   ],
+   "roles": [],
+   "faq": [
+    [
+     "What is the fee for the MS Office course for CBSE Class 9?",
+     "{fee}"
+    ],
+    [
+     "How long is the course?",
+     "{duration}: 2 classes a week, 1.5 hours each, 16 classes."
+    ],
+    [
+     "Which CBSE subjects does this course help with?",
+     "It follows the digital documentation, spreadsheet and presentation units of Information Technology (402) and the Office Tools unit of Computer Applications (165) for 2026–27."
+    ],
+    [
+     "My school uses LibreOffice. Will this course help?",
+     "Yes. Students learn each task in MS Office, then see where the same commands are in LibreOffice Writer, Calc and Impress."
+    ],
+    [
+     "Is anything in the CBSE syllabus not covered?",
+     "Employability Skills (Part A of 402) and the other theory units of Computer Applications (165) are not covered. This is a practical MS Office course and does not replace the school syllabus."
+    ],
+    [
+     "Can students join online?",
+     "Yes. Classes run live online across India and in the classroom at our centre on CIT Road, Kolkata."
+    ],
+    [
+     "Is this course approved by CBSE?",
+     "No. It is an independent MARS course and is not run or approved by CBSE. Students receive the MARS course completion certificate after the completion exam."
+    ]
+   ],
+   "related": [
+    "MS Office for CBSE Class 10",
+    "MS Office for CBSE Class 8",
+    "MS Office"
+   ],
+   "blogs": []
+  },
+  "ms office for cbse class 10": {
+   "name": "MS Office for CBSE Class 10",
+   "title": "MS Office for CBSE Class 10 | Online & Kolkata | MARS",
+   "h1": "MS Office for CBSE Class 10",
+   "meta": "MS Office course for CBSE Class 10: advanced Word and Excel, macros and MS Access, matched to IT 402, with a mock practical. 30 hours, online or in Kolkata.",
+   "lead": "A 30-hour course for Class 10 students: styles and table of contents in Word, Goal Seek and macros in Excel, a database in MS Access, LibreOffice practice and a timed mock practical.",
+   "kw": "MS Office for CBSE Class 10",
+   "who": "Built for CBSE students of Class 10 who take Information Technology (402). Students should already have Class 9 level skills in Word and Excel.",
+   "level": "Advanced",
+   "load": "2 classes a week, 1.5 hours each – 20 classes",
+   "outline": true,
+   "learnH": "What students learn in",
+   "tools": [
+    [
+     "MS Word: Styles and Images",
+     "3 hours",
+     "Built-in and custom styles: paragraph, character, list and table. Create, apply, update and reuse styles; Format Painter. Insert, link, crop and resize images; drawing and grouping shapes. Position, align and wrap text around images."
+    ],
+    [
+     "MS Word: Contents, Templates and Review",
+     "3 hours",
+     "Heading levels; create, customise and update a table of contents. Use, create and edit templates. Track Changes, comments, accept and reject, and comparing two documents."
+    ],
+    [
+     "MS Excel: Data Analysis Tools",
+     "4.5 hours",
+     "Consolidate data from several sheets; group, outline and subtotal. What-if analysis: Scenario Manager and Goal Seek. Solver: finding the best answer within given limits."
+    ],
+    [
+     "MS Excel: Macros",
+     "3 hours",
+     "Recording, naming, running and deleting a macro; saving a macro-enabled workbook. Reading a simple macro in the VBA editor. A small function that takes arguments, and a macro that sorts columns; macro safety."
+    ],
+    [
+     "MS Excel: Linking and Sharing Data",
+     "3 hours",
+     "References between sheets and between workbooks. Hyperlinks: create, edit and remove; linking to outside data. Sharing a workbook, comments, tracking changes, merging and comparing sheets."
+    ],
+    [
+     "MS Access: Tables and Relationships",
+     "4.5 hours",
+     "Data and information; fields, records and tables; data models and RDBMS. Data types, field properties, primary key and foreign key. Creating tables with a template and in Design View; adding, editing, deleting and sorting records. One-to-one, one-to-many and many-to-many relationships; referential integrity."
+    ],
+    [
+     "MS Access: Queries, Forms and Reports",
+     "4.5 hours",
+     "Queries with the wizard and in Design View; criteria on one or more fields; wildcards. Calculations in queries. Forms: wizard, controls, labels, adding and searching records. Reports: wizard, titles, headings, date and page controls."
+    ],
+    [
+     "LibreOffice for the Board Practical",
+     "3 hours",
+     "Writer: page and frame styles, Fill Format, table of contents, Track Changes. Calc: Scenarios, Goal Seek, Solver, macros and sheet links. Base: tables, relationships, queries, forms and reports."
+    ],
+    [
+     "Practical File, Mock Practical and Viva",
+     "1.5 hours",
+     "Arranging the practical file and portfolio. One timed mock practical with trainer feedback. Common viva questions and doubt clearing."
+    ]
+   ],
+   "projSub": "Every module has a practice task taken from school life. These are the main pieces of work a student makes.",
+   "projects": [
+    [
+     "Five-page project report",
+     "Word",
+     "Formatted with styles, with an automatic table of contents."
+    ],
+    [
+     "Target marks and school fair budget",
+     "Excel",
+     "Goal Seek for the marks needed, and scenarios for the budget."
+    ],
+    [
+     "One-click mark sheet",
+     "Excel macros",
+     "A recorded macro that formats and sorts a mark sheet."
+    ],
+    [
+     "School library database",
+     "MS Access",
+     "Books, Students and Issue tables with queries, a form and a report."
+    ],
+    [
+     "Mock practical",
+     "MS Office and LibreOffice",
+     "A timed practical and viva with trainer feedback."
+    ]
+   ],
+   "roles": [],
+   "faq": [
+    [
+     "What is the fee for the MS Office course for CBSE Class 10?",
+     "{fee}"
+    ],
+    [
+     "How long is the course?",
+     "{duration}: 2 classes a week, 1.5 hours each, 20 classes."
+    ],
+    [
+     "Which CBSE subject does this course follow?",
+     "The document, spreadsheet and database units of Information Technology (402) for 2026–27. Computer Applications (165) in Class 10 teaches networking, HTML and cyber ethics, so this course does not prepare students for that paper."
+    ],
+    [
+     "CBSE uses LibreOffice. Why learn MS Office?",
+     "MS Office is widely used in colleges and offices, and the ideas are the same. One full module repeats the work in LibreOffice Writer, Calc and Base for the school practical."
+    ],
+    [
+     "Does MS Access work on a Mac?",
+     "No. MS Access needs a Windows laptop or PC. Word and Excel work on both, and LibreOffice is free for Windows and Mac."
+    ],
+    [
+     "Can students join online?",
+     "Yes. Classes run live online across India and in the classroom at our centre on CIT Road, Kolkata."
+    ],
+    [
+     "Is this course approved by CBSE?",
+     "No. It is an independent MARS course and is not run or approved by CBSE. Students receive the MARS course completion certificate after the completion exam."
+    ]
+   ],
+   "related": [
+    "MS Office for CBSE Class 9",
+    "MS Office for CBSE Class 8",
+    "MS Access",
+    "Advanced Excel"
+   ],
+   "blogs": []
+  },
   "ms office": {
    "name": "MS Office",
    "title": "MS Office Course in Kolkata: Excel, PowerPoint, Word | MARS",
