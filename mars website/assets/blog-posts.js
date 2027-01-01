@@ -6,6 +6,125 @@
    body: HTML. How to write one: tools/BLOG_GUIDE.md */
 window.MARS_POSTS = [
   {
+    slug: 'combine-multiple-excel-files-python',
+    title: 'Combine multiple Excel files into one with Python Pandas',
+    cat: 'AI & Programming',
+    course: 'Python with AI',
+    date: '2027-01-01',
+    read: 6,
+    excerpt: 'Combine multiple Excel files into one with Python Pandas: a tested script for a whole folder, all sheets, mismatched headers and the source of each row.',
+    body: `
+<p>Every month the branches send their sales sheets, or every week each team sends its own tracker, and someone has to copy and paste them into one master file. With ten files it takes an hour. With fifty it takes a day, and one missed file or pasted-twice block can spoil the whole report.</p>
+<p>The short answer: put all the files in one folder, read each one with <code>pd.read_excel()</code>, and join them with <code>pd.concat()</code>. This guide gives a tested script that does exactly that, then shows how to add a column saying which file each row came from, read every sheet inside each file, fix headers that do not match, and check the result before you send it.</p>
+
+<h2>What you need before you start</h2>
+<p>You need Python with two packages: Pandas, and openpyxl, which Pandas uses to read and write .xlsx files. Install them once from the command prompt:</p>
+<pre><code>pip install pandas openpyxl</code></pre>
+<p>If you have never used Pandas before, our <a href="/blog/python-pandas-for-beginners-clean-analyse">Python Pandas guide for beginners</a> explains DataFrames, cleaning and totals on a small sales file. Everything below builds on those basics.</p>
+<p>Then arrange the files:</p>
+<ul>
+<li>Make a folder, for example <code>branch_sales</code>, and copy in only the files you want to combine.</li>
+<li>Close the files in Excel. An open workbook creates a hidden lock file whose name starts with <code>~$</code>, and the script must skip it.</li>
+<li>Save your script (for example <code>combine.py</code>) in the folder that contains <code>branch_sales</code>, not inside it.</li>
+</ul>
+
+<h2>The basic script: combine every file in a folder</h2>
+<p>In our test, the folder held three branch files: kolkata.xlsx with 3 rows, delhi.xlsx with 2 rows and mumbai.xlsx with 1 row on its first sheet. The Delhi file had its columns in a different order and a stray space after the header "Amount", as real files often do.</p>
+<pre><code>from pathlib import Path
+import pandas as pd
+
+folder = Path("branch_sales")
+frames = []
+
+for file in sorted(folder.glob("*.xlsx")):
+    if file.name.startswith("~$"):        # skip Excel's temporary lock files
+        continue
+    df = pd.read_excel(file)              # reads the first sheet
+    df.columns = df.columns.str.strip()   # "Amount " becomes "Amount"
+    df["Source file"] = file.name         # remember where each row came from
+    frames.append(df)
+    print(file.name, len(df), "rows")
+
+combined = pd.concat(frames, ignore_index=True)
+print("Total rows:", len(combined))
+combined.to_excel("combined_sales.xlsx", index=False)</code></pre>
+<p>Running it printed:</p>
+<pre><code>delhi.xlsx 2 rows
+kolkata.xlsx 3 rows
+mumbai.xlsx 1 rows
+Total rows: 6</code></pre>
+<p>The new file <code>combined_sales.xlsx</code> had all six rows in one sheet, with a Source file column at the end.</p>
+
+<h3>What each part does</h3>
+<ul>
+<li><b>folder.glob("*.xlsx")</b> finds every .xlsx file in the folder. <code>sorted()</code> makes the order predictable.</li>
+<li><b>pd.read_excel(file)</b> reads the first sheet of each file into a DataFrame.</li>
+<li><b>pd.concat(frames, ignore_index=True)</b> stacks the tables one below another and numbers the rows afresh.</li>
+<li><b>index=False</b> stops Pandas writing that row number as an extra column in Excel.</li>
+</ul>
+<p>Pandas matches columns by their names, not their position. That is why the Delhi file, with its columns in a different order, still lined up correctly. The combined file took its column order from the first file read (delhi.xlsx, because of sorting). To fix the order, choose the columns at the end:</p>
+<pre><code>combined = combined[["Date", "Branch", "Product", "Amount", "Source file"]]</code></pre>
+
+<h2>Why the header clean-up line matters</h2>
+<p>Because columns are matched by name, "Amount" and "Amount " (with a space) are two different columns to Pandas. When we removed the <code>str.strip()</code> line in our test, the result had both an Amount and an "Amount " column, each half empty. Totals on either column would have been wrong without any error message.</p>
+<p>Spaces are easy to fix. Different words, such as "Item" in one file and "Product" in the others, need a check. Run this before combining; it lists every file whose headers differ from the ones you expect:</p>
+<pre><code>expected = ["Date", "Branch", "Product", "Amount"]
+
+for file in sorted(Path("branch_sales").glob("*.xlsx")):
+    if file.name.startswith("~$"):
+        continue
+    cols = pd.read_excel(file, nrows=0).columns.str.strip().tolist()
+    missing = set(expected) - set(cols)
+    extra = set(cols) - set(expected)
+    if missing or extra:
+        print(file.name, "missing:", missing, "extra:", extra)</code></pre>
+<p>When we added a test file that used "Item", it printed <code>pune.xlsx missing: {'Product'} extra: {'Item'}</code>. <code>nrows=0</code> reads only the header row, so the check is quick even on large files. Fix the header in the file, or rename it in the script before appending:</p>
+<pre><code>df = df.rename(columns={"Item": "Product"})</code></pre>
+
+<h2>Combine every sheet, not just the first</h2>
+<p>Some files keep each week or each month on its own sheet. <code>sheet_name=None</code> reads all of them at once and returns a dictionary of sheet name and table:</p>
+<pre><code>for file in sorted(folder.glob("*.xlsx")):
+    if file.name.startswith("~$"):
+        continue
+    sheets = pd.read_excel(file, sheet_name=None)   # every sheet in the file
+    for sheet_name, df in sheets.items():
+        df.columns = df.columns.str.strip()
+        df["Source file"] = file.name
+        df["Sheet"] = sheet_name
+        frames.append(df)</code></pre>
+<p>In our test, mumbai.xlsx had two sheets, "Week 1" and "Week 2", so the total rose from 6 to 7 rows, and the Sheet column showed where each row came from. Make sure every sheet has the same layout. A summary or notes sheet inside a file will be combined too, so remove it first or skip it by name with <code>if sheet_name == "Summary": continue</code>.</p>
+
+<h2>Common problems and fixes</h2>
+<ul>
+<li><b>The report has a title above the headers.</b> Exports from accounting or banking software often put a report name on the first rows. If the real headers are on row 3, use <code>pd.read_excel(file, header=2)</code>; the count starts at 0.</li>
+<li><b>Dates come out wrong.</b> After combining, convert them once with <code>pd.to_datetime(combined["Date"], dayfirst=True)</code>, because dates in India are usually written day first. Check a few dates where the day is 12 or less.</li>
+<li><b>Old .xls files.</b> <code>glob("*.xlsx")</code> will not find them, and Pandas needs the extra xlrd package to read .xls. The simplest fix is to save them as .xlsx first.</li>
+<li><b>CSV files.</b> Use <code>glob("*.csv")</code> and <code>pd.read_csv(file)</code> instead; the rest of the script stays the same.</li>
+<li><b>"No objects to concatenate".</b> The script found no files. Check the folder name and where the script was run from.</li>
+</ul>
+
+<h2>Check the result before you share it</h2>
+<ol>
+<li>Compare the printed row counts with each file. The total must equal their sum.</li>
+<li>Look at <code>combined.columns</code> for unexpected extra columns; they usually mean a header mismatch.</li>
+<li>Check totals by source, for example <code>combined.groupby("Source file")["Amount"].sum()</code>, against the branch totals you already know.</li>
+<li>Keep the original files untouched and save the result under a new name.</li>
+</ol>
+<p>Next month, replace the files in the folder and run the same script again. If you would rather not write code, Excel's Power Query can also combine files from a folder; Python becomes the better choice when the combining is one step in a longer process of cleaning, checking and reporting.</p>
+
+<h2>Learn this in the MARS Python with AI course</h2>
+<p>The MARS <a href="/course/python-with-ai">Python with AI</a> course teaches Python for data analytics: programming basics, NumPy, Pandas, visualisation and statistics, with AI tools to help you write code faster. It runs for 3 months (26 hours), live online or in the classroom in Kolkata. If you are planning a longer path into analysis, our <a href="/blog/data-analytics-for-beginners-roadmap">data analytics roadmap</a> shows where Python fits.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Do I need Excel installed to combine files with Python?</h3>
+<p>No. Pandas and openpyxl read and write .xlsx files directly, so the script works on a computer without Excel. You only need Excel, or another spreadsheet program, to open the result.</p>
+<h3>Will formulas and formatting be kept?</h3>
+<p>No. <code>read_excel</code> reads the values, not formulas, colours or column widths, and the combined file is written as plain data. Keep formatting in a report template and paste or link the combined data into it.</p>
+<h3>Can I combine files that have different columns?</h3>
+<p>Yes. <code>pd.concat</code> keeps every column it finds and leaves blanks where a file did not have that column. That is useful on purpose, but usually it signals a header mismatch, so run the header check first and fix names before combining.</p>
+`
+  },
+  {
     slug: 'row-number-rank-dense-rank-sql',
     title: 'ROW_NUMBER vs RANK vs DENSE_RANK in SQL, with worked examples',
     cat: 'Data & Analytics',
@@ -1437,7 +1556,7 @@ pivot = df.pivot_table(index="Region", columns="Product",
     df.to_excel(writer, sheet_name="Clean data", index=False)
     region_total.to_excel(writer, sheet_name="By region")
     pivot.to_excel(writer, sheet_name="Pivot")</code></pre>
-<p>This writes one Excel file with three sheets, ready to share with colleagues who do not use Python. Next month, change the file name in <i>read_csv</i> and run the same script again.</p>
+<p>This writes one Excel file with three sheets, ready to share with colleagues who do not use Python. Next month, change the file name in <i>read_csv</i> and run the same script again. If the data arrives as many separate files, our guide on how to <a href="/blog/combine-multiple-excel-files-python">combine multiple Excel files into one</a> shows how to join them first.</p>
 
 <h2>Common beginner mistakes to avoid</h2>
 <ul>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Combine multiple Excel files into one with Python Pandas | MARS</title>
+<meta name="description" content="Combine multiple Excel files into one with Python Pandas: a tested script for a whole folder, all sheets, mismatched headers and the source of each row.">
+<meta name="author" content="MARS Training Team">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://marstraining.in/blog/combine-multiple-excel-files-python">
+<link rel="alternate" type="application/rss+xml" title="MARS Blog" href="https://marstraining.in/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MARS Training &amp; Solution">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Combine multiple Excel files into one with Python Pandas">
+<meta property="og:description" content="Combine multiple Excel files into one with Python Pandas: a tested script for a whole folder, all sheets, mismatched headers and the source of each row.">
+<meta property="og:url" content="https://marstraining.in/blog/combine-multiple-excel-files-python">
+<meta property="og:image" content="https://marstraining.in/assets/logo.png">
+<meta property="article:published_time" content="2027-01-01">
+<meta property="article:section" content="AI &amp; Programming">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Combine multiple Excel files into one with Python Pandas">
+<meta name="twitter:description" content="Combine multiple Excel files into one with Python Pandas: a tested script for a whole folder, all sheets, mismatched headers and the source of each row.">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="assets/style.css?v=11">
+<link rel="stylesheet" href="assets/mobile.css?v=2">
+<link rel="stylesheet" href="assets/blog.css?v=6">
+<script src="assets/mobile.js?v=3"></script>
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://marstraining.in/blog/combine-multiple-excel-files-python#article","headline":"Combine multiple Excel files into one with Python Pandas","description":"Combine multiple Excel files into one with Python Pandas: a tested script for a whole folder, all sheets, mismatched headers and the source of each row.","datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Organization","name":"MARS Training Team","url":"https://marstraining.in/"},"publisher":{"@type":"Organization","name":"MARS Training & Solution","url":"https://marstraining.in/","logo":{"@type":"ImageObject","url":"https://marstraining.in/assets/logo.png"}},"image":"https://marstraining.in/assets/logo.png","mainEntityOfPage":"https://marstraining.in/blog/combine-multiple-excel-files-python","url":"https://marstraining.in/blog/combine-multiple-excel-files-python","articleSection":"AI & Programming","inLanguage":"en-IN","about":{"@type":"Course","name":"Python with AI","url":"https://marstraining.in/course/python-with-ai","provider":{"@type":"Organization","name":"MARS Training & Solution","url":"https://marstraining.in/","logo":{"@type":"ImageObject","url":"https://marstraining.in/assets/logo.png"}}},"isPartOf":{"@type":"Blog","@id":"https://marstraining.in/blog#blog","name":"MARS Blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://marstraining.in/"},{"@type":"ListItem","position":2,"name":"Blogs","item":"https://marstraining.in/blog"},{"@type":"ListItem","position":3,"name":"Combine multiple Excel files into one with Python Pandas","item":"https://marstraining.in/blog/combine-multiple-excel-files-python"}]}]}</script>
+</head>
+<body data-page="blog">
+<script src="assets/intro.js?v=10" async></script>
+
+<div class="strip"><div class="wrap">
+  <div class="sl big"><a href="tel:+919870259245"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+91 98702 59245</a><a href="tel:+917439602303">+91 74396 02303</a><a href="mailto:contactus@marstraining.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>contactus@marstraining.in</a></div>
+  <div class="sl hide-s"><a class="join-link" href="join.html"><span class="hire">We're hiring</span>Become a MARS Trainer →</a><a class="cert-link" href="certificate.html" title="Download or verify a MARS certificate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.9 7 22l5-3 5 3-1.5-8.1"/></svg>Certificate</a></div><div class="soc sm"><a class="s-li" href="https://www.linkedin.com/company/mars-training-solution/" target="_blank" rel="noopener" aria-label="MARS on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a class="s-ig" href="https://www.instagram.com/marstrainingandsolution/" target="_blank" rel="noopener" aria-label="MARS on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></a><a class="s-fb" href="https://www.facebook.com/MARS.TrainingSolutions/" target="_blank" rel="noopener" aria-label="MARS on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.86v2.24h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a></div>
+</div></div>
+
+<header class="head"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="MARS Training & Solution home"><img src="assets/logo.png" alt="MARS Training & Solution, We enhance professionals" width="560" height="149"></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E1A2B" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="courses.html">Courses</a>
+    <a href="/corporate-training">Corporate Training</a>
+    <div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true">Services<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm"><a href="index.html#services"><span>Services<small>Automation, add-ins and migration</small></span></a><a href="downloads.html"><span>Downloads<small>Cheat sheets and practice files</small></span></a></div></div>
+    <div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true">About<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm"><a href="index.html#about"><span>About us<small>Our story and trainers</small></span></a><a href="reviews.html"><span>Reviews<small>Client feedback and ratings</small></span></a><a href="blog.html"><span>Blogs<small>Tips, guides and news</small></span></a></div></div>
+    <a href="gallery.html">Gallery</a>
+    <a href="jobs.html">Jobs</a>
+    <a class="mob" href="certificate.html">Certificates</a>
+    <a href="index.html#contact">Contact</a>
+    <a class="btn line enq" data-enquire href="index.html#contact">Enquire</a>
+    <a class="btn pri app" data-enquire data-enroll href="index.html#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Enroll Now</a>
+    <a class="btn getapp" data-getapp href="https://app.marstraining.in/?install=1#courses" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Get the App</a>
+  </nav>
+</div></header>
+
+<main>
+  <section class="bl-read"><div class="wrap bl-wrap">
+    <nav class="bl-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><a href="blog.html">Blogs</a><span>›</span><span aria-current="page">AI &amp; Programming</span></nav>
+    <div class="bl-meta"><span class="bl-cat">AI &amp; Programming</span><time datetime="2027-01-01">1 Jan 2027</time><span>6 min read</span></div>
+    <h1>Combine multiple Excel files into one with Python Pandas</h1>
+    <div class="bl-by"><span class="bl-av" aria-hidden="true">M</span><span><b>MARS Training Team</b>MARS Training &amp; Solution, Kolkata</span>
+      <a class="bl-share" href="https://wa.me/?text=Combine%20multiple%20Excel%20files%20into%20one%20with%20Python%20Pandas%20%E2%80%93%20https%3A%2F%2Fmarstraining.in%2Fblog%2Fcombine-multiple-excel-files-python" target="_blank" rel="noopener">Share on WhatsApp</a></div>
+    <figure class="bl-hero"><img class="bl-img" src="/assets/blog-covers/combine-multiple-excel-files-python.svg?v=818bd227" alt="Python code using pandas to total sales by region, with a bar chart of the result" width="1200" height="675" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='/assets/blog-covers/fallback.svg?v=374714ea'"></figure>
+    <article class="bl-body"><p>Every month the branches send their sales sheets, or every week each team sends its own tracker, and someone has to copy and paste them into one master file. With ten files it takes an hour. With fifty it takes a day, and one missed file or pasted-twice block can spoil the whole report.</p>
+<p>The short answer: put all the files in one folder, read each one with <code>pd.read_excel()</code>, and join them with <code>pd.concat()</code>. This guide gives a tested script that does exactly that, then shows how to add a column saying which file each row came from, read every sheet inside each file, fix headers that do not match, and check the result before you send it.</p>
+
+<h2>What you need before you start</h2>
+<p>You need Python with two packages: Pandas, and openpyxl, which Pandas uses to read and write .xlsx files. Install them once from the command prompt:</p>
+<pre><code>pip install pandas openpyxl</code></pre>
+<p>If you have never used Pandas before, our <a href="/blog/python-pandas-for-beginners-clean-analyse">Python Pandas guide for beginners</a> explains DataFrames, cleaning and totals on a small sales file. Everything below builds on those basics.</p>
+<p>Then arrange the files:</p>
+<ul>
+<li>Make a folder, for example <code>branch_sales</code>, and copy in only the files you want to combine.</li>
+<li>Close the files in Excel. An open workbook creates a hidden lock file whose name starts with <code>~$</code>, and the script must skip it.</li>
+<li>Save your script (for example <code>combine.py</code>) in the folder that contains <code>branch_sales</code>, not inside it.</li>
+</ul>
+
+<h2>The basic script: combine every file in a folder</h2>
+<p>In our test, the folder held three branch files: kolkata.xlsx with 3 rows, delhi.xlsx with 2 rows and mumbai.xlsx with 1 row on its first sheet. The Delhi file had its columns in a different order and a stray space after the header "Amount", as real files often do.</p>
+<pre><code>from pathlib import Path
+import pandas as pd
+
+folder = Path("branch_sales")
+frames = []
+
+for file in sorted(folder.glob("*.xlsx")):
+    if file.name.startswith("~$"):        # skip Excel's temporary lock files
+        continue
+    df = pd.read_excel(file)              # reads the first sheet
+    df.columns = df.columns.str.strip()   # "Amount " becomes "Amount"
+    df["Source file"] = file.name         # remember where each row came from
+    frames.append(df)
+    print(file.name, len(df), "rows")
+
+combined = pd.concat(frames, ignore_index=True)
+print("Total rows:", len(combined))
+combined.to_excel("combined_sales.xlsx", index=False)</code></pre>
+<p>Running it printed:</p>
+<pre><code>delhi.xlsx 2 rows
+kolkata.xlsx 3 rows
+mumbai.xlsx 1 rows
+Total rows: 6</code></pre>
+<p>The new file <code>combined_sales.xlsx</code> had all six rows in one sheet, with a Source file column at the end.</p>
+
+<h3>What each part does</h3>
+<ul>
+<li><b>folder.glob("*.xlsx")</b> finds every .xlsx file in the folder. <code>sorted()</code> makes the order predictable.</li>
+<li><b>pd.read_excel(file)</b> reads the first sheet of each file into a DataFrame.</li>
+<li><b>pd.concat(frames, ignore_index=True)</b> stacks the tables one below another and numbers the rows afresh.</li>
+<li><b>index=False</b> stops Pandas writing that row number as an extra column in Excel.</li>
+</ul>
+<p>Pandas matches columns by their names, not their position. That is why the Delhi file, with its columns in a different order, still lined up correctly. The combined file took its column order from the first file read (delhi.xlsx, because of sorting). To fix the order, choose the columns at the end:</p>
+<pre><code>combined = combined[["Date", "Branch", "Product", "Amount", "Source file"]]</code></pre>
+
+<h2>Why the header clean-up line matters</h2>
+<p>Because columns are matched by name, "Amount" and "Amount " (with a space) are two different columns to Pandas. When we removed the <code>str.strip()</code> line in our test, the result had both an Amount and an "Amount " column, each half empty. Totals on either column would have been wrong without any error message.</p>
+<p>Spaces are easy to fix. Different words, such as "Item" in one file and "Product" in the others, need a check. Run this before combining; it lists every file whose headers differ from the ones you expect:</p>
+<pre><code>expected = ["Date", "Branch", "Product", "Amount"]
+
+for file in sorted(Path("branch_sales").glob("*.xlsx")):
+    if file.name.startswith("~$"):
+        continue
+    cols = pd.read_excel(file, nrows=0).columns.str.strip().tolist()
+    missing = set(expected) - set(cols)
+    extra = set(cols) - set(expected)
+    if missing or extra:
+        print(file.name, "missing:", missing, "extra:", extra)</code></pre>
+<p>When we added a test file that used "Item", it printed <code>pune.xlsx missing: {'Product'} extra: {'Item'}</code>. <code>nrows=0</code> reads only the header row, so the check is quick even on large files. Fix the header in the file, or rename it in the script before appending:</p>
+<pre><code>df = df.rename(columns={"Item": "Product"})</code></pre>
+
+<h2>Combine every sheet, not just the first</h2>
+<p>Some files keep each week or each month on its own sheet. <code>sheet_name=None</code> reads all of them at once and returns a dictionary of sheet name and table:</p>
+<pre><code>for file in sorted(folder.glob("*.xlsx")):
+    if file.name.startswith("~$"):
+        continue
+    sheets = pd.read_excel(file, sheet_name=None)   # every sheet in the file
+    for sheet_name, df in sheets.items():
+        df.columns = df.columns.str.strip()
+        df["Source file"] = file.name
+        df["Sheet"] = sheet_name
+        frames.append(df)</code></pre>
+<p>In our test, mumbai.xlsx had two sheets, "Week 1" and "Week 2", so the total rose from 6 to 7 rows, and the Sheet column showed where each row came from. Make sure every sheet has the same layout. A summary or notes sheet inside a file will be combined too, so remove it first or skip it by name with <code>if sheet_name == "Summary": continue</code>.</p>
+
+<h2>Common problems and fixes</h2>
+<ul>
+<li><b>The report has a title above the headers.</b> Exports from accounting or banking software often put a report name on the first rows. If the real headers are on row 3, use <code>pd.read_excel(file, header=2)</code>; the count starts at 0.</li>
+<li><b>Dates come out wrong.</b> After combining, convert them once with <code>pd.to_datetime(combined["Date"], dayfirst=True)</code>, because dates in India are usually written day first. Check a few dates where the day is 12 or less.</li>
+<li><b>Old .xls files.</b> <code>glob("*.xlsx")</code> will not find them, and Pandas needs the extra xlrd package to read .xls. The simplest fix is to save them as .xlsx first.</li>
+<li><b>CSV files.</b> Use <code>glob("*.csv")</code> and <code>pd.read_csv(file)</code> instead; the rest of the script stays the same.</li>
+<li><b>"No objects to concatenate".</b> The script found no files. Check the folder name and where the script was run from.</li>
+</ul>
+
+<h2>Check the result before you share it</h2>
+<ol>
+<li>Compare the printed row counts with each file. The total must equal their sum.</li>
+<li>Look at <code>combined.columns</code> for unexpected extra columns; they usually mean a header mismatch.</li>
+<li>Check totals by source, for example <code>combined.groupby("Source file")["Amount"].sum()</code>, against the branch totals you already know.</li>
+<li>Keep the original files untouched and save the result under a new name.</li>
+</ol>
+<p>Next month, replace the files in the folder and run the same script again. If you would rather not write code, Excel's Power Query can also combine files from a folder; Python becomes the better choice when the combining is one step in a longer process of cleaning, checking and reporting.</p>
+
+<h2>Learn this in the MARS Python with AI course</h2>
+<p>The MARS <a href="/course/python-with-ai">Python with AI</a> course teaches Python for data analytics: programming basics, NumPy, Pandas, visualisation and statistics, with AI tools to help you write code faster. It runs for 3 months (26 hours), live online or in the classroom in Kolkata. If you are planning a longer path into analysis, our <a href="/blog/data-analytics-for-beginners-roadmap">data analytics roadmap</a> shows where Python fits.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Do I need Excel installed to combine files with Python?</h3>
+<p>No. Pandas and openpyxl read and write .xlsx files directly, so the script works on a computer without Excel. You only need Excel, or another spreadsheet program, to open the result.</p>
+<h3>Will formulas and formatting be kept?</h3>
+<p>No. <code>read_excel</code> reads the values, not formulas, colours or column widths, and the combined file is written as plain data. Keep formatting in a report template and paste or link the combined data into it.</p>
+<h3>Can I combine files that have different columns?</h3>
+<p>Yes. <code>pd.concat</code> keeps every column it finds and leaves blanks where a file did not have that column. That is useful on purpose, but usually it signals a header mismatch, so run the header check first and fix names before combining.</p></article>
+    <div class="bl-cta"><div><b>Learn Python with AI with MARS</b><span>Live classes online or in Kolkata, with practice files, a certificate and placement support.</span></div>
+      <a class="btn acc" href="/course/python-with-ai">View the Python with AI course</a><a class="btn glass" data-enquire="Python with AI" href="index.html#contact">Enquire now</a></div>
+    <h2 class="bl-next-h">More articles</h2>
+    <div class="bl-grid"><a class="bl-card" href="/blog/row-number-rank-dense-rank-sql" data-cat="Data &amp; Analytics"><img class="bl-img" src="/assets/blog-covers/row-number-rank-dense-rank-sql.svg?v=ed86c47b" alt="SQL query totalling sales by region, next to a database" width="1200" height="675" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/blog-covers/fallback.svg?v=374714ea'"><span class="bl-meta"><span class="bl-cat">Data &amp; Analytics</span><time datetime="2026-12-30">30 Dec 2026</time><span>6 min read</span></span><h3>ROW_NUMBER vs RANK vs DENSE_RANK in SQL, with worked examples</h3><p>ROW_NUMBER, RANK and DENSE_RANK in SQL explained on one sample table: how ties are numbered, the second-highest salary query, top N per group and duplicates.</p><span class="bl-more">Read article →</span></a><a class="bl-card" href="/blog/gst-in-tally-prime-setup-sales-entry" data-cat="ERP &amp; Accounting"><img class="bl-img" src="/assets/blog-covers/gst-in-tally-prime-setup-sales-entry.svg?v=595fd262" alt="Sales voucher with debit and credit entries including CGST and SGST, beside an accounts ledger" width="1200" height="675" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/blog-covers/fallback.svg?v=374714ea'"><span class="bl-meta"><span class="bl-cat">ERP &amp; Accounting</span><time datetime="2026-12-29">29 Dec 2026</time><span>5 min read</span></span><h3>GST in Tally Prime: set-up, tax ledgers and sales entry</h3><p>GST in Tally Prime step by step: enable GST, create CGST, SGST and IGST ledgers, record sales and purchases, and check GSTR-1 with a worked example.</p><span class="bl-more">Read article →</span></a></div>
+    <a class="bl-back" href="blog.html">← All articles</a>
+  </div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><span class="brand"><img src="assets/logo.png" alt="MARS Training & Solution"></span><p>IT corporate Training and solutions for teams and individuals.</p><a class="fiso" href="assets/iso-certificate.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1 3 1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1L2.7 15.5l1-3-1-3 2.8-1.6.9-3.1 3.2.3z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>ISO 9001:2015 Certified · Cert. No. QCCI/25Q/MRN/7721</a><span class="fgst">GSTIN: 19AENPR3824A1ZG</span><div class="soc"><a class="s-li" href="https://www.linkedin.com/company/mars-training-solution/" target="_blank" rel="noopener" aria-label="MARS on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a class="s-ig" href="https://www.instagram.com/marstrainingandsolution/" target="_blank" rel="noopener" aria-label="MARS on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></a><a class="s-fb" href="https://www.facebook.com/MARS.TrainingSolutions/" target="_blank" rel="noopener" aria-label="MARS on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.86v2.24h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a></div></div>
+    <div><h4>Learn</h4><a href="courses.html">All courses</a><a href="/corporate-training">Corporate Training</a><a href="gallery.html">Gallery</a><a href="jobs.html">Job openings</a><a href="certificate.html">Download certificate</a><a href="certificate.html#verify">Verify a certificate</a></div>
+    <div><h4>Company</h4><a href="index.html#about">About</a><a href="index.html#services">Services</a><a href="downloads.html">Downloads</a><a href="index.html#clients">Clients</a><a href="gallery.html">Training gallery</a><a href="blog.html">Blogs</a><a href="join.html">Join as a Trainer</a></div>
+    <div><h4>Contact</h4><a class="fsoc addr" href="https://www.google.com/maps/search/?api=1&amp;query=MARS%20Training%20%26%20Solution&amp;query_place_id=ChIJA2Tq7_ax5zsRdXed0byIdqg" target="_blank" rel="noopener"><span class="fi s-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>Head office: Ground Floor, P-74 Nani Gopal Roy Chowdhury Avenue, CIT Road, Kolkata – 700014</span></a><a class="fsoc" href="tel:+919870259245"><span class="fi s-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>+91 98702 59245</a><a class="fsoc" href="tel:+917439602303"><span class="fi s-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>+91 74396 02303</a><a class="fsoc" href="tel:+917044470064"><span class="fi s-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>+91 70444 70064</a><a class="fsoc" href="mailto:contactus@marstraining.in"><span class="fi s-ml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span>contactus@marstraining.in</a><a class="fsoc" href="mailto:mars.admission@gmail.com"><span class="fi s-ml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span>mars.admission@gmail.com</a><a class="fsoc" href="https://www.linkedin.com/company/mars-training-solution/" target="_blank" rel="noopener"><span class="fi s-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span>LinkedIn</a><a class="fsoc" href="https://www.instagram.com/marstrainingandsolution/" target="_blank" rel="noopener"><span class="fi s-ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span>Instagram</a><a class="fsoc" href="https://www.facebook.com/MARS.TrainingSolutions/" target="_blank" rel="noopener"><span class="fi s-fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 .9-1h2.4V2.1L14 2c-3.7 0-4.5 2.7-4.5 4.5v2H7.3V12h2.2v10H14V12h3l.4-3.5H14z"/></svg></span>Facebook</a></div>
+  </div>
+  <div class="bottom"><span>© <span data-year>2026</span> MARS Training & Solution. All rights reserved.</span><span>We enhance professionals.</span></div>
+</div></footer>
+
+<a class="wa" data-wa href="#contact" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"/></svg></a>
+
+<script src="assets/site.js?v=12"></script>
+<script src="assets/back-top.js" defer></script>
+<script src="assets/ai-chat.js" defer></script>
+<script src="assets/offer-pop.js?v=5" defer></script>
+<script src="assets/promo-pop.js?v=6" defer></script>
+</body>
+</html>
