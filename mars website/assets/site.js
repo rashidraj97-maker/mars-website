@@ -780,6 +780,12 @@ const HOME_PREVIEW = true;   // Basic Computers for Homemakers: own cover colour
 const LINES_PREVIEW = true;   // marketing line on every course card
 const JOBS_PREVIEW = /[?&]preview=jobs\b/.test(location.search);
 const LINES_LIST = [   // [course title, marketing line shown on mouse-over]
+  ['MS Office for CBSE Class 8', 'Start Word, PowerPoint and Excel the right way'],
+  ['MS Office for CBSE Class 9', 'Better school projects with Word, Excel and PowerPoint'],
+  ['MS Office for CBSE Class 10', 'Get ready for the IT 402 practical'],
+  ['MS Office for ICSE Class 8', 'Flowcharts, charts and class projects, step by step'],
+  ['Java for ICSE Class 9', 'Write your first Java program, then keep building'],
+  ['Java for ICSE Class 10', 'Practise Java the way the board paper asks'],
   ['Basics of Computer', 'Your first step into the digital world starts here'],
   ['Basic Computers for Homemakers', 'Manage your home, family and finances with confidence'],
   ['Basic Excel', 'Every office runs on Excel. Make it your strength'],
