@@ -604,7 +604,7 @@ function coursePage2(c, d, b, outlines, trainers, pages, s3, posts, notr) {
 ${faqUse.length ? `<h2>${esc(cw(nm))}${s3 && s3.faqWhere != null ? esc(s3.faqWhere) : ' in Kolkata'}: frequently asked questions</h2>
   <div class="cp-faq">${faqUse.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : ''}
 
-  ${rel.length ? `<h2>Related courses</h2><p class="cp-rel">${sap || /^sap /.test(k) ? '<a href="/sap-training-in-kolkata">Compare all SAP courses</a>' : ''}${rel.map(x => { const n = sap ? sapName(x.t) : dispName(x.t, !!s3); return `<a href="/course/${slugOf(x.t)}">${esc(/\b(course|program|programme)$/i.test(n) ? n : n + ' course')}</a>`; }).join('')}</p>` : ''}
+  ${rel.length ? `<h2>Related courses</h2><p class="cp-rel">${sap || /^sap /.test(k) ? '<a href="/sap-training-in-kolkata">Compare all SAP courses</a>' : ''}${/cbse|icse/i.test(nm) ? '<a href="/computer-classes-for-school-students">Compare all CBSE and ICSE classes</a>' : ''}${rel.map(x => { const n = sap ? sapName(x.t) : dispName(x.t, !!s3); return `<a href="/course/${slugOf(x.t)}">${esc(/\b(course|program|programme)$/i.test(n) ? n : n + ' course')}</a>`; }).join('')}</p>` : ''}
   ${blogs.length ? `<h2>Related reading from the MARS blog</h2><ul class="cp-blog">${blogs.map(([u, t]) => `<li><a href="/blog/${attr(u)}">${esc(t)}<span>Read the article</span></a></li>`).join('')}</ul>` : ''}
   <div class="cp-end"><div><h2>Start your ${esc(kw)} journey</h2><p>Talk to a counsellor about batches, fees and whether this course fits your goals.</p></div>
     <div class="cp-acts"><a class="btn prime" href="${attr(app('enroll'))}" target="_blank" rel="noopener">Enroll now</a><a class="btn line" href="${attr(app('enquire'))}" target="_blank" rel="noopener">Free counselling</a><a class="btn line" href="/courses">Browse all courses</a></div></div>
@@ -632,14 +632,14 @@ async function coursesPage(req, env, ctx) {
 }
 /* GET / and every other page with the menu (BAR_PAGES): the running offer line is already at the top, so the page does not drop when it opens. The page never waits more than 0.3 s
    for the offers: if they are late or anything fails, the plain page is sent and the website's script adds the line as before. */
-const BAR_PAGES = /^\/($|(corporate-training|blog)(\/[a-z0-9-]+)?$|(downloads|exam|gallery|jobs|reviews|certificate|join|corporate-enquiry|refund-policy|sap-training-in-kolkata)$)/;   // same list as run_worker_first in wrangler.jsonc
+const BAR_PAGES = /^\/($|(corporate-training|blog)(\/[a-z0-9-]+)?$|(downloads|exam|gallery|jobs|reviews|certificate|join|corporate-enquiry|refund-policy|sap-training-in-kolkata|computer-classes-for-school-students)$)/;   // same list as run_worker_first in wrangler.jsonc
 async function homePage(req, env, ctx) {
   if (new URL(req.url).searchParams.get('preview') === 'off') return env.ASSETS.fetch(req);
   try {
     const u = new URL(req.url); u.search = '';
     const page = await env.ASSETS.fetch(new Request(u));   // a clean request: never a "not modified" answer without the page
     if (page.status !== 200 || !/text\/html/.test(page.headers.get('Content-Type') || '')) return env.ASSETS.fetch(req);
-    const hub = u.pathname === '/sap-training-in-kolkata';   // SAP page: course hours as they are in the course list now
+    const hub = /^\/(sap-training-in-kolkata|computer-classes-for-school-students)$/.test(u.pathname);   // SAP and school pages: course hours as they are in the course list now
     const [bar, list] = await Promise.all([Promise.race([offerBarHtml(ctx), new Promise(r => setTimeout(r, 300, ''))]), hub ? Promise.race([catalog(ctx).catch(() => null), new Promise(r => setTimeout(r, 300, null))]) : null]);
     if (!bar && !list) return env.ASSETS.fetch(req);
     let html = await page.text(); const hd = new Headers(page.headers);
