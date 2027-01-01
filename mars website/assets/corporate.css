@@ -31,3 +31,9 @@
 .ct-hero img{border-radius:18px}
 @media(max-width:900px){.ct-two{grid-template-columns:1fr;gap:32px}}@media(max-width:700px){.ct-sm{min-width:460px}.ct pre{font-size:.82rem;padding:14px}}
 .ct-two p{margin:0 0 14px}.ct-l{margin-bottom:14px}
+/* SAP training page (sap-training-in-kolkata.html) */
+.sap-t th a,.ct-t td a{color:var(--brand);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.sap-t tbody th{white-space:normal;min-width:190px}.sap-t td:nth-child(3){min-width:150px}@media(min-width:1101px){.sap-t td:nth-child(3){min-width:206px}}
+.sap-end{display:flex;justify-content:space-between;align-items:center;gap:24px 40px;flex-wrap:wrap;margin:34px 0 22px;padding:30px 32px;border-radius:20px;background:#EEF4FC}.sap-end .ct-h{margin:0 0 8px}.sap-end p{margin:0;max-width:60ch}.sap-acts{display:flex;gap:12px;flex-wrap:wrap}
+.sap-tm{color:var(--muted);font-size:.85rem}
+@media(max-width:700px){.sap-end{padding:22px 20px}.sap-acts .btn{width:100%;justify-content:center}.sap-t tbody th{font-size:1.06rem;margin-bottom:4px}}

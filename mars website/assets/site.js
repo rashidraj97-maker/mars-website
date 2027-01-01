@@ -1662,7 +1662,7 @@ function trainersSection() {
   const links = [...document.querySelectorAll('#nav > a:not(.btn), #nav .ddm a')];
   if (!links.length) return;
   const norm = f => { f = String(f || '').toLowerCase().replace(/\.html?$/, ''); return f === '' || f === 'index' ? 'index' : f; };
-  const page = document.body.dataset.page === 'blog' ? 'blog' : /^\/corporate-training\//.test(location.pathname) ? 'corporate-training' : /^\/course\//.test(location.pathname) ? 'courses' : norm(location.pathname.replace(/\/+$/, '').split('/').pop());   // article pages (/blog/...) highlight About ▾ like the Blogs page
+  const page = document.body.dataset.page === 'blog' ? 'blog' : /^\/corporate-training\//.test(location.pathname) ? 'corporate-training' : /^\/(course\/|sap-training)/.test(location.pathname) ? 'courses' : norm(location.pathname.replace(/\/+$/, '').split('/').pop());   // article pages (/blog/...) highlight About ▾ like the Blogs page
   const mark = a => (a && a.closest('.dd')) ? a.closest('.dd').querySelector('.ddb') : a;   // a dropdown item highlights "About ▾" and itself inside the list
   const set = a => { const t = mark(a); links.concat(links.map(mark)).forEach(x => { if (x && (x === t || x === a)) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); }); };
   const fileOf = a => { const h = a.getAttribute('href') || ''; return h.startsWith('#') ? 'index' : norm(h.split('#')[0].split('/').pop()); };
@@ -1872,7 +1872,7 @@ if (RSP_ON && $('#list') && $('#q')) {
   if (net.saveData) return;
   // fetch a page before it is clicked: the browser keeps it for 2 minutes (_headers, worker.js), so the click opens it without waiting.
   // Done here as well because many browsers have Chrome's own page preloading switched off.
-  const PAGES = /^\/($|(courses|corporate-training|downloads|exam|gallery|jobs|reviews|blog)$|(blog|course)\/[a-z0-9-]+$)/, at = {};
+  const PAGES = /^\/($|(courses|corporate-training|downloads|exam|gallery|jobs|reviews|blog|sap-training-in-kolkata)$|(blog|course)\/[a-z0-9-]+$)/, at = {};
   const warm = a => {
     if (!a || a.origin !== location.origin || a.search || a.target === '_blank') return;
     const p = a.pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');

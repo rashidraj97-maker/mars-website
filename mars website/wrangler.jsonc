@@ -3,7 +3,7 @@
   "name": "mars-website",
   "main": "worker.js",
   "compatibility_date": "2026-10-23",
-  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/courses", "/", "/corporate-training", "/corporate-training/*", "/blog", "/blog/*", "/downloads", "/exam", "/gallery", "/jobs", "/reviews", "/certificate", "/join", "/corporate-enquiry", "/refund-policy"] },   // offer line put in the page by worker.js (BAR_PAGES); "/": old WordPress ?p= / ?page_id= addresses get 410 (worker.js legacy)
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/courses", "/", "/corporate-training", "/corporate-training/*", "/blog", "/blog/*", "/downloads", "/exam", "/gallery", "/jobs", "/reviews", "/certificate", "/join", "/corporate-enquiry", "/refund-policy", "/sap-training-in-kolkata"] },   // offer line put in the page by worker.js (BAR_PAGES); "/": old WordPress ?p= / ?page_id= addresses get 410 (worker.js legacy)
   "ai": { "binding": "AI" },
   "kv_namespaces": [{ "binding": "SHARED" }],   // saved copy of the course list, shared by all data centres (created by Cloudflare at the first deploy)
   "observability": { "enabled": true }
