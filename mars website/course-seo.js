@@ -5946,62 +5946,102 @@ export default {
    "name": "SAP Business One",
    "title": "SAP Business One (SAP B1) Course in Kolkata | MARS",
    "h1": "SAP Business One (SAP B1) Course",
-   "meta": "SAP Business One course: purchasing, sales, inventory, price lists, production, service, finance, banking and reports, with SAP B1 practice software.",
+   "meta": "SAP Business One course in Kolkata or live online: purchasing, sales, stock, production, finance, banking, reports and DTW, with practice software.",
    "lead": "SAP Business One ERP for small and mid-size companies: purchasing, sales, inventory and warehouse, finance and banking, production, service and project management, with practice software provided.",
    "kw": "SAP Business One",
-   "who": "Built for accounts, sales, purchase and stores staff in companies that run SAP B1, commerce graduates aiming for ERP jobs, and SAP B1 end users who want to understand the full business cycle.",
+   "who": "Built for accounts, sales, purchase and stores staff in companies that run SAP B1, commerce graduates aiming for ERP jobs, and SAP B1 end users who want to understand the full business cycle. Freshers, graduates and working professionals can join.",
    "level": "Beginner to intermediate",
-   "load": "20–22 hours of practical classes",
+   "load": "2 classes a week, with practice on SAP B1 software provided by MARS",
    "outline": true,
-   "learnH": "What you will learn in the",
+   "learnH": "17 modules in the",
    "tools": [
     [
-     "SAP B1 structure and navigation",
-     "",
-     "Introduction to SAP Business One and digital business processes."
+     "Introduction & digital business",
+     "Modules 1–2",
+     "What SAP Business One is, why companies use an ERP, and how analytics, cloud, mobile, machine learning and IoT fit in."
     ],
     [
      "Purchasing",
-     "",
-     "Purchase request, quotation, purchase order, goods receipt PO and returns."
+     "Module 3",
+     "Purchase request, quotation, purchase order, goods receipt PO, returns, down payments, A/P invoices and credit memos, landed costs for imports and purchasing reports."
     ],
     [
      "Sales",
-     "",
-     "Quotation, sales order, delivery and A/R invoice."
+     "Module 4",
+     "Create, copy and cancel sales documents, and handle drop shipping, freight charges and backorders."
     ],
     [
-     "Items, inventory and warehouse",
-     "",
-     "Item management, bin locations and price lists."
+     "Items & price lists",
+     "Modules 5 and 7",
+     "Serial and batch numbers, alternative items, valuation method, linked price lists, special prices, and period and volume discounts."
     ],
     [
-     "Production, service and projects",
-     "",
-     "Production orders, service calls, project management and cost accounting."
+     "Warehouse bin locations",
+     "Module 6",
+     "Set up bin locations, receive and issue stock by bin, replenish bins, and use them in pick and pack."
     ],
     [
-     "Finance, banking and reports",
-     "",
-     "Financial set-up and processes, banking, fixed assets, reports and the Data Transfer Workbench."
+     "Production",
+     "Module 8",
+     "Bill of materials, production orders, issue for production, receipt from production, standard cost and production reports."
+    ],
+    [
+     "Service & project management",
+     "Modules 9–10",
+     "Service calls, equipment cards, service contracts and the solutions knowledge base, then project set-up, tracking and reports."
+    ],
+    [
+     "Cost accounting",
+     "Module 11",
+     "Dimensions, cost centres, distribution rules, accruals and cost accounting reports."
+    ],
+    [
+     "Finance & fixed assets",
+     "Modules 12, 13 and 16",
+     "Chart of accounts, G/L accounts, branches, currencies, journal entries, posting periods, reconciliation, asset classes and depreciation."
+    ],
+    [
+     "Banking",
+     "Module 14",
+     "Incoming and outgoing payments, deposits, the Payment Wizard, bank statement processing and reconciliation."
+    ],
+    [
+     "Reports",
+     "Module 15",
+     "Financial, sales, purchasing, inventory, banking, production, service and business partner reports."
+    ],
+    [
+     "Implementation & support",
+     "Module 17",
+     "Create a company database, add user-defined fields, import data with the Data Transfer Workbench (DTW), and use Microsoft SQL with SAP B1."
     ]
    ],
-   "projSub": "Each module is practised on the SAP B1 practice system.",
+   "projSub": "You practise these tasks on the SAP B1 practice system. They follow the daily work of a small or mid-size company.",
    "projects": [
     [
      "Procure-to-pay cycle",
      "Purchasing",
-     "From purchase request to vendor payment."
+     "From purchase request and order to goods receipt, A/P invoice and vendor payment."
     ],
     [
      "Order-to-cash cycle",
      "Sales",
-     "From quotation to customer receipt."
+     "From quotation and sales order to delivery, A/R invoice and customer receipt."
+    ],
+    [
+     "Produce one finished item",
+     "Production",
+     "Create a bill of materials, raise a production order, issue the components and receive the finished item."
     ],
     [
      "Month-end reports",
      "Finance",
-     "Financial and inventory reports for management."
+     "Reconcile the accounts, then prepare financial and inventory reports for management."
+    ],
+    [
+     "New company set-up and data upload",
+     "Implementation",
+     "Create a company database, add a user-defined field and import master data from a template with DTW."
     ]
    ],
    "roles": [
@@ -6028,7 +6068,7 @@ export default {
     ],
     [
      "How long is the course?",
-     "{duration}."
+     "{duration}, with 2 classes a week."
     ],
     [
      "Is practice software provided?",
@@ -6039,12 +6079,28 @@ export default {
      "SAP Business One is a complete ERP for small and mid-size companies. SAP FICO is the finance module of SAP S/4HANA used by larger companies. Choose based on the companies you want to work with."
     ],
     [
-     "Do I need accounting knowledge?",
-     "Basic accounting knowledge helps for the finance modules."
-    ],
-    [
      "Can I join online?",
      "Yes. Classes run in the classroom in Kolkata and live online across India."
+    ],
+    [
+     "Who can join the SAP Business One course?",
+     "Freshers, graduates and working professionals. A basic understanding of sales, purchasing, stock, accounting or production helps. You do not need earlier SAP experience."
+    ],
+    [
+     "Do I need to know SQL or programming?",
+     "No programming is needed. Basic SQL is optional and helps in the last module, which introduces Microsoft SQL with SAP Business One."
+    ],
+    [
+     "Does the course cover the Data Transfer Workbench (DTW)?",
+     "Yes. The implementation and support module covers importing data with DTW, creating a company database and adding user-defined fields."
+    ],
+    [
+     "SAP Business One or Tally: which should I learn?",
+     "Tally is widely used for accounting, GST and stock in small businesses. SAP Business One also connects production, service, projects and warehouse bins in one system. Choose based on the software used in the companies you want to join."
+    ],
+    [
+     "What certificate will I get?",
+     "You receive the MARS Training & Solution course completion certificate. MARS is an ISO 9001:2015 certified training organisation. SAP's own certification exams are separate and are taken with SAP."
     ]
    ],
    "related": [
@@ -6055,7 +6111,29 @@ export default {
    ],
    "blogs": [
     "sap-fico-s4hana-changes-from-ecc"
-   ]
+   ],
+   "online": {
+    "h": "What you need to start",
+    "p": "You do not need to buy SAP software for this course.",
+    "items": [
+     [
+      "Practice software",
+      "MARS provides SAP B1 for learning. You do not need your own licence."
+     ],
+     [
+      "Your computer",
+      "A 64-bit laptop or PC with Windows 10 or later, 8 GB RAM (16 GB works better) and some free disk space."
+     ],
+     [
+      "Basic business knowledge",
+      "A simple idea of how sales, purchase, stock and accounts work. Comfort with Windows and Excel helps."
+     ],
+     [
+      "SQL is optional",
+      "Basic database knowledge is useful for the last module, but you can join without it."
+     ]
+    ]
+   }
   },
   "netsuite": {
    "name": "Oracle NetSuite",
