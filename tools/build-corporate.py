@@ -76,7 +76,7 @@ for m in M:
 
   <section class="sec ct"><div class="wrap"><h2 class="ct-h">Related training</h2>
     <p class="ct-l">{''.join(f'<a href="/corporate-training/{r}">{BY[r]["name"]} for teams</a>' for r in m['rel'])}<a href="/corporate-training">All corporate programmes</a></p>
-    <p>Learning on your own? See the <a href="/course/{m['course'][0]}">{m['course'][1]}</a>. You may also like: <a href="/blog/{m['blog'][0]}">{m['blog'][1]}</a>.</p>
+    <p>Learning on your own? See the <a href="/course/{m['course'][0]}">{m['course'][1]}</a>{m.get('course2','')}. You may also like: <a href="/blog/{m['blog'][0]}">{m['blog'][1]}</a>.</p>
   </div></section>
 
 '''

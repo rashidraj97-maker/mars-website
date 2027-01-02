@@ -3082,9 +3082,9 @@ export default {
   },
   "gen ai chatgpt gemini copilot": {
    "name": "Gen AI (ChatGPT, Gemini & Copilot)",
-   "title": "Gen AI Course: ChatGPT, Gemini & Copilot, Kolkata | MARS",
+   "title": "AI Course in Kolkata: ChatGPT, Gemini & Copilot | MARS",
    "h1": "Gen AI Course: ChatGPT, Gemini & Copilot",
-   "meta": "10-hour Gen AI course: ChatGPT, Gemini and Copilot with Excel, PowerPoint and Word for formulas, analysis, presentations and documents. No coding needed.",
+   "meta": "AI course in Kolkata and online: use ChatGPT, Gemini and Copilot with Excel, PowerPoint and Word. 10 hours, hands-on, no coding, MARS certificate.",
    "lead": "A 10-hour hands-on course in five 2-hour sessions: use ChatGPT, Gemini and Copilot with Excel, PowerPoint and Word to write formulas, analyse data, build presentations and prepare error-free documents. No coding needed.",
    "kw": "Gen AI",
    "who": "Built for office professionals, managers, teachers, students and business owners who want to use AI tools safely and productively in everyday Excel, PowerPoint and Word work, with no technical background.",
@@ -3096,31 +3096,31 @@ export default {
     [
      "AI with Excel: formulas and built-in AI",
      "2 hours",
-     "Formulas in plain English and the AI features built into Excel."
+     "Describe a result in plain English and get the formula: lookups, IF, SUMIFS, text and date functions. Then test and fix it. Also AI functions, Analyze Data and Copilot where the plan includes it."
     ],
     [
-     "AI with Excel: analysis and automation",
+     "AI with Excel: analysis, reports and automation",
      "2 hours",
-     "AI data analysis, Pivot reports, charts and VBA macros written with AI."
+     "Ask questions of your data, build pivot reports and charts, sort messy text into categories, and create simple VBA macros with AI."
     ],
     [
      "AI with PowerPoint",
      "2 hours",
-     "Presentations drafted in minutes, improved and checked with AI."
+     "Turn a topic or document into a presentation, improve the layout with Designer, and prepare speaker notes."
     ],
     [
-     "AI images, voice and other tools",
+     "AI images, voice and free online tools",
      "2 hours",
-     "AI images, voice-overs and useful free online AI tools."
+     "Write image prompts, add a voice-over, and combine both into a narrated presentation. Includes what you should never upload."
     ],
     [
      "AI with Word",
      "2 hours",
-     "Error-free documents, letters and professional resumes with AI help."
+     "Draft letters, emails and reports, dictate instead of typing, correct grammar and tone, and build a professional resume. Ends with the final assessment."
     ],
     [
      "Prompting and responsible use",
-     "",
+     "Across the course",
      "Writing clear prompts, choosing the right tool and checking AI output before you use it."
     ]
    ],
@@ -3179,6 +3179,10 @@ export default {
      "No. The course is designed for non-technical users and works entirely through everyday office tasks."
     ],
     [
+     "Is this an AI course for developers?",
+     "No. It teaches office work with AI tools. If you want to learn programming or machine learning, see our Python with AI and Machine Learning courses."
+    ],
+    [
      "Which AI tools are covered?",
      "ChatGPT, Google Gemini and Microsoft Copilot, plus free online tools for images and voice-overs."
     ],
@@ -3193,6 +3197,18 @@ export default {
     [
      "Can companies book this for their teams?",
      "Yes. MARS runs this program for corporate teams in the classroom, on-site or live online."
+    ],
+    [
+     "Can I join the AI course online?",
+     "Yes. Classes run live online across India and in the classroom at our centre on CIT Road, Kolkata."
+    ],
+    [
+     "Will I get a certificate?",
+     "Yes. You receive a MARS certificate after the final assessment in the last session."
+    ],
+    [
+     "Should I choose this course or the Claude AI course?",
+     "Choose this course to use several AI tools inside Excel, PowerPoint and Word. Choose the 6-hour Claude AI course for prompt writing, long documents and using AI safely across a team."
     ]
    ],
    "related": [
@@ -3206,50 +3222,72 @@ export default {
     "how-to-use-ai-for-daily-office-work",
     "ms-office-gen-ai-check-ai-output",
     "claude-ai-for-beginners-office-guide"
-   ]
+   ],
+   "online": {
+    "h": "See the difference a clear prompt makes",
+    "p": "This is the kind of exercise you do in the first Excel session.",
+    "items": [
+     [
+      "Weak prompt",
+      "“Give me a formula for sales.” The AI has to guess your columns, your city and your dates."
+     ],
+     [
+      "Clear prompt",
+      "“In Excel, column A has the city, column B the amount and column C the date. Write a SUMIFS formula for total sales in Kolkata in January 2027.”"
+     ],
+     [
+      "Formula you should get",
+      "=SUMIFS(B:B, A:A, \"Kolkata\", C:C, \">=\" & DATE(2027,1,1), C:C, \"<\" & DATE(2027,2,1))"
+     ],
+     [
+      "Check before you use it",
+      "Filter the sheet for Kolkata and January, and compare the total. If it does not match, tell the AI what is wrong and ask again."
+     ]
+    ]
+   }
   },
   "claude ai": {
    "name": "Claude AI",
-   "title": "Claude AI Course for Teams in Kolkata & Online | MARS",
+   "title": "Claude AI Course in Kolkata & Online | MARS Training",
    "h1": "Claude AI Course",
-   "meta": "Claude AI course for non-technical teams: Claude vs ChatGPT and Gemini, structured prompt design, document and data workflows and responsible AI use.",
-   "lead": "A short, practical Generative AI program for non-technical teams: how Claude compares with ChatGPT, Gemini and Grok, structured prompt design, working with documents and data, and responsible use at work.",
+   "meta": "Claude AI course in Kolkata and online: prompt writing, document analysis, Projects, Artifacts and safe use. 6 hours, no coding, MARS certificate.",
+   "lead": "A 6-hour Claude AI course for office teams and professionals: compare Claude with ChatGPT, Gemini and Grok, write structured prompts, work with long documents and data, and use AI responsibly. No coding needed.",
    "kw": "Claude AI",
    "who": "Built for professionals and teams in any department who want to use Claude well at work, managers planning AI adoption, and anyone who uses ChatGPT or Gemini and wants clearer, more reliable results.",
    "level": "Beginner",
-   "load": "Short live sessions with demos and hands-on practice, one a day or once a week",
+   "load": "Six sessions of 1 hour, one a day or once a week",
    "outline": true,
    "learnH": "What you will learn in the",
    "tools": [
     [
      "Why AI, and which tool",
-     "",
-     "The AI landscape: Claude, ChatGPT, Gemini and Grok, and how to choose for each task."
+     "Session 1: 1 hour",
+     "Claude, ChatGPT, Gemini and Grok side by side: signature features, best fit and limits, and how to choose for each task."
     ],
     [
      "Claude in depth",
-     "",
-     "Projects, Artifacts, extended thinking and long-document handling, and uses across departments."
+     "Session 2: 1 hour",
+     "Projects, Artifacts, extended thinking and long documents, then AI in HR, sales, finance and operations. You list your three most repetitive tasks."
     ],
     [
      "Prompt design",
-     "",
-     "A structured prompt framework, with a bad-prompt versus good-prompt case study."
+     "Session 3: 1 hour",
+     "The R-C-T-C-O-E framework, and techniques such as few-shot, structured output and step-by-step tasks. Includes a weak prompt rewritten into a strong one."
     ],
     [
      "Documents and data",
-     "",
-     "Live demos of document analysis, summaries and prompt refinement."
+     "Session 4: 1 hour",
+     "Analyse a 30-page report: summary, findings, risks, questions and action plan. Then check the output against the source."
     ],
     [
      "Hands-on practice and beyond chat",
-     "",
-     "Build and test your own prompt library for real work."
+     "Session 5: 1 hour",
+     "Write and test prompts for your own three tasks with trainer feedback, and see where connected tools and agents fit."
     ],
     [
      "Responsible use and the way forward",
-     "",
-     "Safe use of company data, measuring impact and a 90-day adoption plan."
+     "Session 6: 1 hour",
+     "Confidential data, wrong answers, bias and copyright, measuring results, a 90-day plan and the final assessment."
     ]
    ],
    "projSub": "Each session includes practice on your own work tasks, building towards a tested prompt library.",
@@ -3313,6 +3351,22 @@ export default {
     [
      "Can companies book this for their teams?",
      "Yes. MARS runs the program for corporate teams in the classroom, on-site or live online."
+    ],
+    [
+     "Can I join the Claude AI course online?",
+     "Yes. Classes run live online across India and in the classroom at our centre on CIT Road, Kolkata."
+    ],
+    [
+     "Will I get a certificate?",
+     "Yes. You receive a MARS certificate after the final assessment in the last session. It is issued by MARS, not by Anthropic, the company that makes Claude. MARS is an independent training institute."
+    ],
+    [
+     "Should I choose this course or the Gen AI course?",
+     "Choose Claude AI for prompt writing, long documents and using AI safely across a team. Choose the 10-hour Gen AI course to use ChatGPT, Gemini and Copilot inside Excel, PowerPoint and Word."
+    ],
+    [
+     "What do I need for the class?",
+     "A laptop or desktop with a stable internet connection, and a free Claude account created before the first session."
     ]
    ],
    "related": [
@@ -3324,7 +3378,37 @@ export default {
    "blogs": [
     "claude-ai-for-beginners-office-guide",
     "how-to-use-ai-for-daily-office-work"
-   ]
+   ],
+   "online": {
+    "h": "The R-C-T-C-O-E prompt framework",
+    "p": "You learn one method for every prompt. Here it is on a real office task: a reply to a customer whose delivery is late.",
+    "items": [
+     [
+      "Role",
+      "“You are a customer service executive at a furniture company.”"
+     ],
+     [
+      "Context",
+      "“The customer ordered a table on 5 January. Delivery is four days late because of a transport problem.”"
+     ],
+     [
+      "Task",
+      "“Write a reply that says sorry and gives the new delivery date, 18 January.”"
+     ],
+     [
+      "Constraints",
+      "“Under 100 words. Polite and simple. Do not promise a refund.”"
+     ],
+     [
+      "Output",
+      "“Give a subject line and the email text only.”"
+     ],
+     [
+      "Examples",
+      "“Match the tone of this earlier reply:” followed by one good email your team has sent."
+     ]
+    ]
+   }
   },
   "basics of computer": {
    "name": "Basics of Computer",

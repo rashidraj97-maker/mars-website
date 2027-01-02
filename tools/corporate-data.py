@@ -41,7 +41,7 @@ Do not add any date or name that I have not given.</code></pre>
 <p>They then check every name, date and promise in the answer against the facts before sending it.</p>''',
  fmt=[('Half day','Managers who want an overview, examples and safe-use rules'),('1 day','Office teams that want hands-on practice'),('Two or more sessions','Teams that also want role-based practice for HR, sales or finance')],
  faq=[('Do participants need paid AI accounts?','Not for the basics. Free versions are enough for most prompt practice. Copilot inside Word, Excel and PowerPoint needs a suitable Microsoft plan, so tell us which tools your company has approved.'),('How do you handle confidential data?','We practise with made-up data. The training also covers what not to share, such as customer details, salaries, passwords and unpublished accounts, and your own AI policy comes first.'),('Is this training technical?','No. It is for people who write, report, plan and present. For Python or machine learning, ask us about a separate programme.')],
- rel=['advanced-powerpoint','ms-office','advanced-excel'], course=('gen-ai-chatgpt-gemini-copilot','Gen AI course for individuals'), blog=('how-to-use-ai-for-daily-office-work','AI for daily office work: prompts and safety rules'), res=None),
+ rel=['advanced-powerpoint','ms-office','advanced-excel'], course=('gen-ai-chatgpt-gemini-copilot','Gen AI course for individuals'), course2=' or the <a href="/course/claude-ai">Claude AI course</a>', blog=('how-to-use-ai-for-daily-office-work','AI for daily office work: prompts and safety rules'), res=None),
 
 dict(slug='power-bi', alt='a business dashboard with sales figures and charts', name='Power BI', want=['Power BI'],
  title='Power BI Corporate Training in India & Kolkata | MARS',
