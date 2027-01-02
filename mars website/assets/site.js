@@ -1879,7 +1879,7 @@ if (RSP_ON && $('#list') && $('#q')) {
   if (net.saveData) return;
   // fetch a page before it is clicked: the browser keeps it for 2 minutes (_headers, worker.js), so the click opens it without waiting.
   // Done here as well because many browsers have Chrome's own page preloading switched off.
-  const PAGES = /^\/($|(courses|corporate-training|downloads|exam|gallery|jobs|reviews|blog|sap-training-in-kolkata|computer-classes-for-school-students)$|(blog|course)\/[a-z0-9-]+$)/, at = {};
+  const PAGES = /^\/($|(courses|corporate-training|downloads|exam|gallery|jobs|reviews|blog|sap-training-in-kolkata|computer-classes-for-school-students|ai-courses-in-kolkata)$|(blog|course)\/[a-z0-9-]+$)/, at = {};
   const warm = a => {
     if (!a || a.origin !== location.origin || a.search || a.target === '_blank') return;
     const p = a.pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');

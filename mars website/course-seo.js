@@ -3082,9 +3082,9 @@ export default {
   },
   "gen ai chatgpt gemini copilot": {
    "name": "Gen AI (ChatGPT, Gemini & Copilot)",
-   "title": "AI Course in Kolkata: ChatGPT, Gemini & Copilot | MARS",
+   "title": "Gen AI Course in Kolkata: ChatGPT, Gemini & Copilot | MARS",
    "h1": "Gen AI Course: ChatGPT, Gemini & Copilot",
-   "meta": "AI course in Kolkata and online: use ChatGPT, Gemini and Copilot with Excel, PowerPoint and Word. 10 hours, hands-on, no coding, MARS certificate.",
+   "meta": "Gen AI course in Kolkata and online: ChatGPT, Gemini and Copilot with Excel, PowerPoint and Word. 10 hours, hands-on, no coding, MARS certificate.",
    "lead": "A 10-hour hands-on course in five 2-hour sessions: use ChatGPT, Gemini and Copilot with Excel, PowerPoint and Word to write formulas, analyse data, build presentations and prepare error-free documents. No coding needed.",
    "kw": "Gen AI",
    "who": "Built for office professionals, managers, teachers, students and business owners who want to use AI tools safely and productively in everyday Excel, PowerPoint and Word work, with no technical background.",
