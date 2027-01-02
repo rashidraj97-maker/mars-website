@@ -148,7 +148,7 @@ html[data-ui][data-scheme="day"] .msw .trk{background:#F2ECE2}html[data-ui][data
 @media(max-width:400px){.msw .lb{display:none}.msw{padding-right:4px}}
 html[data-ui] body,html[data-ui] .bar,html[data-ui] .cc4,html[data-ui] .card,html[data-ui] .tabs,html[data-ui] .hero:not(.fest){transition:background-color .35s,color .35s,border-color .35s}
 /* keep the header tidy on phones: smaller switch and icons */
-html[data-ui] .bar:not(.fest){gap:8px;padding-left:12px;padding-right:12px}
+html[data-ui] .bar{gap:8px;padding-left:12px;padding-right:12px}
 html[data-ui] .bar-acts{gap:6px;align-items:center}
 html[data-ui] .ibtn{width:38px;height:38px}
 html[data-ui] .ibtn svg{width:18px;height:18px}
@@ -174,11 +174,13 @@ html[data-ui] #learnTop.on{background:#FFC23C;color:#0B1630;border-color:#FFC23C
 @media(min-width:820px){html[data-ui] .tabs{max-width:780px;margin:0 auto}}
 
 /* ---------- fit every phone, no sideways scroll or zoom ---------- */
-html,body{max-width:100%;overflow-x:hidden}
+html,body{max-width:100%}
+body{overflow-x:hidden}                               /* only on body: on html as well, it stops the top rows staying fixed */
+@media(max-width:780px){.app{overflow-x:clip}}
 body{touch-action:manipulation}                       /* no double-tap zoom */
 .stat,.stat *,.cat,.cat *{min-width:0;overflow-wrap:anywhere}
 @media(max-width:355px){
-  html[data-ui] .bar:not(.fest){gap:6px;padding-left:10px;padding-right:10px}
+  html[data-ui] .bar{gap:6px;padding-left:10px;padding-right:10px}
   html[data-ui] .logo{height:26px}
   html[data-ui] .bar-acts{gap:4px}
   html[data-ui] .ibtn{width:34px;height:34px}
@@ -190,7 +192,7 @@ body{touch-action:manipulation}                       /* no double-tap zoom */
   html[data-ui] .tabs a,html[data-ui] .tabs button{min-width:0;font-size:.72rem}
   .cat{padding:10px;gap:8px}
 }
-@media(max-width:330px){html[data-ui] .logo{height:23px}html[data-ui] .ibtn{width:32px;height:32px}html[data-ui] .bar-acts{gap:3px}html[data-ui] .bar:not(.fest){padding-left:8px;padding-right:8px}}
+@media(max-width:330px){html[data-ui] .logo{height:23px}html[data-ui] .ibtn{width:32px;height:32px}html[data-ui] .bar-acts{gap:3px}html[data-ui] .bar{padding-left:8px;padding-right:8px}}
 
 /* ---------- light glow for the white banner card (day mode): preview ?glow=1..4 ---------- */
 html[data-ui][data-scheme="day"][data-glow="1"] .hero:not(.fest){   /* 1 · Soft Gold Halo */
@@ -214,3 +216,11 @@ html[data-ui][data-scheme="day"] :is(.stat,.batch,.cat,.course,.cc4,.quote,.cont
 @media(min-width:356px){html[data-ui] .logo{height:32px}html[data-ui] .ibtn{width:38px;height:38px}html[data-ui] .ibtn svg{width:18px;height:18px}html[data-ui] .msw .trk{width:46px;height:28px}html[data-ui] .msw .kb{width:22px;height:22px}html[data-ui] .msw[aria-checked=true] .kb{transform:translateX(18px)}}
 @media(min-width:372px){html[data-ui] .logo{height:34px}html[data-ui] .ibtn{width:40px;height:40px}html[data-ui] .ibtn svg{width:19px;height:19px}html[data-ui] .msw .trk{width:48px;height:30px}html[data-ui] .msw .kb{width:24px;height:24px}}
 html[data-ui] .msw{align-self:center;align-items:center}html[data-ui] .msw .trk{align-self:center;margin:0}
+
+/* ---------- top rows stay fixed while the page scrolls: logo row + offer line ---------- */
+.topfix{position:sticky;top:0;z-index:8;background:var(--bg)}
+html[data-ui] .topfix .bar{position:relative;top:auto}
+.topfix .ticker{margin-top:8px;margin-bottom:0}
+.topfix:has(.ticker:not([hidden])){padding-bottom:8px}
+.topfix+main{padding-top:10px}
+html{scroll-padding-top:calc(var(--topfix,76px) + 10px)}

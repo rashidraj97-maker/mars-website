@@ -29,6 +29,10 @@
   draw();
   const acts = $('.bar .bar-acts'); if (acts) acts.prepend(sw);
 
+  /* ---------- Fixed top rows: tell the page how tall they are, so jumps to a section stop below them ---------- */
+  const top = $('#topfix');
+  if (top && window.ResizeObserver) new ResizeObserver(() => H.style.setProperty('--topfix', top.offsetHeight + 'px')).observe(top);
+
   /* ---------- Featured course card under the home banner ----------
    * Shows the course named in the Settings sheet (key: featured_course); otherwise Advanced MIS Specialist with Gen AI;
    * otherwise the first course marked New or Popular. Hidden when none of them is on sale. */

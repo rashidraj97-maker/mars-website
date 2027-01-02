@@ -544,7 +544,7 @@ textarea{min-height:90px;resize:vertical}
 .cc4 .lk a{color:var(--brand);text-decoration:none;min-height:28px;display:inline-flex;align-items:center}
 </style>
 <script>/* Day & Night: night unless this phone chose day */ (function () { var m = 'night'; try { if (localStorage.getItem('mars_mode') === 'day') m = 'day'; } catch (e) {} var h = document.documentElement; h.dataset.ui = '1'; h.dataset.scheme = m;   /* not data-mode: the payment buttons use data-mode */ var t = document.querySelector('meta[name=theme-color]'); if (t) t.content = m === 'day' ? '#FAF7F2' : '#06122A'; })();</script>
-<link rel="stylesheet" href="ui.css?v=15">
+<link rel="stylesheet" href="ui.css?v=16">
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true">
@@ -557,6 +557,8 @@ try { var sp = JSON.parse(localStorage.getItem('mars_splash') || 'null'), td = n
   if (sp && sp.bg && (!sp.end || sp.end >= td)) { var se = document.getElementById('splash'); se.style.setProperty('--spbg', sp.bg); se.className = 'splash fest on'; document.getElementById('spMsg').textContent = sp.msg || ''; }
 } catch (e) {}</script>
 <div class="app">
+  <!-- Stays fixed at the top: logo row, and the offer line when an offer is running -->
+  <div class="topfix" id="topfix">
   <header class="bar">
     <a href="#courses" aria-label="Home"><img class="logo" alt="MARS Training & Solution" src="logo.png"></a>
     <div class="bar-acts">
@@ -567,6 +569,7 @@ try { var sp = JSON.parse(localStorage.getItem('mars_splash') || 'null'), td = n
   </header>
 
   <button class="ticker" id="ticker" type="button" hidden aria-label="See courses on offer"><span class="tk-label">Offer</span><span class="tk-win"><span class="tk-track" id="tkTrack"></span></span></button>
+  </div>
 
   <main>
     <!-- Home / Courses -->
@@ -2016,6 +2019,6 @@ function playDemo(v) {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-play]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const v = demoFor(b.dataset.play); if (v) playDemo(v); }, true);
 </script>
-<script src="ui.js?v=4" defer></script>
+<script src="ui.js?v=5" defer></script>
 </body>
 </html>
